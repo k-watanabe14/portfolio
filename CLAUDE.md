@@ -37,6 +37,7 @@ Next.js App Router / MDX / Vercel。
 | | |
 |---|---|
 | **検査** | `npm run check`。**コミットの前に自動で流れ、落ちたらコミットできない。** push の前と、PR の CI でも同じものが流れる（[test.md](docs/rules/test.md) 3章） |
+| **画面を確かめる** | `.claude/skills/screens/`。全言語をスマホと PC の幅で撮って見る。ページ・見た目・UI の言葉を変えたら、報告の前に（[workflow.md](docs/rules/workflow.md) 2章） |
 | **コミット** | `develop` にコミットするまで。**push しない。** 本人がまとめて push する（[workflow.md](docs/rules/workflow.md) 4章） |
 | **タスクを見る・進める** | `gh issue list`。設計の論点と進め方は親の Issue（#19）、手をつける順番は Project「portfolio」（`gh project item-list 4 --owner k-watanabe14`）にある |
 | **何かを書く**（サイトの本文、repo のファイル、コミット、Issue、PR、コメント） | **すべて公開される。** 書く前に [content.md](docs/rules/content.md) を読み、出す前に公開のページとして読み直す |
