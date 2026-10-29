@@ -1,6 +1,6 @@
 #!/bin/sh
 # `npm run check` を、この作業コピーの中でひとつずつ流す（docs/rules/test.md 3章）。
-# push の前（.githooks/pre-push）と、エージェントのコミットの前（.claude/hooks/check-before-commit.sh）が使う
+# push の前（.githooks/pre-push）と、エージェントのコミットの前（.claude/hooks/check-before-commit.mjs）が使う
 set -e
 
 # **同じ作業コピーで2つの検査が同時に走ると、ビルドが `.next` を取り合う。**

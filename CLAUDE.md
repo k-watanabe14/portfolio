@@ -28,6 +28,10 @@ Next.js App Router / MDX / Vercel。
 | [test.md](docs/rules/test.md) | **検査。** 何を止めるか、どこで止めるか |
 | [docs.md](docs/rules/docs.md) | **文書。** どこに何を書くか、いつ直すか。**エージェントの「記憶」には書かない** |
 
+**content.md は毎回読み込む。** 間違えると取り返せないので、開くかどうかを任せない。
+
+@docs/rules/content.md
+
 ## 繰り返す作業
 
 | | |

@@ -64,7 +64,7 @@
 
 **実装したら、その分だけコミットする。push はしない。**
 **コミットの前に `npm run check` が流れる。** `git commit` を打つと Claude Code の hook
-（`.claude/hooks/check-before-commit.sh`）が流し、落ちたらコミットを止める。
+（`.claude/hooks/check-before-commit.mjs`）が流し、落ちたらコミットを止める。
 push の前のフックは本人の push のときにしか流れないので、通っていないものを積むと、本人の push で落ちる。
 触ったファイルを名指しで `git add` する（並行作業の変更が混ざる）。
 

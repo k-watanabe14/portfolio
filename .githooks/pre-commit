@@ -1,0 +1,4 @@
+#!/bin/sh
+# コミットに入る差分に、伏せる語が入っていないかを見る（scripts/check-hidden-words.mjs）。
+# 急ぐときは `git commit --no-verify` で飛ばせる。飛ばしたら、何を入れたかを自分で読み直す
+exec node scripts/check-hidden-words.mjs --staged

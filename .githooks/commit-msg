@@ -1,0 +1,3 @@
+#!/bin/sh
+# コミットのメッセージに、伏せる語が入っていないかを見る（scripts/check-hidden-words.mjs）
+exec node scripts/check-hidden-words.mjs --message "$1"
