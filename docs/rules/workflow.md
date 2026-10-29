@@ -51,16 +51,22 @@
 | | |
 |---|---|
 | コミット先 | **`develop` にコミットする。** 作業ごとの枝は作らない |
-| push | **しない。** 本人がまとめて push する。push のたびに Vercel のビルドが走るため |
+| push | **しない。** 本人がまとめて push する。push のたびに Vercel のビルドが走るため。エージェントの `git push` は deny ルールが止める |
 | プレビュー | `develop` の最新は https://portfolio-git-develop-kazuma-watanabes-projects.vercel.app に出る。Vercel にログインした人だけが見られる |
 | 公開 | `develop` → `main` の PR を立てる。**マージは本人。エージェントはマージしない** |
-| `main` の守り | GitHub の ruleset「main」が持つ。エージェントは本人の権限で動いているので、マージしないのは仕組みではなく、この決まりで守る |
+| `main` の守り | GitHub の ruleset「main」が持つ。エージェントは本人の権限で動いているので、ruleset はエージェントのマージを止めない。**エージェントの `gh pr merge` は deny ルールが止める** |
 | Issue を閉じる | コミットに `Fixes #N` と書く。**`main` に入った時点で閉じる**ので、公開されて初めて閉じる |
 
+**deny ルールは `.claude/settings.json` が持つ。** push・マージ・まとめての `git add`（`-A`・`--all`・`.`）・
+`git commit -a` を止める。どの権限モードでも効く。
+**止まるのは、Claude Code がふつうに打つ形だけ。** `git -C . push` や `gh api` でのマージのように、
+書き方を変えたものは止まらない（Claude Code の文書「What a Bash rule doesn't match」）。
+
 **実装したら、その分だけコミットする。push はしない。**
-**コミットの前に `npm run check` を流す。** push の前のフックは本人の push のときにしか流れないので、
-通っていないものを積むと、本人の push で落ちる。通してから、触ったファイルを
-名指しで `git add` する（`-A` は使わない。並行作業の変更が混ざる）。
+**コミットの前に `npm run check` が流れる。** `git commit` を打つと Claude Code の hook
+（`.claude/hooks/check-before-commit.sh`）が流し、落ちたらコミットを止める。
+push の前のフックは本人の push のときにしか流れないので、通っていないものを積むと、本人の push で落ちる。
+触ったファイルを名指しで `git add` する（並行作業の変更が混ざる）。
 
 **`git add` したら、同じ手で commit まで通す。**
 index は並行して動いているセッションと**共有**なので、置いたまま待つと

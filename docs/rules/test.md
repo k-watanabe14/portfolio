@@ -28,10 +28,13 @@
 
 | | 流すもの |
 |---|---|
-| 手元（エージェントはコミットの前に。`git push` の前にも自動で） | `npm run check` |
+| エージェントのコミットの前（Claude Code の hook。`.claude/settings.json`） | `npm run check` |
+| `git push` の前（`.githooks/pre-push`） | 同じもの |
 | GitHub Actions（PR と、`main` への push） | 同じもの |
 
 **中身は1つにする。** 手元と CI で別の決まりを持たない。
+**手元の2つは、同じ作業コピーの中ではひとつずつ流れる**（`scripts/check-one-at-a-time.sh`）。
+同時に走ると、ビルドが `.next` を取り合う。
 
 **マージの門は CI。** `main` は CI が緑でないとマージできない
 （[0008](../decisions/0008-agents-commit-and-the-owner-pushes.md)）。
