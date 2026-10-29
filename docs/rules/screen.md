@@ -62,17 +62,34 @@ W3C は「Translate the menu options into the target language」と書いてい�
 
 ## 4. 見た目
 
-**根拠は、本人が実在のサイト20の画面から選んだもの**（2026-10-29、#1）。
-イケてる：maggieappleton.com・csswizardry.com・boagworld.com。
-イケてない：paco.me・catnose.me。
+**見た目は好みで決めない。目的（[0001](../decisions/0001-the-site-exists-to-bring-in-contract-work.md)）に合うかで決める。**
+良し悪しを決めるのは訪問者で、本人ではない。
+好みは、目的に合う案が複数あるときの決め手と、「営業でこの URL を渡したくない」という拒否権にだけ使う。
 
-| 決まり | 選んだサイトでは |
-|---|---|
-| **最初の画面で、何をする人かを大きな1文で言い切る。** 名前と小さな本文だけにしない | 「Maggie makes visual essays about…」「I fix the problems plaguing digital services.」が画面を占める。イケてない2つは、読まないと何をする人か分からない |
-| **地か最初の面に色を持つ。** 真っ白の地に灰色の文字だけにしない | 生成りの地（maggie）、写真の紫（csswizardry）、濃い紺（boagworld） |
-| **写真・絵・表情のある書体で、人の気配を出す** | 太いセリフ体の見出し（maggie・boagworld）、本人の写真（csswizardry）、絵のカード（boagworld） |
+| 決まり | 目的からの理由 | 本人が選んだサイトでは |
+|---|---|---|
+| **最初の画面で、何をする人かを大きな1文で言い切る。** 名前と小さな本文だけにしない | 利用者は10〜20秒でページを離れることが多い。「数分の注意を得るには、10秒以内に価値の提案をはっきり伝えなければならない」（Nielsen「How Long Do Users Stay on Web Pages?」NN/g、2011） | 「Maggie makes visual essays about…」「I fix the problems plaguing digital services.」が画面を占める |
+| **写真・絵・表情のある書体で、人の気配を出す。** 写真は本人のものだけ。ありふれた素材写真は使わない | 実在の人の写真はよく見られ、素材写真は無視される。狙いは「顔の見えない組織に、実在の人を結びつけること」（Nielsen「Photos as Web Content」NN/g、2010） | 本人の写真（csswizardry）、絵のカード（boagworld）、太いセリフ体の見出し（maggie・boagworld） |
+| **地か最初の面に色を持つ。** 真っ白の地に灰色の文字だけにしない | 見た目の良し悪しは50ミリ秒で判断され、長く見たあとの判断とよく一致する（Lindgaard ほか、Behaviour & Information Technology 25(2)、2006）。**ただし色の面そのものの効き目は、この研究からは言えない。本人の選択に拠る** | 生成りの地（maggie）、写真の紫（csswizardry）、濃い紺（boagworld） |
 
-**決め手にしないこと**：横幅を使って中身を詰めるかどうか。本人が選ばなかった。
+**本人の選択**（2026-10-29、#1）：実在のサイト20の画面から、イケてる3つ
+（maggieappleton.com・csswizardry.com・boagworld.com）と、イケてない2つ（paco.me・catnose.me）。
+上の3つは、その違いのうち本人が合っているとしたもの。**横幅を使って中身を詰めるかどうか**は、
+本人が選ばなかったので決め手にしない。
 
 **日本語の見出しで「表情のある書体」に当たるのは明朝体である**（欧文のセリフ体に当たる）。
 本文は読みやすさ（3章）を優先し、ゴシック体のままでよい。
+
+### 目的に合うかは、5秒テストで確かめる
+
+**本人は判定に向かない。** 中身を知っているので、言い切れていなくても読めてしまう。
+依頼する側に近い人に、最初の画面を5秒だけ見せ、次を答えてもらう。
+
+1. 何をする人ですか
+2. 何を頼めそうですか
+3. 次に何をしますか
+
+5秒テストは、伝えたいことや価値の提案が伝わるかを見るのに向く（Lyssna「Five Second Testing Guide」）。
+**5秒だと先に言わない。** 身構えて細部を覚えようとし、素の第一印象が取れなくなる
+（Megan Chan「Testing Visual Design: A Comprehensive Guide」NN/g、2024）。
+1と2を外す人が多い案は、目的に合っていない。
