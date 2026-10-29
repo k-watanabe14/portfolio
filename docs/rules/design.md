@@ -43,7 +43,7 @@
 
 | 段 | 決めること |
 |---|---|
-| 戦略 | 何のためか（[0001](../decisions/0001-the-site-exists-to-bring-in-contract-work.md)）、誰が読むか |
+| 戦略 | 何のためか（[0001](../decisions/0001-the-site-exists-to-bring-in-contract-work.md)）、誰が読むか（[0010](../decisions/0010-write-for-the-company-choosing-who-runs-its-ai-work.md)） |
 | 要件 | 何を載せるか、何ができるか |
 | 構造 | ページの構成とつながり |
 | 骨格 | 各ページの並びと優先順。見た目を入れない |
