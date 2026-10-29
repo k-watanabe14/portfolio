@@ -1,0 +1,5 @@
+# **白紙の Issue を立てられないようにする。** 書式が無いと、再現手順や
+# 「誰がいつ困るか」が抜けた Issue が混ざり、直す人が調べ直すことになる。
+# 止まるのは Web の画面だけ。gh や API から立てたものは
+# .github/workflows/label-untriaged-issues.yml が拾う
+blank_issues_enabled: false

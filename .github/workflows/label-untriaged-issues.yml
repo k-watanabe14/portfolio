@@ -1,0 +1,48 @@
+# ラベルの無い Issue に印を付ける
+#
+# **`blank_issues_enabled: false` は、GitHub の Web の画面の「白紙の Issue」だけを止める。**
+# `gh issue create` や API から立てたものは書式を通らず、ラベルも付かない
+# （`gh issue create --template` が使うのは本文だけ）。
+#
+# **書式が無い Issue は、直す人が調べ直すことになる**（`.github/ISSUE_TEMPLATE/`）。
+# ラベルはその代わりの目印で、無い Issue を一覧から漏らさないために付ける
+name: ラベルの無い Issue に印を付ける
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  label-if-missing:
+    runs-on: ubuntu-latest
+    # 書式を通った Issue には、その時点で `labels:` のラベルが付いている。
+    # **ここで動くのは、その抜け道を通った Issue だけ**
+    if: github.event.issue.labels[0] == null
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const label = "untriaged";
+            const { owner, repo } = context.repo;
+
+            // **ラベルは無ければ作る。** 無いラベルを付けようとすると API が失敗するので、
+            // 有無を確かめてから付ける（誰かが消しても、次の実行で戻る）
+            try {
+              await github.rest.issues.getLabel({ owner, repo, name: label });
+            } catch (e) {
+              if (e.status !== 404) throw e;
+              await github.rest.issues.createLabel({
+                owner, repo, name: label,
+                color: "ededed",
+                description: "Created without a template. Read it and swap in the right label",
+              });
+            }
+
+            await github.rest.issues.addLabels({
+              owner, repo,
+              issue_number: context.issue.number,
+              labels: [label],
+            });
