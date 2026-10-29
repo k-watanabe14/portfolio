@@ -51,7 +51,9 @@
 | | |
 |---|---|
 | 押す先 | **`develop` に直接 push する。** 作業ごとの枝は作らない |
+| プレビュー | `develop` の最新は https://portfolio-git-develop-kazuma-watanabes-projects.vercel.app に出る。Vercel にログインした人だけが見られる |
 | 公開 | `develop` → `main` の PR を立てる。**マージは本人。エージェントはマージしない** |
+| `main` の守り | GitHub の ruleset「main」が持つ。エージェントは本人の権限で動いているので、マージしないのは仕組みではなく、この決まりで守る |
 | Issue を閉じる | コミットに `Fixes #N` と書く。**`main` に入った時点で閉じる**ので、公開されて初めて閉じる |
 
 **実装したら、その分だけコミットして push する。** 検査を通してから、触ったファイルを
