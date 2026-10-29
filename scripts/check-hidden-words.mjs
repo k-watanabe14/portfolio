@@ -67,14 +67,17 @@ function fail(text) {
 }
 
 // コミットに入る差分のうち、足す行とファイルの名前。
-// `git commit -- <path>` のときは git が仮の index を渡すので、入るものだけが見える
+// `git commit -- <path>` のときは git が仮の index を渡すので、入るものだけが見える。
+// **npm が書き出す package-lock.json は見ない。** ハッシュ値（integrity）がランダムな英数字なので、
+// 短い語が偶然入る（2026-10-29、3文字の語が2か所で当たった）。人が文章を書く場所ではない
 function staged() {
   const git = (...args) => execFileSync("git", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   const targets = [{ where: "ファイルの名前", text: git("diff", "--cached", "--name-only") }];
   let file = "";
   let lines = [];
   const flush = () => file && targets.push({ where: file, text: lines.join("\n") });
-  for (const line of git("diff", "--cached", "--no-color", "--no-ext-diff", "-U0").split("\n")) {
+  const diff = git("diff", "--cached", "--no-color", "--no-ext-diff", "-U0", "--", ".", ":(exclude)package-lock.json");
+  for (const line of diff.split("\n")) {
     if (line.startsWith("+++ ")) {
       flush();
       file = line.slice(4).replace(/^b\//, "");
