@@ -31,7 +31,8 @@ Next.js App Router / MDX / Vercel。
 
 | | |
 |---|---|
-| **検査** | `npm run check`。**push の前に自動で流れ、PR でも CI が同じものを流す**（[test.md](docs/rules/test.md) 3章） |
+| **検査** | `npm run check`。**コミットの前に流す。** push の前にも自動で流れ、PR でも CI が同じものを流す（[test.md](docs/rules/test.md) 3章） |
+| **コミット** | `develop` にコミットするまで。**push しない。** 本人がまとめて push する（[workflow.md](docs/rules/workflow.md) 4章） |
 | **タスクを見る** | `gh issue list` |
 | **公開する** | `develop` → `main` の PR を立てる。**マージは本人**（[workflow.md](docs/rules/workflow.md) 4章） |
 
