@@ -5,7 +5,7 @@
 # 流れたことを確かめられる場所はここになる
 name: 検査
 
-# **develop への push では流さない**（docs/decisions/0004）。
+# **develop への push では流さない**（docs/decisions/0008）。
 # develop は main への PR の頭でもあるので、push でも流すと、PR が開いているあいだ
 # 同じコミットを push と pull_request の2回検査する
 on:

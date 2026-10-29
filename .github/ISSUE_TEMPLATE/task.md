@@ -5,6 +5,8 @@ labels: enhancement
 ---
 
 <!--
+**この Issue は公開される。** 書く前に docs/rules/content.md を読む。
+
 題は「起きていること」を1行で。直し方を題にしない。
 文書の直しなら enhancement を documentation に替える。
 本文・画像・見た目で、本人の判断が要るものなら content に替える。

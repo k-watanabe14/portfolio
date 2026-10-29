@@ -17,7 +17,7 @@ Issue の書き方である。**依頼する人にとって、これは進め方
 - **GitHub の repo を公開する**
 - **ライセンスは置かない。** 見ることはできるが、文章やコードを使うことは誰にも許していない
 - **コミットのメールアドレス（kazuma.watanabe14@gmail.com）は公開してよい**（オーナーの判断、2026-10-29）
-- **載せてよいかの決まりは、repo・Issue・PR にも効く**（[content.md](../rules/content.md) 6章）
+- **載せてよいかの決まりは、repo・Issue・PR にも効く**（[content.md](../rules/content.md)）
 
 ## 代償
 

@@ -19,7 +19,7 @@ Next.js App Router / MDX / Vercel。
 | | 中身 |
 |---|---|
 | [workflow.md](docs/rules/workflow.md) | **進め方。** 着手してよい合図、測ってから直す、報告の仕方、コミットとブランチ |
-| [content.md](docs/rules/content.md) | **載せてよいもの。** 私的なこと、仕事の実績、他人、経歴の事実。**間違えると取り返せない** |
+| [content.md](docs/rules/content.md) | **公開してよいもの。** サイトにも、repo のファイル・コミット・Issue・PR にも効く。私的なこと、仕事の実績、他人、経歴の事実、書き方。**間違えると取り返せない** |
 | [languages.md](docs/rules/languages.md) | **言語。** 原本の言語、書き直し方、そろえる範囲 |
 | [design.md](docs/rules/design.md) | **決め方。** ベースは一般論、概念を増やす条件、打ち手の出し方 |
 | [words.md](docs/rules/words.md) | **UIの言葉。** ナビ・ボタン・リンク・ラベル。本文は対象外 |
@@ -31,8 +31,10 @@ Next.js App Router / MDX / Vercel。
 
 | | |
 |---|---|
-| **検査** | `npm run check`。**push の前に自動で流れ、PR でも CI が同じものを流す**（[test.md](docs/rules/test.md) 3章） |
+| **検査** | `npm run check`。**コミットの前に流す。** push の前にも自動で流れ、PR でも CI が同じものを流す（[test.md](docs/rules/test.md) 3章） |
+| **コミット** | `develop` にコミットするまで。**push しない。** 本人がまとめて push する（[workflow.md](docs/rules/workflow.md) 4章） |
 | **タスクを見る** | `gh issue list` |
+| **何かを書く**（サイトの本文、repo のファイル、コミット、Issue、PR、コメント） | **すべて公開される。** 書く前に [content.md](docs/rules/content.md) を読み、出す前に公開のページとして読み直す |
 | **公開する** | `develop` → `main` の PR を立てる。**マージは本人**（[workflow.md](docs/rules/workflow.md) 4章） |
 
 @AGENTS.md

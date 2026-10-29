@@ -28,13 +28,13 @@
 
 | | 流すもの |
 |---|---|
-| 手元（`git push` の前に自動で） | `npm run check` |
+| 手元（エージェントはコミットの前に。`git push` の前にも自動で） | `npm run check` |
 | GitHub Actions（PR と、`main` への push） | 同じもの |
 
 **中身は1つにする。** 手元と CI で別の決まりを持たない。
 
 **マージの門は CI。** `main` は CI が緑でないとマージできない
-（[0004](../decisions/0004-push-to-develop-and-the-owner-merges-to-main.md)）。
+（[0008](../decisions/0008-agents-commit-and-the-owner-pushes.md)）。
 `develop` への push では CI が流れないので、PR を開くまでの受け皿は手元の検査と、
 Vercel のプレビューのビルドである。
 
