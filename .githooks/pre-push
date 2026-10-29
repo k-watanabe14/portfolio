@@ -1,0 +1,31 @@
+#!/bin/sh
+# push の前に `npm run check` を流す。落ちたら push しない（docs/rules/test.md 3章）。
+# 急ぐときは `git push --no-verify` で飛ばせる。飛ばしても、PR で CI が流れる
+set -e
+
+# **検査はひとつずつ。** 同じ作業コピーで2つの push が同時に走ると、ビルドが `.next` を
+# 取り合う。Dashboard も同じ錠を持っている。`mkdir` は不可分なので、これを錠に使う
+LOCK="$(git rev-parse --git-dir)/pre-push.lock"
+waited=0
+while ! mkdir "$LOCK" 2>/dev/null; do
+  # 落ちたまま残った錠は捨てる（10分より古いもの）
+  if [ -n "$(find "$LOCK" -maxdepth 0 -mmin +10 2>/dev/null)" ]; then
+    rmdir "$LOCK" 2>/dev/null || true
+    continue
+  fi
+  [ "$waited" -eq 0 ] && echo "別の push が検査中… 空くまで待ちます"
+  sleep 2
+  waited=$((waited + 2))
+  if [ "$waited" -ge 300 ]; then
+    echo "別の push の検査が終わりません（rmdir $LOCK で外せます）"
+    exit 1
+  fi
+done
+trap 'rmdir "$LOCK" 2>/dev/null || true' EXIT
+
+echo "検査中… 飛ばすなら git push --no-verify"
+if ! npm run check --silent; then
+  printf '\033[31m\nnpm run check で落ちました。直すか、--no-verify で飛ばしてください。\033[0m\n'
+  exit 1
+fi
+printf '\033[32m検査を通りました\033[0m\n'

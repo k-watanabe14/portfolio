@@ -1,0 +1,38 @@
+# 検査をマージの門にする（docs/rules/test.md 3章）
+#
+# **中身は `npm run check` だけ。** 手元の .githooks/pre-push と同じものを流し、
+# 決まりを2か所に持たない。手元で流したかどうかは報告でしか分からないので、
+# 流れたことを確かめられる場所はここになる
+name: 検査
+
+# **develop への push では流さない**（docs/decisions/0004）。
+# develop は main への PR の頭でもあるので、push でも流すと、PR が開いているあいだ
+# 同じコミットを push と pull_request の2回検査する
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# 同じ枝で続けて押したときは、古い実行を待たずに畳む
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          # Node の版は package.json の engines が持つ
+          node-version-file: package.json
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run check
