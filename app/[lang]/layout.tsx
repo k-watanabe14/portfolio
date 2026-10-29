@@ -12,6 +12,9 @@ export const dynamicParams = false;
 // canonical と hreflang を、プレビューでも本番の URL で出す
 export const metadata: Metadata = {
   metadataBase: new URL("https://kazumawatanabe.com"),
+  // **準備中のあいだは検索エンジンに載せない。** 名前で検索したときに「準備中」が出ないように。
+  // 最小リリースで外す
+  robots: { index: false },
 };
 
 // 根の layout を言語の下に置き、`html` の `lang` を言語ごとに出す（WCAG 2.2 SC 3.1.1）
