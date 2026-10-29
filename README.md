@@ -2,6 +2,15 @@
 
 渡部和馬のポートフォリオサイト。[kazumawatanabe.com](https://kazumawatanabe.com) に出る。
 
+## 動かし方
+
+Node.js 24 が要る。
+
+```
+npm install
+npm run dev     http://localhost:3000/ja
+```
+
 ## 読む先
 
 | | |

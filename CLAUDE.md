@@ -33,3 +33,5 @@ Next.js App Router / MDX / Vercel。
 |---|---|
 | **タスクを見る** | `gh issue list` |
 | **公開する** | `develop` → `main` の PR を立てる。**マージは本人**（[workflow.md](docs/rules/workflow.md) 4章） |
+
+@AGENTS.md

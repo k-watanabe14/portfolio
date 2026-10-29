@@ -31,6 +31,10 @@ language version of a site」と書き、理由を、人にも検索エンジン
 （[Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)）。
 **選ぶのは読む人。** 全ページに、ほかの言語の版へのリンクを置く。
 
+**例外は `/` だけ。** どの言語の版でもない入口なので、ブラウザの言語設定で各言語のトップへ送る。
+Google Search Central も、x-default の例に「auto-redirecting home pages」を挙げている
+（[0005](../decisions/0005-the-root-sends-visitors-by-browser-language.md)）。
+
 **飛び先は、同じページのほかの言語の版。** トップへ戻さない。
 その言語の版が無いページ（1言語の記事）では、その言語を出さない。
 
