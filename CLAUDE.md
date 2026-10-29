@@ -7,6 +7,7 @@ Next.js App Router / MDX / Vercel。
 **このサイトが何のためにあるかは
 [decisions/0001](docs/decisions/0001-the-site-exists-to-bring-in-contract-work.md) にある。**
 目的と優先順はそこだけが持つ。ページを足す前に開く。
+**誰が読むかは [decisions/0010](docs/decisions/0010-write-for-the-company-choosing-who-runs-its-ai-work.md) にある。** 言葉を選ぶ前に開く。
 
 **決まりはすべて `docs/rules/` にある。** ここには索引しか置かない。
 **同じ規則が2か所にあると、片方だけ直って不整合が起きる。**
@@ -27,13 +28,18 @@ Next.js App Router / MDX / Vercel。
 | [test.md](docs/rules/test.md) | **検査。** 何を止めるか、どこで止めるか |
 | [docs.md](docs/rules/docs.md) | **文書。** どこに何を書くか、いつ直すか。**エージェントの「記憶」には書かない** |
 
+**content.md は毎回読み込む。** 間違えると取り返せないので、開くかどうかを任せない。
+
+@docs/rules/content.md
+
 ## 繰り返す作業
 
 | | |
 |---|---|
-| **検査** | `npm run check`。**コミットの前に流す。** push の前にも自動で流れ、PR でも CI が同じものを流す（[test.md](docs/rules/test.md) 3章） |
+| **検査** | `npm run check`。**コミットの前に自動で流れ、落ちたらコミットできない。** push の前と、PR の CI でも同じものが流れる（[test.md](docs/rules/test.md) 3章） |
+| **画面を確かめる** | `.claude/skills/screens/`。全言語をスマホと PC の幅で撮って見る。ページ・見た目・UI の言葉を変えたら、報告の前に（[workflow.md](docs/rules/workflow.md) 2章） |
 | **コミット** | `develop` にコミットするまで。**push しない。** 本人がまとめて push する（[workflow.md](docs/rules/workflow.md) 4章） |
-| **タスクを見る** | `gh issue list` |
+| **タスクを見る・進める** | `gh issue list`。設計の論点と進め方は親の Issue（#19）、手をつける順番は Project「portfolio」（`gh project item-list 4 --owner k-watanabe14`）にある |
 | **何かを書く**（サイトの本文、repo のファイル、コミット、Issue、PR、コメント） | **すべて公開される。** 書く前に [content.md](docs/rules/content.md) を読み、出す前に公開のページとして読み直す |
 | **公開する** | `develop` → `main` の PR を立てる。**マージは本人**（[workflow.md](docs/rules/workflow.md) 4章） |
 

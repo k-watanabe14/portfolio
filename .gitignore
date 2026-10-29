@@ -36,6 +36,12 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Claude Code の自分だけの設定。repo の設定は .claude/settings.json
+.claude/settings.local.json
+
+# 撮った画面（npm run screens）
+/.screens/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

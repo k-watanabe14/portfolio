@@ -18,6 +18,9 @@
 | ページの中のリンクの行き先が無い | **型で落ちる**（`typedRoutes`）。ただし**言語の段は型が見ない**（`/nope` は「言語が nope のトップ」として通る。2026-10-29 実測）。リンクの言語は `Language` 型の値から組み、手で書かない |
 | 本文（MDX）の中のリンクの行き先が無い | 型は本文を読まない。**ビルドのときに行き先を確かめる** |
 | 型・lint・ビルドが通らない | `npm run check` |
+| 公開する画像に位置情報が残っている（[content.md](./content.md) 2章） | `npm run check`（`scripts/check-images.mjs`）。**中を確かめられない形式**（HEIC・AVIF など）も落とす |
+| 伏せる語（[content.md](./content.md) 3章）が、コミットか、エージェントが `gh` で出す本文に入っている | 一覧と照合する（`scripts/check-hidden-words.mjs`）。コミットは `.githooks/pre-commit`・`commit-msg`、`gh` は Claude Code の hook が呼ぶ。**一覧は repo の外**（`~/.config/portfolio/hidden-words.txt`）に置き、本人が書く。無ければ落ちる。CI には一覧が無いので流さない |
+| 組み合わせで相手が分かる書き方 | **照合では見えない。** エージェントが `gh` で Issue・PR・コメントを出す前に、本人の確認が入る（`.claude/settings.json` の ask） |
 | 外のサイトへのリンクが切れた | **門に入れない**（下） |
 
 **外のサイトへのリンクは、マージの条件にしない。** 相手のサーバーの都合で落ち、
@@ -28,10 +31,13 @@
 
 | | 流すもの |
 |---|---|
-| 手元（エージェントはコミットの前に。`git push` の前にも自動で） | `npm run check` |
+| エージェントのコミットの前（Claude Code の hook。`.claude/settings.json`） | `npm run check` |
+| `git push` の前（`.githooks/pre-push`） | 同じもの |
 | GitHub Actions（PR と、`main` への push） | 同じもの |
 
 **中身は1つにする。** 手元と CI で別の決まりを持たない。
+**手元の2つは、同じ作業コピーの中ではひとつずつ流れる**（`scripts/check-one-at-a-time.sh`）。
+同時に走ると、ビルドが `.next` を取り合う。
 
 **マージの門は CI。** `main` は CI が緑でないとマージできない
 （[0008](../decisions/0008-agents-commit-and-the-owner-pushes.md)）。
