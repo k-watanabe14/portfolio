@@ -66,6 +66,8 @@ W3C は「Translate the menu options into the target language」と書いてい�
 良し悪しを決めるのは訪問者で、本人ではない。
 好みは、目的に合う案が複数あるときの決め手と、「営業でこの URL を渡したくない」という拒否権にだけ使う。
 
+**いまの形は、構造と骨格が決まる前に決めたものである。** 両方が決まったら見直す（[design.md](./design.md) 1章「サイトの設計は、5段を下から決める」）。
+
 **いまの形は、本人が出した例に沿う**（2026-10-29、#1）。
 codingnepalweb.com の「Build a Responsive Portfolio Website」の最初の画面である。コードは写さない。
 
