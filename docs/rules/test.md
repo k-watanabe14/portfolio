@@ -20,7 +20,7 @@
 | 型・lint・ビルドが通らない | `npm run check` |
 | 公開する画像に位置情報が残っている（[content.md](./content.md) 2章） | `npm run check`（`scripts/check-images.mjs`）。**中を確かめられない形式**（HEIC・AVIF など）も落とす |
 | 伏せる語（[content.md](./content.md) 3章）が、コミットか、エージェントが `gh` で出す本文に入っている | 一覧と照合する（`scripts/check-hidden-words.mjs`）。コミットは `.githooks/pre-commit`・`commit-msg`、`gh` は Claude Code の hook が呼ぶ。**一覧は repo の外**（`~/.config/portfolio/hidden-words.txt`）に置き、本人が書く。無ければ落ちる。CI には一覧が無いので流さない |
-| 組み合わせで相手が分かる書き方 | **照合では見えない。** エージェントが `gh` で Issue・PR・コメントを出す前に、本人の確認が入る（`.claude/settings.json` の ask） |
+| 組み合わせで相手が分かる書き方 | **照合では見えない。** repo を公開する前に、それまでに書いたもの（Issue・PR・コメント・コミット・ファイル）をまとめて読み直す（[0022](../decisions/0022-review-everything-once-before-the-repository-opens.md)）。非公開のあいだは、書き込むたびには止めない |
 | 外のサイトへのリンクが切れた | **門に入れない**（下） |
 
 **外のサイトへのリンクは、マージの条件にしない。** 相手のサーバーの都合で落ち、
