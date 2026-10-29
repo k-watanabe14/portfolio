@@ -15,10 +15,12 @@
       "Bash(gh issue create *)",
       "Bash(gh issue edit *)",
       "Bash(gh issue comment *)",
+      "Bash(gh issue close *)",
       "Bash(gh pr create *)",
       "Bash(gh pr edit *)",
       "Bash(gh pr comment *)",
-      "Bash(gh pr review *)"
+      "Bash(gh pr review *)",
+      "Bash(gh pr close *)"
     ]
   },
   "hooks": {
