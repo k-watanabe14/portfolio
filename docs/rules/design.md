@@ -35,6 +35,7 @@
 | Google Search Central | 多言語のページの示し方、title と description、構造化データ |
 | W3C Internationalization | 言語の宣言、言語の選び方 |
 | Nielsen Norman Group | 人がウェブの文章をどう読むか、ナビゲーション |
+| Claude Code の文書（「Best practices for Claude Code」ほか） | エージェントとの進め方。CLAUDE.md に書くものと、hook・deny ルールで止めるもの。権限モード |
 
 ### 実物は、名指しできるところまで降ろす
 
