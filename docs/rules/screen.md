@@ -72,8 +72,8 @@ W3C は「Translate the menu options into the target language」と書いてい�
 本人は、それを見れば AI が作ったと分かり、多くのサイトに紛れるとしている（本人の見方、2026-10-30）。
 使わない型は [design.md](./design.md) 4章にある。
 
-**いまの形は、本人が出した例に沿う**（2026-10-29、#1）。
-codingnepalweb.com の「Build a Responsive Portfolio Website」の最初の画面である。コードは写さない。
+**見た目の手本は yasudayuko.com**（本人の判断、2026-10-30。[0039](../decisions/0039-the-look-follows-yasudayuko-and-the-menu-has-four-items.md)）。コードは写さない。
+最初の画面の並べ方は、本人が出した例（codingnepalweb.com の「Build a Responsive Portfolio Website」）に沿う。
 最初の画面の並べ方は [0037](../decisions/0037-the-first-screen-puts-text-left-and-a-round-photo-right.md)、
 ロゴ・ファビコン・共有されたときの画像は [0038](../decisions/0038-make-the-logo-favicon-and-share-image-from-my-name-and-photo.md) にある。
 
@@ -82,7 +82,7 @@ codingnepalweb.com の「Build a Responsive Portfolio Website」の最初の画�
 | **最初の画面では、主役は本人の写真1枚。** 飾り（カード・帯・数字の並び・手順・傾けた重ね・影）を足さない。その下に続く事例のカードや作り方の数字は、中身の並びであって飾りではない（[0035](../decisions/0035-the-order-on-each-page.md)） | 実在の人の写真はよく見られ、素材写真は無視される。狙いは「顔の見えない組織に、実在の人を結びつけること」（Nielsen「Photos as Web Content」NN/g、2010）。**主役が無く飾りの多い画面は、いかにも生成AIが作ったものに見える**（3回作って3回とも本人に外された、2026-10-29） |
 | **最初の画面で、何をする人かを伝える。** 小さな見出しに役割を主役から順に、大きく名前、その下に2〜3行 | 利用者は10〜20秒でページを離れることが多い。「数分の注意を得るには、10秒以内に価値の提案をはっきり伝えなければならない」（Nielsen「How Long Do Users Stay on Web Pages?」NN/g、2011） |
 | **次の一手は2つだけ。** 相談する（主）と、事例を見る | 相談は目的の1（[0001](../decisions/0001-the-site-exists-to-bring-in-contract-work.md)）。事例は、買い手が相手を選ぶ基準の1位（関係する経験と専門性、Hinge Research Institute「Inside the Buyer's Brain」）を示す。経歴の要点は、最初の画面の確かめられる事実で伝える（0035）（本人の判断、2026-10-30） |
-| **白い地、黒い文字、青を1色。** 太いゴシック体 | 本人の例に合わせる |
+| **灰色の地に白い帯、細い書体、縦書きの見出しと英字のラベル** | 手本のサイトに合わせる（0039） |
 
 ### 目的に合うかは、5秒テストで確かめる
 
