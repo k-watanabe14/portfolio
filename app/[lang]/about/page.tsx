@@ -6,6 +6,7 @@ import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
 import { ComingSoon, Page, PageTitle, Text, hasBody } from "../_components/site";
 import portraitWide from "@/public/images/portrait-wide.jpg";
+import travel from "@/public/images/travel.jpg";
 
 export async function generateMetadata({
   params,
@@ -104,8 +105,12 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
             <Text>［本人に聞く：本と旅人の回数・持ち寄られた本の数・延べ人数］</Text>
           </p>
           <p>
-            <Text>［本人に聞く：トライアスロンで何をしているか］</Text>　これまでに約25か国を旅しました。
+            <Text>［本人に聞く：トライアスロンで何をしているか］</Text>
           </p>
+          <figure className="photo">
+            <Image src={travel} alt="山あいの谷を見下ろす渡部和馬" sizes="(max-width: 860px) 100vw, 640px" />
+            <figcaption>旅が好きで、これまでに約25か国を訪れました。</figcaption>
+          </figure>
           <p className="links">
             <a className="text-link" href={site.hontotabibito}>
               本と旅人のサイト

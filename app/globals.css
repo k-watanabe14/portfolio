@@ -663,3 +663,27 @@ mark.ask {
   object-fit: cover;
   object-position: 50% 30%;
 }
+
+/* 本文の中の写真と画面 */
+.screen,
+.photo {
+  margin: 40px 0;
+}
+.screen img {
+  display: block;
+  width: min(300px, 60vw);
+  height: auto;
+  box-shadow: 0 0 0 1px #e2e2e2;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+}
+.screen figcaption,
+.photo figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
