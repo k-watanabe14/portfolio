@@ -10,15 +10,6 @@
       "Bash(git commit -a *)",
       "Bash(git commit -am *)",
       "Bash(git commit --all *)"
-    ],
-    "ask": [
-      "Bash(gh issue create *)",
-      "Bash(gh issue edit *)",
-      "Bash(gh issue comment *)",
-      "Bash(gh pr create *)",
-      "Bash(gh pr edit *)",
-      "Bash(gh pr comment *)",
-      "Bash(gh pr review *)"
     ]
   },
   "hooks": {

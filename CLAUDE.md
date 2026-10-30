@@ -22,7 +22,7 @@ Next.js App Router / MDX / Vercel。
 | [workflow.md](docs/rules/workflow.md) | **進め方。** 着手してよい合図、測ってから直す、報告の仕方、コミットとブランチ |
 | [content.md](docs/rules/content.md) | **公開してよいもの。** サイトにも、repo のファイル・コミット・Issue・PR にも効く。私的なこと、仕事の実績、他人、経歴の事実、書き方。**間違えると取り返せない** |
 | [languages.md](docs/rules/languages.md) | **言語。** 原本の言語、書き直し方、そろえる範囲 |
-| [design.md](docs/rules/design.md) | **決め方。** ベースは一般論、概念を増やす条件、打ち手の出し方 |
+| [design.md](docs/rules/design.md) | **決め方。** ベースは一般論、多数派を正解にしない、概念を増やす条件、打ち手の出し方、具体で信頼を得て AI が作ったように見せない |
 | [words.md](docs/rules/words.md) | **UIの言葉。** ナビ・ボタン・リンク・ラベル。本文は対象外 |
 | [screen.md](docs/rules/screen.md) | **画面。** 検索エンジン、読みやすさ、言語の切り替え |
 | [test.md](docs/rules/test.md) | **検査。** 何を止めるか、どこで止めるか |
