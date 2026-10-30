@@ -7,7 +7,7 @@ import { words } from "@/lib/words";
 // 見た目の手本は yasudayuko.com（docs/rules/screen.md 4章）。縦書きの見出しと英字のラベル、丸い矢印のリンク
 
 // 言語より後ろの道。ヘッダーと言語の切り替えが同じ値を見る
-export type Path = "" | "/cases" | "/about" | "/work-with-me" | `/cases/${string}`;
+export type Path = "" | "/cases" | "/about" | "/work-with-me";
 
 export function href(lang: Language, path: Path) {
   return `/${lang}${path}` as const;
@@ -179,7 +179,8 @@ function CaseList({ lang, items }: { lang: Language; items: CaseStudy[] }) {
           <p className="case-meta">
             {c.kind}　{c.period}
           </p>
-          <Link className="case-title" href={href(lang, `/cases/${c.slug}`)}>
+          {/* 1件ずつのページは作らない。事例のページの、その件の位置へ飛ぶ（docs/decisions/0040） */}
+          <Link className="case-title" href={`${href(lang, "/cases")}#${c.slug}`}>
             {c.title}
           </Link>
           <p>

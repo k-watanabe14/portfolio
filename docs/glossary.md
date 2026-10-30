@@ -34,7 +34,7 @@
 | 作品 | 自分で作って、中身を見せられるもの。依頼する人が腕を判断する材料 | | [0001](./decisions/0001-the-site-exists-to-bring-in-contract-work.md) | |
 | 実績 | 依頼を受けてやった仕事。秘密保持契約があるものを含む | | [content.md](./rules/content.md) | |
 | 経歴 | これまでの仕事と学びの流れ。同じ名前のページには、自己紹介と人となりも置く | | [0001](./decisions/0001-the-site-exists-to-bring-in-contract-work.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | |
-| 事例 | 何をどこまで任せられるかを示す、1件ずつのページ。実績と作品の両方を含み、どちらかを明記する | | [0014](./decisions/0014-three-client-cases-without-identifying-details.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | |
+| 事例 | 何をどこまで任せられるかを示す、1件ずつの仕事や作品。全件を事例のページに並べる。実績と作品の両方を含み、どちらかを明記する | | [0014](./decisions/0014-three-client-cases-without-identifying-details.md)、[0040](./decisions/0040-put-all-case-studies-on-one-page.md) | |
 | 頼み方 | 依頼の条件、連絡したあとの流れ、連絡先をまとめたページ | | [0018](./decisions/0018-take-requests-by-email-with-the-terms-shown-up-front.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | 連絡先（ページの名前としては使わない） |
 
 ## 言語

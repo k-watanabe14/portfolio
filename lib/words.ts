@@ -17,7 +17,6 @@ const ja = {
   workWithMe: "頼み方",
   contact: "相談する",
   seeCases: "事例を見る",
-  otherCases: "ほかの事例",
   updated: "更新",
   thisRepository: "このサイトの repo",
 };
@@ -39,7 +38,6 @@ export const words: Record<Language, typeof ja> = {
     workWithMe: "Work with me",
     contact: "Contact",
     seeCases: "See case studies",
-    otherCases: "Other case studies",
     updated: "Updated",
     thisRepository: "Source of this site",
   },

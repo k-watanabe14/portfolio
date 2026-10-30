@@ -386,11 +386,14 @@ a:focus-visible {
 .page .lead {
   margin-top: 0;
 }
-.case .page-label {
-  display: inline-block;
-  margin-bottom: 28px;
+/* 事例のページ。1件ずつを、間を大きく空けて並べる（docs/decisions/0040） */
+.case {
+  scroll-margin-top: 48px;
 }
-.case-h1 {
+.case + .case {
+  margin-top: 144px;
+}
+.case-h2 {
   margin: 6px 0 24px;
   font-size: clamp(22px, 2.6vw, 30px);
   font-weight: 400;
@@ -400,8 +403,7 @@ a:focus-visible {
 .case-section {
   margin-top: 64px;
 }
-.case-section h2,
-.others h2 {
+.case-section h3 {
   margin: 0 0 12px;
   font-size: 17px;
   font-weight: 500;
@@ -411,7 +413,6 @@ a:focus-visible {
   margin: 0 0 12px;
 }
 .case-section a:not(.text-link):not(.more),
-.others a,
 .contact-end a.mail {
   text-decoration: underline;
   text-underline-offset: 5px;
@@ -442,15 +443,6 @@ a:focus-visible {
   font-size: 12px;
   text-align: center;
 }
-.others {
-  margin-top: 80px;
-}
-.others ul {
-  list-style: disc;
-  margin: 0;
-  padding-left: 1.2em;
-}
-
 .intro {
   display: grid;
   grid-template-columns: 160px minmax(0, 1fr);
@@ -642,6 +634,9 @@ mark.ask {
 /* 事例の中の副の段（開発） */
 .sub {
   margin-top: 64px;
+}
+.page .sub {
+  margin-top: 144px;
 }
 .sub-heading {
   margin: 0 0 20px;
