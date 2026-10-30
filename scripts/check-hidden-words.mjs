@@ -10,7 +10,7 @@
 //   node scripts/check-hidden-words.mjs --claude-hook     エージェントが gh で出す本文（.claude/settings.json）
 //
 // 照合で見えるのは語そのものだけ。組み合わせで相手が分かる書き方は見えないので、
-// エージェントが gh で出す前には、本人の確認も入る（.claude/settings.json の ask）
+// repo を公開する前に、まとめて読み直す（docs/decisions/0022）
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
