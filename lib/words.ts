@@ -7,6 +7,16 @@ const ja = {
   description: "渡部和馬のポートフォリオ",
   comingSoon: "準備中",
   notFound: "ページが見つかりません",
+  menu: "メニュー",
+  cases: "事例",
+  howIBuild: "作り方",
+  about: "経歴",
+  workWithMe: "頼み方",
+  contact: "相談する",
+  seeCases: "事例を見る",
+  otherCases: "ほかの事例",
+  updated: "更新",
+  thisRepository: "このサイトの repo",
 };
 
 export const words: Record<Language, typeof ja> = {
@@ -16,5 +26,15 @@ export const words: Record<Language, typeof ja> = {
     description: "Portfolio of Kazuma Watanabe",
     comingSoon: "Coming soon",
     notFound: "Page not found",
+    menu: "Menu",
+    cases: "Case studies",
+    howIBuild: "How I build",
+    about: "About",
+    workWithMe: "Work with me",
+    contact: "Contact",
+    seeCases: "See case studies",
+    otherCases: "Other case studies",
+    updated: "Updated",
+    thisRepository: "Source of this site",
   },
 };

@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import { Noto_Sans_JP } from "next/font/google";
 import { isLanguage, languages, original } from "@/lib/languages";
 import "../globals.css";
+
+// 太いゴシック体（docs/rules/screen.md 4章）
+const font = Noto_Sans_JP({ subsets: ["latin"], weight: ["400", "700", "800"], display: "swap" });
 
 // 言語ごとの版をビルドのときに作り、一覧に無い言語（/fr など）は 404 にする
 export async function generateStaticParams() {
@@ -25,7 +29,7 @@ export default async function Layout({
   const { lang } = await params;
 
   return (
-    <html lang={isLanguage(lang) ? lang : original}>
+    <html lang={isLanguage(lang) ? lang : original} className={font.className}>
       <body>{children}</body>
     </html>
   );
