@@ -70,6 +70,8 @@ W3C は「Translate the menu options into the target language」と書いてい�
 
 **いまの形は、本人が出した例に沿う**（2026-10-29、#1）。
 codingnepalweb.com の「Build a Responsive Portfolio Website」の最初の画面である。コードは写さない。
+最初の画面の並べ方は [0037](../decisions/0037-the-first-screen-puts-text-left-and-a-round-photo-right.md)、
+ロゴ・ファビコン・共有されたときの画像は [0038](../decisions/0038-make-the-logo-favicon-and-share-image-from-my-name-and-photo.md) にある。
 
 | 決まり | 理由 |
 |---|---|
