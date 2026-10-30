@@ -1,42 +1,42 @@
 # 用語集
 
-**ここに入るのは、このサイトの中で特別な意味を持つ語と、その語の日本語・英語・フランス語での呼び名。**
+**ここに入るのは、このサイトの中で特別な意味を持つ語と、その語の日本語・英語での呼び名。**
 
 **語の定義と訳語はここだけが持つ。** 決めた理由は ADR に残し、「詳しく」の列から辿る。
 
 **1つの語に1つの意味。1つの言語に1つの訳語。** 同じものを2つの名前で呼ばない。
 別のものに同じ名前を付けない。
 
-**画面に出す語は、ここで訳語を決めてから使う。** 英語・フランス語の列が空の語は、
+**画面に出す語は、ここで訳語を決めてから使う。** 英語の列が空の語は、
 まだ画面に出していない語である。
 
 ## 名前
 
-| 語 | 意味 | English | Français | 詳しく | 使わない言葉 |
-|---|---|---|---|---|---|
-| 渡部和馬 | 本人の名前。サイトの名前も兼ねる | Kazuma Watanabe | | | |
+| 語 | 意味 | English | 詳しく | 使わない言葉 |
+|---|---|---|---|---|
+| 渡部和馬 | 本人の名前。サイトの名前も兼ねる | Kazuma Watanabe | | |
 
 ## 頼めること
 
 **頼めることは2つだけ。主役から順に並べる**（本人の判断、2026-10-29）。
 
-| 語 | 意味 | English | Français | 詳しく | 使わない言葉 |
-|---|---|---|---|---|---|
-| コンサルティング | 主役の仕事。AI プロジェクトを、要件やスコープが決まっていない段階から、論点の整理・PoC・提案・推進まで受け持つ。プロジェクトの管理も含む | | | [0001](./decisions/0001-the-site-exists-to-bring-in-contract-work.md) | PM |
-| 開発 | 脇役の仕事。AI と Web アプリの検証と実装 | | | [0001](./decisions/0001-the-site-exists-to-bring-in-contract-work.md) | |
+| 語 | 意味 | English | 詳しく | 使わない言葉 |
+|---|---|---|---|---|
+| コンサルティング | 主役の仕事。AI プロジェクトを、要件やスコープが決まっていない段階から、論点の整理・PoC・提案・推進まで受け持つ。プロジェクトの管理も含む | | [0001](./decisions/0001-the-site-exists-to-bring-in-contract-work.md) | PM |
+| 開発 | 脇役の仕事。AI と Web アプリの検証と実装 | | [0001](./decisions/0001-the-site-exists-to-bring-in-contract-work.md) | |
 
 ## サイトの作り
 
-| 語 | 意味 | English | Français | 詳しく | 使わない言葉 |
-|---|---|---|---|---|---|
-| 固定ページ | 全言語でそろえるページ。トップ・事例・作り方・経歴・頼み方 | | | [0003](./decisions/0003-start-with-japanese-and-english-add-french-later.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | |
-| 記事 | 発信のために書く文章。1言語だけでもよい | | | [0003](./decisions/0003-start-with-japanese-and-english-add-french-later.md) | |
-| 作品 | 自分で作って、中身を見せられるもの。依頼する人が腕を判断する材料 | | | [0001](./decisions/0001-the-site-exists-to-bring-in-contract-work.md) | |
-| 実績 | 依頼を受けてやった仕事。秘密保持契約があるものを含む | | | [content.md](./rules/content.md) | |
-| 経歴 | これまでの仕事と学びの流れ。同じ名前のページには、自己紹介と人となりも置く | | | [0001](./decisions/0001-the-site-exists-to-bring-in-contract-work.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | |
-| 事例 | 何をどこまで任せられるかを示す、1件ずつのページ。実績と作品の両方を含み、どちらかを明記する | | | [0014](./decisions/0014-three-client-cases-without-identifying-details.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | |
-| 作り方 | AI エージェントに任せてアプリを作る進め方。本人の判断がどこに入るかを見せる | | | [0011](./decisions/0011-show-hontabi-first-and-keep-its-code-private.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | 進め方（事例の要素の名前に使う） |
-| 頼み方 | 依頼の条件、連絡したあとの流れ、連絡先をまとめたページ | | | [0018](./decisions/0018-take-requests-by-email-with-the-terms-shown-up-front.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | 連絡先（ページの名前としては使わない） |
+| 語 | 意味 | English | 詳しく | 使わない言葉 |
+|---|---|---|---|---|
+| 固定ページ | 全言語でそろえるページ。トップ・事例・作り方・経歴・頼み方 | | [0003](./decisions/0003-start-with-japanese-and-english-add-french-later.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | |
+| 記事 | 発信のために書く文章。1言語だけでもよい | | [0003](./decisions/0003-start-with-japanese-and-english-add-french-later.md) | |
+| 作品 | 自分で作って、中身を見せられるもの。依頼する人が腕を判断する材料 | | [0001](./decisions/0001-the-site-exists-to-bring-in-contract-work.md) | |
+| 実績 | 依頼を受けてやった仕事。秘密保持契約があるものを含む | | [content.md](./rules/content.md) | |
+| 経歴 | これまでの仕事と学びの流れ。同じ名前のページには、自己紹介と人となりも置く | | [0001](./decisions/0001-the-site-exists-to-bring-in-contract-work.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | |
+| 事例 | 何をどこまで任せられるかを示す、1件ずつのページ。実績と作品の両方を含み、どちらかを明記する | | [0014](./decisions/0014-three-client-cases-without-identifying-details.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | |
+| 作り方 | AI エージェントに任せてアプリを作る進め方。本人の判断がどこに入るかを見せる | | [0011](./decisions/0011-show-hontabi-first-and-keep-its-code-private.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | 進め方（事例の要素の名前に使う） |
+| 頼み方 | 依頼の条件、連絡したあとの流れ、連絡先をまとめたページ | | [0018](./decisions/0018-take-requests-by-email-with-the-terms-shown-up-front.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | 連絡先（ページの名前としては使わない） |
 
 ## 言語
 

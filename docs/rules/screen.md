@@ -38,12 +38,12 @@ Google Search Central も、x-default の例に「auto-redirecting home pages」
 **飛び先は、同じページのほかの言語の版。** トップへ戻さない。
 その言語の版が無いページ（1言語の記事）では、その言語を出さない。
 
-**言語の名前は、その言語で書く。** 「French」ではなく「français」。
+**言語の名前は、その言語で書く。** 「Japanese」ではなく「日本語」。
 W3C は「Translate the menu options into the target language」と書いている
 （[Using language selectors](https://www.w3.org/International/questions/qa-navigation-select)）。
 読めない言語の中から自分の言語を探すことになるため。
 
-**旗を使わない。** 旗は国を指し、言語を指さない。英語もフランス語も、話す国は1つではない。
+**旗を使わない。** 旗は国を指し、言語を指さない。英語を話す国は1つではない。
 
 ## 3. 読みやすさ
 
