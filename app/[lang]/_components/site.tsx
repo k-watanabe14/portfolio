@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { ask, site } from "@/lib/content";
+import { ask, caseStudies, site, type CaseStudy } from "@/lib/content";
 import { languages, original, type Language } from "@/lib/languages";
 import { words } from "@/lib/words";
 
@@ -57,6 +57,15 @@ export function More({ href: to, children }: { href: string; children: ReactNode
   );
 }
 
+function Globe() {
+  return (
+    <svg className="globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.2">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9" />
+    </svg>
+  );
+}
+
 export function Header({ lang, path }: { lang: Language; path: Path }) {
   const w = words[lang];
   return (
@@ -69,15 +78,16 @@ export function Header({ lang, path }: { lang: Language; path: Path }) {
         <span className="logo-ja">{w.name}</span>
       </Link>
       <nav className="site-nav" aria-label={w.menu}>
-        <Link href={href(lang, "")}>Home</Link>
+        <Link href={href(lang, "")}>{w.home}</Link>
         <Link href={href(lang, "/cases")}>{w.cases}</Link>
-        <Link href={href(lang, "/how-i-build")}>{w.howIBuild}</Link>
         <Link href={href(lang, "/about")}>{w.about}</Link>
         <Link href={href(lang, "/work-with-me")}>{w.contact}</Link>
+        {/* 地球のアイコンに、言語の名前をその言語で添える。旗は使わない（docs/rules/screen.md 2章） */}
         {languages
           .filter((l) => l !== lang)
           .map((l) => (
             <Link key={l} className="lang" href={href(l, path)} lang={l} hrefLang={l}>
+              <Globe />
               {l === "ja" ? "日本語" : "English"}
             </Link>
           ))}
@@ -160,3 +170,41 @@ export function ComingSoon({ lang, path }: { lang: Language; path: Path }) {
 }
 
 export const hasBody = (lang: Language) => lang === original;
+
+function CaseList({ lang, items }: { lang: Language; items: CaseStudy[] }) {
+  return (
+    <ol className="case-list">
+      {items.map((c) => (
+        <li key={c.slug}>
+          <p className="case-meta">
+            {c.kind}　{c.period}
+          </p>
+          <Link className="case-title" href={href(lang, `/cases/${c.slug}`)}>
+            {c.title}
+          </Link>
+          <p>
+            <Text>{c.summary}</Text>
+          </p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+// 事例は、仕事（依頼と前職）を主に、開発（自分で作ったものと作り方）を副に置く
+export function CaseGroups({ lang }: { lang: Language }) {
+  const w = words[lang];
+  return (
+    <>
+      <CaseList lang={lang} items={caseStudies.filter((c) => c.group === "work")} />
+      <div className="sub">
+        <h3 className="sub-heading">{w.development}</h3>
+        <CaseList lang={lang} items={caseStudies.filter((c) => c.group === "development")} />
+        <p className="prose sub-prose">
+          このサイトも、ほんたびも、AI エージェントに任せて作っています。何を作るか、どちらを採るかは私が決め、判断は1件ずつ書き残します。
+        </p>
+        <More href={href(lang, "/how-i-build")}>{w.howIBuild}</More>
+      </div>
+    </>
+  );
+}

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { caseStudies, site } from "@/lib/content";
+import { site } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
-import { ComingSoon, Heading, More, Page, Text, hasBody, href } from "./_components/site";
+import { CaseGroups, ComingSoon, Heading, More, Page, hasBody, href } from "./_components/site";
 import portrait from "@/public/images/portrait.jpg";
 import portraitWide from "@/public/images/portrait-wide.jpg";
 
@@ -91,34 +90,9 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
 
         <section className="panel">
           <Heading en="Case studies">事例</Heading>
-          <ol className="case-list">
-            {caseStudies.map((c) => (
-              <li key={c.slug}>
-                <p className="case-meta">
-                  {c.kind}　{c.period}
-                </p>
-                <Link className="case-title" href={href(lang, `/cases/${c.slug}`)}>
-                  {c.title}
-                </Link>
-                <p>
-                  <Text>{c.summary}</Text>
-                </p>
-              </li>
-            ))}
-          </ol>
+          <CaseGroups lang={lang} />
           <div className="band-more">
             <More href={href(lang, "/cases")}>{w.cases}</More>
-          </div>
-        </section>
-
-        <section className="band split">
-          <Heading en="How I build">作り方</Heading>
-          <div>
-            <p className="catch">決めるのは私。作るのは AI エージェント。</p>
-            <p className="prose">
-              このサイトも、読書会のアプリも、AI エージェントに任せて作っています。何を作るか、どちらを採るかは私が決め、判断は1件ずつ書き残します。読書会のアプリ「ほんたび」は、約10か月でコミット1,195、判断の記録222件です（2026年10月29日の時点）。
-            </p>
-            <More href={href(lang, "/how-i-build")}>{w.howIBuild}</More>
           </div>
         </section>
 

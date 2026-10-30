@@ -31,20 +31,8 @@ export default async function Layout({
   const { lang } = await params;
 
   return (
-    <html lang={isLanguage(lang) ? lang : original} className={`${font.variable} ${latin.variable} ${numerals.variable}`} suppressHydrationWarning>
-      <body>
-        {/* プロトタイプのあいだだけ：見た目を 12（yasudayuko.com）と 14（toshiyukihashimoto.jp）で切り替えて比べる */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var q=new URLSearchParams(location.search).get("look");if(q==="12"||q==="14")localStorage.setItem("look",q);document.documentElement.dataset.look=localStorage.getItem("look")||"12";}catch(e){document.documentElement.dataset.look="12";}})();`,
-          }}
-        />
-        {children}
-        <p className="look-switch">
-          見た目：<a href="?look=12">12</a>
-          <a href="?look=14">14</a>
-        </p>
-      </body>
+    <html lang={isLanguage(lang) ? lang : original} className={`${font.variable} ${latin.variable} ${numerals.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
