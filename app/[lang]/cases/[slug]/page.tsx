@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import library from "@/public/images/hontabi/library.png";
 import map from "@/public/images/hontabi/map.png";
+import gathering from "@/public/images/hontabi/gathering.jpg";
 import { notFound } from "next/navigation";
 import { caseStudies, site } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
@@ -58,6 +59,13 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/cases
               <figcaption>会で使う書店やカフェを、地図で探せる</figcaption>
             </figure>
           </div>
+        ) : null}
+
+        {c.slug === "hontabi" ? (
+          <figure className="photo">
+            <Image src={gathering} alt="本と旅人の読書会の参加者が、本を手に集まった写真" sizes="(max-width: 860px) 100vw, 640px" />
+            <figcaption>アプリが回している読書会「本と旅人」</figcaption>
+          </figure>
         ) : null}
 
         {c.sections.map((s) => (

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { site } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
-import { ComingSoon, Page, PageTitle, Text, hasBody } from "../_components/site";
+import { ComingSoon, Page, PageTitle, hasBody } from "../_components/site";
 
 export async function generateMetadata({
   params,
@@ -34,7 +34,7 @@ export default async function WorkWithMe({ params }: PageProps<"/[lang]/work-wit
           <h2>料金と稼働</h2>
           <p>料金は、1時間あたり12,500円から（税別）。最後は、中身と稼働で見積もります。</p>
           <p>
-            <Text>稼働は、たとえば［本人に聞く：稼働の例］。月120時間までで、短い稼働でも受けます。日ごとの時間でも、週の日数でも、ご調整します。</Text>
+            稼働は月120時間までで、短い稼働でも受けます。日ごとの時間でも、週の日数でも、ご調整します。
           </p>
         </section>
 
@@ -46,7 +46,7 @@ export default async function WorkWithMe({ params }: PageProps<"/[lang]/work-wit
         <section className="case-section">
           <h2>初回の相談</h2>
           <p>
-            <Text>無料です。［本人に聞く：長さと、何を話すか］</Text>
+            無料です。
           </p>
         </section>
 
