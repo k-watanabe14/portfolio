@@ -5,7 +5,6 @@ import { site } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
 import { ComingSoon, Page, PageTitle, Text, hasBody } from "../_components/site";
-import portrait from "@/public/images/portrait.jpg";
 import portraitWide from "@/public/images/portrait-wide.jpg";
 
 export async function generateMetadata({
@@ -53,8 +52,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
         <div className="page-photo">
           <Image src={portraitWide} alt="" sizes="(max-width: 860px) 100vw, 900px" priority />
         </div>
-        <div className="intro">
-          <Image src={portrait} alt="渡部和馬の写真" sizes="160px" className="intro-photo" />
+        <div className="intro-text">
           <div>
             <p className="lead">
               AI のプロジェクトを、PM とコンサルタントとして受け持っています。日本郵政で社内システムの構築を率いたあと、開発の経験が要ると考え、日本 IBM への出向を自分で申し出ました。アクセンチュアで需要予測の AI を作り、2023年に独立しました。
