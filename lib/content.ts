@@ -9,6 +9,8 @@ export type CaseStudy = {
   slug: string;
   // 仕事（依頼と前職）を主に、開発（自分で作ったもの）を副に置く
   group: "work" | "development";
+  // 一覧と題に添える線のアイコン（app/[lang]/_components/icons.tsx）
+  icon: "nodes" | "chart" | "chat" | "book";
   title: string;
   kind: string;
   period: string;
@@ -21,6 +23,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "ai-projects",
     group: "work",
+    icon: "nodes",
     title: "AI プロジェクトを、論点の整理から提案と推進まで受け持つ",
     kind: "依頼（コーピー、SIGNATE）",
     period: "2023年〜",
@@ -59,6 +62,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "demand-forecasting",
     group: "work",
+    icon: "chart",
     title: "小売業の需要予測を、要件定義から改善と拡大の提案まで",
     kind: "前職（アクセンチュア）",
     period: "2021〜2023年",
@@ -90,6 +94,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "generative-ai",
     group: "work",
+    icon: "chat",
     title: "社内向けの生成 AI のプロダクトを作る",
     kind: "依頼（JPデジタル）",
     period: "2024〜2026年",
@@ -109,6 +114,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "hontabi",
     group: "development",
+    icon: "book",
     title: "ほんたび：読書会の運営と参加者のためのアプリ",
     kind: "自分で作ったもの",
     period: "2026年〜",

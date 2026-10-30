@@ -3,6 +3,7 @@ import { Fragment, type ReactNode } from "react";
 import { ask, caseStudies, site, type CaseStudy } from "@/lib/content";
 import { languages, original, type Language } from "@/lib/languages";
 import { words } from "@/lib/words";
+import { Icon } from "./icons";
 
 // 見た目の手本は yasudayuko.com（docs/rules/screen.md 4章）。縦書きの見出しと英字のラベル、丸い矢印のリンク
 
@@ -117,6 +118,7 @@ export function ContactEnd({ lang }: { lang: Language }) {
       <div className="panel">
         <Heading en="Contact">ご相談・ご依頼</Heading>
         <div className="contact-body">
+          <Icon name="mail" size={56} className="icon contact-icon" />
           <p>ご相談は、メールでどうぞ。1営業日以内にお返事します。要件が決まっていなくてもかまいません。</p>
           <p>
             <a className="mail" href={`mailto:${site.email}`}>
@@ -175,7 +177,9 @@ function CaseList({ lang, items }: { lang: Language; items: CaseStudy[] }) {
   return (
     <ol className="case-list">
       {items.map((c) => (
-        <li key={c.slug}>
+        <li key={c.slug} className="case-item">
+          <Icon name={c.icon} size={40} className="icon case-icon" />
+          <div>
           <p className="case-meta">
             {c.kind}　{c.period}
           </p>
@@ -185,6 +189,7 @@ function CaseList({ lang, items }: { lang: Language; items: CaseStudy[] }) {
           <p>
             <Text>{c.summary}</Text>
           </p>
+          </div>
         </li>
       ))}
     </ol>

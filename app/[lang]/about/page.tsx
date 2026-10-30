@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { site } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
+import { Icon } from "../_components/icons";
 import { ComingSoon, Page, PageTitle, Text, hasBody } from "../_components/site";
 import portrait from "@/public/images/portrait.jpg";
+import portraitWide from "@/public/images/portrait-wide.jpg";
 
 export async function generateMetadata({
   params,
@@ -49,6 +51,9 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
     <Page lang={lang} path="/about">
       <main className="wrap page">
         <PageTitle en="About">{words[lang].about}</PageTitle>
+        <div className="page-photo">
+          <Image src={portraitWide} alt="" sizes="(max-width: 860px) 100vw, 900px" priority />
+        </div>
         <div className="intro">
           <Image src={portrait} alt="渡部和馬の写真" sizes="160px" className="intro-photo" />
           <div>
@@ -97,13 +102,29 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
 
         <section className="case-section">
           <h2>人となり</h2>
-          <p>
-            兵庫で生まれ育ち、いまは東京に住んでいます。2023年7月から、読書会「本と旅人」の代表として、ほぼ毎週、会を開いています。
-            <Text>［本人に聞く：本と旅人の回数・持ち寄られた本の数・延べ人数］</Text>
-          </p>
-          <p>
-            <Text>［本人に聞く：トライアスロンで何をしているか］</Text>　これまでに約25か国を旅しました。
-          </p>
+          <ul className="traits">
+            <li>
+              <Icon name="home" />
+              <span>兵庫で生まれ育ち、いまは東京に住んでいます。</span>
+            </li>
+            <li>
+              <Icon name="book" />
+              <span>
+                2023年7月から、読書会「本と旅人」の代表として、ほぼ毎週、会を開いています。
+                <Text>［本人に聞く：本と旅人の回数・持ち寄られた本の数・延べ人数］</Text>
+              </span>
+            </li>
+            <li>
+              <Icon name="run" />
+              <span>
+                <Text>［本人に聞く：トライアスロンで何をしているか］</Text>
+              </span>
+            </li>
+            <li>
+              <Icon name="globe" />
+              <span>これまでに約25か国を旅しました。</span>
+            </li>
+          </ul>
           <p className="links">
             <a className="text-link" href={site.hontotabibito}>
               本と旅人のサイト
