@@ -641,7 +641,7 @@ mark.ask {
 
 /* 事例の中の副の段（開発） */
 .sub {
-  margin-top: 24px;
+  margin-top: 64px;
 }
 .sub-heading {
   margin: 0 0 20px;
@@ -649,8 +649,4 @@ mark.ask {
   font-weight: 400;
   letter-spacing: 0.2em;
   color: var(--muted);
-}
-.sub .sub-prose {
-  margin-top: 36px;
-  font-size: 14px;
 }

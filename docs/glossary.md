@@ -29,13 +29,12 @@
 
 | 語 | 意味 | English | 詳しく | 使わない言葉 |
 |---|---|---|---|---|
-| 固定ページ | 全言語でそろえるページ。トップ・事例・作り方・経歴・頼み方 | | [0003](./decisions/0003-start-with-japanese-and-english-add-french-later.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | |
+| 固定ページ | 全言語でそろえるページ。トップ・事例・経歴・頼み方 | | [0003](./decisions/0003-start-with-japanese-and-english-add-french-later.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md)、[0039](./decisions/0039-the-look-follows-yasudayuko-and-the-menu-has-four-items.md) | |
 | 記事 | 発信のために書く文章。1言語だけでもよい | | [0003](./decisions/0003-start-with-japanese-and-english-add-french-later.md) | |
 | 作品 | 自分で作って、中身を見せられるもの。依頼する人が腕を判断する材料 | | [0001](./decisions/0001-the-site-exists-to-bring-in-contract-work.md) | |
 | 実績 | 依頼を受けてやった仕事。秘密保持契約があるものを含む | | [content.md](./rules/content.md) | |
 | 経歴 | これまでの仕事と学びの流れ。同じ名前のページには、自己紹介と人となりも置く | | [0001](./decisions/0001-the-site-exists-to-bring-in-contract-work.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | |
 | 事例 | 何をどこまで任せられるかを示す、1件ずつのページ。実績と作品の両方を含み、どちらかを明記する | | [0014](./decisions/0014-three-client-cases-without-identifying-details.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | |
-| 作り方 | AI エージェントに任せてアプリを作る進め方。本人の判断がどこに入るかを見せる | | [0011](./decisions/0011-show-hontabi-first-and-keep-its-code-private.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | 進め方（事例の要素の名前に使う） |
 | 頼み方 | 依頼の条件、連絡したあとの流れ、連絡先をまとめたページ | | [0018](./decisions/0018-take-requests-by-email-with-the-terms-shown-up-front.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | 連絡先（ページの名前としては使わない） |
 
 ## 言語

@@ -74,9 +74,6 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/cases
 
         {c.slug === "hontabi" ? (
           <p className="links">
-            <Link className="text-link" href={href(lang, "/how-i-build")}>
-              作り方を見る
-            </Link>
             <a className="text-link" href={site.hontotabibito}>
               本と旅人のサイト
             </a>

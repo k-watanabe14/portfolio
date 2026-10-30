@@ -7,7 +7,7 @@ import { words } from "@/lib/words";
 // 見た目の手本は yasudayuko.com（docs/rules/screen.md 4章）。縦書きの見出しと英字のラベル、丸い矢印のリンク
 
 // 言語より後ろの道。ヘッダーと言語の切り替えが同じ値を見る
-export type Path = "" | "/cases" | "/how-i-build" | "/about" | "/work-with-me" | `/cases/${string}`;
+export type Path = "" | "/cases" | "/about" | "/work-with-me" | `/cases/${string}`;
 
 export function href(lang: Language, path: Path) {
   return `/${lang}${path}` as const;
@@ -191,7 +191,7 @@ function CaseList({ lang, items }: { lang: Language; items: CaseStudy[] }) {
   );
 }
 
-// 事例は、仕事（依頼と前職）を主に、開発（自分で作ったものと作り方）を副に置く
+// 事例は、仕事（依頼と前職）を主に、開発（自分で作ったもの）を副に置く（docs/decisions/0039）
 export function CaseGroups({ lang }: { lang: Language }) {
   const w = words[lang];
   return (
@@ -200,10 +200,6 @@ export function CaseGroups({ lang }: { lang: Language }) {
       <div className="sub">
         <h3 className="sub-heading">{w.development}</h3>
         <CaseList lang={lang} items={caseStudies.filter((c) => c.group === "development")} />
-        <p className="prose sub-prose">
-          このサイトも、ほんたびも、AI エージェントに任せて作っています。何を作るか、どちらを採るかは私が決め、判断は1件ずつ書き残します。
-        </p>
-        <More href={href(lang, "/how-i-build")}>{w.howIBuild}</More>
       </div>
     </>
   );
