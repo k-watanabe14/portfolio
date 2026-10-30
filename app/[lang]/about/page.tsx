@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { site } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
-import { ComingSoon, Page, Text, hasBody } from "../_components/site";
+import { ComingSoon, Page, PageTitle, Text, hasBody } from "../_components/site";
 import portrait from "@/public/images/portrait.jpg";
 
 export async function generateMetadata({
@@ -48,7 +48,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
   return (
     <Page lang={lang} path="/about">
       <main className="wrap page">
-        <h1>{words[lang].about}</h1>
+        <PageTitle en="About">{words[lang].about}</PageTitle>
         <div className="intro">
           <Image src={portrait} alt="渡部和馬の写真" sizes="160px" className="intro-photo" />
           <div>

@@ -33,10 +33,13 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/cases
   return (
     <Page lang={lang} path={path}>
       <main className="wrap page case">
+        <p className="page-label" lang="en">
+          Case study
+        </p>
         <p className="case-meta">
           {c.kind}　{c.period}
         </p>
-        <h1>{c.title}</h1>
+        <h1 className="case-h1">{c.title}</h1>
         <p className="lead">
           <Text>{c.summary}</Text>
         </p>

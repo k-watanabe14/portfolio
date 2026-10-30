@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { caseStudies } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
-import { ComingSoon, Page, Text, hasBody, href } from "../_components/site";
+import { ComingSoon, Page, PageTitle, Text, hasBody, href } from "../_components/site";
 
 export async function generateMetadata({
   params,
@@ -23,7 +23,7 @@ export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
   return (
     <Page lang={lang} path="/cases">
       <main className="wrap page">
-        <h1>{words[lang].cases}</h1>
+        <PageTitle en="Case studies">{words[lang].cases}</PageTitle>
         <ol className="case-list">
           {caseStudies.map((c) => (
             <li key={c.slug}>

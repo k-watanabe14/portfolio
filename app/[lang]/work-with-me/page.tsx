@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { site } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
-import { ComingSoon, Page, Text, hasBody } from "../_components/site";
+import { ComingSoon, Page, PageTitle, Text, hasBody } from "../_components/site";
 
 export async function generateMetadata({
   params,
@@ -22,7 +22,7 @@ export default async function WorkWithMe({ params }: PageProps<"/[lang]/work-wit
   return (
     <Page lang={lang} path="/work-with-me">
       <main className="wrap page">
-        <h1>{words[lang].workWithMe}</h1>
+        <PageTitle en="Work with me">{words[lang].workWithMe}</PageTitle>
         <p className="lead">ご相談は、メールでどうぞ。</p>
         <p>
           <a className="mail" href={`mailto:${site.email}`}>

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { site } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
-import { ComingSoon, Page, hasBody, href } from "../_components/site";
+import { ComingSoon, Page, PageTitle, hasBody, href } from "../_components/site";
 
 export async function generateMetadata({
   params,
@@ -23,7 +23,7 @@ export default async function HowIBuild({ params }: PageProps<"/[lang]/how-i-bui
   return (
     <Page lang={lang} path="/how-i-build">
       <main className="wrap page">
-        <h1>{words[lang].howIBuild}</h1>
+        <PageTitle en="How I build">{words[lang].howIBuild}</PageTitle>
         <p className="lead">
           アプリは、AI エージェントに任せて作っています。何を作るか、どちらを採るかは私が決め、判断は1件ずつ書き残します。
         </p>
