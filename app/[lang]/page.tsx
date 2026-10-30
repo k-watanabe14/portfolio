@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { site } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
-import { Icon } from "./_components/icons";
 import { CaseGroups, ComingSoon, Heading, More, Page, hasBody, href } from "./_components/site";
 import portrait from "@/public/images/portrait.jpg";
 import portraitWide from "@/public/images/portrait-wide.jpg";
@@ -65,10 +64,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                 1
               </span>
               <div>
-                <h3>
-                  <Icon name="route" size={32} className="icon offer-icon" />
-                  コンサルティング
-                </h3>
+                <h3>コンサルティング</h3>
                 <p>
                   要件やスコープが決まっていない段階から、論点の整理、PoC、提案、推進まで受け持ちます。プロジェクトの管理も含みます。
                 </p>
@@ -79,10 +75,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                 2
               </span>
               <div>
-                <h3>
-                  <Icon name="code" size={32} className="icon offer-icon" />
-                  開発
-                </h3>
+                <h3>開発</h3>
                 <p>AI と Web アプリの検証と実装。PoC では、技術の選定から実装と検証まで自分で行います。</p>
               </div>
             </li>

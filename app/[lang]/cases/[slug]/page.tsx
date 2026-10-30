@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { caseStudies, site } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
-import { Icon, type IconName } from "../../_components/icons";
 import { ComingSoon, Page, Text, hasBody, href } from "../../_components/site";
 
 export async function generateStaticParams() {
@@ -21,14 +20,6 @@ export async function generateMetadata({
   if (!isLanguage(lang) || !c) notFound();
   return { title: `${c.title} | ${words[lang].name}`, alternates: alternates(lang, `/cases/${slug}`) };
 }
-
-const sectionIcons: Record<string, IconName> = {
-  状況: "building",
-  課題: "question",
-  役割: "person",
-  進め方: "steps",
-  結果: "flag",
-};
 
 // 並びは docs/decisions/0035。状況 → 課題 → 役割 → 進め方 → 結果（docs/decisions/0014）
 export default async function CaseStudyPage({ params }: PageProps<"/[lang]/cases/[slug]">) {
@@ -48,10 +39,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/cases
         <p className="case-meta">
           {c.kind}　{c.period}
         </p>
-        <div className="case-head">
-          <Icon name={c.icon} size={72} className="icon case-head-icon" />
-          <h1 className="case-h1">{c.title}</h1>
-        </div>
+        <h1 className="case-h1">{c.title}</h1>
         <p className="lead">
           <Text>{c.summary}</Text>
         </p>
@@ -70,10 +58,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/cases
 
         {c.sections.map((s) => (
           <section key={s.heading} className="case-section">
-            <h2>
-              {sectionIcons[s.heading] ? <Icon name={sectionIcons[s.heading]} size={22} /> : null}
-              {s.heading}
-            </h2>
+            <h2>{s.heading}</h2>
             {s.body.map((p, i) => (
               <p key={i}>
                 <Text>{p}</Text>
@@ -83,10 +68,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/cases
         ))}
 
         <section className="case-section">
-          <h2>
-            <Icon name="code" size={22} />
-            使った技術
-          </h2>
+          <h2>使った技術</h2>
           <p>{c.technologies}</p>
         </section>
 
