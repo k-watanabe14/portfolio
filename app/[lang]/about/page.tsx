@@ -7,6 +7,7 @@ import { words } from "@/lib/words";
 import { ComingSoon, Page, PageTitle, Text, hasBody } from "../_components/site";
 import portraitWide from "@/public/images/portrait-wide.jpg";
 import travel from "@/public/images/travel.jpg";
+import triathlon from "@/public/images/triathlon.jpg";
 
 export async function generateMetadata({
   params,
@@ -104,9 +105,12 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
             兵庫で生まれ育ち、いまは東京に住んでいます。2023年7月から、読書会「本と旅人」の代表として、ほぼ毎週、会を開いています。
             <Text>［本人に聞く：本と旅人の回数・持ち寄られた本の数・延べ人数］</Text>
           </p>
-          <p>
-            <Text>［本人に聞く：トライアスロンで何をしているか］</Text>
-          </p>
+          <figure className="photo">
+            <Image src={triathlon} alt="トライアスロンの大会で自転車をこぐ渡部和馬" sizes="(max-width: 860px) 100vw, 640px" />
+            <figcaption>
+              <Text>［本人に聞く：トライアスロンで何をしているか。大会名］</Text>
+            </figcaption>
+          </figure>
           <figure className="photo">
             <Image src={travel} alt="山あいの谷を見下ろす渡部和馬" sizes="(max-width: 860px) 100vw, 640px" />
             <figcaption>旅が好きで、これまでに約25か国を訪れました。</figcaption>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import library from "@/public/images/hontabi/library.png";
+import map from "@/public/images/hontabi/map.png";
 import { notFound } from "next/navigation";
 import { caseStudies, site } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
@@ -47,10 +48,16 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/cases
         </p>
 
         {c.slug === "hontabi" ? (
-          <figure className="screen">
-            <Image src={library} alt="ほんたびの画面。参加者が読みたい本の一覧" sizes="(max-width: 860px) 60vw, 300px" />
-            <figcaption>参加者の「読みたい本」と「読んだ本」を、みんなで見られる</figcaption>
-          </figure>
+          <div className="screens">
+            <figure className="screen">
+              <Image src={library} alt="ほんたびの画面。参加者が読みたい本の一覧" sizes="(max-width: 860px) 44vw, 300px" />
+              <figcaption>参加者の「読みたい本」と「読んだ本」を、みんなで見られる</figcaption>
+            </figure>
+            <figure className="screen">
+              <Image src={map} alt="ほんたびの画面。会で使う書店やカフェの地図" sizes="(max-width: 860px) 44vw, 300px" />
+              <figcaption>会で使う書店やカフェを、地図で探せる</figcaption>
+            </figure>
+          </div>
         ) : null}
 
         {c.sections.map((s) => (

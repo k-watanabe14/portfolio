@@ -687,3 +687,16 @@ mark.ask {
   font-size: 13px;
   color: var(--muted);
 }
+.screens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 40px 0;
+}
+.screens .screen {
+  margin: 0;
+  width: min(300px, calc(50% - 12px));
+}
+.screens .screen img {
+  width: 100%;
+}
