@@ -34,7 +34,9 @@
 | 作品 | 自分で作って、中身を見せられるもの。依頼する人が腕を判断する材料 | | [0001](./decisions/0001-the-site-exists-to-bring-in-contract-work.md) | |
 | 実績 | 依頼を受けてやった仕事。秘密保持契約があるものを含む | | [content.md](./rules/content.md) | |
 | 経歴 | これまでの仕事と学びの流れ。同じ名前のページには、自己紹介と人となりも置く | | [0001](./decisions/0001-the-site-exists-to-bring-in-contract-work.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | |
-| 事例 | 何をどこまで任せられるかを示す、1件ずつの仕事や作品。全件を事例のページに並べる。実績と作品の両方を含み、どちらかを明記する | | [0040](./decisions/0040-put-all-case-studies-on-one-page.md)、[0042](./decisions/0042-write-each-case-from-my-career-deck-without-naming-its-client.md) | |
+| 事例 | 何をどこまで任せられるかを示す、1件ずつの仕事や作品。1件ずつ詳細のページを持つ。実績と作品の両方を含み、どちらかを明記する | Case studies | [0042](./decisions/0042-write-each-case-from-my-career-deck-without-naming-its-client.md)、[0043](./decisions/0043-show-areas-and-selected-cases-and-give-each-case-a-graphical-page.md) | |
+| 経験の領域 | 事例のページで、領域ごとに案件・役割・担当した工程を並べた一覧 | Areas of experience | [0043](./decisions/0043-show-areas-and-selected-cases-and-give-each-case-a-graphical-page.md) | |
+| 代表的な事例 | 事例のページとトップに要約つきで出す事例。頼めることに近いものを選ぶ | Selected case studies | [0043](./decisions/0043-show-areas-and-selected-cases-and-give-each-case-a-graphical-page.md) | |
 | 頼み方 | 依頼の条件、連絡したあとの流れ、連絡先をまとめたページ | | [0018](./decisions/0018-take-requests-by-email-with-the-terms-shown-up-front.md)、[0028](./decisions/0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) | 連絡先（ページの名前としては使わない） |
 
 ## 言語
