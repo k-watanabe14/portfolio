@@ -3,6 +3,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { byLanguage, type Language } from "@/lib/languages";
 import { PersonIcon } from "./icons";
+import styles from "./figures.module.css";
 
 const max = 120;
 const pct = (n: number) => `${(Math.max(0, n) / max) * 100}%`;
@@ -67,12 +68,19 @@ const text = byLanguage(
 
 type Bar = { from: number; to: number; tone: "base" | "minus" | "plus" | "total" };
 
+const barTone: Record<Bar["tone"], string> = {
+  base: styles.figWfBase,
+  minus: styles.figWfMinus,
+  plus: styles.figWfPlus,
+  total: styles.figWfTotal,
+};
+
 function Track({ from, to, tone }: Bar) {
   const a = Math.max(0, Math.min(from, to));
   const b = Math.max(0, Math.max(from, to));
   return (
-    <span className="fig-wf" aria-hidden="true">
-      <span className={`fig-wf-bar fig-wf-${tone}`} style={{ left: pct(a), width: pct(b - a) }} />
+    <span className={styles.figWf} aria-hidden="true">
+      <span className={`${styles.figWfBar} ${barTone[tone]}`} style={{ left: pct(a), width: pct(b - a) }} />
     </span>
   );
 }
@@ -96,7 +104,7 @@ function Slider({
 }) {
   const id = useId();
   return (
-    <div className="fig-slider">
+    <div className={styles.figSlider}>
       <label htmlFor={id}>{label}</label>
       <strong>{units(value)}</strong>
       <input
@@ -123,7 +131,7 @@ export function OrderFigure({ lang, chart }: { lang: Language; chart: ReactNode 
 
   return (
     <>
-      <div className="fig-switch" role="group" aria-label={t.beforeAfter}>
+      <div className={styles.figSwitch} role="group" aria-label={t.beforeAfter}>
         <button type="button" aria-pressed={view === "before"} onClick={() => setView("before")}>
           {t.before}
         </button>
@@ -133,40 +141,40 @@ export function OrderFigure({ lang, chart }: { lang: Language; chart: ReactNode 
       </div>
 
       {view === "before" ? (
-        <div className="fig-col">
-          <ul className="fig-stores">
+        <div className={styles.figCol}>
+          <ul className={styles.figStores}>
             {stores.map((s, i) => (
               <li key={t.stores[i].name}>
-                <p className="fig-node-h">
+                <p className={styles.figNodeH}>
                   <PersonIcon size={16} />
                   {t.staff(t.stores[i].name)}
                 </p>
-                <div className="fig-store-track" aria-hidden="true">
-                  <span className="fig-store-bar" style={{ width: pct(s.order) }} />
-                  <span className="fig-store-need" style={{ left: pct(need) }}>
-                    {i === 0 ? <span className="fig-store-need-label">
+                <div className={styles.figStoreTrack} aria-hidden="true">
+                  <span className={styles.figStoreBar} style={{ width: pct(s.order) }} />
+                  <span className={styles.figStoreNeed} style={{ left: pct(need) }}>
+                    {i === 0 ? <span className={styles.figStoreNeedLabel}>
                         {t.need} {need}
                       </span> : null}
                   </span>
                 </div>
                 <p>
                   <strong>{t.units(s.order)}</strong>
-                  <span className={s.bad ? "fig-store-bad" : undefined}>{t.stores[i].result}</span>
+                  <span className={s.bad ? styles.figStoreBad : undefined}>{t.stores[i].result}</span>
                 </p>
               </li>
             ))}
           </ul>
         </div>
       ) : (
-        <div className="fig-row">
+        <div className={styles.figRow}>
           {chart}
-          <span className="fig-arrow fig-arrow-right" aria-hidden="true" />
-          <div className="fig-col fig-calc fig-calc-live">
-            <p className="fig-label">{t.calc}</p>
+          <span className={styles.figArrow} aria-hidden="true" />
+          <div className={`${styles.figCol} ${styles.figCalc} ${styles.figCalcLive}`}>
+            <p className={styles.figLabel}>{t.calc}</p>
             <Slider units={t.units} label={t.demand} value={demand} min={0} maxValue={100} onChange={setDemand} bar={{ from: 0, to: demand, tone: "base" }} />
             <Slider units={t.units} label={t.stock} value={stock} min={0} maxValue={60} onChange={setStock} bar={{ from: afterStock, to: demand, tone: "minus" }} />
             <Slider units={t.units} label={t.safety} value={safety} min={0} maxValue={20} onChange={setSafety} bar={{ from: afterStock, to: afterStock + safety, tone: "plus" }} />
-            <div className="fig-calc-total">
+            <div className={styles.figCalcTotal}>
               <p>
                 {t.order}
                 <output aria-live="polite">
@@ -176,14 +184,14 @@ export function OrderFigure({ lang, chart }: { lang: Language; chart: ReactNode 
               <Track from={0} to={order} tone="total" />
             </div>
           </div>
-          <span className="fig-arrow fig-arrow-right" aria-hidden="true" />
-          <div className="fig-mock">
-            <p className="fig-mock-bar">
+          <span className={styles.figArrow} aria-hidden="true" />
+          <div className={styles.figMock}>
+            <p className={styles.figMockBar}>
               <span aria-hidden="true" />
               {t.screen}
             </p>
-            <div className="fig-mock-b">
-              <table className="fig-table fig-table-plain">
+            <div className={styles.figMockB}>
+              <table className={`${styles.figTable} ${styles.figTablePlain}`}>
                 <thead>
                   <tr>
                     <th scope="col">{t.product}</th>
@@ -192,14 +200,14 @@ export function OrderFigure({ lang, chart }: { lang: Language; chart: ReactNode 
                 </thead>
                 <tbody>
                   {[order, 22, 15, 30].map((n, i) => (
-                    <tr key={t.products[i]} className={i === 0 ? "fig-row-on" : undefined}>
+                    <tr key={t.products[i]} className={i === 0 ? styles.figRowOn : undefined}>
                       <td>{t.products[i]}</td>
                       <td>{n}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-              <p className="fig-button">{t.confirm}</p>
+              <p className={styles.figButton}>{t.confirm}</p>
             </div>
           </div>
         </div>

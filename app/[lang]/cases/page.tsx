@@ -7,6 +7,8 @@ import { words } from "@/lib/words";
 import { Page, PageTitle } from "../_components/site";
 import { CasePhoto } from "../_components/case-photo";
 import { CaseIndex } from "./case-index";
+import ui from "../_components/site.module.css";
+import styles from "./cases.module.css";
 
 export async function generateMetadata({
   params,
@@ -33,9 +35,9 @@ export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
 
   return (
     <Page lang={lang} path="/cases">
-      <main className="wrap page">
+      <main className={`${ui.wrap} ${styles.page} ${ui.page}`}>
         <PageTitle>{w.cases}</PageTitle>
-        <div className="case-stage">
+        <div className={styles.caseStage}>
           <CaseIndex lang={lang} items={items} />
         </div>
       </main>

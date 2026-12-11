@@ -21,7 +21,7 @@ for (const { lang, path, url } of pages) {
 
   test(`${url} のヘッダーから、ロゴでトップへ、ナビで3つのページへ行け、開いているページが分かる`, async ({ page }) => {
     await page.goto(url);
-    await expect(page.locator("header a.logo")).toHaveAttribute("href", `/${lang}`);
+    await expect(page.getByRole("banner").getByRole("link", { name: "Kazuma Watanabe" })).toHaveAttribute("href", `/${lang}`);
     const nav = page.locator("header nav a");
     const hrefs = await nav.evaluateAll((links) => links.map((a) => a.getAttribute("href")));
     expect(hrefs).toEqual([`/${lang}/cases`, `/${lang}/about`, `/${lang}/contact`]);

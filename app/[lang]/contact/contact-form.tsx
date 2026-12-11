@@ -18,6 +18,8 @@ import { site } from "@/lib/content";
 import type { Language } from "@/lib/languages";
 import { words } from "@/lib/words";
 import { sendContact, type ContactState } from "./actions";
+import ui from "../_components/site.module.css";
+import styles from "./contact.module.css";
 
 const initial: ContactState = { status: "idle" };
 
@@ -78,7 +80,7 @@ export function ContactForm({ lang }: { lang: Language }) {
 
   if (state.status === "sent") {
     return (
-      <p className="form-done" role="status" tabIndex={-1} ref={done}>
+      <p className={styles.formDone} role="status" tabIndex={-1} ref={done}>
         {w.sent}
       </p>
     );
@@ -88,10 +90,10 @@ export function ContactForm({ lang }: { lang: Language }) {
     const error = errors[name];
     const described = [extra ? `${name}-hint` : null, error ? `${name}-error` : null].filter(Boolean).join(" ");
     return (
-      <div className="form-field">
+      <div className={styles.formField}>
         <label htmlFor={name}>
           {label}
-          <span className="form-mark">{requiredFields.includes(name) ? w.required : w.optional}</span>
+          <span className={styles.formMark}>{requiredFields.includes(name) ? w.required : w.optional}</span>
         </label>
         {extra}
         {control({
@@ -105,7 +107,7 @@ export function ContactForm({ lang }: { lang: Language }) {
           onInput: (event) => recheck(name, event.currentTarget.value),
         })}
         {error ? (
-          <p className="form-error" id={`${name}-error`}>
+          <p className={styles.formError} id={`${name}-error`}>
             {message(error, name)}
           </p>
         ) : null}
@@ -114,7 +116,7 @@ export function ContactForm({ lang }: { lang: Language }) {
   }
 
   return (
-    <form className="contact-form" action={action} onSubmit={submit} noValidate ref={form}>
+    <form className={styles.contactForm} action={action} onSubmit={submit} noValidate ref={form}>
       {field("company", w.company, (props) => <input {...props} type="text" autoComplete="organization" />)}
       {field("name", w.yourName, (props) => <input {...props} type="text" autoComplete="name" />)}
       {field("email", w.email, (props) => <input {...props} type="email" autoComplete="email" />)}
@@ -131,32 +133,32 @@ export function ContactForm({ lang }: { lang: Language }) {
                 setCount(event.currentTarget.value.length);
               }}
             />
-            <p className="form-count" aria-hidden="true">
+            <p className={styles.formCount} aria-hidden="true">
               {count.toLocaleString("en-US")} / {contactLimits.message.toLocaleString("en-US")}
             </p>
           </>
         ),
-        <p className="form-hint" id="message-hint">
+        <p className={styles.formHint} id="message-hint">
           {w.messageHint} {w.maxChars(contactLimits.message)}
         </p>,
       )}
 
-      <div className="form-trap" aria-hidden="true">
+      <div className={styles.formTrap} aria-hidden="true">
         <label htmlFor="website">website</label>
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <p className="form-privacy">{w.privacy}</p>
+      <p className={styles.formPrivacy}>{w.privacy}</p>
 
       {state.status === "failed" ? (
-        <p className="form-error" role="alert">
+        <p className={styles.formError} role="alert">
           {w.sendFailed} <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
       ) : null}
 
-      <button className="button form-send" type="submit" disabled={pending}>
+      <button className={`${ui.button} ${styles.formSend}`} type="submit" disabled={pending}>
         <span>{pending ? w.sending : w.send}</span>
-        <span className="arrow" aria-hidden="true">
+        <span className={`${styles.arrow} ${ui.arrow}`} aria-hidden="true">
           →
         </span>
       </button>

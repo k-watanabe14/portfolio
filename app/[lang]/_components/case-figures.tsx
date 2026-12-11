@@ -7,10 +7,13 @@ import occupancy from "@/public/images/cases/occupancy.jpg";
 import type { Slug } from "@/lib/content";
 import { byLanguage, type Language } from "@/lib/languages";
 import { AreaIcon, MergeIcon, PersonIcon, ScanIcon } from "./icons";
+import { cx } from "@/lib/cx";
 import { OrderFigure } from "./order-figure";
+import ui from "./site.module.css";
+import styles from "./figures.module.css";
 
 function Arrow({ dir = "right" }: { dir?: "right" | "down" }) {
-  return <span className={`fig-arrow fig-arrow-${dir}`} aria-hidden="true" />;
+  return <span className={cx(styles.figArrow, dir === "down" && styles.figArrowDown)} aria-hidden="true" />;
 }
 
 function Node({
@@ -25,31 +28,31 @@ function Node({
   children?: ReactNode;
 }) {
   return (
-    <div className={`fig-node fig-node-${tone}`}>
-      <p className="fig-node-h">
+    <div className={cx(styles.figNode, tone === "accent" && styles.figNodeAccent, tone === "line" && styles.figNodeLine)}>
+      <p className={styles.figNodeH}>
         {icon}
         {title}
       </p>
-      {children ? <div className="fig-node-b">{children}</div> : null}
+      {children ? <div>{children}</div> : null}
     </div>
   );
 }
 
 function Mock({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="fig-mock">
-      <p className="fig-mock-bar">
+    <div className={styles.figMock}>
+      <p className={styles.figMockBar}>
         <span aria-hidden="true" />
         {title}
       </p>
-      <div className="fig-mock-b">{children}</div>
+      <div className={styles.figMockB}>{children}</div>
     </div>
   );
 }
 
 function Frame({ caption, children }: { caption: string; children: ReactNode }) {
   return (
-    <figure className="fig">
+    <figure className={styles.fig}>
       {children}
       <figcaption>{caption}</figcaption>
     </figure>
@@ -65,12 +68,12 @@ function LineChart({ actual, forecast, label }: { actual: number[]; forecast: nu
   const y = (v: number) => h - (v / max) * h;
   const pts = (vs: number[], offset: number) => vs.map((v, i) => `${(i + offset) * step},${y(v)}`).join(" ");
   return (
-    <svg className="fig-chart" viewBox={`-4 -4 ${w + 8} ${h + 8}`} role="img" aria-label={label}>
+    <svg className={styles.figChart} viewBox={`-4 -4 ${w + 8} ${h + 8}`} role="img" aria-label={label}>
       {[0.25, 0.5, 0.75, 1].map((r) => (
-        <line key={r} x1="0" x2={w} y1={h * r} y2={h * r} className="fig-chart-grid" />
+        <line key={r} x1="0" x2={w} y1={h * r} y2={h * r} className={styles.figChartGrid} />
       ))}
-      <polyline points={pts(actual, 0)} className="fig-chart-actual" />
-      <polyline points={pts([actual[actual.length - 1], ...forecast], actual.length - 1)} className="fig-chart-forecast" />
+      <polyline points={pts(actual, 0)} className={styles.figChartActual} />
+      <polyline points={pts([actual[actual.length - 1], ...forecast], actual.length - 1)} className={styles.figChartForecast} />
     </svg>
   );
 }
@@ -97,9 +100,9 @@ const common = byLanguage(
 function Legend({ lang }: Props) {
   const t = common[lang];
   return (
-    <p className="fig-legend">
-      <span className="fig-legend-actual">{t.actual}</span>
-      <span className="fig-legend-forecast">{t.forecast}</span>
+    <p className={styles.figLegend}>
+      <span className={styles.figLegendActual}>{t.actual}</span>
+      <span className={styles.figLegendForecast}>{t.forecast}</span>
     </p>
   );
 }
@@ -138,10 +141,10 @@ function DemandForecasting({ lang }: Props) {
   const c = common[lang];
   return (
     <Frame caption={c.illustrative}>
-      <div className="fig-row">
-        <div className="fig-col">
-          <p className="fig-label">{t.inputs}</p>
-          <ul className="fig-tags">
+      <div className={styles.figRow}>
+        <div className={styles.figCol}>
+          <p className={styles.figLabel}>{t.inputs}</p>
+          <ul className={styles.figTags}>
             {t.features.map((f) => (
               <li key={f}>{f}</li>
             ))}
@@ -153,19 +156,19 @@ function DemandForecasting({ lang }: Props) {
         </Node>
         <Arrow />
         <Mock title={t.dashboard}>
-          <p className="fig-mock-h">{c.store}</p>
+          <p className={styles.figMockH}>{c.store}</p>
           <Legend lang={lang} />
           <LineChart
             label={t.chart}
             actual={[42, 38, 40, 45, 52, 70, 64, 41, 39, 43]}
             forecast={[47, 55, 74, 66]}
           />
-          <div className="fig-kv">
+          <div className={styles.figKv}>
             <p>
               {t.tomorrow}
               <strong>{t.tomorrowValue}</strong>
             </p>
-            <p className="fig-kv-warn">
+            <p className={styles.figKvWarn}>
               {t.error}
               <strong>{t.errorValue}</strong>
             </p>
@@ -190,7 +193,7 @@ function OrderRecommendation({ lang }: Props) {
         lang={lang}
         chart={
           <Mock title={t.daily}>
-            <p className="fig-mock-h">{c.store}</p>
+            <p className={styles.figMockH}>{c.store}</p>
             <Legend lang={lang} />
             <LineChart
               label={t.chart}
@@ -242,14 +245,14 @@ function DocumentAnalysis({ lang }: Props) {
   const sizes = [100, 74, 56, 40, 22];
   return (
     <Frame caption={common[lang].illustrative}>
-      <div className="fig-row">
-        <div className="fig-col fig-docs">
-          <span className="fig-pages" aria-hidden="true">
+      <div className={styles.figRow}>
+        <div className={`${styles.figCol} ${styles.figDocs}`}>
+          <span className={styles.figPages} aria-hidden="true">
             <span />
             <span />
             <span />
           </span>
-          <p className="fig-label">{t.documents}</p>
+          <p className={styles.figLabel}>{t.documents}</p>
         </div>
         <Arrow />
         <Node title={t.ingest} icon={<AreaIcon area="language" size={20} />} tone="accent">
@@ -257,23 +260,23 @@ function DocumentAnalysis({ lang }: Props) {
         </Node>
         <Arrow />
         <Mock title={t.screen}>
-          <p className="fig-search">{t.search}</p>
-          <div className="fig-split">
+          <p className={styles.figSearch}>{t.search}</p>
+          <div className={styles.figSplit}>
             <div>
-              <p className="fig-label">{t.category}</p>
-              <ul className="fig-bars">
+              <p className={styles.figLabel}>{t.category}</p>
+              <ul className={styles.figBars}>
                 {t.categories.map((name, i) => (
                   <li key={name}>
                     <span>{name}</span>
-                    <span className="fig-bar" style={{ width: `${sizes[i] * 0.6}px` }} />
+                    <span className={styles.figBar} style={{ width: `${sizes[i] * 0.6}px` }} />
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <p className="fig-label">{t.clusters}</p>
-              <svg className="fig-bubbles" viewBox="0 0 160 110" role="img" aria-label={t.clustersLabel}>
-                <circle cx="48" cy="42" r="34" className="fig-bubble-main" />
+              <p className={styles.figLabel}>{t.clusters}</p>
+              <svg className={styles.figBubbles} viewBox="0 0 160 110" role="img" aria-label={t.clustersLabel}>
+                <circle cx="48" cy="42" r="34" className={styles.figBubbleMain} />
                 <text x="48" y="46">
                   {t.topic}
                 </text>
@@ -288,8 +291,8 @@ function DocumentAnalysis({ lang }: Props) {
               </svg>
             </div>
           </div>
-          <p className="fig-label">{t.cooccurrence}</p>
-          <p className="fig-cooc">
+          <p className={styles.figLabel}>{t.cooccurrence}</p>
+          <p className={styles.figCooc}>
             {t.words.map((word, i) => (i === 2 ? <strong key={word}>{word}</strong> : <span key={word}>{word}</span>))}
           </p>
         </Mock>
@@ -335,28 +338,28 @@ function Occupancy({ lang }: Props) {
   const tagRight = new Set([0.62]);
   return (
     <Frame caption={t.caption}>
-      <div className="fig-row">
-        <div className="fig-cam">
-          <div className="fig-cam-view">
+      <div className={styles.figRow}>
+        <div className={styles.figCam}>
+          <div className={styles.figCamView}>
             <Image src={occupancy} alt={t.alt} sizes="(max-width: 1055px) 100vw, 560px" />
             {people.map(([x, y, w, h, p]) => (
               <span
                 key={x}
-                className={tagRight.has(p) ? "fig-cam-box fig-cam-box-right" : "fig-cam-box"}
+                className={cx(styles.figCamBox, tagRight.has(p) && styles.figCamBoxRight)}
                 style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }}
                 aria-hidden="true"
               >
-                <span className="fig-cam-tag">person {p.toFixed(2)}</span>
+                <span className={styles.figCamTag}>person {p.toFixed(2)}</span>
               </span>
             ))}
           </div>
         </div>
         <Arrow />
         <Node title={t.room} icon={<AreaIcon area="vision" size={20} />} tone="accent">
-          <p className="fig-big">{t.count}</p>
+          <p className={styles.figBig}>{t.count}</p>
         </Node>
         <Arrow />
-        <div className="fig-col">
+        <div className={styles.figCol}>
           <Node title={t.vacancy}>{t.vacancyBody}</Node>
           <Node title={t.air}>{t.airBody}</Node>
         </div>
@@ -416,35 +419,35 @@ function Seating({ lang }: Props) {
   const next = 4;
   return (
     <Frame caption={t.caption}>
-      <div className="fig-row">
-        <div className="fig-col">
-          <div className="fig-seat">
-            <ul className="fig-tables">
+      <div className={styles.figRow}>
+        <div className={styles.figCol}>
+          <div className={styles.figSeat}>
+            <ul className={styles.figTables}>
               {tables.map((minutes, i) => (
-                <li key={i} className={i + 1 === next ? "fig-table-next" : minutes === null ? "fig-table-free" : undefined}>
+                <li key={i} className={i + 1 === next ? styles.figTableNext : minutes === null ? styles.figTableFree : undefined}>
                   <strong>{t.table(i + 1)}</strong>
                   {minutes === null ? t.free : t.left(minutes)}
                 </li>
               ))}
             </ul>
-            <div className="fig-kiosk">
-              <p className="fig-label">{t.kiosk}</p>
+            <div className={styles.figKiosk}>
+              <p className={styles.figLabel}>{t.kiosk}</p>
               <p>{t.party}</p>
-              <p className="fig-big">{t.to}</p>
-              <p className="fig-note">{t.when}</p>
+              <p className={styles.figBig}>{t.to}</p>
+              <p className={styles.figNote}>{t.when}</p>
             </div>
           </div>
-          <p className="fig-label">{t.policy}</p>
-          <p className="fig-scale">
+          <p className={styles.figLabel}>{t.policy}</p>
+          <p className={styles.figScale}>
             <span>{t.efficiency}</span>
-            <span className="fig-scale-bar" aria-hidden="true" />
+            <span className={styles.figScaleBar} aria-hidden="true" />
             <span>{t.comfort}</span>
           </p>
         </div>
         <Arrow />
-        <div className="fig-col fig-cloud">
-          <p className="fig-label">{t.cloud}</p>
-          <div className="fig-arch">
+        <div className={`${styles.figCol} ${styles.figCloud}`}>
+          <p className={styles.figLabel}>{t.cloud}</p>
+          <div className={styles.figArch}>
             <Node title="ALB" tone="line">
               {t.alb}
             </Node>
@@ -505,6 +508,17 @@ const shiftText = byLanguage(
 
 type CellKind = "main" | "sub" | "swap" | "meet" | "gap" | "ok" | "ng" | "idle";
 
+const shiftKind: Record<CellKind, string> = {
+  main: styles.figShiftMain,
+  sub: styles.figShiftSub,
+  swap: styles.figShiftSwap,
+  meet: styles.figShiftMeet,
+  gap: styles.figShiftGap,
+  ok: styles.figShiftOk,
+  ng: styles.figShiftNg,
+  idle: styles.figShiftIdle,
+};
+
 const shiftCells: [number, number, CellKind][][] = [
   [[1, 1, "meet"], [3, 3, "swap"], [6, 2, "ok"]],
   [[3, 3, "gap"]],
@@ -519,10 +533,10 @@ function ShiftOptimization({ lang }: Props) {
   const t = shiftText[lang];
   return (
     <Frame caption={t.caption}>
-      <p className="fig-label">{t.title}</p>
-      <div className="fig-scroll" tabIndex={0} role="region" aria-label={t.label}>
-        <div className="fig-shift" role="table" aria-label={t.label}>
-          <div className="fig-shift-row fig-shift-head" role="row">
+      <p className={styles.figLabel}>{t.title}</p>
+      <div className={styles.figScroll} tabIndex={0} role="region" aria-label={t.label}>
+        <div className={styles.figShift} role="table" aria-label={t.label}>
+          <div className={`${styles.figShiftRow} ${styles.figShiftHead}`} role="row">
             <span role="columnheader" />
             {[1, 2, 3, 4, 5, 6, 7].map((d) => (
               <span key={d} role="columnheader">
@@ -531,8 +545,8 @@ function ShiftOptimization({ lang }: Props) {
             ))}
           </div>
           {t.rows.map(([name, skill, texts], row) => (
-            <div key={name} className="fig-shift-row" role="row">
-              <span role="rowheader" className="fig-shift-name">
+            <div key={name} className={styles.figShiftRow} role="row">
+              <span role="rowheader" className={styles.figShiftName}>
                 {name}
                 {skill ? <small>{skill}</small> : null}
               </span>
@@ -540,7 +554,7 @@ function ShiftOptimization({ lang }: Props) {
                 <span
                   key={start}
                   role="cell"
-                  className={`fig-shift-cell fig-shift-${kind}`}
+                  className={cx(styles.figShiftCell, shiftKind[kind])}
                   style={{ gridColumn: `${start + 1} / span ${span}` }}
                 >
                   {texts[i]}
@@ -602,22 +616,22 @@ function DocumentReading({ lang }: Props) {
   const [heading, to, date, total, ...lines] = t.paper;
   return (
     <Frame caption={t.caption}>
-      <div className="fig-row">
-        <div className="fig-paper" aria-label={t.paperLabel}>
-          <p className="fig-paper-h">{heading}</p>
+      <div className={styles.figRow}>
+        <div className={styles.figPaper} aria-label={t.paperLabel}>
+          <p className={styles.figPaperH}>{heading}</p>
           <p>{to}</p>
-          <p className="fig-paper-r">{date}</p>
-          <p className="fig-paper-total">{total}</p>
+          <p className={styles.figPaperR}>{date}</p>
+          <p className={styles.figPaperTotal}>{total}</p>
           {lines.map((line) => (
             <p key={line}>{line}</p>
           ))}
         </div>
         <Arrow />
-        <div className="fig-col">
+        <div className={styles.figCol}>
           <Node title="OCR" icon={<ScanIcon size={20} />}>
             {t.ocr}
           </Node>
-          <p className="fig-parallel">{t.parallel}</p>
+          <p className={styles.figParallel}>{t.parallel}</p>
           <Node title={t.ai} icon={<AreaIcon area="generative-ai" size={20} />} tone="accent">
             {t.aiBody}
           </Node>
@@ -627,7 +641,7 @@ function DocumentReading({ lang }: Props) {
           {t.mergeBody}
         </Node>
         <Arrow />
-        <table className="fig-table">
+        <table className={styles.figTable}>
           <caption>{t.fields}</caption>
           <tbody>
             {t.rows.map(([k, v]) => (
@@ -639,9 +653,9 @@ function DocumentReading({ lang }: Props) {
           </tbody>
         </table>
       </div>
-      <div className="fig-team">
-        <span className="fig-team-icons" aria-hidden="true">
-          <span className="fig-team-lead">
+      <div className={styles.figTeam}>
+        <span className={styles.figTeamIcons} aria-hidden="true">
+          <span className={styles.figTeamLead}>
             <PersonIcon size={22} />
           </span>
           <PersonIcon size={22} />
@@ -703,19 +717,19 @@ function GenerativeAi({ lang }: Props) {
   const t = chatText[lang];
   return (
     <Frame caption={t.caption}>
-      <div className="fig-row">
+      <div className={styles.figRow}>
         <Mock title={t.bot}>
-          <p className="fig-chat-q">{t.question}</p>
-          <div className="fig-chat-a">
+          <p className={styles.figChatQ}>{t.question}</p>
+          <div className={styles.figChatA}>
             <p>{t.answer}</p>
-            <p className="fig-chat-src">{t.source}</p>
+            <p className={styles.figChatSrc}>{t.source}</p>
           </div>
-          <p className="fig-chat-input">{t.input}</p>
+          <p className={styles.figChatInput}>{t.input}</p>
         </Mock>
         <Arrow />
-        <div className="fig-col fig-grow">
-          <p className="fig-label">{t.how}</p>
-          <div className="fig-rag">
+        <div className={`${styles.figCol} ${styles.figGrow}`}>
+          <p className={styles.figLabel}>{t.how}</p>
+          <div className={styles.figRag}>
             <Node title={t.ask}>{t.ui}</Node>
             <Arrow />
             <Node title={t.search}>Azure AI Search</Node>
@@ -724,15 +738,15 @@ function GenerativeAi({ lang }: Props) {
               Azure OpenAI
             </Node>
           </div>
-          <p className="fig-up">
-            <span className="fig-up-wide">{t.index}</span>
-            <span className="fig-up-narrow">{t.ingest}</span>
+          <p className={styles.figUp}>
+            <span className={styles.figUpWide}>{t.index}</span>
+            <span className={styles.figUpNarrow}>{t.ingest}</span>
           </p>
-          <div className="fig-rag">
+          <div className={styles.figRag}>
             <Node title={t.documents}>Azure Blob Storage</Node>
             <Arrow />
             <Node title={t.batch}>{t.vectorize}</Node>
-            <span className="fig-gap" aria-hidden="true" />
+            <span className={styles.figGap} aria-hidden="true" />
             <Node title={t.dashboard} tone="line">
               {t.stack}
             </Node>
@@ -776,24 +790,24 @@ function DataPlatform({ lang }: Props) {
   const t = platformText[lang];
   return (
     <Frame caption={t.caption}>
-      <ol className="fig-roadmap">
+      <ol className={styles.figRoadmap}>
         {t.roadmap.map((r, i) => (
-          <li key={r} className={i < 2 ? "done" : i === 2 ? "now" : undefined}>
+          <li key={r} className={i < 2 ? styles.done : i === 2 ? styles.now : undefined}>
             {r}
           </li>
         ))}
       </ol>
-      <div className="fig-row">
-        <ul className="fig-col fig-sources">
+      <div className={styles.figRow}>
+        <ul className={`${styles.figCol} ${styles.figSources}`}>
           {t.sources.map((s) => (
             <li key={s}>{s}</li>
           ))}
         </ul>
         <Arrow />
-        <div className="fig-platform">
-          <p className="fig-label">{t.platform}</p>
-          <div className="fig-row fig-row-tight">
-            <ol className="fig-steps-mini">
+        <div className={styles.figPlatform}>
+          <p className={styles.figLabel}>{t.platform}</p>
+          <div className={`${styles.figRow} ${styles.figRowTight}`}>
+            <ol className={styles.figStepsMini}>
               {t.steps.map((step) => (
                 <li key={step}>{step}</li>
               ))}
@@ -805,10 +819,10 @@ function DataPlatform({ lang }: Props) {
           </div>
         </div>
         <Arrow />
-        <div className="fig-col">
+        <div className={styles.figCol}>
           <Node title={t.analysis}>
             Power BI
-            <span className="fig-minibars" aria-hidden="true">
+            <span className={styles.figMinibars} aria-hidden="true">
               <span style={{ height: 14 }} />
               <span style={{ height: 24 }} />
               <span style={{ height: 10 }} />
@@ -863,10 +877,10 @@ function Hontabi({ lang }: Props) {
   const t = hontabiText[lang];
   return (
     <Frame caption={t.caption}>
-      <div className="fig-row">
-        <div className="fig-col">
-          <p className="fig-label">{t.development}</p>
-          <ol className="fig-steps">
+      <div className={styles.figRow}>
+        <div className={styles.figCol}>
+          <p className={styles.figLabel}>{t.development}</p>
+          <ol className={styles.figSteps}>
             {t.flow.map((step, i) => (
               <li key={step}>
                 {step}
@@ -876,23 +890,23 @@ function Hontabi({ lang }: Props) {
           </ol>
         </div>
         <Arrow />
-        <div className="fig-shots">
-          <figure className="screen">
+        <div className={styles.figShots}>
+          <figure className={styles.screen}>
             <Image src={library} alt={t.libraryAlt} sizes="(max-width: 1055px) 40vw, 200px" />
             <figcaption>{t.library}</figcaption>
           </figure>
-          <figure className="screen">
+          <figure className={styles.screen}>
             <Image src={map} alt={t.mapAlt} sizes="(max-width: 1055px) 40vw, 200px" />
             <figcaption>{t.map}</figcaption>
           </figure>
         </div>
         <Arrow />
-        <div className="fig-col">
+        <div className={styles.figCol}>
           <Node title={t.members}>{t.membersBody}</Node>
           <Node title={t.organizers}>{t.organizersBody}</Node>
         </div>
       </div>
-      <figure className="photo">
+      <figure className={`${styles.photo} ${ui.photo}`}>
         <Image src={gathering} alt={t.photoAlt} sizes="(max-width: 1055px) 100vw, 640px" />
         <figcaption>{t.photo}</figcaption>
       </figure>

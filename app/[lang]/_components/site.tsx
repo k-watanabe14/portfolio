@@ -4,6 +4,7 @@ import { Fragment, type ReactNode } from "react";
 import { ask, type Slug } from "@/lib/content";
 import { languages, type Language } from "@/lib/languages";
 import { words } from "@/lib/words";
+import styles from "./site.module.css";
 
 export type Path = "" | "/cases" | `/cases/${Slug}` | "/about" | "/contact";
 
@@ -17,14 +18,14 @@ export function Text({ children }: { children: string }) {
   return parts.map((part, i) => (
     <Fragment key={i}>
       {part}
-      {marks[i] ? <mark className="ask">{marks[i]}</mark> : null}
+      {marks[i] ? <mark className={styles.ask}>{marks[i]}</mark> : null}
     </Fragment>
   ));
 }
 
 export function Heading({ children, level = 2 }: { children: ReactNode; level?: 1 | 2 }) {
   const Tag = level === 1 ? "h1" : "h2";
-  return <Tag className="heading">{children}</Tag>;
+  return <Tag className={styles.heading}>{children}</Tag>;
 }
 
 export function More<T extends string>({
@@ -43,23 +44,23 @@ export function More<T extends string>({
   if (to.startsWith("/")) {
     return (
       <Link
-        className={primary ? "button" : "more"}
+        className={primary ? styles.button : styles.more}
         href={to}
         data-track={track ? "contact-click" : undefined}
         data-track-place={track}
       >
         <span>{children}</span>
-        <span className="arrow" aria-hidden="true">
+        <span className={styles.arrow} aria-hidden="true">
           →
         </span>
       </Link>
     );
   }
   return (
-    <a className="more more-external" href={to}>
+    <a className={`${styles.more} ${styles.moreExternal}`} href={to}>
       <span>{children}</span>
       {lang ? <span className="visually-hidden">{words[lang].external}</span> : null}
-      <span className="arrow" aria-hidden="true">
+      <span className={styles.arrow} aria-hidden="true">
         <ExternalArrow />
       </span>
     </a>
@@ -68,7 +69,7 @@ export function More<T extends string>({
 
 export function ExternalArrow({ size = 12 }: { size?: number }) {
   return (
-    <svg className="external-arrow" viewBox="0 0 12 12" width={size} height={size} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.2">
+    <svg viewBox="0 0 12 12" width={size} height={size} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.2">
       <path d="M3 9 9 3M4.5 3H9v4.5" />
     </svg>
   );
@@ -76,7 +77,7 @@ export function ExternalArrow({ size = 12 }: { size?: number }) {
 
 function Globe() {
   return (
-    <svg className="globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.2">
+    <svg className={styles.globe} viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.2">
       <circle cx="12" cy="12" r="9" />
       <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9" />
     </svg>
@@ -94,19 +95,19 @@ export function Header({ lang, path }: { lang: Language; path: Path }) {
     { to: "/about", label: w.about },
   ];
   return (
-    <header className="site-header">
-      <div className="site-header-inner">
-        <Link className="logo" href={href(lang, "")} lang="en" aria-current={path === "" ? "page" : undefined}>
+    <header className={styles.siteHeader}>
+      <div className={styles.siteHeaderInner}>
+        <Link className={styles.logo} href={href(lang, "")} lang="en" aria-current={path === "" ? "page" : undefined}>
           Kazuma Watanabe
         </Link>
-        <nav className="site-nav" aria-label={w.menu}>
+        <nav className={styles.siteNav} aria-label={w.menu}>
           {nav.map((n) => (
             <Link key={n.to} href={href(lang, n.to)} aria-current={current(path, n.to) ? "page" : undefined}>
               {n.label}
             </Link>
           ))}
           <Link
-            className="nav-cta"
+            className={styles.navCta}
             href={href(lang, "/contact")}
             data-track="contact-click"
             data-track-place="header"
@@ -122,7 +123,7 @@ export function Header({ lang, path }: { lang: Language; path: Path }) {
 
 export function PageTitle({ children }: { children: ReactNode }) {
   return (
-    <div className="page-title">
+    <div className={styles.pageTitle}>
       <Heading level={1}>{children}</Heading>
     </div>
   );
@@ -130,11 +131,11 @@ export function PageTitle({ children }: { children: ReactNode }) {
 
 export function Footer({ lang, path }: { lang: Language; path: Path }) {
   return (
-    <footer className="site-footer">
+    <footer className={styles.siteFooter}>
       {languages
         .filter((l) => l !== lang)
         .map((l) => (
-          <Link key={l} className="lang" href={href(l, path)} lang={l} hrefLang={l}>
+          <Link key={l} className={styles.lang} href={href(l, path)} lang={l} hrefLang={l}>
             <Globe />
             {l === "ja" ? "日本語" : "English"}
           </Link>

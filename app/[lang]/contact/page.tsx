@@ -6,6 +6,8 @@ import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { Page, PageTitle } from "../_components/site";
 import { ContactForm } from "./contact-form";
+import ui from "../_components/site.module.css";
+import styles from "./contact.module.css";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = await params;
@@ -23,15 +25,15 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
 
   return (
     <Page lang={lang} path="/contact">
-      <main className="wrap page">
+      <main className={`${ui.wrap} ${ui.page}`}>
         <PageTitle>{w.contact}</PageTitle>
 
-        <div className="contact-layout">
-          <section className="contact-terms" aria-labelledby="before-contact">
-            <h2 id="before-contact" className="section-h2">
+        <div className={styles.contactLayout}>
+          <section className={styles.contactTerms} aria-labelledby="before-contact">
+            <h2 id="before-contact" className={`${styles.sectionH2} ${ui.sectionH2}`}>
               {w.beforeContact}
             </h2>
-            <dl className="terms-list">
+            <dl className={styles.termsList}>
               {content(lang).contact.terms.map((t) => (
                 <div key={t.term}>
                   <dt>{t.term}</dt>
@@ -41,7 +43,7 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
             </dl>
           </section>
 
-          <section className="contact-form-section" aria-label={w.contact}>
+          <section className={styles.contactFormSection} aria-label={w.contact}>
             <ContactForm lang={lang} />
           </section>
         </div>

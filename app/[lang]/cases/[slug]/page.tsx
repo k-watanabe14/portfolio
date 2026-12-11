@@ -10,6 +10,8 @@ import { CaseFigure } from "../../_components/case-figures";
 import { photoFor } from "../../_components/case-photo";
 import { CalendarIcon, IndustryIcon, PersonIcon, WorkIcon } from "../../_components/icons";
 import { More, Page, Text, href } from "../../_components/site";
+import ui from "../../_components/site.module.css";
+import styles from "./page.module.css";
 
 export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
@@ -40,9 +42,9 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
 
   return (
     <Page lang={lang} path={path}>
-      <main className="wrap page case-page">
+      <main className={`${ui.wrap} ${styles.page} ${ui.page} ${styles.casePage}`}>
         <nav aria-label={w.breadcrumb}>
-          <ol className="crumb">
+          <ol className={styles.crumb}>
             <li>
               <Link href={href(lang, "")}>{w.home}</Link>
             </li>
@@ -53,13 +55,13 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
           </ol>
         </nav>
 
-        <header className="cp-head">
-          <p className="cp-label">{c.field}</p>
-          <h1 className="cp-title">{c.title}</h1>
-          <p className="cp-lead">
+        <header className={styles.cpHead}>
+          <p className={styles.cpLabel}>{c.field}</p>
+          <h1 className={styles.cpTitle}>{c.title}</h1>
+          <p className={styles.cpLead}>
             <Text>{c.summary}</Text>
           </p>
-          <ul className="cp-facts">
+          <ul className={styles.cpFacts}>
             <li>
               <PersonIcon size={18} />
               {c.role}
@@ -82,34 +84,34 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
         </header>
 
         {photo ? (
-          <div className="cp-photo">
+          <div className={styles.cpPhoto}>
             <Image src={photo} alt="" sizes="(max-width: 1120px) 100vw, 1120px" loading="eager" fetchPriority="high" />
           </div>
         ) : null}
 
-        <section className="cp-result">
-          <h2 className="cp-label">{w.result}</h2>
+        <section className={styles.cpResult}>
+          <h2 className={styles.cpLabel}>{w.result}</h2>
           <p>
             <Text>{c.result}</Text>
           </p>
         </section>
 
-        <div className="cp-pair">
-          <section className="cp-card">
-            <h2 className="cp-card-h">
-              <span className="cp-num">1</span>
+        <div className={styles.cpPair}>
+          <section className={styles.cpCard}>
+            <h2 className={styles.cpCardH}>
+              <span className={styles.cpNum}>1</span>
               {w.challenge}
             </h2>
             <p>
               <Text>{c.challenge}</Text>
             </p>
           </section>
-          <section className="cp-card">
-            <h2 className="cp-card-h">
-              <span className="cp-num">2</span>
+          <section className={styles.cpCard}>
+            <h2 className={styles.cpCardH}>
+              <span className={styles.cpNum}>2</span>
               {w.actions}
             </h2>
-            <ol className="cp-actions">
+            <ol className={styles.cpActions}>
               {c.actions.map((a) => (
                 <li key={a}>
                   <Text>{a}</Text>
@@ -119,28 +121,28 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
           </section>
         </div>
 
-        <section className="cp-card cp-figure">
-          <h2 className="cp-card-h">
-            <span className="cp-num">3</span>
+        <section className={`${styles.cpCard} ${styles.cpFigure}`}>
+          <h2 className={styles.cpCardH}>
+            <span className={styles.cpNum}>3</span>
             {w.mechanism}
           </h2>
           <CaseFigure slug={c.slug} lang={lang} />
         </section>
 
         {notes.length > 0 ? (
-          <div className="cp-pair">
+          <div className={styles.cpPair}>
             {notes.map((n, i) => (
-              <section key={n.heading} className="cp-card">
-                <h2 className="cp-card-h">
-                  <span className="cp-num">{4 + i}</span>
+              <section key={n.heading} className={styles.cpCard}>
+                <h2 className={styles.cpCardH}>
+                  <span className={styles.cpNum}>{4 + i}</span>
                   {n.heading}
                 </h2>
                 <p>
                   <Text>{n.body}</Text>
                 </p>
                 {i === notes.length - 1 && c.link && c.linkLabel ? (
-                  <p className="cp-link">
-                    <a className="text-link" href={c.link}>
+                  <p className={styles.cpLink}>
+                    <a className={styles.textLink} href={c.link}>
                       {c.linkLabel}
                     </a>
                   </p>
@@ -150,21 +152,21 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
           </div>
         ) : null}
 
-        <section className="cp-card cp-role">
-          <h2 className="cp-card-h">
-            <span className="cp-num">{4 + notes.length}</span>
+        <section className={`${styles.cpCard} ${styles.cpRole}`}>
+          <h2 className={styles.cpCardH}>
+            <span className={styles.cpNum}>{4 + notes.length}</span>
             {w.role}
           </h2>
           <p>
-            <strong className="cp-role-name">{c.role}</strong>
+            <strong className={styles.cpRoleName}>{c.role}</strong>
             <Text>{c.roleDetail}</Text>
           </p>
-          <dl className="cp-terms">
+          <dl className={styles.cpTerms}>
             <dt>{w.phases}</dt>
             <dd>
-              <ol className="cp-chips">
+              <ol className={styles.cpChips}>
                 {phases.map((p) => (
-                  <li key={p} className={c.phases.includes(p) ? "on" : undefined} aria-hidden={c.phases.includes(p) ? undefined : true}>
+                  <li key={p} className={c.phases.includes(p) ? styles.on : undefined} aria-hidden={c.phases.includes(p) ? undefined : true}>
                     {w.phaseNames[p]}
                   </li>
                 ))}
@@ -172,7 +174,7 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
             </dd>
             <dt>{w.technologies}</dt>
             <dd>
-              <ul className="cp-chips">
+              <ul className={styles.cpChips}>
                 {c.technologies.map((t) => (
                   <li key={t}>{t}</li>
                 ))}
@@ -180,33 +182,33 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
             </dd>
           </dl>
           {notes.length === 0 && c.link && c.linkLabel ? (
-            <p className="cp-link">
-              <a className="text-link" href={c.link}>
+            <p className={styles.cpLink}>
+              <a className={styles.textLink} href={c.link}>
                 {c.linkLabel}
               </a>
             </p>
           ) : null}
         </section>
 
-        <nav className="cp-nav" aria-label={w.cases}>
+        <nav className={styles.cpNav} aria-label={w.cases}>
           {previous ? (
-            <Link className="cp-nav-prev" href={href(lang, `/cases/${previous.slug}`)}>
-              <span className="case-meta">{w.previousCase}</span>
+            <Link href={href(lang, `/cases/${previous.slug}`)}>
+              <span className={styles.caseMeta}>{w.previousCase}</span>
               {previous.title}
             </Link>
           ) : (
             <span />
           )}
           {next ? (
-            <Link className="cp-nav-next" href={href(lang, `/cases/${next.slug}`)}>
-              <span className="case-meta">{w.nextCase}</span>
+            <Link className={styles.cpNavNext} href={href(lang, `/cases/${next.slug}`)}>
+              <span className={styles.caseMeta}>{w.nextCase}</span>
               {next.title}
             </Link>
           ) : (
             <span />
           )}
         </nav>
-        <div className="band-more">
+        <div className={ui.bandMore}>
           <More href={href(lang, "/cases")}>{w.cases}</More>
         </div>
       </main>

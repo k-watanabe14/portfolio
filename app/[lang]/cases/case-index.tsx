@@ -7,6 +7,7 @@ import { areas, type Area, type Slug } from "@/lib/content";
 import type { Language } from "@/lib/languages";
 import { words } from "@/lib/words";
 import { AreaIcon } from "../_components/icons";
+import styles from "./cases.module.css";
 
 export type CaseIndexItem = {
   slug: Slug;
@@ -39,41 +40,41 @@ function View({ lang, items, area }: Props & { area: Area | null }) {
 
   return (
     <>
-      <div className="case-filter" role="group" aria-label={w.areas}>
+      <div className={styles.caseFilter} role="group" aria-label={w.areas}>
         <button type="button" aria-pressed={area === null} onClick={() => choose(null)}>
           {w.all}
-          <span className="case-filter-count">{items.length}</span>
+          <span className={styles.caseFilterCount}>{items.length}</span>
         </button>
         {areas.map((a) => (
           <button key={a} type="button" aria-pressed={area === a} onClick={() => choose(a)}>
             <AreaIcon area={a} size={16} />
             {w.areaNames[a]}
-            <span className="case-filter-count">{items.filter((c) => c.area === a).length}</span>
+            <span className={styles.caseFilterCount}>{items.filter((c) => c.area === a).length}</span>
           </button>
         ))}
       </div>
       <p className="visually-hidden" role="status">
         {w.shownCases(shown.length)}
       </p>
-      <ol className="case-cards">
+      <ol className={styles.caseCards}>
         {shown.map((c) => (
-          <li key={c.slug} className="case-card">
-            <div className="case-card-thumb" aria-hidden="true" inert>
+          <li key={c.slug} className={styles.caseCard}>
+            <div className={styles.caseCardThumb} aria-hidden="true" inert>
               {c.thumb}
             </div>
-            <div className="case-card-body">
-              <p className="case-card-area">
-                <span className="case-card-number">{c.number}</span>
+            <div className={styles.caseCardBody}>
+              <p className={styles.caseCardArea}>
+                <span className={styles.caseCardNumber}>{c.number}</span>
                 <AreaIcon area={c.area} size={14} />
                 {w.areaNames[c.area]}
               </p>
-              <h2 className="case-card-title">
-                <Link className="case-card-link" href={`/${lang}/cases/${c.slug}`}>
+              <h2 className={styles.caseCardTitle}>
+                <Link className={styles.caseCardLink} href={`/${lang}/cases/${c.slug}`}>
                   {c.title}
                 </Link>
               </h2>
-              <p className="case-card-summary">{c.summary}</p>
-              <p className="case-card-meta">
+              <p className={styles.caseCardSummary}>{c.summary}</p>
+              <p className={styles.caseCardMeta}>
                 <span>{c.period}</span>
                 <span>{c.role}</span>
               </p>

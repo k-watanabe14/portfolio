@@ -8,6 +8,8 @@ import { words } from "@/lib/words";
 import { Coverage } from "./_components/coverage";
 import { Heading, More, Page, href } from "./_components/site";
 import portrait from "@/public/images/portrait.jpg";
+import ui from "./_components/site.module.css";
+import styles from "./page.module.css";
 
 export async function generateMetadata({
   params,
@@ -27,69 +29,69 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
   return (
     <Page lang={lang} path="">
       <main>
-        <section className="hero">
-          <div className="hero-text">
-            <p className="kicker">{t.kicker}</p>
-            <h1 className="name">
+        <section className={styles.hero}>
+          <div>
+            <p className={styles.kicker}>{t.kicker}</p>
+            <h1 className={styles.name}>
               <span>{w.name}</span>
               {lang === "en" ? null : (
-                <span className="name-en" lang="en">
+                <span className={styles.nameEn} lang="en">
                   Kazuma Watanabe
                 </span>
               )}
             </h1>
-            <p className="hero-message">{t.message}</p>
-            <p className="lead">{t.lead}</p>
-            <div className="actions">
+            <p className={styles.heroMessage}>{t.message}</p>
+            <p className={ui.lead}>{t.lead}</p>
+            <div className={styles.actions}>
               <More href={href(lang, "/contact")} primary track="hero">
                 {w.contact}
               </More>
               <More href={href(lang, "/cases")}>{w.seeCases}</More>
             </div>
           </div>
-          <div className="hero-photo">
+          <div className={styles.heroPhoto}>
             <Image src={portrait} alt={t.portraitAlt} loading="eager" fetchPriority="high" sizes="(max-width: 1055px) 128px, 320px" />
           </div>
         </section>
 
-        <section className="band">
+        <section className={styles.band}>
           <Heading>{w.service}</Heading>
-          <div className="service">
-            <ol className="service-steps phases">
+          <div className={styles.service}>
+            <ol className={`${styles.serviceSteps} ${styles.phases}`}>
               {t.steps.map((step) => (
-                <li key={step} className="on">
+                <li key={step} className={styles.on}>
                   {step}
                 </li>
               ))}
             </ol>
-            <div className="service-lane service-main">
-              <h3 className="service-bar">{t.consulting.name}</h3>
+            <div className={`${styles.serviceLane} ${styles.serviceMain}`}>
+              <h3 className={styles.serviceBar}>{t.consulting.name}</h3>
               <p>{t.consulting.body}</p>
             </div>
-            <div className="service-lane service-sub">
-              <h3 className="service-bar">{t.development.name}</h3>
+            <div className={`${styles.serviceLane} ${styles.serviceSub}`}>
+              <h3 className={styles.serviceBar}>{t.development.name}</h3>
               <p>{t.development.body}</p>
             </div>
           </div>
         </section>
 
-        <section className="panel">
+        <section className={styles.panel}>
           <Heading>{w.areas}</Heading>
-          <div className="top-cases">
-            <p className="top-cases-lead">{t.areasLead}</p>
+          <div className={styles.topCases}>
+            <p className={styles.topCasesLead}>{t.areasLead}</p>
             <Coverage lang={lang} />
           </div>
-          <div className="band-more">
+          <div className={ui.bandMore}>
             <More href={href(lang, "/cases")}>{w.cases}</More>
           </div>
         </section>
 
-        <section className="profile">
+        <section className={styles.profile}>
           <Heading>{w.timeline}</Heading>
-          <div className="profile-body">
+          <div className={styles.profileBody}>
             <div>
-              <p className="prose">{t.profile}</p>
-              <div className="mores">
+              <p className={styles.prose}>{t.profile}</p>
+              <div className={ui.mores}>
                 <More href={href(lang, "/about")}>{w.about}</More>
                 <More href={site.linkedin} lang={lang}>
                   LinkedIn

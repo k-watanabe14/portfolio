@@ -1,0 +1,17 @@
+.notFound {
+  display: grid;
+  gap: var(--space-08);
+  padding-block: var(--space-12);
+}
+.notFoundCode {
+  margin: 0;
+  font-size: var(--text-5xl);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+}
+.notFoundSection h1 {
+  margin: 0 0 var(--space-03);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}

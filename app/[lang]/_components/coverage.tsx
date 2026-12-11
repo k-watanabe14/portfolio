@@ -4,24 +4,25 @@ import type { Language } from "@/lib/languages";
 import { words } from "@/lib/words";
 import { AreaIcon } from "./icons";
 import { href } from "./site";
+import styles from "./coverage.module.css";
 
 export function Coverage({ lang }: { lang: Language }) {
   const w = words[lang];
   return (
-    <div className="coverage">
-      <div className="coverage-head" aria-hidden="true">
-        <span className="coverage-case-col">{w.cases}</span>
-        <span className="coverage-role-col">{w.role}</span>
-        <span className="coverage-track coverage-phase-names">
+    <div className={styles.coverage}>
+      <div className={styles.coverageHead} aria-hidden="true">
+        <span className={styles.coverageCaseCol}>{w.cases}</span>
+        <span className={styles.coverageRoleCol}>{w.role}</span>
+        <span className={`${styles.coverageTrack} ${styles.coveragePhaseNames}`}>
           {phases.map((p) => (
             <span key={p}>{w.phaseNames[p]}</span>
           ))}
         </span>
       </div>
-      <ul className="coverage-groups">
+      <ul className={styles.coverageGroups}>
         {areas.map((area) => (
-          <li key={area} className="coverage-group">
-            <p className="coverage-area">
+          <li key={area} className={styles.coverageGroup}>
+            <p className={styles.coverageArea}>
               <AreaIcon area={area} size={20} />
               {w.areaNames[area]}
             </p>
@@ -29,19 +30,19 @@ export function Coverage({ lang }: { lang: Language }) {
               {caseStudies(lang)
                 .filter((c) => c.area === area)
                 .map((c) => (
-                  <li key={c.slug} className="coverage-row">
-                    <span className="coverage-case-col">
-                      <Link className="coverage-case" href={href(lang, `/cases/${c.slug}`)}>
+                  <li key={c.slug} className={styles.coverageRow}>
+                    <span className={styles.coverageCaseCol}>
+                      <Link className={styles.coverageCase} href={href(lang, `/cases/${c.slug}`)}>
                         {c.short}
                       </Link>
                     </span>
-                    <span className="coverage-role-col coverage-role">{c.role}</span>
-                    <span className="coverage-track">
+                    <span className={`${styles.coverageRoleCol} ${styles.coverageRole}`}>{c.role}</span>
+                    <span className={styles.coverageTrack}>
                       <span className="visually-hidden">
                         {w.phases}：{w.list(c.phases.map((p) => w.phaseNames[p]))}
                       </span>
                       {phases.map((p) => (
-                        <span key={p} className={c.phases.includes(p) ? "on" : undefined} aria-hidden="true" />
+                        <span key={p} className={c.phases.includes(p) ? styles.on : undefined} aria-hidden="true" />
                       ))}
                     </span>
                   </li>

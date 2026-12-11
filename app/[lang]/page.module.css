@@ -1,0 +1,218 @@
+:lang(ja) .heroMessage {
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-10);
+  max-width: var(--content);
+  margin-inline: auto;
+  padding: var(--space-11) var(--gutter) var(--space-12);
+}
+.kicker {
+  margin: 0 0 var(--space-05);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent);
+}
+.name {
+  margin: 0;
+  font-size: clamp(var(--text-4xl), 6vw, 4rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+.name:lang(en) {
+  letter-spacing: 0;
+}
+.nameEn {
+  display: block;
+  margin-top: var(--space-03);
+  font-size: var(--text-base);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.heroMessage {
+  margin: var(--space-08) 0 0;
+  font-size: clamp(var(--text-xl), 2.6vw, var(--text-3xl));
+  font-weight: 600;
+  line-height: 1.5;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-05) var(--space-08);
+  margin-top: var(--space-08);
+}
+.heroPhoto {
+  width: min(28vw, 320px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--color-layer);
+}
+.heroPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.band,
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-08);
+  max-width: var(--content);
+  margin-inline: auto;
+  padding: var(--space-12) var(--gutter);
+}
+.panel {
+  position: relative;
+  max-width: none;
+  margin: 0;
+  padding-inline: max(var(--gutter), calc((100% - var(--content)) / 2 + var(--gutter)));
+  background: var(--panel);
+}
+.phases {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.phases li {
+  margin: 0 -4px 6px 0;
+  padding: 6px 18px 6px 20px;
+  background: var(--color-layer-accent);
+  color: var(--color-secondary);
+  font-size: var(--text-sm);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%);
+}
+.phases li:first-child {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%);
+}
+.phases li.on {
+  background: var(--step);
+  color: #fff;
+}
+.service {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(min-content, 1fr));
+  gap: 20px 0;
+  max-width: 860px;
+}
+.service .serviceSteps {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  flex-wrap: nowrap;
+}
+.service .serviceSteps li {
+  margin: 0 -6px 0 0;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  text-align: center;
+}
+.service .serviceSteps li:last-child {
+  margin-right: 0;
+}
+.serviceMain {
+  grid-column: 1 / 4;
+}
+.serviceSub {
+  grid-column: 3 / -1;
+}
+.service .serviceBar {
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: #fff;
+  font-size: var(--text-base);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.serviceSub .serviceBar {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.serviceLane p {
+  margin: 10px 0 0;
+  font-size: var(--text-sm);
+}
+@media (max-width: 671px) {
+  .service {
+    overflow-x: auto;
+  }
+  .service .serviceSteps li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 14px;
+    padding-right: 8px;
+    font-size: var(--text-xs);
+    line-height: 1.3;
+    letter-spacing: 0;
+    word-break: keep-all;
+  }
+}
+
+.prose {
+  max-width: var(--measure);
+  margin: 0 0 28px;
+}
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  max-width: var(--content);
+  margin-inline: auto;
+  padding: 96px var(--gutter);
+}
+.profileBody {
+  max-width: var(--measure);
+}
+@media (max-width: 1055px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 32px;
+    padding-bottom: 64px;
+  }
+  .heroPhoto {
+    order: -1;
+    width: 128px;
+  }
+  .band,
+  .panel,
+  .profile,
+  .profileBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .band,
+  .panel {
+    padding-block: 64px;
+  }
+  .panel {
+    padding-inline: var(--gutter);
+  }
+  .profile {
+    padding-block: 64px;
+  }
+  .profileBody {
+    gap: 24px;
+  }
+}
+
+.topCases {
+  max-width: 920px;
+}
+.topCasesLead {
+  margin: 0 0 40px;
+  font-size: clamp(var(--text-md), 2.2vw, var(--text-xl));
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}

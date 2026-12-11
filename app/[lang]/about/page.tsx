@@ -11,6 +11,8 @@ import portrait from "@/public/images/portrait.jpg";
 import triathlon from "@/public/images/triathlon.jpg";
 import travel from "@/public/images/travel.jpg";
 import bookclub from "@/public/images/bookclub.jpg";
+import ui from "../_components/site.module.css";
+import styles from "./page.module.css";
 
 export async function generateMetadata({
   params,
@@ -66,16 +68,16 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
   return (
     <Page lang={lang} path="/about">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(lang) }} />
-      <main className="wrap page">
+      <main className={`${ui.wrap} ${styles.page} ${ui.page}`}>
         <PageTitle>{w.about}</PageTitle>
 
-        <section className="about-intro">
-          <figure className="about-photo">
+        <section className={styles.aboutIntro}>
+          <figure className={styles.aboutPhoto}>
             <Image src={portrait} alt={home.portraitAlt} sizes="(max-width: 1055px) 100vw, 480px" loading="eager" fetchPriority="high" />
           </figure>
-          <div className="about-text">
-            <p className="lead">{t.lead}</p>
-            <div className="mores">
+          <div className={styles.aboutText}>
+            <p className={`${styles.lead} ${ui.lead}`}>{t.lead}</p>
+            <div className={`${styles.mores} ${ui.mores}`}>
               <More href={site.note} lang={lang}>
                 {t.note}
               </More>
@@ -86,25 +88,25 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           </div>
         </section>
 
-        <section className="about-section" aria-labelledby="timeline">
-          <h2 id="timeline" className="section-h2">
+        <section className={styles.aboutSection} aria-labelledby="timeline">
+          <h2 id="timeline" className={ui.sectionH2}>
             {w.timeline}
           </h2>
-          <div className="tl">
-            <div className="tl-axis" aria-hidden="true">
+          <div className={styles.tl}>
+            <div className={styles.tlAxis} aria-hidden="true">
               {Array.from({ length: axis.to - axis.from }, (_, i) => axis.from + i).map((y) => (
                 <span key={y}>{y}</span>
               ))}
             </div>
-            <ol className="tl-periods">
+            <ol className={styles.tlPeriods}>
               {periods.map((p) => (
                 <li
                   key={p.key}
-                  className={p.current ? "tl-now" : undefined}
+                  className={p.current ? styles.tlNow : undefined}
                   style={{ gridColumn: `span ${p.span}` }}
                 >
-                  <h3 className="tl-arrow">{p.name}</h3>
-                  <p className="tl-years">{p.years}</p>
+                  <h3 className={styles.tlArrow}>{p.name}</h3>
+                  <p className={styles.tlYears}>{p.years}</p>
                   <ul>
                     {p.points.map((point) => (
                       <li key={point}>
@@ -118,22 +120,22 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           </div>
         </section>
 
-        <section className="about-section" aria-labelledby="technologies">
-          <h2 id="technologies" className="section-h2">
+        <section className={styles.aboutSection} aria-labelledby="technologies">
+          <h2 id="technologies" className={ui.sectionH2}>
             {w.skills}
           </h2>
-          <ul className="techs">
+          <ul className={styles.techs}>
             {technologies.map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
         </section>
 
-        <section className="about-section" aria-labelledby="education">
-          <h2 id="education" className="section-h2">
+        <section className={styles.aboutSection} aria-labelledby="education">
+          <h2 id="education" className={ui.sectionH2}>
             {w.education}
           </h2>
-          <dl className="years-list">
+          <dl className={styles.yearsList}>
             {educationYears.map((year) => (
               <div key={year}>
                 <dt>{year}</dt>
@@ -143,16 +145,16 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           </dl>
         </section>
 
-        <section className="about-section" aria-labelledby="person">
-          <h2 id="person" className="section-h2">
+        <section className={styles.aboutSection} aria-labelledby="person">
+          <h2 id="person" className={ui.sectionH2}>
             {w.person}
           </h2>
-          <p className="about-person-lead about-home">
+          <p className={`${styles.aboutPersonLead} ${styles.aboutHome}`}>
             <HomeIcon size={22} />
             {t.hometown}
           </p>
-          <div className="about-person">
-            <figure className="photo">
+          <div className={styles.aboutPerson}>
+            <figure className={`${styles.photo} ${ui.photo}`}>
               <Image
                 src={bookclub}
                 alt={t.bookclub.alt}
@@ -160,7 +162,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
               />
             </figure>
             <div>
-              <p className="about-person-lead">
+              <p className={styles.aboutPersonLead}>
                 <BookIcon size={22} />
                 {t.bookclub.lead}
               </p>
@@ -170,8 +172,8 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
               </More>
             </div>
           </div>
-          <div className="about-person about-person-flip">
-            <figure className="photo">
+          <div className={`${styles.aboutPerson} ${styles.aboutPersonFlip}`}>
+            <figure className={`${styles.photo} ${ui.photo}`}>
               <Image
                 src={triathlon}
                 alt={t.triathlon.alt}
@@ -179,14 +181,14 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
               />
             </figure>
             <div>
-              <p className="about-person-lead">
+              <p className={styles.aboutPersonLead}>
                 <BikeIcon size={22} />
                 {t.triathlon.lead}
               </p>
             </div>
           </div>
-          <div className="about-person">
-            <figure className="photo">
+          <div className={styles.aboutPerson}>
+            <figure className={`${styles.photo} ${ui.photo}`}>
               <Image
                 src={travel}
                 alt={t.travel.alt}
@@ -194,7 +196,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
               />
             </figure>
             <div>
-              <p className="about-person-lead">
+              <p className={styles.aboutPersonLead}>
                 <TravelIcon size={22} />
                 {t.travel.lead}
               </p>
