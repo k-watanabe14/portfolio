@@ -62,7 +62,7 @@ export const en: Content = {
       {
         year: 2016,
         name: "Completed the master's program at the Graduate School of Engineering, Osaka University (Electrical, Electronic and Information Engineering)",
-        note: "My research was on distributed cooperative control of mobile sensor networks, and I published three IEICE Technical Reports as first author",
+        note: "My research was on distributed cooperative control of mobile sensor networks",
       },
     ],
     exams: [

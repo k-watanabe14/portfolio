@@ -50,9 +50,9 @@ const ja = {
   career: "職歴",
   timeline: "経歴",
   skills: "技術",
-  education: "学歴と試験",
+  education: "学歴と資格",
   school: "学歴",
-  exams: "試験",
+  exams: "資格",
   skillGroups: {
     languages: "言語",
     ai: "AI・データ分析",
@@ -132,9 +132,9 @@ export const words: Record<Language, typeof ja> = {
     career: "Career",
     timeline: "Career",
     skills: "Technologies",
-    education: "Education and exams",
+    education: "Education and certifications",
     school: "Education",
-    exams: "Exams",
+    exams: "Certifications",
     skillGroups: {
       languages: "Languages",
       ai: "AI and data analysis",
