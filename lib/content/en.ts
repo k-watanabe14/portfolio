@@ -280,6 +280,7 @@ export const en: Content = {
         },
       ],
       linkLabel: "Hon to Tabibito website",
+      highlight: { value: 332, unit: "", label: "registered users (as of November 2026)" },
     },
   },
 };

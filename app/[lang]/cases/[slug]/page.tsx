@@ -96,6 +96,15 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
           <p>
             <Text phrases>{c.result}</Text>
           </p>
+          {c.highlight ? (
+            <div className={styles.cpBig}>
+              <span className={styles.cpBigNum}>
+                {c.highlight.value.toLocaleString(lang)}
+                <small>{c.highlight.unit}</small>
+              </span>
+              <span className={styles.cpBigLabel}>{c.highlight.label}</span>
+            </div>
+          ) : null}
         </section>
 
         <div className={styles.cpPair}>

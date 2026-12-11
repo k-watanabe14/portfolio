@@ -109,24 +109,6 @@ export function PersonIcon({ size }: IconProps) {
   );
 }
 
-export function ScanIcon({ size }: IconProps) {
-  return (
-    <Svg size={size}>
-      <path d="M3.5 8V3.5H8M16 3.5h4.5V8M20.5 16v4.5H16M8 20.5H3.5V16" />
-      <path d="M7.5 9h9M7.5 12h9M7.5 15h6" />
-    </Svg>
-  );
-}
-
-export function MergeIcon({ size }: IconProps) {
-  return (
-    <Svg size={size}>
-      <path d="M3.5 6h4l5 6h8M3.5 18h4l5-6" />
-      <path d="M18 9.5l2.5 2.5-2.5 2.5" />
-    </Svg>
-  );
-}
-
 export function HomeIcon({ size }: IconProps) {
   return (
     <Svg size={size}>

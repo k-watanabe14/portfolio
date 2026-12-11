@@ -288,3 +288,28 @@
     text-align: left;
   }
 }
+
+.cpBig {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-02) var(--space-05);
+  margin-top: var(--space-07);
+}
+.cpBigNum {
+  font-size: clamp(3.5rem, 9vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.cpBigNum small {
+  margin-left: 0.08em;
+  font-size: 0.4em;
+  letter-spacing: 0;
+}
+.cpBigLabel {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}

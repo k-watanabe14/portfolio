@@ -264,6 +264,7 @@ export type CaseText = {
   result: string;
   notes?: { heading: string; body: string }[];
   linkLabel?: string;
+  highlight?: { value: number; unit: string; label: string };
 };
 
 export type CaseStudy = CaseFacts & CaseText & { slug: Slug };

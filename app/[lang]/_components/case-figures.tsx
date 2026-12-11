@@ -3,9 +3,13 @@ import type { ReactNode } from "react";
 import occupancy from "@/public/images/cases/occupancy.jpg";
 import type { Slug } from "@/lib/content";
 import { byLanguage, type Language } from "@/lib/languages";
-import { AreaIcon, MergeIcon, ScanIcon } from "./icons";
+import { AreaIcon } from "./icons";
 import { cx } from "@/lib/cx";
-import { OrderFigure } from "./order-figure";
+import { ChatDemo } from "./demo/chat";
+import { HontabiDemo } from "./demo/hontabi";
+import { OrderDemo } from "./demo/order";
+import { PlatformDemo } from "./demo/platform";
+import { ReadingDemo } from "./demo/reading";
 import styles from "./figures.module.css";
 
 function Arrow({ dir = "right" }: { dir?: "right" | "down" }) {
@@ -175,30 +179,10 @@ function DemandForecasting({ lang }: Props) {
   );
 }
 
-const orderText = byLanguage(
-  { daily: "毎日の需要予測", chart: "商品Aの需要の実績と予測の折れ線" },
-  { en: { daily: "Daily demand forecast", chart: "Line chart of actual and forecast demand for product A" } },
-);
-
 function OrderRecommendation({ lang }: Props) {
-  const t = orderText[lang];
-  const c = common[lang];
   return (
-    <Frame caption={c.illustrative}>
-      <OrderFigure
-        lang={lang}
-        chart={
-          <Mock title={t.daily}>
-            <p className={styles.figMockH}>{c.store}</p>
-            <Legend lang={lang} />
-            <LineChart
-              label={t.chart}
-              actual={[58, 54, 56, 53, 60, 36, 32, 57, 55, 52, 55]}
-              forecast={[61, 38, 34]}
-            />
-          </Mock>
-        }
-      />
+    <Frame>
+      <OrderDemo lang={lang} />
     </Frame>
   );
 }
@@ -564,311 +548,34 @@ function ShiftOptimization({ lang }: Props) {
   );
 }
 
-const readingText = byLanguage(
-  {
-    caption: "帳票と値はイメージです",
-    paperLabel: "帳票の画像の例",
-    paper: ["請求書", "株式会社サンプル商事 御中", "請求日 2026/10/31", "合計金額 ¥128,700", "作業費A　1　90,000", "作業費B　3　27,000", "支払期限 2026/11/30"],
-    ocr: "文字とその位置を、確信度を付けて読む",
-    parallel: "並行して読む",
-    ai: "生成 AI",
-    aiBody: "どこに何の項目があるかを読む",
-    merge: "突合",
-    mergeBody: "独自のアルゴリズムで照らし合わせ、値を確定する",
-    fields: "取り出した項目",
-    rows: [
-      ["請求元", "サンプル商事"],
-      ["請求日", "2026-10-31"],
-      ["合計", "128,700"],
-      ["支払期限", "2026-11-30"],
-    ],
-  },
-  {
-    en: {
-      caption: "Forms and values are illustrative",
-      paperLabel: "Example of a form image",
-      paper: ["Invoice", "To: Sample Trading Co., Ltd.", "Date 2026/10/31", "Total ¥128,700", "Labor A　1　90,000", "Labor B　3　27,000", "Due 2026/11/30"],
-      ocr: "Reads characters and their positions, with confidence scores",
-      parallel: "Read in parallel",
-      ai: "Generative AI",
-      aiBody: "Reads which field is where",
-      merge: "Reconcile",
-      mergeBody: "Cross-checks with a custom algorithm and settles the values",
-      fields: "Extracted fields",
-      rows: [
-        ["Issuer", "Sample Trading"],
-        ["Date", "2026-10-31"],
-        ["Total", "128,700"],
-        ["Due", "2026-11-30"],
-      ],
-    },
-  },
-);
-
 function DocumentReading({ lang }: Props) {
-  const t = readingText[lang];
-  const [heading, to, date, total, ...lines] = t.paper;
   return (
-    <Frame caption={t.caption}>
-      <div className={styles.figRow}>
-        <div className={styles.figPaper} aria-label={t.paperLabel}>
-          <p className={styles.figPaperH}>{heading}</p>
-          <p>{to}</p>
-          <p className={styles.figPaperR}>{date}</p>
-          <p className={styles.figPaperTotal}>{total}</p>
-          {lines.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-        </div>
-        <Arrow />
-        <div className={styles.figCol}>
-          <Node title="OCR" icon={<ScanIcon size={20} />}>
-            {t.ocr}
-          </Node>
-          <p className={styles.figParallel}>{t.parallel}</p>
-          <Node title={t.ai} icon={<AreaIcon area="generative-ai" size={20} />} tone="accent">
-            {t.aiBody}
-          </Node>
-        </div>
-        <Arrow />
-        <Node title={t.merge} icon={<MergeIcon size={20} />} tone="line">
-          {t.mergeBody}
-        </Node>
-        <Arrow />
-        <table className={styles.figTable}>
-          <caption>{t.fields}</caption>
-          <tbody>
-            {t.rows.map(([k, v]) => (
-              <tr key={k}>
-                <th scope="row">{k}</th>
-                <td>{v}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+    <Frame>
+      <ReadingDemo lang={lang} />
     </Frame>
   );
 }
-
-const chatText = byLanguage(
-  {
-    caption: "画面と回答はイメージです",
-    bot: "社内向けのチャットボット",
-    question: "出張の日当はいくらですか？",
-    answer: "国内出張の日当は、旅費規程の第12条により、1日あたり○○円です。",
-    source: "出典：旅費規程.pdf（4ページ）",
-    input: "質問を入力",
-    how: "回答の仕組み（RAG）と構成",
-    ask: "質問",
-    ui: "Next.js（画面）",
-    search: "関連する文書を探す",
-    generate: "回答を生成する",
-    index: "↑ 索引",
-    ingest: "文書の取り込み（索引を作る）",
-    documents: "社内文書",
-    batch: "取り込みのバッチ",
-    vectorize: "Python（ベクトル化）",
-    dashboard: "ダッシュボード",
-    stack: "Django＋MySQL",
-  },
-  {
-    en: {
-      caption: "Screen and answer are illustrative",
-      bot: "Internal chatbot",
-      question: "What is the daily allowance for business trips?",
-      answer: "Under Article 12 of the travel expense rules, the daily allowance for domestic trips is ○○ yen per day.",
-      source: "Source: Travel expense rules.pdf (page 4)",
-      input: "Ask a question",
-      how: "How answers are made (RAG) and the architecture",
-      ask: "Question",
-      ui: "Next.js (UI)",
-      search: "Find related documents",
-      generate: "Generate the answer",
-      index: "↑ Index",
-      ingest: "Ingest documents (build the index)",
-      documents: "Internal documents",
-      batch: "Ingestion batch",
-      vectorize: "Python (vectorization)",
-      dashboard: "Dashboard",
-      stack: "Django + MySQL",
-    },
-  },
-);
 
 function GenerativeAi({ lang }: Props) {
-  const t = chatText[lang];
   return (
-    <Frame caption={t.caption}>
-      <div className={styles.figRow}>
-        <Mock title={t.bot}>
-          <p className={styles.figChatQ}>{t.question}</p>
-          <div className={styles.figChatA}>
-            <p>{t.answer}</p>
-            <p className={styles.figChatSrc}>{t.source}</p>
-          </div>
-          <p className={styles.figChatInput}>{t.input}</p>
-        </Mock>
-        <Arrow />
-        <div className={`${styles.figCol} ${styles.figGrow}`}>
-          <p className={styles.figLabel}>{t.how}</p>
-          <div className={styles.figRag}>
-            <Node title={t.ask}>{t.ui}</Node>
-            <Arrow />
-            <Node title={t.search}>Azure AI Search</Node>
-            <Arrow />
-            <Node title={t.generate} icon={<AreaIcon area="generative-ai" size={20} />} tone="accent">
-              Azure OpenAI
-            </Node>
-          </div>
-          <p className={styles.figUp}>
-            <span className={styles.figUpWide}>{t.index}</span>
-            <span className={styles.figUpNarrow}>{t.ingest}</span>
-          </p>
-          <div className={styles.figRag}>
-            <Node title={t.documents}>Azure Blob Storage</Node>
-            <Arrow />
-            <Node title={t.batch}>{t.vectorize}</Node>
-            <span className={styles.figGap} aria-hidden="true" />
-            <Node title={t.dashboard} tone="line">
-              {t.stack}
-            </Node>
-          </div>
-        </div>
-      </div>
+    <Frame>
+      <ChatDemo lang={lang} />
     </Frame>
   );
 }
-
-const platformText = byLanguage(
-  {
-    caption: "データの流れはイメージです",
-    sources: ["Excel・CSV", "業務システム", "申請・帳票", "部署ごとのファイル"],
-    platform: "データ基盤",
-    steps: ["収集", "整形・クレンジング", "統合"],
-    collected: "集めたデータ",
-    collectedBody: "1か所に集める（BigQuery）",
-    analysis: "分析・可視化",
-    ai: "生成 AI の活用",
-    aiBody: "Gemini。問い合わせ・要約・報告書づくり",
-  },
-  {
-    en: {
-      caption: "The data flow is illustrative",
-      sources: ["Excel and CSV", "Business systems", "Applications and forms", "Department files"],
-      platform: "Data platform",
-      steps: ["Collect", "Shape and clean", "Integrate"],
-      collected: "Collected data",
-      collectedBody: "Gathered in one place (BigQuery)",
-      analysis: "Analysis and visualization",
-      ai: "Using generative AI",
-      aiBody: "Gemini, for inquiries, summaries and reports",
-    },
-  },
-);
 
 function DataPlatform({ lang }: Props) {
-  const t = platformText[lang];
   return (
-    <Frame caption={t.caption}>
-      <div className={styles.figRow}>
-        <ul className={`${styles.figCol} ${styles.figSources}`}>
-          {t.sources.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
-        <Arrow />
-        <div className={styles.figPlatform}>
-          <p className={styles.figLabel}>{t.platform}</p>
-          <div className={`${styles.figRow} ${styles.figRowTight}`}>
-            <ol className={styles.figStepsMini}>
-              {t.steps.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-            <Arrow />
-            <Node title={t.collected} icon={<AreaIcon area="forecasting" size={20} />} tone="accent">
-              {t.collectedBody}
-            </Node>
-          </div>
-        </div>
-        <Arrow />
-        <div className={styles.figCol}>
-          <Node title={t.analysis}>
-            Power BI
-            <span className={styles.figMinibars} aria-hidden="true">
-              <span style={{ height: 14 }} />
-              <span style={{ height: 24 }} />
-              <span style={{ height: 10 }} />
-              <span style={{ height: 19 }} />
-            </span>
-          </Node>
-          <Node title={t.ai} icon={<AreaIcon area="generative-ai" size={20} />} tone="line">
-            {t.aiBody}
-          </Node>
-        </div>
-      </div>
+    <Frame>
+      <PlatformDemo lang={lang} />
     </Frame>
   );
 }
 
-const hontabiText = byLanguage(
-  {
-    caption: "主な部分だけを描いています",
-    members: "参加者",
-    membersBody: "申込み・本の記録・地図",
-    organizers: "運営",
-    organizersBody: "受付・開催レポート・返信待ちの判断",
-    app: "アプリ",
-    appBody: "Next.js。画面とサーバーの処理",
-    auth: "認証",
-    database: "データベース",
-    databaseBody: "Prisma で読み書きする",
-    note: "データベースに触るのはこのアプリだけ。申込みも受付も同じデータを使うので、受付がすぐに反映される",
-  },
-  {
-    en: {
-      caption: "Only the main parts are shown",
-      members: "Members",
-      membersBody: "Sign-ups, book records, map",
-      organizers: "Organizers",
-      organizersBody: "Check-in, event reports, deciding on pending replies",
-      app: "App",
-      appBody: "Next.js, for the screens and server-side processing",
-      auth: "Authentication",
-      database: "Database",
-      databaseBody: "Read and written through Prisma",
-      note: "Only this app touches the database. Sign-ups and check-in use the same data, so check-in is reflected instantly.",
-    },
-  },
-);
-
 function Hontabi({ lang }: Props) {
-  const t = hontabiText[lang];
   return (
-    <Frame caption={t.caption}>
-      <div className={styles.figRow}>
-        <div className={styles.figCol}>
-          <Node title={t.members}>{t.membersBody}</Node>
-          <Node title={t.organizers}>{t.organizersBody}</Node>
-        </div>
-        <Arrow />
-        <div className={`${styles.figCol} ${styles.figCloud}`}>
-          <p className={styles.figLabel}>Vercel</p>
-          <Node title={t.app} tone="accent">
-            {t.appBody}
-          </Node>
-        </div>
-        <Arrow />
-        <div className={`${styles.figCol} ${styles.figCloud}`}>
-          <p className={styles.figLabel}>Supabase</p>
-          <Node title={t.auth} tone="line" />
-          <Node title={t.database} tone="line">
-            {t.databaseBody}
-          </Node>
-        </div>
-      </div>
-      <p className={styles.figNote}>{t.note}</p>
+    <Frame>
+      <HontabiDemo lang={lang} />
     </Frame>
   );
 }
