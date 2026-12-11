@@ -31,7 +31,6 @@ const ja = {
   industry: "業種",
   previousCase: "前の事例",
   nextCase: "次の事例",
-  beforeContact: "お問い合わせの前に",
   company: "会社名",
   yourName: "お名前",
   email: "メールアドレス",
@@ -86,7 +85,6 @@ const ja = {
     return `${f(from)}〜${to ? f(to) : ""}`;
   },
   list: (items: string[]) => items.join("・"),
-  term: (term: string, body: string) => `${term}：${body}`,
 };
 
 export const words: Record<Language, typeof ja> = {
@@ -116,7 +114,6 @@ export const words: Record<Language, typeof ja> = {
     industry: "Industry",
     previousCase: "Previous case study",
     nextCase: "Next case study",
-    beforeContact: "Before you write",
     company: "Company",
     yourName: "Name",
     email: "Email",
@@ -171,6 +168,5 @@ export const words: Record<Language, typeof ja> = {
       return `${f(from)} – ${to ? f(to) : "present"}`;
     },
     list: (items: string[]) => items.join(", "),
-    term: (term: string, body: string) => `${term}: ${body}`,
   },
 };

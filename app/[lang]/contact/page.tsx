@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { content } from "@/lib/content";
 import { contactFields, contactLimits, type ContactField } from "@/lib/contact";
@@ -11,13 +12,12 @@ import { Page, PageTitle } from "../_components/site";
 import { ContactForm, type ContactTexts } from "./contact-form";
 import ui from "../_components/site.module.css";
 import styles from "./contact.module.css";
+import portrait from "@/public/images/portrait.jpg";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
-  const w = words[lang];
-  const description = content(lang).contact.terms.map((t) => w.term(t.term, t.body)).join(" ");
-  return pageMetadata(lang, "/contact", [w.contact], description);
+  return pageMetadata(lang, "/contact", [words[lang].contact], content(lang).contact.description);
 }
 
 
@@ -48,21 +48,13 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
         <PageTitle>{w.contact}</PageTitle>
 
         <div className={styles.contactLayout}>
-          <section className={styles.contactTerms} aria-labelledby="before-contact">
-            <h2 id="before-contact" className={`${styles.sectionH2} ${ui.sectionH2}`}>
-              <Phrases>{w.beforeContact}</Phrases>
-            </h2>
-            <dl className={styles.termsList}>
-              {content(lang).contact.terms.map((t) => (
-                <div key={t.term}>
-                  <dt>{t.term}</dt>
-                  <dd>
-                    <Phrases>{t.body}</Phrases>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </section>
+          <div className={styles.contactWho}>
+            <Image src={portrait} alt="" sizes="96px" />
+            <p>
+              <strong>{w.name}</strong>
+              {content(lang).home.kicker}
+            </p>
+          </div>
 
           <section className={styles.contactFormSection} aria-label={w.contact}>
             <ContactForm lang={lang} texts={contactTexts(lang)} />

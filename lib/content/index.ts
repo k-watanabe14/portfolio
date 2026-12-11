@@ -323,7 +323,7 @@ export type Content = {
     triathlon: { alt: string; lead: string; body: string };
     travel: { alt: string; lead: string; body: string };
   };
-  contact: { terms: { term: string; body: string }[] };
+  contact: { description: string };
   casesLead: string;
   cases: Record<Slug, CaseText>;
 };

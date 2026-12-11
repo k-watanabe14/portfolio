@@ -89,12 +89,7 @@ export const en: Content = {
   },
   casesLead: "From demand forecasting to generative AI. From proposal to operation.",
   contact: {
-    terms: [
-      { term: "Rate", body: "From 12,500 yen per hour, excluding tax. The final quote depends on the work and the hours." },
-      { term: "Hours", body: "Up to 120 hours a month, and short engagements are welcome. Hours per day or days per week can be adjusted." },
-      { term: "Contract and location", body: "I work as a contractor under a quasi-mandate contract. Remote by default, and in person is possible." },
-      { term: "First consultation", body: "Free." },
-    ],
+    description: "For AI consulting and development work. I reply within one business day.",
   },
   cases: {
     "demand-forecasting": {
