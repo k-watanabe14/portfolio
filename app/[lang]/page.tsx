@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { areas, caseStudies, caseStudy, content, site, type Area, type Slug } from "@/lib/content";
@@ -12,6 +12,7 @@ import { Phrases } from "./_components/phrases";
 import { Heading, More, Page, href } from "./_components/site";
 import portrait from "@/public/images/portrait.jpg";
 import appMap from "@/public/images/hontabi/map-phone.jpg";
+import appPhones from "@/public/images/hontabi/phones-wide.jpg";
 import ui from "./_components/site.module.css";
 import styles from "./page.module.css";
 
@@ -89,7 +90,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
               </h3>
               <p className={styles.serviceBody}>{t.development.body}</p>
               <ul className={`${styles.serviceCases} ${styles.serviceCasesOne}`}>
-                <ServiceCase lang={lang} slug="hontabi" />
+                <ServiceCase lang={lang} slug="hontabi" photo={appPhones} />
               </ul>
             </div>
           </div>
@@ -156,13 +157,13 @@ function areaPhoto(area: Area) {
   return area === "ai-development" ? appMap : photoFor(areaPhotos[area]);
 }
 
-function ServiceCase({ lang, slug }: { lang: Language; slug: Slug }) {
+function ServiceCase({ lang, slug, photo }: { lang: Language; slug: Slug; photo?: StaticImageData }) {
   const c = caseStudy(lang, slug);
   return (
     <li>
       <Link className={styles.serviceCase} href={href(lang, `/cases/${slug}`)}>
         <span className={styles.serviceCasePhoto}>
-          <Image src={photoFor(slug)} alt="" sizes="(max-width: 671px) 100vw, 320px" />
+          <Image src={photo ?? photoFor(slug)} alt="" sizes="(max-width: 671px) 100vw, 320px" />
         </span>
         {c.title}
       </Link>
