@@ -10,16 +10,17 @@ import { AreaIcon } from "../_components/icons";
 
 export type CaseIndexItem = {
   slug: string;
+  number: string;
   area: Area;
   title: string;
   summary: string;
-  meta: string;
+  period: string;
   role: string;
   thumb: ReactNode;
 };
 
-// 事例のページ。全件を、その事例の概念図を縮めた絵つきのカードで並べ、領域で絞り込む（docs/decisions/0051・0056）
-// 縮めた図は読ませるためではなく、事例を見分けるためのもの。読み上げでは飛ばす。JavaScript が動かなくても、全件が出る
+// 事例のページ。全件を、上に画を置いた暗いカードで並べ、領域で絞り込む（docs/decisions/0051・0060）
+// 画は事例を見分けるためのもの。読み上げでは飛ばす。JavaScript が動かなくても、全件が出る
 export function CaseIndex({ lang, items }: { lang: Language; items: CaseIndexItem[] }) {
   const w = words[lang];
   const [area, setArea] = useState<Area | null>(null);
@@ -45,21 +46,22 @@ export function CaseIndex({ lang, items }: { lang: Language; items: CaseIndexIte
           <li key={c.slug} className="case-card">
             <Link className="case-card-link" href={`/${lang}/cases/${c.slug}` as Route}>
               <div className="case-card-thumb" aria-hidden="true" inert>
-                <div className="case-card-figure">{c.thumb}</div>
+                {c.thumb}
               </div>
-              <p className="case-card-area">
-                <AreaIcon area={c.area} size={16} />
-                {c.area}
-              </p>
-              <h2 className="case-card-title">{c.title}</h2>
+              <div className="case-card-body">
+                <p className="case-card-area">
+                  <span className="case-card-number">{c.number}</span>
+                  <AreaIcon area={c.area} size={14} />
+                  {c.area}
+                </p>
+                <h2 className="case-card-title">{c.title}</h2>
+                <p className="case-card-summary">{c.summary}</p>
+                <p className="case-card-meta">
+                  <span>{c.period}</span>
+                  <span>{c.role}</span>
+                </p>
+              </div>
             </Link>
-            <p className="case-card-summary">{c.summary}</p>
-            <p className="case-card-meta">
-              {c.meta}
-              <span>
-                {w.role}：{c.role}
-              </span>
-            </p>
           </li>
         ))}
       </ol>

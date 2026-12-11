@@ -2210,128 +2210,161 @@ mark.ask {
   }
 }
 
-/* 事例のページ：全件のカードと、領域での絞り込み（docs/decisions/0051・0056） */
+/* 事例のページ：暗い地に、画を上に置いたカードを3列で並べる（docs/decisions/0060）。絞り込みは 0051 */
+.case-stage {
+  margin: 0 calc(50% - 50vw);
+  padding: 72px max(var(--gutter), calc((100vw - 1120px) / 2)) 96px;
+  background: #000;
+  color: #fff;
+}
 .case-filter {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 56px;
+  margin-bottom: 48px;
 }
 .case-filter button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 8px 14px;
-  border: 1px solid var(--rule);
+  border: 1px solid #3a3a3a;
   border-radius: 0;
   background: transparent;
-  color: var(--ink);
+  color: #d8d8d8;
   font: inherit;
   font-size: 13px;
   letter-spacing: 0.08em;
   cursor: pointer;
 }
-.case-filter button .icon {
-  color: var(--accent);
+.case-filter button:hover {
+  border-color: #777;
+  color: #fff;
 }
 .case-filter button[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #fff;
-}
-.case-filter button[aria-pressed="true"] .icon {
-  color: #fff;
+  border-color: #fff;
+  background: #fff;
+  color: #000;
 }
 .case-filter-count {
   font-family: var(--en);
   font-size: 12px;
-  opacity: 0.7;
+  opacity: 0.6;
 }
-/* 1件を1枚のカードにする（docs/decisions/0056）。上にその事例の概念図を縮めて置き、下に領域・題・1文・事実。
-   角は丸めず、影も付けない */
 .case-cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 64px 48px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .case-card-link {
-  display: block;
-  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #141414;
+  color: #fff;
   text-decoration: none;
 }
 .case-card-thumb {
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: var(--panel);
-  transition: background 0.2s;
+  background: #fff;
 }
-/* 図は 960px の幅で組み、縮めて見せる */
+.case-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.case-card-link:hover .case-card-thumb img {
+  transform: scale(1.04);
+}
+/* 写真のまだ無い事例は、図を 960px の幅で組み、縮めて見せる */
 .case-card-figure {
   flex: none;
   width: 960px;
-  zoom: 0.5;
+  zoom: 0.36;
+  color: var(--ink);
 }
 .case-card-figure .fig figcaption {
   display: none;
 }
-.case-card-link:hover .case-card-thumb {
-  background: #fff;
+.case-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px 22px 24px;
 }
 .page .case-card-area {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 20px 0 4px;
+  margin: 0 0 10px;
   font-size: 12px;
-  font-weight: 500;
   letter-spacing: 0.1em;
-  color: var(--accent);
+  color: #9a9a9a;
+}
+.case-card-number {
+  margin-right: 6px;
+  font-family: var(--en);
+  color: #fff;
 }
 .case-card-title {
   margin: 0;
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 1.7;
-  letter-spacing: 0.06em;
-}
-.case-card-link:hover .case-card-title {
-  text-decoration: underline;
-  text-underline-offset: 6px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
 }
 .page .case-card-summary {
-  margin: 8px 0 0;
-  font-size: 14px;
+  flex: 1;
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.85;
+  color: #9a9a9a;
 }
 .page .case-card-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 24px;
-  margin: 8px 0 0;
+  gap: 4px 20px;
+  margin: 16px 0 0;
   font-size: 12px;
-  color: var(--muted);
+  color: #cfcfcf;
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-card-thumb img {
+    transition: none;
+  }
+}
+@media (max-width: 1100px) {
+  .case-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (max-width: 860px) {
+  .case-stage {
+    padding-top: 48px;
+  }
   .case-filter {
-    margin-bottom: 40px;
+    margin-bottom: 32px;
   }
   .case-cards {
-    gap: 48px 24px;
+    gap: 24px;
   }
   .case-card-figure {
-    zoom: 0.36;
-  }
-  .case-card-title {
-    font-size: 16px;
+    zoom: 0.3;
   }
 }
 @media (max-width: 600px) {
   .case-cards {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .case-card-figure {
+    zoom: 0.36;
   }
 }
