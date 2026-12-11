@@ -142,8 +142,17 @@ export function TopMotion() {
       });
     }
 
+    const track = one("[data-area-track]");
+    const grid = one("[data-area-grid]");
     function frameAreas() {
       if (hovered >= 0 || !items.length) return;
+      if (!reduce && track && grid) {
+        const r = track.getBoundingClientRect();
+        const pinned = parseFloat(getComputedStyle(grid).top) || 0;
+        const p = clamp((pinned - r.top) / Math.max(1, r.height - grid.offsetHeight));
+        show(Math.min(items.length - 1, Math.floor(p * items.length)));
+        return;
+      }
       const middle = innerHeight * (innerWidth <= 760 ? 0.62 : 0.5);
       let best = 0;
       let distance = Infinity;

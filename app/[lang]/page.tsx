@@ -3,7 +3,15 @@ import Image, { type StaticImageData } from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { areas, career, careerSteps, caseStudy, content, type Area, type Slug } from "@/lib/content";
+import {
+  areas,
+  career,
+  careerSteps,
+  caseStudy,
+  content,
+  type Area,
+  type Slug,
+} from "@/lib/content";
 import history from "@/lib/content/hontabi-history.json";
 import { isLanguage } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
@@ -76,9 +84,17 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
               </div>
               <ol className={styles.career} aria-label={w.timeline} data-fade>
                 {careerSteps.map((step, i) => (
-                  <li key={step} className={career[step].to ? undefined : styles.careerNow} style={{ "--i": i } as CSSProperties}>
-                    <span className={styles.careerYear}>{career[step].from}</span>
-                    <span className={styles.careerName}>{about.career[step].name}</span>
+                  <li
+                    key={step}
+                    className={career[step].to ? undefined : styles.careerNow}
+                    style={{ "--i": i } as CSSProperties}
+                  >
+                    <span className={styles.careerYear}>
+                      {career[step].from}
+                    </span>
+                    <span className={styles.careerName}>
+                      {about.career[step].name}
+                    </span>
                   </li>
                 ))}
               </ol>
@@ -94,10 +110,16 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                   </li>
                 ))}
               </ol>
-              <p className={`${styles.bracket} ${styles.bracketMain}`} data-bracket>
+              <p
+                className={`${styles.bracket} ${styles.bracketMain}`}
+                data-bracket
+              >
                 <span>{t.consulting.name}</span>
               </p>
-              <p className={`${styles.bracket} ${styles.bracketSub}`} data-bracket>
+              <p
+                className={`${styles.bracket} ${styles.bracketSub}`}
+                data-bracket
+              >
                 <span>{t.development.name}</span>
               </p>
             </div>
@@ -110,7 +132,11 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
               <Phrases>{w.service}</Phrases>
             </span>
           </h2>
-          <article className={`${styles.card} ${styles.cardMain}`} data-card style={{ "--n": 0 } as CSSProperties}>
+          <article
+            className={`${styles.card} ${styles.cardMain}`}
+            data-card
+            style={{ "--n": 0 } as CSSProperties}
+          >
             <div className={styles.cardText}>
               <span className={styles.cardNo}>01</span>
               <h3 className={styles.cardName}>
@@ -123,7 +149,10 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
             <ul className={styles.cardCases}>
               {(["document-reading", "data-platform"] as const).map((slug) => (
                 <li key={slug}>
-                  <Link className={styles.caseLink} href={href(lang, `/cases/${slug}`)}>
+                  <Link
+                    className={styles.caseLink}
+                    href={href(lang, `/cases/${slug}`)}
+                  >
                     <Image
                       className={styles.casePhoto}
                       src={photoFor(slug)}
@@ -137,7 +166,11 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
               ))}
             </ul>
           </article>
-          <article className={styles.card} data-card style={{ "--n": 1 } as CSSProperties}>
+          <article
+            className={styles.card}
+            data-card
+            style={{ "--n": 1 } as CSSProperties}
+          >
             <div className={styles.cardText}>
               <span className={styles.cardNo}>02</span>
               <h3 className={styles.cardName}>
@@ -149,11 +182,17 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
             </div>
             <ul className={styles.cardCases}>
               <li>
-                <Link className={`${styles.caseLink} ${styles.duo}`} href={href(lang, "/cases/hontabi")}>
+                <Link
+                  className={`${styles.caseLink} ${styles.duo}`}
+                  href={href(lang, "/cases/hontabi")}
+                >
                   <span className={styles.duoPhone} data-float="16">
                     <Phone src={library} sizes="200px" />
                   </span>
-                  <span className={`${styles.duoPhone} ${styles.duoLow}`} data-float="40">
+                  <span
+                    className={`${styles.duoPhone} ${styles.duoLow}`}
+                    data-float="40"
+                  >
                     <Phone src={map} sizes="200px" />
                   </span>
                   <CaseTitle>{app.title}</CaseTitle>
@@ -163,7 +202,12 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
           </article>
         </section>
 
-        <History className={styles.history} days={history} screen={library.src} lang={lang}>
+        <History
+          className={styles.history}
+          days={history}
+          screen={library.src}
+          lang={lang}
+        >
           <div className={styles.historyCopy}>
             <p className={styles.kicker}>{w.areaNames["ai-development"]}</p>
             <h2 className={styles.historyTitle} data-reveal>
@@ -189,33 +233,47 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
               <Phrases>{w.areas}</Phrases>
             </span>
           </h2>
-          <div className={styles.areaGrid}>
-            <ol className={styles.areaList}>
-              {areas.map((area, i) => (
-                <li key={area} className={styles.areaItem} data-area={i} data-on={i === 0 ? "" : undefined}>
-                  <Link className={styles.areaLink} href={`${href(lang, "/cases")}?area=${area}`}>
-                    <span className={styles.areaIndex}>{String(i + 1).padStart(2, "0")}</span>
-                    <span className={styles.areaName}>{w.areaNames[area]}</span>
-                    <span className={styles.areaArrow} aria-hidden="true">
-                      <ArrowIcon size={20} />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-            <div className={styles.areaPhotos} aria-hidden="true">
-              {areas.map((area, i) => (
-                <Image
-                  key={area}
-                  className={styles.areaPhoto}
-                  src={areaPhoto(area)}
-                  alt=""
-                  sizes="(max-width: 760px) 100vw, 480px"
-                  fill
-                  data-area-photo={i}
-                  data-on={i === 0 ? "" : undefined}
-                />
-              ))}
+          <div className={styles.areaTrack} data-area-track>
+            <div className={styles.areaGrid} data-area-grid>
+              <ol className={styles.areaList}>
+                {areas.map((area, i) => (
+                  <li
+                    key={area}
+                    className={styles.areaItem}
+                    data-area={i}
+                    data-on={i === 0 ? "" : undefined}
+                  >
+                    <Link
+                      className={styles.areaLink}
+                      href={`${href(lang, "/cases")}?area=${area}`}
+                    >
+                      <span className={styles.areaIndex}>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className={styles.areaName}>
+                        {w.areaNames[area]}
+                      </span>
+                      <span className={styles.areaArrow} aria-hidden="true">
+                        <ArrowIcon size={20} />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+              <div className={styles.areaPhotos} aria-hidden="true">
+                {areas.map((area, i) => (
+                  <Image
+                    key={area}
+                    className={styles.areaPhoto}
+                    src={areaPhoto(area)}
+                    alt=""
+                    sizes="(max-width: 760px) 100vw, 480px"
+                    fill
+                    data-area-photo={i}
+                    data-on={i === 0 ? "" : undefined}
+                  />
+                ))}
+              </div>
             </div>
           </div>
           <div className={ui.bandMore}>
@@ -225,7 +283,12 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
 
         <section className={styles.closing} aria-labelledby="closing">
           <div className={styles.closingBand} data-band>
-            <Image className={styles.closingPhoto} src={portrait} alt="" sizes="112px" />
+            <Image
+              className={styles.closingPhoto}
+              src={portrait}
+              alt=""
+              sizes="112px"
+            />
             <div>
               <h2 id="closing" className={styles.closingTitle}>
                 {w.contact}
