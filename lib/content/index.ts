@@ -304,7 +304,10 @@ export type Content = {
   home: {
     kicker: string;
     message: string;
+    accents: string[];
     lead: string;
+    steps: string[];
+    history: string;
     portraitAlt: string;
     consulting: { name: string; body: string };
     development: { name: string; body: string };

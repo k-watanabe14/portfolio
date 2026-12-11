@@ -1,10 +1,15 @@
 import type { Content } from ".";
 
+const history = "In the four months from July to October, there were 339 PRs and about 170,000 lines of code, including tests.";
+
 export const en: Content = {
   home: {
     kicker: "AI consulting and development",
     message: "From AI concepts to working systems.",
+    accents: ["AI concepts", "working systems"],
     lead: "I take on the whole path: framing the issues before requirements and scope are set, then proposals, PoCs, design and development.",
+    steps: ["framing the issues", "proposals", "PoCs", "design", "development"],
+    history,
     portraitAlt: "Photo of Kazuma Watanabe",
     consulting: {
       name: "PM & consulting",
@@ -272,7 +277,7 @@ export const en: Content = {
       notes: [
         {
           heading: "Usage",
-          body: "As of November 2026: 332 registered users, 229 monthly users and about 70 users a day (90–100 on weekends). In the four months from July to October, there were 339 PRs and about 170,000 lines of code, including tests.",
+          body: `As of November 2026: 332 registered users, 229 monthly users and about 70 users a day (90–100 on weekends). ${history}`,
         },
         {
           heading: "Hon to Tabibito",

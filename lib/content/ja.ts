@@ -1,10 +1,15 @@
 import type { Content } from ".";
 
+const history = "7月から10月の4か月で、PR は339件、コードは約17万行（テストを含む）になりました。";
+
 export const ja: Content = {
   home: {
     kicker: "AI コンサルティング・開発",
     message: "AI の構想から、システム開発まで。",
+    accents: ["構想", "システム開発"],
     lead: "要件やスコープが決まる前の論点の整理から、提案、PoC、設計、開発まで受け持ちます。",
+    steps: ["論点の整理", "提案", "PoC", "設計", "開発"],
+    history,
     portraitAlt: "渡部和馬の写真",
     consulting: {
       name: "PM・コンサルティング",
@@ -272,7 +277,7 @@ export const ja: Content = {
       notes: [
         {
           heading: "使われ方",
-          body: "2026年11月の時点で、登録者は332人、月に使う人は229人、1日あたり約70人（土日は90〜100人）です。7月から10月の4か月で、PR は339件、コードは約17万行（テストを含む）になりました。"
+          body: `2026年11月の時点で、登録者は332人、月に使う人は229人、1日あたり約70人（土日は90〜100人）です。${history}`
         },
         {
           heading: "本と旅人",

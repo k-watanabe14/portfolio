@@ -15,3 +15,7 @@ export function Phrases({ children }: { children: string }) {
     </Fragment>
   ));
 }
+
+export function phrases(text: string) {
+  return japanese.test(text) ? parser.parse(text) : text.split(/(?<= )/);
+}
