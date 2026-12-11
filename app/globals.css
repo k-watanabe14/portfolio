@@ -2209,6 +2209,12 @@ mark.ask {
 .case-card-link:hover .case-card-thumb img {
   transform: scale(1.04);
 }
+.case-screen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: var(--ja);
+}
 .case-card-figure {
   flex: none;
   width: 960px;
