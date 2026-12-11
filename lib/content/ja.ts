@@ -17,11 +17,11 @@ export const ja: Content = {
     portraitAlt: "渡部和馬の写真",
     consulting: {
       name: "コンサルティング・PM",
-      body: "要件やスコープが決まっていない段階から、PoC まで受け持ちます。プロジェクトの管理も含みます。",
+      body: "要件やスコープが決まる前から、設計まで受け持ちます。プロジェクトの管理も含みます。",
     },
     development: {
       name: "開発",
-      body: "AI と Web アプリの設計と実装。PoC では、技術の選定から実装と検証まで自分で行います。",
+      body: "PoC から開発まで、AI と Web アプリの設計と実装を受け持ちます。",
     },
   },
   about: {
