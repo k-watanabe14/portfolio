@@ -241,20 +241,6 @@ mark.ask {
   }
 }
 
-.photo {
-  margin: 40px 0;
-}
-.photo img {
-  display: block;
-  width: 100%;
-  max-width: 640px;
-  height: auto;
-}
-.photo figcaption {
-  margin-top: 10px;
-  font-size: var(--text-sm);
-  color: var(--muted);
-}
 .sectionH2 {
   margin: 0 0 var(--space-07);
   font-size: var(--text-xl);

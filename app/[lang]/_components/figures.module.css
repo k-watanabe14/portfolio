@@ -865,9 +865,6 @@
 .figShots .screen img {
   width: 100%;
 }
-.fig .photo {
-  margin: 28px 0 0;
-}
 @media (max-width: 1055px) {
   .fig {
     padding: 20px;

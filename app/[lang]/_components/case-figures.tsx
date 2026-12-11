@@ -2,14 +2,12 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import library from "@/public/images/hontabi/library.png";
 import map from "@/public/images/hontabi/map.png";
-import gathering from "@/public/images/hontabi/gathering.jpg";
 import occupancy from "@/public/images/cases/occupancy.jpg";
 import type { Slug } from "@/lib/content";
 import { byLanguage, type Language } from "@/lib/languages";
 import { AreaIcon, MergeIcon, ScanIcon } from "./icons";
 import { cx } from "@/lib/cx";
 import { OrderFigure } from "./order-figure";
-import ui from "./site.module.css";
 import styles from "./figures.module.css";
 
 function Arrow({ dir = "right" }: { dir?: "right" | "down" }) {
@@ -838,8 +836,6 @@ const hontabiText = byLanguage(
     membersBody: "申込み・本の記録・地図",
     organizers: "運営",
     organizersBody: "受付・開催レポート・返信待ちの判断",
-    photoAlt: "本と旅人の読書会の参加者が、本を手に集まった写真",
-    photo: "アプリが回している読書会「本と旅人」",
   },
   {
     en: {
@@ -854,8 +850,6 @@ const hontabiText = byLanguage(
       membersBody: "Sign-ups, book records, map",
       organizers: "Organizers",
       organizersBody: "Check-in, event reports, deciding on pending replies",
-      photoAlt: "Members of the Hon to Tabibito book club gathered with books in hand",
-      photo: "Hon to Tabibito, the book club the app runs",
     },
   },
 );
@@ -893,10 +887,6 @@ function Hontabi({ lang }: Props) {
           <Node title={t.organizers}>{t.organizersBody}</Node>
         </div>
       </div>
-      <figure className={`${styles.photo} ${ui.photo}`}>
-        <Image src={gathering} alt={t.photoAlt} sizes="(max-width: 1055px) 100vw, 640px" />
-        <figcaption>{t.photo}</figcaption>
-      </figure>
     </Frame>
   );
 }
