@@ -15,7 +15,14 @@ const text = byLanguage(
     staff: "運営のスマホ",
     memberShort: "参加者",
     staffShort: "運営",
+    live: "本番",
+    app: "Web アプリ",
+    appSub: "画面・\u200Bサーバーの処理",
     db: "データベース",
+    dbSub: "申込み・\u200B受付・\u200B本の記録",
+    dev: "開発",
+    steps: ["Issue", "AI エージェント", "テスト・CI", "本番へ反映"],
+    shipped: "更新",
     events: "イベント",
     kind: "読書会",
     title: "日曜の朝の読書会",
@@ -62,7 +69,14 @@ const text = byLanguage(
       staff: "Organizer's phone",
       memberShort: "Member",
       staffShort: "Organizer",
+      live: "Production",
+      app: "Web app",
+      appSub: "Screens and server logic",
       db: "Database",
+      dbSub: "Sign-ups, check-ins, books",
+      dev: "Development",
+      steps: ["Issue", "AI agent", "Tests and CI", "Deploy"],
+      shipped: "Updated",
       events: "Events",
       kind: "Book club",
       title: "Sunday Morning Book Club",
@@ -121,6 +135,7 @@ type Path = "up" | "down" | "save";
 type Side = "member" | "staff";
 
 const hop = 440;
+const stepIcons = ["issue", "sparkle", "flask", "upload"] as const;
 const pathClass = { up: styles.up, down: styles.down, save: styles.save };
 const evening = "20:14";
 const morning = "9:52";
@@ -153,6 +168,8 @@ export function HontabiDemo({ lang }: { lang: Language }) {
   const [pick, setPick] = useState<number>();
   const [flow, setFlow] = useState<{ id: number; path: Path } | null>(null);
   const [focus, setFocus] = useState<Side>("member");
+  const [dev, setDev] = useState(-1);
+  const [shipped, setShipped] = useState(0);
   const timers = useRef<number[]>([]);
   const jump = useRef<number>(undefined);
   const flowId = useRef(0);
@@ -169,7 +186,7 @@ export function HontabiDemo({ lang }: { lang: Language }) {
     (path: Path, arrive?: () => void) => {
       flowId.current += 1;
       const id = flowId.current;
-      const span = path === "save" ? hop : hop * 2;
+      const span = path === "save" ? hop * 2 : hop * 3;
       setFlow({ id, path });
       later(span, () => arrive?.());
       later(span + 200, () => setFlow((f) => (f?.id === id ? null : f)));
@@ -196,6 +213,12 @@ export function HontabiDemo({ lang }: { lang: Language }) {
     clearTimeout(jump.current);
     send("up", () => setRoster((r) => r.filter((p) => !p.you)));
   };
+
+  const runDev = useCallback(() => {
+    setDev(0);
+    [1, 2, 3, 4].forEach((k) => later(680 * k, () => setDev(k)));
+    later(680 * 4 + 140, () => setShipped((n) => n + 1));
+  }, [later]);
 
   const toggle = (id: string) => {
     setOpen((o) => (o === id ? null : id));
@@ -237,6 +260,8 @@ export function HontabiDemo({ lang }: { lang: Language }) {
     setPick(undefined);
     setFlow(null);
     setFocus("member");
+    setDev(-1);
+    setShipped(0);
   }, [t]);
 
   const script = useCallback(async (s: Script) => {
@@ -250,8 +275,10 @@ export function HontabiDemo({ lang }: { lang: Language }) {
     await s.tap("table-3");
     await s.wait(450);
     await s.tap("checkin");
-    await s.wait(2600);
-  }, []);
+    await s.wait(2300);
+    runDev();
+    await s.wait(4300);
+  }, [runDev]);
 
   const bring = (side: Side) => (e: MouseEvent) => {
     if (focus === side) return;
@@ -268,22 +295,59 @@ export function HontabiDemo({ lang }: { lang: Language }) {
   return (
     <Stage lang={lang} caption={t.caption} pointer="touch" script={script} reset={reset}>
       <div className={cx(styles.scene, focus === "staff" && styles.staffFront)}>
-        <div className={cx(styles.link, flowClass)} key={flow?.id ?? 0} aria-hidden="true">
-          <span className={styles.end}>{t.memberShort}</span>
-          <span className={styles.wire}>
-            <i />
-          </span>
-          <span className={styles.db}>
-            <Glyph name="database" className={styles.dbIcon} />
-            <span>
-              {t.db}
-              <small>Supabase</small>
+        <div className={styles.arch}>
+          <div className={cx(styles.live, flowClass)} key={flow?.id ?? 0} aria-hidden="true">
+            <span className={styles.lane}>{t.live}</span>
+            <span className={styles.runtime}>
+              <span className={styles.half}>
+                <span className={styles.end}>{t.memberShort}</span>
+                <span className={styles.wire}>
+                  <i />
+                </span>
+              </span>
+              <span className={cx(styles.node, styles.app)}>
+                <Glyph name="server" className={styles.nodeIcon} />
+                <span>
+                  {t.app}
+                  <small>{t.appSub}</small>
+                </span>
+                {shipped ? (
+                  <b key={shipped} className={styles.update}>
+                    {t.shipped}
+                  </b>
+                ) : null}
+              </span>
+              <span className={styles.half}>
+                <span className={cx(styles.wire, styles.wireB)}>
+                  <i />
+                </span>
+                <span className={styles.end}>{t.staffShort}</span>
+              </span>
             </span>
-          </span>
-          <span className={cx(styles.wire, styles.wireB)}>
-            <i />
-          </span>
-          <span className={styles.end}>{t.staffShort}</span>
+            <span className={styles.drop}>
+              <i />
+            </span>
+            <span className={cx(styles.node, styles.db)}>
+              <Glyph name="database" className={styles.nodeIcon} />
+              <span>
+                {t.db}
+                <small>{t.dbSub}</small>
+              </span>
+            </span>
+          </div>
+          <button type="button" className={styles.dev} onClick={runDev} data-demo="dev">
+            <span className={styles.lane}>{t.dev}</span>
+            <span className={styles.steps}>
+              {t.steps.map((step, i) => (
+                <span key={step} className={cx(styles.step, dev > i && styles.stepDone, dev === i && styles.stepNow)}>
+                  <span className={styles.stepMark}>
+                    <Glyph name={dev > i ? "check" : stepIcons[i]} stroke={dev > i ? 3 : 1.8} />
+                  </span>
+                  {step}
+                </span>
+              ))}
+            </span>
+          </button>
         </div>
 
         <div className={cx(styles.side, styles.memberSide)} onClickCapture={bring("member")}>

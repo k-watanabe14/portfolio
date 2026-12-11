@@ -83,14 +83,20 @@
 
 .foot {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: var(--space-05);
+  gap: 0 var(--space-05);
   margin-top: var(--space-07);
   font-size: var(--text-sm);
   color: var(--muted);
 }
+.foot > span {
+  flex: none;
+  max-width: 100%;
+}
 .control {
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -141,8 +147,8 @@
 .phone::before {
   top: 21%;
   left: -2px;
-  height: 7%;
-  box-shadow: 0 calc(var(--w, 250px) * 0.19) 0 #27272b;
+  height: 16.3%;
+  background: linear-gradient(#27272b 0 43%, transparent 43% 57%, #27272b 57%);
 }
 .phone::after {
   top: 27%;
@@ -162,14 +168,14 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border-radius: calc(var(--w, 250px) * 0.135);
+  border-radius: 14.5cqi;
   background: var(--screen, #fff);
   line-height: 1.45;
   letter-spacing: 0;
   text-align: left;
 }
 .tablet .glass {
-  border-radius: calc(var(--w, 640px) * 0.03);
+  border-radius: 3.15cqi;
 }
 .status {
   position: relative;

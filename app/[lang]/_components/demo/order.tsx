@@ -74,14 +74,14 @@ const text = byLanguage(
 type Item = { actual: number[]; next: number; stock: number; safety: number };
 
 const items: Item[] = [
-  { actual: [52, 55, 49, 58, 61, 40, 36, 54, 57, 51, 56, 63, 42, 38], next: 55, stock: 12, safety: 5 },
-  { actual: [21, 24, 19, 22, 27, 30, 18, 20, 23, 21, 25, 29, 31, 19], next: 24, stock: 9, safety: 3 },
-  { actual: [80, 76, 84, 90, 95, 70, 66, 82, 79, 85, 92, 98, 72, 69], next: 83, stock: 30, safety: 8 },
-  { actual: [12, 10, 14, 11, 9, 16, 15, 12, 11, 13, 10, 9, 17, 14], next: 12, stock: 6, safety: 2 },
-  { actual: [33, 35, 31, 38, 41, 28, 25, 34, 36, 32, 37, 40, 29, 27], next: 35, stock: 14, safety: 4 },
-  { actual: [44, 47, 42, 49, 53, 38, 35, 45, 48, 43, 50, 54, 39, 36], next: 47, stock: 20, safety: 5 },
-  { actual: [17, 15, 18, 16, 20, 14, 12, 17, 19, 16, 18, 21, 15, 13], next: 16, stock: 4, safety: 2 },
-  { actual: [64, 68, 61, 70, 74, 57, 52, 66, 69, 63, 71, 76, 58, 55], next: 70, stock: 25, safety: 6 },
+  { actual: [38, 40, 39, 42, 44, 43, 46, 47, 46, 49, 50, 52, 51, 53], next: 55, stock: 12, safety: 5 },
+  { actual: [23, 30, 31, 19, 18, 20, 19, 24, 31, 32, 20, 19, 21, 20], next: 24, stock: 9, safety: 3 },
+  { actual: [70, 74, 68, 72, 108, 76, 71, 69, 73, 75, 70, 72, 78, 80], next: 83, stock: 30, safety: 8 },
+  { actual: [9, 14, 8, 12, 15, 7, 11, 13, 10, 16, 9, 12, 14, 11], next: 12, stock: 6, safety: 2 },
+  { actual: [52, 50, 49, 47, 46, 44, 43, 41, 40, 39, 38, 37, 36, 36], next: 35, stock: 14, safety: 4 },
+  { actual: [8, 12, 17, 21, 26, 29, 33, 35, 38, 40, 42, 44, 45, 46], next: 47, stock: 20, safety: 5 },
+  { actual: [16, 15, 17, 16, 16, 15, 16, 17, 16, 15, 16, 17, 16, 15], next: 16, stock: 4, safety: 2 },
+  { actual: [72, 70, 74, 71, 55, 50, 52, 68, 71, 73, 69, 72, 70, 71], next: 70, stock: 25, safety: 6 },
 ];
 
 const recommend = (it: Item, stock: number) => Math.max(0, it.next - stock + it.safety);

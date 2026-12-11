@@ -51,12 +51,8 @@ describe("CSS の値を、JS からも同じ値で使う", () => {
 
 const widths: readonly number[] = Object.values(breakpoints);
 
-// トップと図は、ほかの作業で書き直している途中。そちらが直したら外す
-const pending = [join("app", "[lang]", "_components", "figures.module.css")];
-const checked = (list: string[]) => list.filter((f) => !pending.includes(f));
-
 describe("CSS の決まり", () => {
-  test.each(checked(outsideDemos))("%s は、色を globals.css の変数で書く", (file) => {
+  test.each(outsideDemos)("%s は、色を globals.css の変数で書く", (file) => {
     if (file === join("app", "globals.css")) return;
     const lines = readFileSync(file, "utf8")
       .split("\n")
@@ -65,14 +61,14 @@ describe("CSS の決まり", () => {
     expect(lines).toEqual([]);
   });
 
-  test.each(checked(files))("%s は、画面の幅の段階を --breakpoint-sm・md・lg からだけ選ぶ", (file) => {
+  test.each(files)("%s は、画面の幅の段階を --breakpoint-sm・md・lg からだけ選ぶ", (file) => {
     const wrong = [...readFileSync(file, "utf8").matchAll(/@media[^{]*\((max|min)-width:\s*(\d+)px\)/g)]
       .filter(([, kind, px]) => !widths.includes(Number(px) + (kind === "max" ? 1 : 0)))
       .map(([m]) => m);
     expect(wrong).toEqual([]);
   });
 
-  test.each(checked(outsideDemos))("%s は、!important と .page を前に付けた上書きを使わない", (file) => {
+  test.each(outsideDemos)("%s は、!important と .page を前に付けた上書きを使わない", (file) => {
     const lines = readFileSync(file, "utf8")
       .split("\n")
       .filter((line) => /!important|^\s*\.page\s+[.:#\w]/.test(line));
