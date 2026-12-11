@@ -814,21 +814,31 @@ function DataPlatform({ lang }: Props) {
 
 const hontabiText = byLanguage(
   {
-    flow: ["方針・承認・出荷の判断（私）", "実装とテスト（AI エージェント）", "lint・テスト・CI", "Vercel で公開"],
-    development: "開発（1人＋AI）",
+    caption: "主な部分だけを描いています",
     members: "参加者",
     membersBody: "申込み・本の記録・地図",
     organizers: "運営",
     organizersBody: "受付・開催レポート・返信待ちの判断",
+    app: "アプリ",
+    appBody: "Next.js。画面とサーバーの処理",
+    auth: "認証",
+    database: "データベース",
+    databaseBody: "Prisma で読み書きする",
+    note: "データベースに触るのはこのアプリだけ。申込みも受付も同じデータを使うので、受付がすぐに反映される",
   },
   {
     en: {
-      flow: ["Direction, approval and ship decisions (me)", "Implementation and tests (AI agents)", "Lint, tests and CI", "Published on Vercel"],
-      development: "Development (one person + AI)",
+      caption: "Only the main parts are shown",
       members: "Members",
       membersBody: "Sign-ups, book records, map",
       organizers: "Organizers",
       organizersBody: "Check-in, event reports, deciding on pending replies",
+      app: "App",
+      appBody: "Next.js, for the screens and server-side processing",
+      auth: "Authentication",
+      database: "Database",
+      databaseBody: "Read and written through Prisma",
+      note: "Only this app touches the database. Sign-ups and check-in use the same data, so check-in is reflected instantly.",
     },
   },
 );
@@ -836,25 +846,29 @@ const hontabiText = byLanguage(
 function Hontabi({ lang }: Props) {
   const t = hontabiText[lang];
   return (
-    <Frame>
+    <Frame caption={t.caption}>
       <div className={styles.figRow}>
-        <div className={styles.figCol}>
-          <p className={styles.figLabel}>{t.development}</p>
-          <ol className={styles.figSteps}>
-            {t.flow.map((step, i) => (
-              <li key={step}>
-                {step}
-                {i < t.flow.length - 1 ? <Arrow dir="down" /> : null}
-              </li>
-            ))}
-          </ol>
-        </div>
-        <Arrow />
         <div className={styles.figCol}>
           <Node title={t.members}>{t.membersBody}</Node>
           <Node title={t.organizers}>{t.organizersBody}</Node>
         </div>
+        <Arrow />
+        <div className={`${styles.figCol} ${styles.figCloud}`}>
+          <p className={styles.figLabel}>Vercel</p>
+          <Node title={t.app} tone="accent">
+            {t.appBody}
+          </Node>
+        </div>
+        <Arrow />
+        <div className={`${styles.figCol} ${styles.figCloud}`}>
+          <p className={styles.figLabel}>Supabase</p>
+          <Node title={t.auth} tone="line" />
+          <Node title={t.database} tone="line">
+            {t.databaseBody}
+          </Node>
+        </div>
       </div>
+      <p className={styles.figNote}>{t.note}</p>
     </Frame>
   );
 }
