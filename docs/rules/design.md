@@ -143,6 +143,7 @@ Google は検索品質の評価の指針に Experience（実際に経験した�
 **ストック写真は使わない**（本人の判断、2026-10-30）。利用者は、中身に関わる写真をよく見る一方、
 見栄えのために貼っただけの写真は読み飛ばす（NN/g「Photos as Web Content」、2010）。
 ストック写真は満足度を下げ、本物らしい写真は上げる（NN/g「"About Us" Information on Websites」、2019）。
+例外は、空室・空調管理の図の写真（[0059](../decisions/0059-draw-the-occupancy-figure-on-the-original-photo.md)）と、事例のカードの写真（[0063](../decisions/0063-pick-cc0-photos-for-the-case-cards.md)・[0064](../decisions/0064-case-cards-sit-on-the-light-ground-and-show-the-work-itself.md)）。カードの写真も、場面を思わせるだけのものは使わない。
 
 **エージェントが書いた文は、出す前に「AI が書いたと分かるか」で読み直す。** 分かるなら書き直す。
 

@@ -6,23 +6,21 @@ import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
 import { ComingSoon, Page, PageTitle, hasBody } from "../_components/site";
 import { CaseFigure } from "../_components/case-figures";
+import { CaseScreen, hasCaseScreen } from "../_components/case-screens";
 import { CaseIndex } from "./case-index";
 import occupancy from "@/public/images/cases/occupancy.jpg";
 import demandForecasting from "@/public/images/cases/demand-forecasting.jpg";
-import orderRecommendation from "@/public/images/cases/order-recommendation.jpg";
-import documentAnalysis from "@/public/images/cases/document-analysis.jpg";
 import seating from "@/public/images/cases/seating.jpg";
-import shiftOptimization from "@/public/images/cases/shift-optimization.jpg";
-import documentReading from "@/public/images/cases/document-reading.jpg";
-import generativeAi from "@/public/images/cases/generative-ai.jpg";
 import dataPlatform from "@/public/images/cases/data-platform.jpg";
-import gathering from "@/public/images/hontabi/gathering.jpg";
+import bookclub from "@/public/images/bookclub.jpg";
 
-// カードの上の画。CC0 の写真と、空室の事例の写真、本と旅人の開催の写真（docs/decisions/0060・0062）。写真の無い事例は概念図を縮めて置く
+// カードの上の画。仕事の場面がそのまま分かる写真か、その仕事の画面・帳票を描いたもの（docs/decisions/0063・0064）
 const photos: Record<string, StaticImageData> = {
-  "demand-forecasting": demandForecasting, "order-recommendation": orderRecommendation, "document-analysis": documentAnalysis, "seating": seating, "shift-optimization": shiftOptimization, "document-reading": documentReading, "generative-ai": generativeAi, "data-platform": dataPlatform,
+  "demand-forecasting": demandForecasting,
   occupancy,
-  hontabi: gathering,
+  seating,
+  "data-platform": dataPlatform,
+  hontabi: bookclub,
 };
 
 export async function generateMetadata({
@@ -49,6 +47,8 @@ export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
     role: c.role,
     thumb: photos[c.slug] ? (
       <Image src={photos[c.slug]} alt="" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 360px" />
+    ) : hasCaseScreen(c.slug) ? (
+      <CaseScreen slug={c.slug} />
     ) : (
       <div className="case-card-figure">
         <CaseFigure slug={c.slug} />

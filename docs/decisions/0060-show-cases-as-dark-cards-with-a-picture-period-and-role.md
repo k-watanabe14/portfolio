@@ -1,7 +1,7 @@
 # 0060. 事例のページは、暗い地に、画を上に置いたカードを3列で並べ、下には時期と役割だけを書く
 
-- **状態**：採用（2026-12-11）
-- **置き換え先**：—
+- **状態**：採用（2026-12-11）。暗い地は 0064 が置き換え（2026-12-11）
+- **置き換え先**：[0064](./0064-case-cards-sit-on-the-light-ground-and-show-the-work-itself.md)（地の色と画）
 
 この決定は、[0056](./0056-the-cases-page-shows-each-case-as-a-card-with-its-figure.md) のカードの形を置き換える。
 全件を並べること、領域で絞り込むこと（[0051](./0051-the-cases-page-lists-every-case-with-an-area-filter.md)）は、そのまま。

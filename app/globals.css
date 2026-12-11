@@ -2217,12 +2217,9 @@ mark.ask {
   }
 }
 
-/* 事例のページ：暗い地に、画を上に置いたカードを3列で並べる（docs/decisions/0060）。絞り込みは 0051 */
+/* 事例のページ：画を上に置いたカードを3列で並べる（docs/decisions/0060・0064）。絞り込みは 0051 */
 .case-stage {
-  margin: 0 calc(50% - 50vw);
-  padding: 72px max(var(--gutter), calc((100vw - 1120px) / 2)) 96px;
-  background: #000;
-  color: #fff;
+  color: var(--ink);
 }
 .case-filter {
   display: flex;
@@ -2235,23 +2232,22 @@ mark.ask {
   align-items: center;
   gap: 8px;
   padding: 8px 14px;
-  border: 1px solid #3a3a3a;
+  border: 1px solid var(--rule);
   border-radius: 0;
   background: transparent;
-  color: #d8d8d8;
+  color: var(--ink);
   font: inherit;
   font-size: 13px;
   letter-spacing: 0.08em;
   cursor: pointer;
 }
 .case-filter button:hover {
-  border-color: #777;
-  color: #fff;
+  border-color: var(--ink);
 }
 .case-filter button[aria-pressed="true"] {
-  border-color: #fff;
-  background: #fff;
-  color: #000;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
 }
 .case-filter-count {
   font-family: var(--en);
@@ -2270,8 +2266,8 @@ mark.ask {
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: #141414;
-  color: #fff;
+  background: var(--panel);
+  color: var(--ink);
   text-decoration: none;
 }
 .case-card-thumb {
@@ -2291,7 +2287,14 @@ mark.ask {
 .case-card-link:hover .case-card-thumb img {
   transform: scale(1.04);
 }
-/* 写真のまだ無い事例は、図を 960px の幅で組み、縮めて見せる */
+/* 画面や帳票を描いた画。カードの幅に合わせて縮む */
+.case-screen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: var(--ja);
+}
+/* 画の無い事例は、図を 960px の幅で組み、縮めて見せる */
 .case-card-figure {
   flex: none;
   width: 960px;
@@ -2314,12 +2317,12 @@ mark.ask {
   margin: 0 0 10px;
   font-size: 12px;
   letter-spacing: 0.1em;
-  color: #9a9a9a;
+  color: var(--muted);
 }
 .case-card-number {
   margin-right: 6px;
   font-family: var(--en);
-  color: #fff;
+  color: var(--ink);
 }
 .case-card-title {
   margin: 0;
@@ -2333,7 +2336,7 @@ mark.ask {
   margin: 10px 0 0;
   font-size: 13px;
   line-height: 1.85;
-  color: #9a9a9a;
+  color: var(--muted);
 }
 .page .case-card-meta {
   display: flex;
@@ -2341,7 +2344,7 @@ mark.ask {
   gap: 4px 20px;
   margin: 16px 0 0;
   font-size: 12px;
-  color: #cfcfcf;
+  color: var(--ink);
 }
 @media (prefers-reduced-motion: reduce) {
   .case-card-thumb img {
@@ -2354,9 +2357,6 @@ mark.ask {
   }
 }
 @media (max-width: 860px) {
-  .case-stage {
-    padding-top: 48px;
-  }
   .case-filter {
     margin-bottom: 32px;
   }
