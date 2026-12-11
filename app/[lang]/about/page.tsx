@@ -19,7 +19,7 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
-  return pageMetadata(lang, "/about", [words[lang].about], content(lang).about.description);
+  return pageMetadata(lang, "/about", [words[lang].about], content(lang).about.lead);
 }
 
 const axis = { from: 2016, to: 2027 };
