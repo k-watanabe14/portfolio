@@ -35,7 +35,6 @@ function focusFirst(form: HTMLFormElement | null, found: ContactErrors) {
 }
 
 export type ContactTexts = {
-  hint: ReactNode;
   privacy: ReactNode;
   sent: ReactNode;
   sendFailed: ReactNode;
@@ -96,16 +95,15 @@ export function ContactForm({ lang, texts }: { lang: Language; texts: ContactTex
     );
   }
 
-  function field(name: ContactField, label: string, control: (props: FieldProps) => ReactNode, extra?: ReactNode) {
+  function field(name: ContactField, label: string, control: (props: FieldProps) => ReactNode, note?: string) {
     const error = errors[name];
-    const described = [extra ? `${name}-hint` : null, error ? `${name}-error` : null].filter(Boolean).join(" ");
+    const described = [note, error ? `${name}-error` : null].filter(Boolean).join(" ");
     return (
       <div className={styles.formField}>
         <label htmlFor={name}>
           {label}
           <span className={styles.formMark}>{requiredFields.includes(name) ? w.required : w.optional}</span>
         </label>
-        {extra}
         {control({
           id: name,
           name,
@@ -143,14 +141,15 @@ export function ContactForm({ lang, texts }: { lang: Language; texts: ContactTex
                 setCount(event.currentTarget.value.length);
               }}
             />
-            <p className={styles.formCount} aria-hidden="true">
-              {count.toLocaleString("en-US")} / {contactLimits.message.toLocaleString("en-US")}
+            <p className={styles.formCount} id="message-count">
+              <span aria-hidden="true">
+                {count.toLocaleString("en-US")} / {contactLimits.message.toLocaleString("en-US")}
+              </span>
+              <span className="visually-hidden">{w.maxChars(contactLimits.message)}</span>
             </p>
           </>
         ),
-        <p className={styles.formHint} id="message-hint">
-          {texts.hint}
-        </p>,
+        "message-count",
       )}
 
       <div className={styles.formTrap} aria-hidden="true">

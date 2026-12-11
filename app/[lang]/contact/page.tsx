@@ -25,7 +25,6 @@ function contactTexts(lang: Language): ContactTexts {
     contactFields.map((field) => [field, <Phrases key={field}>{w.errorTooLong(contactLimits[field])}</Phrases>]),
   ) as Record<ContactField, ReactNode>;
   return {
-    hint: <Phrases>{`${w.messageHint} ${w.maxChars(contactLimits.message)}`}</Phrases>,
     privacy: <Phrases>{w.privacy}</Phrases>,
     sent: <Phrases>{w.sent}</Phrases>,
     sendFailed: <Phrases>{w.sendFailed}</Phrases>,
