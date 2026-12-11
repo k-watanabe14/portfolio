@@ -167,7 +167,7 @@ a:focus-visible {
   color: var(--muted);
 }
 
-/* 最初の画面。文字を左に、丸く切り抜いた写真を右に（docs/decisions/0037） */
+/* 最初の画面。文字を左に、丸く切り抜いた写真を右に（docs/decisions/0037）。写真は控えめな大きさにする（docs/decisions/0041） */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -217,7 +217,7 @@ a:focus-visible {
   margin-top: 40px;
 }
 .hero-photo {
-  width: min(40vw, 72svh, 520px);
+  width: min(24vw, 280px);
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
@@ -551,7 +551,7 @@ mark.ask {
   }
   .hero-photo {
     order: -1;
-    width: min(52vw, 200px);
+    width: 128px;
   }
   .v-heading {
     flex-direction: row;

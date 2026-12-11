@@ -52,7 +52,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
             </div>
           </div>
           <div className="hero-photo">
-            <Image src={portrait} alt="渡部和馬の写真" priority sizes="(max-width: 860px) 200px, 520px" />
+            <Image src={portrait} alt="渡部和馬の写真" priority sizes="(max-width: 860px) 128px, 280px" />
           </div>
         </section>
 
