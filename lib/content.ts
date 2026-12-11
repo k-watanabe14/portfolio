@@ -116,7 +116,7 @@ export const caseStudies: CaseStudy[] = [
     kind: "依頼",
     industry: "建設業",
     period: "2024年3月〜2025年4月",
-    role: "PM・エンジニア",
+    role: "PM・開発者",
     roleDetail: "要件定義、データ分析、モデルの検証、お客さんとの調整を担当しました。",
     phases: ["提案", "要件定義", "設計", "開発", "テスト"],
     summary:
@@ -142,7 +142,7 @@ export const caseStudies: CaseStudy[] = [
     kind: "依頼",
     industry: "製造業",
     period: "2023年5月〜2024年12月",
-    role: "PM・エンジニア",
+    role: "PM・開発者",
     roleDetail: "お客さんとの調整と計画、モデル・API・自動学習の開発を担当しました。",
     phases: ["要件定義", "設計", "開発", "テスト", "運用"],
     summary: "来店と退席の実績から退席の時刻を予測し、混み具合に合った席へ自動で案内する仕組みを作りました。",
@@ -195,7 +195,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "製造業",
     period: "2025年8月〜2025年12月",
     role: "PM",
-    roleDetail: "要件の調整と計画、外国籍のエンジニア3名の開発チームのリードを担当しました。",
+    roleDetail: "要件の調整と計画、外国籍の開発者3名の開発チームのリードを担当しました。",
     phases: ["提案", "要件定義", "設計", "開発", "テスト"],
     summary:
       "OCR と生成 AI を組み合わせ、取引先ごとに書式の違う請求書や納品書から、必要な項目を取り出せるようにしました。",

@@ -414,7 +414,7 @@ function DocumentReading() {
           <PersonIcon size={22} />
           <PersonIcon size={22} />
         </span>
-        <p>PM と、外国籍のエンジニア3名のチームで開発</p>
+        <p>PM と、外国籍の開発者3名のチームで開発</p>
       </div>
     </Frame>
   );
