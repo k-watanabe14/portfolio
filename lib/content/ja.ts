@@ -46,11 +46,13 @@ export const ja: Content = {
         name: "個人事業",
         points: [
           "AI プロジェクトの PM とコンサルタント、開発",
-          "コーピー（2023–2025、PM・コンサルタント）",
-          "SIGNATE（2024–、PM・コンサルタント）",
-          "JPデジタル（2024–2026、開発者）",
         ],
       },
+    },
+    clients: {
+      coopy: { name: "コーピー", role: "PM・コンサルタント" },
+      signate: { name: "SIGNATE", role: "PM・コンサルタント" },
+      "jp-digital": { name: "JPデジタル", role: "開発者" },
     },
     skillsLead: "仕事で使ってきたもの",
     school: [

@@ -46,11 +46,13 @@ export const en: Content = {
         name: "Self-employed",
         points: [
           "PM, consultant and developer on AI projects",
-          "Coopy Inc. (2023–2025, PM and consultant)",
-          "SIGNATE (2024–, PM and consultant)",
-          "JP Digital (2024–2026, Developer)",
         ],
       },
+    },
+    clients: {
+      coopy: { name: "Coopy Inc.", role: "PM and consultant" },
+      signate: { name: "SIGNATE", role: "PM and consultant" },
+      "jp-digital": { name: "JP Digital", role: "Developer" },
     },
     skillsLead: "What I have used at work",
     school: [

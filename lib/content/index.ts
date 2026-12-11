@@ -278,6 +278,15 @@ export const career: Record<CareerStep, { from: number; to?: number }> = {
   independent: { from: 2023 },
 };
 
+export const clientKeys = ["coopy", "signate", "jp-digital"] as const;
+export type ClientKey = (typeof clientKeys)[number];
+
+export const clients: Record<ClientKey, { from: number; to?: number }> = {
+  coopy: { from: 2023, to: 2025 },
+  signate: { from: 2024 },
+  "jp-digital": { from: 2024, to: 2026 },
+};
+
 export const skillGroups = ["languages", "ai", "web", "databases", "cloud", "tools"] as const;
 export type SkillGroup = (typeof skillGroups)[number];
 
@@ -305,6 +314,7 @@ export type Content = {
     lead: string;
     note: string;
     career: Record<CareerStep, { name: string; points: string[] }>;
+    clients: Record<ClientKey, { name: string; role: string }>;
     skillsLead: string;
     school: { year: number; name: string; note?: string }[];
     exams: { year: number; name: string }[];

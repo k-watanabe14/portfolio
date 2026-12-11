@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { career, careerSteps, content, site, skillGroups, skills } from "@/lib/content";
+import { career, careerSteps, clientKeys, clients, content, site, skillGroups, skills } from "@/lib/content";
 import { isLanguage, languages, origin, type Language } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
@@ -21,8 +21,6 @@ export async function generateMetadata({
   if (!isLanguage(lang)) notFound();
   return pageMetadata(lang, "/about", [words[lang].about], content(lang).about.lead);
 }
-
-const axis = { from: 2016, to: 2027 };
 
 function jsonLd(lang: Language) {
   const data = {
@@ -48,7 +46,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
   const { home, about: t } = content(lang);
   const periods = careerSteps.map((step) => {
     const { from, to } = career[step];
-    return { key: step, ...t.career[step], years: `${from}–${to ?? ""}`, span: (to ?? axis.to) - from, current: !to };
+    return { key: step, ...t.career[step], years: `${from}–${to ?? ""}`, current: !to };
   });
 
   return (
@@ -78,32 +76,32 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           <h2 id="timeline" className={ui.sectionH2}>
             {w.timeline}
           </h2>
-          <div className={styles.tl}>
-            <div className={styles.tlAxis} aria-hidden="true">
-              {Array.from({ length: axis.to - axis.from }, (_, i) => axis.from + i).map((y) => (
-                <span key={y}>{y}</span>
-              ))}
-            </div>
-            <ol className={styles.tlPeriods}>
-              {periods.map((p) => (
-                <li
-                  key={p.key}
-                  className={p.current ? styles.tlNow : undefined}
-                  style={{ gridColumn: `span ${p.span}` }}
-                >
-                  <h3 className={styles.tlArrow}>{p.name}</h3>
-                  <p className={styles.tlYears}>{p.years}</p>
-                  <ul>
-                    {p.points.map((point) => (
-                      <li key={point}>
-                        <Text>{point}</Text>
+          <ol className={styles.tl}>
+            {periods.map((p) => (
+              <li key={p.key} className={p.current ? styles.tlNow : undefined}>
+                <p className={styles.tlYears}>{p.years}</p>
+                <h3 className={styles.tlName}>{p.name}</h3>
+                <ul className={styles.tlPoints}>
+                  {p.points.map((point) => (
+                    <li key={point}>
+                      <Text>{point}</Text>
+                    </li>
+                  ))}
+                </ul>
+                {p.current ? (
+                  <ul className={styles.clients}>
+                    {clientKeys.map((key) => (
+                      <li key={key}>
+                        <span className={styles.clientName}>{t.clients[key].name}</span>
+                        <span className={styles.clientYears}>{`${clients[key].from}–${clients[key].to ?? ""}`}</span>
+                        <span className={styles.clientRole}>{t.clients[key].role}</span>
                       </li>
                     ))}
                   </ul>
-                </li>
-              ))}
-            </ol>
-          </div>
+                ) : null}
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section className={styles.aboutSection} aria-labelledby="technologies">
