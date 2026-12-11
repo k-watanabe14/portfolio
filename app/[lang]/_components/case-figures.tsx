@@ -6,7 +6,7 @@ import gathering from "@/public/images/hontabi/gathering.jpg";
 import occupancy from "@/public/images/cases/occupancy.jpg";
 import type { Slug } from "@/lib/content";
 import { byLanguage, type Language } from "@/lib/languages";
-import { AreaIcon, MergeIcon, PersonIcon, ScanIcon } from "./icons";
+import { AreaIcon, MergeIcon, ScanIcon } from "./icons";
 import { cx } from "@/lib/cx";
 import { OrderFigure } from "./order-figure";
 import ui from "./site.module.css";
@@ -586,7 +586,6 @@ const readingText = byLanguage(
       ["合計", "128,700"],
       ["支払期限", "2026-11-30"],
     ],
-    team: "PM と、外国籍の開発者3名のチームで開発",
   },
   {
     en: {
@@ -606,7 +605,6 @@ const readingText = byLanguage(
         ["Total", "128,700"],
         ["Due", "2026-11-30"],
       ],
-      team: "Developed by a PM and a team of three developers of other nationalities",
     },
   },
 );
@@ -652,17 +650,6 @@ function DocumentReading({ lang }: Props) {
             ))}
           </tbody>
         </table>
-      </div>
-      <div className={styles.figTeam}>
-        <span className={styles.figTeamIcons} aria-hidden="true">
-          <span className={styles.figTeamLead}>
-            <PersonIcon size={22} />
-          </span>
-          <PersonIcon size={22} />
-          <PersonIcon size={22} />
-          <PersonIcon size={22} />
-        </span>
-        <p>{t.team}</p>
       </div>
     </Frame>
   );

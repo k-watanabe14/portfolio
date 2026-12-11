@@ -737,25 +737,6 @@
   color: var(--muted);
   text-align: center;
 }
-.figTeam {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--color-layer-accent);
-  font-size: var(--text-sm);
-}
-.figTeamIcons {
-  display: flex;
-  gap: 4px;
-  color: var(--accent);
-}
-.figTeamLead {
-  display: inline-flex;
-  background: var(--accent);
-  color: #fff;
-}
 .figChatQ {
   justify-self: end;
   max-width: 80%;
