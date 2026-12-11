@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test";
+import { languages } from "@/lib/languages";
+import { pages } from "./pages";
 
 const cases: [string, string | undefined, string][] = [
   ["日本語を先に選んでいる", "ja,en;q=0.8", "/ja"],
@@ -16,5 +18,13 @@ for (const [name, acceptLanguage, to] of cases) {
     });
     expect([307, 308]).toContain(res.status());
     expect(new URL(res.headers()["location"], "http://x").pathname).toBe(to);
+  });
+}
+
+for (const { lang, url } of pages) {
+  const other = languages.find((l) => l !== lang);
+  test(`${url} は、ブラウザの言語が ${other} でも、ほかの言語の版へ飛ばさない`, async ({ request }) => {
+    const res = await request.get(url, { headers: { "accept-language": `${other}` }, maxRedirects: 0 });
+    expect(res.status()).toBe(200);
   });
 }

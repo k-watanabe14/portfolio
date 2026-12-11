@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { caseStudy, content, slugs } from "@/lib/content";
-import { languages } from "@/lib/languages";
+import { fallback, languages } from "@/lib/languages";
 import { words } from "@/lib/words";
 import { pages } from "./pages";
 
@@ -15,6 +15,10 @@ for (const { url, path } of pages) {
         `https://kazumawatanabe.com/${lang}${path}`,
       );
     }
+    await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute(
+      "href",
+      path === "" ? "https://kazumawatanabe.com" : `https://kazumawatanabe.com/${fallback}${path}`,
+    );
     await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute("content", /opengraph-image/);
   });
 }
