@@ -23,6 +23,8 @@ lsof -ti:3200 -sTCP:LISTEN || npx next dev -p 3200
 until curl -sf -o /dev/null http://localhost:3200/ja; do sleep 1; done
 ```
 
+変えたものが画面に出ないとき（CSS が古いまま返る、など）は、本人に聞かずに止めて立て直す（本人の指示、2026-12-11）。
+
 ## 2. 撮る
 
 ```
