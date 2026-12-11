@@ -17,7 +17,6 @@ import portrait from "@/public/images/portrait.jpg";
 import appMap from "@/public/images/hontabi/map-phone.jpg";
 import library from "@/public/images/hontabi/library.jpg";
 import map from "@/public/images/hontabi/map.jpg";
-import ui from "./_components/site.module.css";
 import styles from "./page.module.css";
 
 export async function generateMetadata({
@@ -213,7 +212,6 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                 </span>
               </p>
             ))}
-            <More href={href(lang, "/cases/hontabi")}>{w.seeCases}</More>
           </div>
           <div className={styles.historyPhone} data-history-phone>
             <Phone src={library} sizes="(max-width: 671px) 60vw, 320px" />
@@ -268,9 +266,6 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                 ))}
               </div>
             </div>
-          </div>
-          <div className={ui.bandMore}>
-            <More href={href(lang, "/cases")}>{w.cases}</More>
           </div>
         </section>
 

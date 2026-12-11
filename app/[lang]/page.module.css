@@ -530,11 +530,6 @@
   align-items: end;
   gap: var(--space-05) var(--space-08);
 }
-.historyStats > :last-child {
-  grid-column: 1 / -1;
-  justify-self: start;
-  margin-top: var(--space-03);
-}
 .stat {
   display: grid;
   gap: var(--space-02);
