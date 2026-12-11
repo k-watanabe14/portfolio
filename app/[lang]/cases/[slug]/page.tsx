@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseBySlug, caseMeta, caseStudies, phases, site } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
 import { CaseFigure } from "../../_components/case-figures";
+import { photoFor } from "../../_components/case-photo";
 import { ActionIcon, AreaIcon, ChallengeIcon, ResultIcon } from "../../_components/icons";
 import { ComingSoon, More, Page, Text, hasBody, href } from "../../_components/site";
 
@@ -37,6 +39,7 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
   const index = caseStudies.indexOf(c);
   const previous = caseStudies[index - 1];
   const next = caseStudies[index + 1];
+  const photo = photoFor(c.slug);
 
   return (
     <Page lang={lang} path={path}>
@@ -56,6 +59,12 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
             <Text>{c.summary}</Text>
           </p>
         </header>
+
+        {photo ? (
+          <div className="cp-photo">
+            <Image src={photo} alt="" sizes="(max-width: 1100px) 100vw, 1100px" priority />
+          </div>
+        ) : null}
 
         <div className="cp-figure">
           <CaseFigure slug={c.slug} />
