@@ -5,8 +5,7 @@ import { isLanguage } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { Page, PageTitle } from "../_components/site";
-import { CaseFigure } from "../_components/case-figures";
-import { CasePhoto, hasCasePhoto } from "../_components/case-photo";
+import { CasePhoto } from "../_components/case-photo";
 import { CaseIndex } from "./case-index";
 
 export async function generateMetadata({
@@ -29,13 +28,7 @@ export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
     summary: c.summary,
     period: w.dates(c.from, c.to),
     role: c.role,
-    thumb: hasCasePhoto(c.slug) ? (
-      <CasePhoto slug={c.slug} sizes="(max-width: 671px) 100vw, (max-width: 1100px) 50vw, 360px" />
-    ) : (
-      <div className="case-card-figure">
-        <CaseFigure slug={c.slug} lang={lang} />
-      </div>
-    ),
+    thumb: <CasePhoto slug={c.slug} sizes="(max-width: 671px) 100vw, (max-width: 1100px) 50vw, 360px" />,
   }));
 
   return (

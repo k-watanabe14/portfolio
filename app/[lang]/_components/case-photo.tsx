@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
+import type { Slug } from "@/lib/content";
 import occupancy from "@/public/images/cases/occupancy.jpg";
 import demandForecasting from "@/public/images/cases/demand-forecasting.jpg";
 import seating from "@/public/images/cases/seating.jpg";
@@ -10,7 +11,7 @@ import documentReading from "@/public/images/cases/document-reading.jpg";
 import generativeAi from "@/public/images/cases/generative-ai.jpg";
 import hontabi from "@/public/images/cases/hontabi.jpg";
 
-const photos: Record<string, StaticImageData> = {
+const photos: Record<Slug, StaticImageData> = {
   "demand-forecasting": demandForecasting,
   "order-recommendation": orderRecommendation,
   "document-analysis": documentAnalysis,
@@ -23,16 +24,10 @@ const photos: Record<string, StaticImageData> = {
   hontabi,
 };
 
-export function hasCasePhoto(slug: string) {
-  return slug in photos;
-}
-
-export function photoFor(slug: string): StaticImageData | undefined {
+export function photoFor(slug: Slug): StaticImageData {
   return photos[slug];
 }
 
-export function CasePhoto({ slug, sizes }: { slug: string; sizes: string }) {
-  const photo = photos[slug];
-  if (photo) return <Image src={photo} alt="" sizes={sizes} />;
-  return null;
+export function CasePhoto({ slug, sizes }: { slug: Slug; sizes: string }) {
+  return <Image src={photos[slug]} alt="" sizes={sizes} />;
 }

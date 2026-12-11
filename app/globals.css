@@ -2415,15 +2415,6 @@ mark.ask {
 .case-card:hover .case-card-thumb img {
   transform: scale(1.04);
 }
-.case-card-figure {
-  flex: none;
-  width: 960px;
-  zoom: 0.36;
-  color: var(--ink);
-}
-.case-card-figure .fig figcaption {
-  display: none;
-}
 .case-card-body {
   display: flex;
   flex-direction: column;
@@ -2482,16 +2473,10 @@ mark.ask {
   .case-cards {
     gap: 24px;
   }
-  .case-card-figure {
-    zoom: 0.3;
-  }
 }
 @media (max-width: 671px) {
   .case-cards {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .case-card-figure {
-    zoom: 0.36;
   }
 }
 
