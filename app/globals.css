@@ -468,18 +468,24 @@ mark.ask {
     position: static;
   }
   .site-header-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    padding-block: 14px 10px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding-block: 10px;
+  }
+  .logo {
+    font-size: 15px;
+    white-space: nowrap;
   }
   .site-nav {
-    gap: 4px 20px;
-    width: 100%;
+    flex-wrap: nowrap;
+    gap: 12px;
     font-size: 13px;
+    letter-spacing: 0;
+    white-space: nowrap;
   }
   .site-nav .nav-cta {
-    margin-left: auto;
-    padding: 6px 14px;
+    margin-left: 0;
+    padding: 6px 10px;
   }
   .hero {
     grid-template-columns: 1fr;
@@ -529,6 +535,22 @@ mark.ask {
   }
   .shots {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 389px) {
+  .site-header-inner {
+    column-gap: 10px;
+  }
+  .logo {
+    font-size: 14px;
+  }
+  .site-nav {
+    gap: 10px;
+    font-size: 12px;
+  }
+  .site-nav .nav-cta {
+    padding: 6px 8px;
   }
 }
 
