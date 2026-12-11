@@ -8,9 +8,6 @@
   text-wrap: pretty;
 }
 .contactFormSection {
-  padding: var(--space-08);
-  border-radius: var(--space-06);
-  background: var(--panel);
   color: var(--ink);
 }
 .contactForm {
@@ -122,10 +119,6 @@
   font-size: var(--text-base);
 }
 @media (max-width: 1055px) {
-  .contactFormSection {
-    padding: var(--space-07) var(--space-05);
-    border-radius: var(--space-05);
-  }
   .formSend {
     justify-self: stretch;
   }
