@@ -14,9 +14,6 @@ export const en: Content = {
       name: "Development",
       body: "Design and implementation of AI and web applications. In PoCs, I do the work myself, from choosing the technology to building and validating it.",
     },
-    areasLead: "From demand forecasting to generative AI.",
-    profile:
-      "I led internal systems projects at Japan Post, then developed a natural language processing product on secondment to IBM Japan. At Accenture I built demand forecasting AI and became a manager. I went independent in 2023.",
   },
   about: {
     lead: "I lead AI projects as a PM and consultant. After leading internal systems projects at Japan Post, I decided I needed development experience and asked to be seconded to IBM Japan. At Accenture I built demand forecasting AI, and in 2023 I went independent.",

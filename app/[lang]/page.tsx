@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { areas, caseStudies, caseStudy, content, site, type Area, type Slug } from "@/lib/content";
+import { areas, career, careerSteps, caseStudy, content, type Area, type Slug } from "@/lib/content";
 import { isLanguage, type Language } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
@@ -29,8 +29,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
   const w = words[lang];
-  const t = content(lang).home;
-  const cases = caseStudies(lang);
+  const { home: t, about, contact } = content(lang);
 
   return (
     <Page lang={lang} path="">
@@ -49,9 +48,6 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
             <p className={styles.heroMessage}>
               <Phrases>{t.message}</Phrases>
             </p>
-            <p className={ui.lead}>
-              <Phrases>{t.lead}</Phrases>
-            </p>
             <div className={styles.actions}>
               <More href={href(lang, "/contact")} primary track="hero">
                 {w.contact}
@@ -62,6 +58,14 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
           <div className={styles.heroPhoto}>
             <Image src={portrait} alt={t.portraitAlt} loading="eager" fetchPriority="high" sizes="(max-width: 1055px) 128px, 320px" />
           </div>
+          <ol className={styles.career} aria-label={w.timeline}>
+            {careerSteps.map((step) => (
+              <li key={step} className={career[step].to ? undefined : styles.careerNow}>
+                <span className={styles.careerYear}>{career[step].from}</span>
+                <span className={styles.careerName}>{about.career[step].name}</span>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section className={styles.band}>
@@ -98,7 +102,6 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
 
         <section className={styles.panel}>
           <Heading>{w.areas}</Heading>
-          <p className={styles.areasLead}>{t.areasLead}</p>
           <ul className={styles.areaTiles}>
             {areas.map((area) => (
               <li key={area}>
@@ -112,7 +115,6 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                       <AreaIcon area={area} size={20} />
                       {w.areaNames[area]}
                     </span>
-                    <span className={styles.areaCount}>{w.shownCases(cases.filter((c) => c.area === area).length)}</span>
                   </span>
                 </Link>
               </li>
@@ -123,18 +125,18 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
           </div>
         </section>
 
-        <section className={styles.profile}>
-          <Heading>{w.timeline}</Heading>
-          <div className={styles.profileBody}>
+        <section className={styles.closing}>
+          <div className={styles.closingBand}>
+            <Image className={styles.closingPhoto} src={portrait} alt="" sizes="96px" />
             <div>
-              <p className={styles.prose}>{t.profile}</p>
-              <div className={ui.mores}>
-                <More href={href(lang, "/about")}>{w.about}</More>
-                <More href={site.linkedin} lang={lang}>
-                  LinkedIn
-                </More>
-              </div>
+              <h2 className={styles.closingTitle}>{w.contact}</h2>
+              <p className={styles.closingBody}>
+                <Phrases>{contact.description}</Phrases>
+              </p>
             </div>
+            <More href={href(lang, "/contact")} primary track="closing">
+              {w.contact}
+            </More>
           </div>
         </section>
       </main>

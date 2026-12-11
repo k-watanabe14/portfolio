@@ -307,8 +307,6 @@ export type Content = {
     portraitAlt: string;
     consulting: { name: string; body: string };
     development: { name: string; body: string };
-    areasLead: string;
-    profile: string;
   };
   about: {
     lead: string;
