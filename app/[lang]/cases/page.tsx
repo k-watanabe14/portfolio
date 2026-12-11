@@ -6,6 +6,7 @@ import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
 import { ComingSoon, Page, PageTitle, hasBody } from "../_components/site";
 import { CaseFigure } from "../_components/case-figures";
+import { ChatScreen } from "../_components/chat-screen";
 import { CaseIndex } from "./case-index";
 import occupancy from "@/public/images/cases/occupancy.jpg";
 import demandForecasting from "@/public/images/cases/demand-forecasting.jpg";
@@ -15,7 +16,6 @@ import orderRecommendation from "@/public/images/cases/order-recommendation.jpg"
 import documentAnalysis from "@/public/images/cases/document-analysis.jpg";
 import shiftOptimization from "@/public/images/cases/shift-optimization.jpg";
 import documentReading from "@/public/images/cases/document-reading.jpg";
-import generativeAi from "@/public/images/cases/generative-ai.jpg";
 import bookclub from "@/public/images/bookclub.jpg";
 
 const photos: Record<string, StaticImageData> = {
@@ -26,7 +26,6 @@ const photos: Record<string, StaticImageData> = {
   seating,
   "shift-optimization": shiftOptimization,
   "document-reading": documentReading,
-  "generative-ai": generativeAi,
   "data-platform": dataPlatform,
   hontabi: bookclub,
 };
@@ -54,6 +53,8 @@ export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
     role: c.role,
     thumb: photos[c.slug] ? (
       <Image src={photos[c.slug]} alt="" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 360px" />
+    ) : c.slug === "generative-ai" ? (
+      <ChatScreen />
     ) : (
       <div className="case-card-figure">
         <CaseFigure slug={c.slug} />
