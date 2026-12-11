@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { career, careerSteps, content, educationYears, site } from "@/lib/content";
+import { career, careerSteps, content, site, skillGroups, skills } from "@/lib/content";
 import { isLanguage, languages, origin, type Language } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
-import { BikeIcon, BookIcon, HomeIcon, TravelIcon } from "../_components/icons";
+import { ExamIcon, HomeIcon, SchoolIcon, SkillIcon } from "../_components/icons";
 import { More, Page, PageTitle, Text } from "../_components/site";
 import portrait from "@/public/images/portrait.jpg";
 import triathlon from "@/public/images/triathlon.jpg";
@@ -23,20 +23,6 @@ export async function generateMetadata({
 }
 
 const axis = { from: 2016, to: 2027 };
-
-const technologies = [
-  "Python",
-  "TypeScript",
-  "JavaScript",
-  "SQL",
-  "AWS",
-  "Azure",
-  "Azure OpenAI",
-  "Docker",
-  "Kubernetes",
-  "GitHub",
-  "GitLab",
-];
 
 function jsonLd(lang: Language) {
   const data = {
@@ -124,84 +110,96 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           <h2 id="technologies" className={ui.sectionH2}>
             {w.skills}
           </h2>
-          <ul className={styles.techs}>
-            {technologies.map((t) => (
-              <li key={t}>{t}</li>
+          <p className={styles.sectionSub}>{t.skillsLead}</p>
+          <div className={`${styles.tiles} ${styles.skillTiles}`}>
+            {skillGroups.map((group) => (
+              <div key={group} className={styles.tile}>
+                <h3 className={styles.tileHead}>
+                  <SkillIcon group={group} size={20} />
+                  {w.skillGroups[group]}
+                </h3>
+                <ul className={styles.chips}>
+                  {skills[group].map((name) => (
+                    <li key={name}>{name}</li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </section>
 
         <section className={styles.aboutSection} aria-labelledby="education">
           <h2 id="education" className={ui.sectionH2}>
             {w.education}
           </h2>
-          <dl className={styles.yearsList}>
-            {educationYears.map((year) => (
-              <div key={year}>
-                <dt>{year}</dt>
-                <dd>{t.education[year]}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className={`${styles.tiles} ${styles.educationTiles}`}>
+            <div className={styles.tile}>
+              <h3 className={styles.tileHead}>
+                <SchoolIcon size={20} />
+                {w.school}
+              </h3>
+              <dl className={styles.years}>
+                {t.school.map((item) => (
+                  <div key={item.name}>
+                    <dt>{item.year}</dt>
+                    <dd>
+                      {item.name}
+                      {item.note ? <span className={styles.yearNote}>{item.note}</span> : null}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div className={styles.tile}>
+              <h3 className={styles.tileHead}>
+                <ExamIcon size={20} />
+                {w.exams}
+              </h3>
+              <dl className={styles.years}>
+                {t.exams.map((item) => (
+                  <div key={item.name}>
+                    <dt>{item.year}</dt>
+                    <dd>{item.name}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
         </section>
 
         <section className={styles.aboutSection} aria-labelledby="person">
           <h2 id="person" className={ui.sectionH2}>
             {w.person}
           </h2>
-          <p className={`${styles.aboutPersonLead} ${styles.aboutHome}`}>
-            <HomeIcon size={22} />
+          <p className={`${styles.sectionSub} ${styles.hometown}`}>
+            <HomeIcon size={18} />
             {t.hometown}
           </p>
-          <div className={styles.aboutPerson}>
-            <figure className={`${styles.photo} ${ui.photo}`}>
-              <Image
-                src={bookclub}
-                alt={t.bookclub.alt}
-                sizes="(max-width: 1055px) 100vw, 560px"
-              />
+          <div className={styles.personTiles}>
+            <figure className={`${styles.photoTile} ${styles.bookTile}`}>
+              <Image src={bookclub} alt={t.bookclub.alt} sizes="(max-width: 1055px) 100vw, 720px" />
+              <figcaption className={styles.glass}>
+                <strong>{t.bookclub.lead}</strong>
+                <span>{t.bookclub.body}</span>
+                <More href={site.hontotabibito} lang={lang}>
+                  {t.bookclub.link}
+                </More>
+              </figcaption>
             </figure>
-            <div>
-              <p className={styles.aboutPersonLead}>
-                <BookIcon size={22} />
-                {t.bookclub.lead}
-              </p>
-              <p>{t.bookclub.body}</p>
-              <More href={site.hontotabibito} lang={lang}>
-                {t.bookclub.link}
-              </More>
-            </div>
-          </div>
-          <div className={`${styles.aboutPerson} ${styles.aboutPersonFlip}`}>
-            <figure className={`${styles.photo} ${ui.photo}`}>
-              <Image
-                src={triathlon}
-                alt={t.triathlon.alt}
-                sizes="(max-width: 1055px) 100vw, 560px"
-              />
+            <figure className={styles.photoTile}>
+              <Image src={triathlon} alt={t.triathlon.alt} sizes="(max-width: 1055px) 50vw, 360px" />
+              <figcaption className={styles.glass}>
+                <strong>{t.triathlon.lead}</strong>
+                <span>{t.triathlon.body}</span>
+              </figcaption>
             </figure>
-            <div>
-              <p className={styles.aboutPersonLead}>
-                <BikeIcon size={22} />
-                {t.triathlon.lead}
-              </p>
-            </div>
-          </div>
-          <div className={styles.aboutPerson}>
-            <figure className={`${styles.photo} ${ui.photo}`}>
-              <Image
-                src={travel}
-                alt={t.travel.alt}
-                sizes="(max-width: 1055px) 100vw, 560px"
-              />
+            <figure className={`${styles.photoTile} ${styles.travelTile}`}>
+              <Image src={travel} alt={t.travel.alt} sizes="(max-width: 1055px) 50vw, 360px" />
+              <figcaption className={styles.glass}>
+                <strong>{t.travel.lead}</strong>
+                <span>{t.travel.body}</span>
+              </figcaption>
             </figure>
-            <div>
-              <p className={styles.aboutPersonLead}>
-                <TravelIcon size={22} />
-                {t.travel.lead}
-              </p>
-              <p>{t.travel.body}</p>
-            </div>
           </div>
         </section>
       </main>

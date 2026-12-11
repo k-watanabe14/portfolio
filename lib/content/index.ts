@@ -278,8 +278,17 @@ export const career: Record<CareerStep, { from: number; to?: number }> = {
   independent: { from: 2023 },
 };
 
-export const educationYears = [2014, 2016, 2017, 2018, 2019] as const;
-export type EducationYear = (typeof educationYears)[number];
+export const skillGroups = ["languages", "ai", "web", "databases", "cloud", "tools"] as const;
+export type SkillGroup = (typeof skillGroups)[number];
+
+export const skills: Record<SkillGroup, string[]> = {
+  languages: ["Python", "SQL", "TypeScript", "JavaScript", "R", "Java", "Shell"],
+  ai: ["pandas", "LightGBM", "Azure OpenAI", "Jupyter Notebook", "Streamlit", "MLflow", "Spark"],
+  web: ["Next.js", "Django", "React", "Vue.js", "Node.js"],
+  databases: ["PostgreSQL", "MySQL", "BigQuery"],
+  cloud: ["AWS", "Azure", "Vercel", "Supabase", "Google Cloud"],
+  tools: ["GitHub", "GitLab", "Claude Code", "VS Code", "Docker", "Linux", "Kubernetes", "Jenkins"],
+};
 
 export type Content = {
   home: {
@@ -296,10 +305,12 @@ export type Content = {
     lead: string;
     note: string;
     career: Record<CareerStep, { name: string; points: string[] }>;
-    education: Record<EducationYear, string>;
+    skillsLead: string;
+    school: { year: number; name: string; note?: string }[];
+    exams: { year: number; name: string }[];
     hometown: string;
     bookclub: { alt: string; lead: string; body: string; link: string };
-    triathlon: { alt: string; lead: string };
+    triathlon: { alt: string; lead: string; body: string };
     travel: { alt: string; lead: string; body: string };
   };
   contact: { terms: { term: string; body: string }[] };

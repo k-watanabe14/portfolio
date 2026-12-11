@@ -52,13 +52,21 @@ export const en: Content = {
         ],
       },
     },
-    education: {
-      2014: "Graduated from the School of Engineering, Osaka University",
-      2016: "Completed the master's program at the Graduate School of Engineering, Osaka University (Electrical, Electronic and Information Engineering). My research was on distributed cooperative control of mobile sensor networks, and I published three IEICE Technical Reports as first author",
-      2017: "Passed the Network Specialist Examination and the Registered Information Security Specialist Examination",
-      2018: "Passed the Database Specialist Examination",
-      2019: "Passed the Project Manager Examination",
-    },
+    skillsLead: "What I have used at work",
+    school: [
+      { year: 2014, name: "Graduated from the School of Engineering, Osaka University" },
+      {
+        year: 2016,
+        name: "Completed the master's program at the Graduate School of Engineering, Osaka University (Electrical, Electronic and Information Engineering)",
+        note: "My research was on distributed cooperative control of mobile sensor networks, and I published three IEICE Technical Reports as first author",
+      },
+    ],
+    exams: [
+      { year: 2017, name: "Passed the Network Specialist Examination" },
+      { year: 2017, name: "Passed the Registered Information Security Specialist Examination" },
+      { year: 2018, name: "Passed the Database Specialist Examination" },
+      { year: 2019, name: "Passed the Project Manager Examination" },
+    ],
     hometown: "Born and raised in Hyogo, now living in Tokyo",
     bookclub: {
       alt: "Members of the Hon to Tabibito book club talking about books around a table",
@@ -68,7 +76,8 @@ export const en: Content = {
     },
     triathlon: {
       alt: "Kazuma Watanabe cycling in a triathlon race",
-      lead: "I race in triathlons",
+      lead: "Triathlon",
+      body: "I also compete in races.",
     },
     travel: {
       alt: "Kazuma Watanabe looking down over a mountain valley",

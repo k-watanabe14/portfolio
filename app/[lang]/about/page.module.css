@@ -1,16 +1,3 @@
-.techs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.techs li {
-  padding: 4px 14px;
-  background: var(--bg);
-  font-size: var(--text-sm);
-}
 .aboutIntro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -34,12 +21,8 @@
 .aboutText .mores {
   margin-top: var(--space-07);
 }
-.aboutPersonLead :global(.icon) {
-  flex: none;
-  color: var(--accent);
-}
 .aboutSection {
-  margin-top: 120px;
+  margin-top: var(--space-12);
 }
 .tl {
   display: grid;
@@ -107,71 +90,158 @@
 .tlPeriods ul li + li {
   margin-top: 6px;
 }
-.yearsList {
-  display: grid;
-  gap: 14px;
-  max-width: 46em;
-  margin: 0;
-  color: var(--ink);
-}
-.yearsList > div {
-  display: grid;
-  grid-template-columns: 5em minmax(0, 1fr);
-  gap: 16px;
-}
-.yearsList dt {
-  color: var(--accent);
-}
-.yearsList dd {
-  margin: 0;
-}
-.aboutPerson {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 32px 48px;
-  align-items: center;
-}
-.aboutPerson .photo {
-  margin: 0;
-}
-.aboutPerson + .aboutPerson {
-  margin-top: 56px;
-}
-.aboutPersonFlip {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-}
-.aboutPersonFlip > .photo {
-  order: 2;
-}
-.aboutPerson .photo img {
-  max-width: none;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-}
-.page .aboutPersonLead {
+.page .sectionSub {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 0 0 12px;
-  font-size: var(--text-md);
+  gap: var(--space-03);
+  margin: calc(-1 * var(--space-04)) 0 var(--space-07);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+.hometown :global(.icon) {
+  flex: none;
+  color: var(--accent);
+}
+.tiles {
+  display: grid;
+  gap: var(--space-05);
+}
+.skillTiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.educationTiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tile {
+  padding: var(--space-06);
+  border-radius: 20px;
+  background: var(--panel);
+}
+.tileHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 var(--space-05);
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink);
 }
-.page .aboutHome {
-  margin-bottom: var(--space-09);
+.tileHead :global(.icon) {
+  flex: none;
+  color: var(--accent);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-03);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.chips li {
+  padding: 6px 12px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.years {
+  display: grid;
+  gap: var(--space-04);
+  margin: 0;
+  color: var(--ink);
+}
+.years > div {
+  display: grid;
+  grid-template-columns: 3.25em minmax(0, 1fr);
+  gap: var(--space-04);
+  line-height: 1.7;
+}
+.years dt {
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.years dd {
+  margin: 0;
+}
+.yearNote {
+  display: block;
+  margin-top: var(--space-02);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  color: var(--muted);
+}
+.personTiles {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-rows: 300px 300px;
+  gap: var(--space-05);
+}
+.photoTile {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--placeholder);
+}
+.photoTile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.photoTile:hover img {
+  transform: scale(1.04);
+}
+.bookTile {
+  grid-row: span 2;
+}
+.travelTile img {
+  object-position: 70% 50%;
+}
+.glass {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  display: grid;
+  gap: var(--space-02);
+  padding: var(--space-04) var(--space-05);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--ink);
+}
+.glass strong {
+  font-size: var(--text-base);
+}
+.bookTile .glass {
+  padding: var(--space-05) var(--space-06);
+}
+@media (prefers-reduced-motion: reduce) {
+  .photoTile img {
+    transition: none;
+  }
+  .photoTile:hover img {
+    transform: none;
+  }
 }
 @media (max-width: 1055px) {
-  .aboutIntro,
-  .aboutPerson {
+  .aboutIntro {
     grid-template-columns: 1fr;
     gap: 32px;
   }
   .aboutPhoto img {
     aspect-ratio: 3 / 2;
     object-position: 50% 25%;
-  }
-  .aboutPersonFlip > .photo {
-    order: 0;
   }
   .aboutSection {
     margin-top: 80px;
@@ -192,7 +262,44 @@
   .tlPeriods .tlArrow {
     margin-right: 0;
   }
-  .yearsList > div {
-    grid-template-columns: 3.5em minmax(0, 1fr);
+  .skillTiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .educationTiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .personTiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+  }
+  .bookTile {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 0;
+    background: var(--panel);
+  }
+  .bookTile img {
+    position: static;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+  .bookTile .glass {
+    position: static;
+    padding: var(--space-05) var(--space-06) var(--space-06);
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .photoTile {
+    min-height: 240px;
+  }
+}
+@media (max-width: 671px) {
+  .skillTiles,
+  .personTiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tile {
+    padding: var(--space-05) var(--space-06) var(--space-06);
   }
 }

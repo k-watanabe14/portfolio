@@ -53,6 +53,16 @@ const ja = {
   timeline: "経歴",
   skills: "技術",
   education: "学歴と試験",
+  school: "学歴",
+  exams: "試験",
+  skillGroups: {
+    languages: "言語",
+    ai: "AI・データ分析",
+    web: "Web",
+    databases: "データベース",
+    cloud: "クラウド",
+    tools: "開発と運用",
+  },
   person: "人となり",
   service: "頼めること",
   areaNames: {
@@ -128,6 +138,16 @@ export const words: Record<Language, typeof ja> = {
     timeline: "Career",
     skills: "Technologies",
     education: "Education and exams",
+    school: "Education",
+    exams: "Exams",
+    skillGroups: {
+      languages: "Languages",
+      ai: "AI and data analysis",
+      web: "Web",
+      databases: "Databases",
+      cloud: "Cloud",
+      tools: "Development and operations",
+    },
     person: "About me",
     service: "What I offer",
     areaNames: {

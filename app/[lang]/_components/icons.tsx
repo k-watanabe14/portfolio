@@ -1,4 +1,4 @@
-import type { Area } from "@/lib/content";
+import type { Area, SkillGroup } from "@/lib/content";
 
 type IconProps = { size?: number };
 
@@ -186,6 +186,60 @@ export function ArrowIcon({ size }: IconProps) {
   return (
     <Svg size={size}>
       <path d="M5 12h14M13 6l6 6-6 6" />
+    </Svg>
+  );
+}
+
+const skillIcons: Record<SkillGroup, React.ReactNode> = {
+  languages: <path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5" />,
+  ai: (
+    <>
+      <path d="M10 4.5c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6z" />
+      <path d="M18 3v4M16 5h4M18.5 16v3M17 17.5h3" />
+    </>
+  ),
+  web: (
+    <>
+      <rect x="3" y="4.5" width="18" height="15" rx="2" />
+      <path d="M3 9h18M6 6.75h.01M8.5 6.75h.01" />
+    </>
+  ),
+  databases: (
+    <>
+      <ellipse cx="12" cy="5.5" rx="7.5" ry="2.5" />
+      <path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13" />
+      <path d="M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5" />
+    </>
+  ),
+  cloud: <path d="M17.5 19H8a5.5 5.5 0 1 1 1.3-10.85A6 6 0 0 1 20.9 10 4.5 4.5 0 0 1 17.5 19z" />,
+  tools: (
+    <>
+      <circle cx="6" cy="5.5" r="2" />
+      <circle cx="6" cy="18.5" r="2" />
+      <circle cx="18" cy="8" r="2" />
+      <path d="M6 7.5v9M18 10c0 4-4 4.5-10.5 7" />
+    </>
+  ),
+};
+
+export function SkillIcon({ group, size }: IconProps & { group: SkillGroup }) {
+  return <Svg size={size}>{skillIcons[group]}</Svg>;
+}
+
+export function SchoolIcon({ size }: IconProps) {
+  return (
+    <Svg size={size}>
+      <path d="M22 9.5 12 4.5 2 9.5l10 5 10-5z" />
+      <path d="M6 11.5v5c3 2.5 9 2.5 12 0v-5M22 9.5v5" />
+    </Svg>
+  );
+}
+
+export function ExamIcon({ size }: IconProps) {
+  return (
+    <Svg size={size}>
+      <circle cx="12" cy="9" r="5.5" />
+      <path d="m9 14-1.5 7 4.5-2.5 4.5 2.5L15 14" />
     </Svg>
   );
 }
