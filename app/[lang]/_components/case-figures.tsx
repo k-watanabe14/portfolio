@@ -1,7 +1,5 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import library from "@/public/images/hontabi/library.png";
-import map from "@/public/images/hontabi/map.png";
 import occupancy from "@/public/images/cases/occupancy.jpg";
 import type { Slug } from "@/lib/content";
 import { byLanguage, type Language } from "@/lib/languages";
@@ -48,11 +46,11 @@ function Mock({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function Frame({ caption, children }: { caption: string; children: ReactNode }) {
+function Frame({ caption, children }: { caption?: string; children: ReactNode }) {
   return (
     <figure className={styles.fig}>
       {children}
-      <figcaption>{caption}</figcaption>
+      {caption ? <figcaption>{caption}</figcaption> : null}
     </figure>
   );
 }
@@ -745,7 +743,6 @@ function GenerativeAi({ lang }: Props) {
 const platformText = byLanguage(
   {
     caption: "データの流れはイメージです",
-    roadmap: ["ロードマップ策定", "As-Is／To-Be の整理", "データ基盤の構築", "分析・生成 AI の活用"],
     sources: ["Excel・CSV", "業務システム", "申請・帳票", "部署ごとのファイル"],
     platform: "データ基盤",
     steps: ["収集", "整形・クレンジング", "統合"],
@@ -758,7 +755,6 @@ const platformText = byLanguage(
   {
     en: {
       caption: "The data flow is illustrative",
-      roadmap: ["Roadmap", "As-Is / To-Be", "Building the data platform", "Analysis and generative AI"],
       sources: ["Excel and CSV", "Business systems", "Applications and forms", "Department files"],
       platform: "Data platform",
       steps: ["Collect", "Shape and clean", "Integrate"],
@@ -775,13 +771,6 @@ function DataPlatform({ lang }: Props) {
   const t = platformText[lang];
   return (
     <Frame caption={t.caption}>
-      <ol className={styles.figRoadmap}>
-        {t.roadmap.map((r, i) => (
-          <li key={r} className={i < 2 ? styles.done : i === 2 ? styles.now : undefined}>
-            {r}
-          </li>
-        ))}
-      </ol>
       <div className={styles.figRow}>
         <ul className={`${styles.figCol} ${styles.figSources}`}>
           {t.sources.map((s) => (
@@ -825,13 +814,8 @@ function DataPlatform({ lang }: Props) {
 
 const hontabiText = byLanguage(
   {
-    caption: "画面は実際のアプリです",
     flow: ["方針・承認・出荷の判断（私）", "実装とテスト（AI エージェント）", "lint・テスト・CI", "Vercel で公開"],
     development: "開発（1人＋AI）",
-    libraryAlt: "ほんたびの画面。参加者が読みたい本の一覧",
-    library: "読みたい本と読んだ本を、みんなで見られる",
-    mapAlt: "ほんたびの画面。会で使う書店やカフェの地図",
-    map: "会で使う書店やカフェを、地図で探せる",
     members: "参加者",
     membersBody: "申込み・本の記録・地図",
     organizers: "運営",
@@ -839,13 +823,8 @@ const hontabiText = byLanguage(
   },
   {
     en: {
-      caption: "Screens are from the actual app",
       flow: ["Direction, approval and ship decisions (me)", "Implementation and tests (AI agents)", "Lint, tests and CI", "Published on Vercel"],
       development: "Development (one person + AI)",
-      libraryAlt: "Hontabi screen: the list of books members want to read",
-      library: "Everyone can see the books members want to read and have read",
-      mapAlt: "Hontabi screen: a map of the bookstores and cafes the club uses",
-      map: "Find the bookstores and cafes the club uses on a map",
       members: "Members",
       membersBody: "Sign-ups, book records, map",
       organizers: "Organizers",
@@ -857,7 +836,7 @@ const hontabiText = byLanguage(
 function Hontabi({ lang }: Props) {
   const t = hontabiText[lang];
   return (
-    <Frame caption={t.caption}>
+    <Frame>
       <div className={styles.figRow}>
         <div className={styles.figCol}>
           <p className={styles.figLabel}>{t.development}</p>
@@ -869,17 +848,6 @@ function Hontabi({ lang }: Props) {
               </li>
             ))}
           </ol>
-        </div>
-        <Arrow />
-        <div className={styles.figShots}>
-          <figure className={styles.screen}>
-            <Image src={library} alt={t.libraryAlt} sizes="(max-width: 1055px) 40vw, 200px" />
-            <figcaption>{t.library}</figcaption>
-          </figure>
-          <figure className={styles.screen}>
-            <Image src={map} alt={t.mapAlt} sizes="(max-width: 1055px) 40vw, 200px" />
-            <figcaption>{t.map}</figcaption>
-          </figure>
         </div>
         <Arrow />
         <div className={styles.figCol}>
