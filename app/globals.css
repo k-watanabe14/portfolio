@@ -717,7 +717,7 @@ mark.ask {
   margin: 0 -4px 6px 0;
   padding: 6px 18px 6px 20px;
   background: #ececec;
-  color: #a0a0a0;
+  color: #666666;
   font-size: 13px;
   clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%);
 }
