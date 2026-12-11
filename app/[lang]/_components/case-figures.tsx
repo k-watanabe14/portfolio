@@ -3,11 +3,13 @@ import type { ReactNode } from "react";
 import library from "@/public/images/hontabi/library.png";
 import map from "@/public/images/hontabi/map.png";
 import gathering from "@/public/images/hontabi/gathering.jpg";
+import occupancy from "@/public/images/cases/occupancy.jpg";
 import { AreaIcon, MergeIcon, PersonIcon, ScanIcon } from "./icons";
+import { OrderFigure } from "./order-figure";
 
 // 事例の詳細のページの概念図（docs/decisions/0043）。経歴書の図を、このサイトの見た目で描き直したもの。
 // 帳票・画面・数値は説明用のイメージで、お客さんの実物ではない。お客さんを推し量れる例（商品名など）は出さない。
-// 実物の画面と写真は、ほんたびだけ
+// 実物の画面と写真は、ほんたびだけ。空室の事例の写真は経歴書と同じ素材の写真（docs/decisions/0059）
 
 function Arrow({ dir = "right" }: { dir?: "right" | "down" }) {
   return <span className={`fig-arrow fig-arrow-${dir}`} aria-hidden="true" />;
@@ -41,7 +43,7 @@ function Mock({ title, children }: { title: string; children: ReactNode }) {
     <div className="fig-mock">
       <p className="fig-mock-bar">
         <span aria-hidden="true" />
-        {title}（イメージ）
+        {title}
       </p>
       <div className="fig-mock-b">{children}</div>
     </div>
@@ -89,7 +91,7 @@ function Legend() {
 function DemandForecasting() {
   const features = ["店舗", "商品・カテゴリ", "曜日・祝日", "天気・気温", "新商品", "イベント・販促", "欠品"];
   return (
-    <Frame caption="画面と数値は、説明用のイメージです">
+    <Frame caption="画面と数値はイメージです">
       <div className="fig-row">
         <div className="fig-col">
           <p className="fig-label">使った情報</p>
@@ -126,64 +128,23 @@ function DemandForecasting() {
   );
 }
 
+// 触って動く図の試作（docs/decisions/0058）。折れ線はここで描き、切り替えと計算は OrderFigure が受け持つ
 function OrderRecommendation() {
-  const orders = [
-    ["商品A", 48],
-    ["商品B", 22],
-    ["商品C", 15],
-    ["商品D", 30],
-    ["商品E", 18],
-  ] as const;
   return (
-    <Frame caption="画面と数値は、説明用のイメージです">
-      <div className="fig-row">
-        <Mock title="毎日の需要予測">
-          <p className="fig-mock-h">店舗A ／ 商品A</p>
-          <Legend />
-          <LineChart
-            label="商品Aの需要の実績と予測の折れ線"
-            actual={[58, 54, 56, 53, 60, 36, 32, 57, 55, 52, 55]}
-            forecast={[61, 38, 34]}
-          />
-          <p className="fig-note">店舗×商品×日ごとに予測</p>
-        </Mock>
-        <Arrow />
-        <div className="fig-col fig-calc">
-          <p className="fig-label">発注量の計算</p>
-          <p>
-            予測の需要<strong>55個</strong>
-          </p>
-          <p>
-            − 在庫<strong>12個</strong>
-          </p>
-          <p>
-            ＋ 安全在庫<strong>5個</strong>
-          </p>
-          <p className="fig-calc-total">
-            ＝ 発注の推奨<strong>48個</strong>
-          </p>
-        </div>
-        <Arrow />
-        <Mock title="発注の画面">
-          <table className="fig-table fig-table-plain">
-            <thead>
-              <tr>
-                <th scope="col">商品</th>
-                <th scope="col">推奨</th>
-              </tr>
-            </thead>
-            <tbody>
-              {orders.map(([name, n], i) => (
-                <tr key={name} className={i === 0 ? "fig-row-on" : undefined}>
-                  <td>{name}</td>
-                  <td>{n}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="fig-button">発注を確定</p>
-        </Mock>
-      </div>
+    <Frame caption="画面と数値はイメージです">
+      <OrderFigure
+        chart={
+          <Mock title="毎日の需要予測">
+            <p className="fig-mock-h">店舗A ／ 商品A</p>
+            <Legend />
+            <LineChart
+              label="商品Aの需要の実績と予測の折れ線"
+              actual={[58, 54, 56, 53, 60, 36, 32, 57, 55, 52, 55]}
+              forecast={[61, 38, 34]}
+            />
+          </Mock>
+        }
+      />
     </Frame>
   );
 }
@@ -197,7 +158,7 @@ function DocumentAnalysis() {
     ["その他", 22],
   ] as const;
   return (
-    <Frame caption="画面と数値は、説明用のイメージです">
+    <Frame caption="画面と数値はイメージです">
       <div className="fig-row">
         <div className="fig-col fig-docs">
           <span className="fig-pages" aria-hidden="true">
@@ -206,7 +167,6 @@ function DocumentAnalysis() {
             <span />
           </span>
           <p className="fig-label">大量の文書</p>
-          <p className="fig-note">社内文書・報告書・Web など</p>
         </div>
         <Arrow />
         <Node title="取り込み・自動で分類" icon={<AreaIcon area="自然言語処理" size={20} />} tone="accent">
@@ -257,36 +217,35 @@ function DocumentAnalysis() {
   );
 }
 
+// 経歴書と同じ写真に、検出の枠を重ねる（docs/decisions/0059）。枠の位置は経歴書のスライドのまま、写真に対する割合で置く
 function Occupancy() {
-  // 人の位置と確信度。部屋の見取り図に描く
+  // 左・上・幅・高さ（%）と確信度
   const people = [
-    [30, 70, 0.95],
-    [84, 92, 0.98],
-    [138, 58, 0.91],
-    [192, 76, 0.88],
-    [244, 62, 0.62],
+    [9.7, 47.3, 11.9, 20.8, 0.95],
+    [28.4, 47.9, 19.6, 42.0, 0.98],
+    [54.8, 42.0, 6.0, 19.0, 0.91],
+    [70.2, 44.0, 5.4, 14.0, 0.88],
+    [74.0, 44.6, 3.6, 6.8, 0.62],
   ] as const;
+  // 小さい枠のラベルは、隣の枠と重ならないよう右に出す（経歴書と同じ）
+  const tagRight = new Set([0.62]);
   return (
-    <Frame caption="部屋と検出の結果は、説明用のイメージです。実際の映像は残さず、人数だけを使います">
+    <Frame caption="写真と検出の結果はイメージです">
       <div className="fig-row">
-        <div className="fig-room">
-          <svg viewBox="0 0 280 160" role="img" aria-label="カメラの映像から、部屋の中の5人を検出した図">
-            <rect x="1" y="1" width="278" height="158" className="fig-room-wall" />
-            <rect x="20" y="118" width="90" height="26" className="fig-room-desk" />
-            <rect x="170" y="112" width="90" height="32" className="fig-room-desk" />
-            {people.map(([x, y, p]) => (
-              <g key={x}>
-                <circle cx={x} cy={y} r="7" className="fig-room-person" />
-                <path d={`M${x - 11} ${y + 30} q11 -22 22 0`} className="fig-room-person" />
-                <rect x={x - 16} y={y - 12} width="32" height="46" className="fig-room-box" />
-                <rect x={x - 16} y={y - 24} width="48" height="12" className="fig-room-tag" />
-                <text x={x - 13} y={y - 15}>
-                  person {p.toFixed(2)}
-                </text>
-              </g>
+        <div className="fig-cam">
+          <div className="fig-cam-view">
+            <Image src={occupancy} alt="カメラの映像のイメージ。部屋の中の5人を、人として検出している" sizes="(max-width: 860px) 100vw, 560px" />
+            {people.map(([x, y, w, h, p]) => (
+              <span
+                key={x}
+                className={tagRight.has(p) ? "fig-cam-box fig-cam-box-right" : "fig-cam-box"}
+                style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }}
+                aria-hidden="true"
+              >
+                <span className="fig-cam-tag">person {p.toFixed(2)}</span>
+              </span>
             ))}
-          </svg>
-          <p className="fig-note">設置済みのカメラの映像から、人を検出する</p>
+          </div>
         </div>
         <Arrow />
         <Node title="執務室A" icon={<AreaIcon area="画像認識" size={20} />} tone="accent">
@@ -312,10 +271,9 @@ function Seating() {
     ["6番", "あと18分"],
   ] as const;
   return (
-    <Frame caption="店内と画面は、説明用のイメージです">
+    <Frame caption="店内と画面はイメージです">
       <div className="fig-row">
         <div className="fig-col">
-          <p className="fig-label">店内のイメージ</p>
           <div className="fig-seat">
             <ul className="fig-tables">
               {tables.map(([n, t]) => (
@@ -358,7 +316,6 @@ function Seating() {
             <Node title="DocumentDB">設定・履歴</Node>
             <Node title="S3">モデル・実績</Node>
           </div>
-          <p className="fig-note">受付の端末 → ALB → ECS、EventBridge → Lambda → S3</p>
         </div>
       </div>
     </Frame>
@@ -378,7 +335,7 @@ function ShiftOptimization() {
     ["待機の要員", "", [[3, 3, "できるだけ使わない", "idle"]]],
   ];
   return (
-    <Frame caption="スタッフと勤務は、説明用のイメージです。濃い青は、欠員の代わり（Bの勤務をAが担当）">
+    <Frame caption="スタッフと勤務はイメージです">
       <p className="fig-label">欠員が出たときの組み直し</p>
       <div className="fig-scroll">
         <div className="fig-shift" role="table" aria-label="欠員が出たときのシフトの組み直しの例">
@@ -416,7 +373,7 @@ function ShiftOptimization() {
 
 function DocumentReading() {
   return (
-    <Frame caption="帳票と値は、説明用のイメージです">
+    <Frame caption="帳票と値はイメージです">
       <div className="fig-row">
         <div className="fig-paper" aria-label="帳票の画像の例">
           <p className="fig-paper-h">請求書</p>
@@ -476,7 +433,7 @@ function DocumentReading() {
 
 function GenerativeAi() {
   return (
-    <Frame caption="画面と回答は、説明用のイメージです">
+    <Frame caption="画面と回答はイメージです">
       <div className="fig-row">
         <Mock title="社内向けのチャットボット">
           <p className="fig-chat-q">出張の日当はいくらですか？</p>
@@ -511,7 +468,6 @@ function GenerativeAi() {
               Django＋MySQL
             </Node>
           </div>
-          <p className="fig-note fig-shield">社内のセキュリティ審査に対応し、社員が安全に使える形で提供</p>
         </div>
       </div>
     </Frame>
@@ -522,7 +478,7 @@ function DataPlatform() {
   const roadmap = ["ロードマップ策定", "As-Is／To-Be の整理", "データ基盤の構築", "分析・生成 AI の活用"];
   const sources = ["Excel・CSV", "業務システム", "申請・帳票", "部署ごとのファイル"];
   return (
-    <Frame caption="データの流れは、説明用のイメージです">
+    <Frame caption="データの流れはイメージです">
       <ol className="fig-roadmap">
         {roadmap.map((r, i) => (
           <li key={r} className={i < 2 ? "done" : i === 2 ? "now" : undefined}>

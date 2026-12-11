@@ -467,16 +467,6 @@ a:focus-visible {
   font-family: var(--en);
   font-size: 12px;
 }
-.footer-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  text-decoration: none;
-}
-.footer-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 
 /* ［本人に聞く：…］。プロトタイプのあいだだけ */
 mark.ask {
@@ -1013,6 +1003,208 @@ mark.ask {
 .fig-calc .fig-calc-total strong {
   color: #fff;
 }
+/* 触って動く図（docs/decisions/0058） */
+.fig-switch {
+  display: flex;
+  margin: 0 0 20px !important;
+}
+.fig-switch button {
+  padding: 6px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: #fff;
+  color: var(--accent);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+.fig-switch button + button {
+  border-left: 0;
+}
+.fig-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+.fig-calc-live {
+  flex: 1.3 1 0;
+}
+.fig-slider,
+.fig .fig-calc-total {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 6px 10px;
+  background: var(--bg);
+}
+.fig-slider strong {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent);
+}
+.fig-slider input {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.fig .fig-calc-total {
+  background: var(--accent);
+  color: #fff;
+}
+.fig .fig-calc-total p {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0;
+  background: none;
+}
+.fig .fig-calc-total strong {
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+}
+.fig-wf {
+  grid-column: 1 / -1;
+  position: relative;
+  display: block;
+  height: 6px;
+}
+.fig-wf-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transition: left 0.15s, width 0.15s;
+}
+.fig-wf-base {
+  background: #9aa1aa;
+}
+.fig-wf-minus {
+  background: repeating-linear-gradient(45deg, #9aa1aa 0 2px, transparent 2px 5px);
+}
+.fig-wf-plus {
+  background: var(--accent);
+}
+.fig-wf-total {
+  background: #fff;
+}
+.fig-stores {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.fig-stores li {
+  display: grid;
+  grid-template-columns: 9em minmax(0, 1fr) 10em;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  background: var(--bg);
+}
+.fig-stores .fig-node-h {
+  margin: 0 !important;
+}
+.fig-store-track {
+  position: relative;
+  height: 14px;
+}
+.fig-store-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: #9aa1aa;
+}
+.fig-store-need {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  background: var(--accent);
+}
+.fig-stores li p {
+  white-space: nowrap;
+}
+.fig-stores li p:last-child {
+  justify-content: flex-end;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.fig-stores strong {
+  font-size: 15px;
+  font-weight: 500;
+}
+.fig-store-need-label {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-bottom: 2px;
+  color: var(--accent);
+  font-size: 10px;
+  white-space: nowrap;
+}
+.fig-stores li:first-child {
+  padding-top: 22px;
+}
+.fig-store-bad {
+  color: #b33a3a;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fig-wf-bar {
+    transition: none;
+  }
+}
+@media (max-width: 600px) {
+  .fig-stores li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .fig-store-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+/* 写真に検出の枠を重ねる（docs/decisions/0059） */
+.fig-cam {
+  flex: 3 1 0;
+  min-width: 0;
+}
+.fig-cam-view {
+  position: relative;
+  margin-bottom: 6px;
+}
+.fig-cam-view img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fig-cam-box {
+  position: absolute;
+  box-shadow: inset 0 0 0 2px #35e0a0;
+}
+.fig-cam-tag {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  padding: 1px 5px;
+  background: #35e0a0;
+  color: #0b2a1f;
+  font-family: var(--en);
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.fig-cam-box-right .fig-cam-tag {
+  left: 100%;
+  top: 0;
+  bottom: auto;
+}
 .fig-button {
   padding: 6px;
   background: var(--accent);
@@ -1152,39 +1344,6 @@ mark.ask {
   background: var(--accent);
   color: #fff;
   font-weight: 500;
-}
-
-.fig-room {
-  flex: 1.6 1 0;
-  min-width: 0;
-}
-.fig-room svg {
-  width: 100%;
-  height: auto;
-}
-.fig-room-wall {
-  fill: #f1f1ef;
-  stroke: #cfcfcf;
-}
-.fig-room-desk {
-  fill: #dedad3;
-}
-.fig-room-person {
-  fill: none;
-  stroke: #555;
-  stroke-width: 2;
-}
-.fig-room-box {
-  fill: none;
-  stroke: #1d8fa8;
-  stroke-width: 1.5;
-}
-.fig-room-tag {
-  fill: #1d8fa8;
-}
-.fig-room text {
-  font-size: 6.5px;
-  fill: #fff;
 }
 
 .fig-seat {
@@ -1410,12 +1569,6 @@ mark.ask {
 }
 .fig-up-narrow {
   display: none;
-}
-.fig-shield {
-  margin-top: 8px !important;
-  padding: 8px 10px;
-  background: var(--bg);
-  color: var(--ink);
 }
 
 .fig-roadmap {

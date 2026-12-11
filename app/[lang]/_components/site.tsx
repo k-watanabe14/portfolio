@@ -1,7 +1,7 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { ask, site } from "@/lib/content";
+import { ask } from "@/lib/content";
 import { languages, original, type Language } from "@/lib/languages";
 import { words } from "@/lib/words";
 
@@ -134,17 +134,11 @@ export function ContactEnd({ lang }: { lang: Language }) {
   );
 }
 
-// 著作権の表示と LinkedIn だけを置く（docs/decisions/0047）
-export function Footer({ lang }: { lang: Language }) {
-  const w = words[lang];
+// 著作権の表示だけを置く。LinkedIn はトップの経歴の段と自己紹介のページにある（docs/decisions/0057）
+export function Footer() {
   return (
     <footer className="site-footer">
       <small lang="en">© {new Date().getFullYear()} Kazuma Watanabe</small>
-      <a className="footer-link" href={site.linkedin}>
-        LinkedIn
-        <span className="visually-hidden">（{w.external}）</span>
-        <ExternalArrow />
-      </a>
     </footer>
   );
 }
@@ -156,7 +150,7 @@ export function Page({ lang, path, children }: { lang: Language; path: Path; chi
       <Header lang={lang} path={path} />
       {children}
       {path === "/contact" ? null : <ContactEnd lang={lang} />}
-      <Footer lang={lang} />
+      <Footer />
     </>
   );
 }

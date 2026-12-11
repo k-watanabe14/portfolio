@@ -1,7 +1,7 @@
 # 0047. フッターには、著作権の表示と LinkedIn だけを置く
 
-- **状態**：採用（2026-12-11）
-- **置き換え先**：—
+- **状態**：採用（2026-12-11）。LinkedIn を置くことは 0057 が置き換え（2026-12-11）
+- **置き換え先**：[0057](./0057-logos-are-off-limits-only-for-past-employers-and-clients.md)（LinkedIn）
 
 この決定は、[0031](./0031-keep-going-with-people-visibility-and-the-site.md) の「各ページに更新日を自動で出す」、
 [0035](./0035-the-order-on-each-page.md) と [0028](./0028-answer-on-the-top-page-and-go-deeper-on-separate-pages.md) のフッター、
