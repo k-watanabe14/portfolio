@@ -45,7 +45,7 @@ for (const lang of languages) {
       await page.evaluate(() => document.fonts.ready);
 
       const file = `${out}/${lang}${path.replaceAll("/", "_")}-${name}.png`;
-      await page.screenshot({ path: file, fullPage: true });
+      await page.screenshot({ path: file, fullPage: true, caret: "initial" });
       console.log(file);
       await page.close();
     }
