@@ -32,7 +32,10 @@ const text = byLanguage(
     fieldsTitle: "読み取った項目",
     labels: { issuer: "取引先", date: "日付", total: "合計金額", due: "支払期限" } as Record<Field, string>,
     checksTitle: "検算",
-    checks: { lines: "明細の和", tax: "消費税 10%", total: "小計＋消費税", term: "支払いまで" } as Record<CheckKey, string>,
+    checks: { lines: "明細の和", tax: "消費税 10%", total: "小計＋消費税", term: "支払いまで" } as Record<
+      CheckKey,
+      string
+    >,
     days: (n: number) => `${n}日`,
     review: "要確認",
     edited: "手入力",
@@ -51,7 +54,10 @@ const text = byLanguage(
       fieldsTitle: "Extracted fields",
       labels: { issuer: "Vendor", date: "Date", total: "Total", due: "Due date" } as Record<Field, string>,
       checksTitle: "Checks",
-      checks: { lines: "Sum of lines", tax: "Tax 10%", total: "Subtotal + tax", term: "Days to due" } as Record<CheckKey, string>,
+      checks: { lines: "Sum of lines", tax: "Tax 10%", total: "Subtotal + tax", term: "Days to due" } as Record<
+        CheckKey,
+        string
+      >,
       days: (n: number) => `${n} days`,
       review: "Review",
       edited: "Edited",
@@ -82,7 +88,14 @@ type Choice = Partial<Record<Field, { pick?: Source; edit?: string }>>;
 
 function Mark({ kind }: { kind: "cross" | "bang" }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.6}
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
       <path d={kind === "cross" ? "M7 7l10 10M17 7L7 17" : "M12 6.5v7M12 17.5v.01"} />
     </svg>
   );
@@ -111,7 +124,11 @@ function Paper({
         <span key={`${x}-${y}`} className={styles.rule} style={{ left: `${x}cqi`, top: `${y}cqi`, width: `${w}cqi` }} />
       ))}
       {doc.stamp ? (
-        <span className={styles.stamp} style={{ left: `${doc.stamp.x}cqi`, top: `${doc.stamp.y}cqi` }} aria-hidden="true">
+        <span
+          className={styles.stamp}
+          style={{ left: `${doc.stamp.x}cqi`, top: `${doc.stamp.y}cqi` }}
+          aria-hidden="true"
+        >
           見本
           <br />
           之印
@@ -399,7 +416,9 @@ export function ReadingDemo({ lang }: { lang: Language }) {
                         ) : null}
                       </span>
                       <span className={cx(styles.input, here && styles.filled)} data-field={key}>
-                        {key === "total" && t.unit.before && here ? <span className={styles.unit}>{t.unit.before}</span> : null}
+                        {key === "total" && t.unit.before && here ? (
+                          <span className={styles.unit}>{t.unit.before}</span>
+                        ) : null}
                         <input
                           id={`${id}-${key}`}
                           className={cx(styles.entry, here && styles.entryOn)}
@@ -414,7 +433,9 @@ export function ReadingDemo({ lang }: { lang: Language }) {
                             setChoice((c) => ({ ...c, [key]: { edit: v } }));
                           }}
                         />
-                        {key === "total" && t.unit.after && here ? <span className={styles.unit}>{t.unit.after}</span> : null}
+                        {key === "total" && t.unit.after && here ? (
+                          <span className={styles.unit}>{t.unit.after}</span>
+                        ) : null}
                         {here ? (
                           flag ? (
                             <span className={styles.warn}>
@@ -435,31 +456,31 @@ export function ReadingDemo({ lang }: { lang: Language }) {
                         role="group"
                         aria-label={t.labels[key]}
                       >
-                          {sources.map((src) => {
-                            const c = m[key][src];
-                            const on = chosen === src;
-                            return (
-                              <button
-                                key={src}
-                                type="button"
-                                className={cx(styles.cand, on && styles.candOn, !on && chosen !== null && styles.candOut)}
-                                aria-pressed={on}
-                                disabled={c.value === null}
-                                onClick={() => setChoice((x) => ({ ...x, [key]: { pick: src } }))}
-                                data-demo={`pick-${key}-${src}`}
-                              >
-                                <span className={styles.candSrc}>{t.steps[src === "ocr" ? 0 : 1]}</span>
-                                <span className={styles.candValue}>{c.value ?? c.raw}</span>
-                                {c.value === null ? (
-                                  <span className={styles.candIcon}>
-                                    <Mark kind="cross" />
-                                  </span>
-                                ) : on ? (
-                                  <Glyph name="check" stroke={3} className={styles.candIcon} />
-                                ) : null}
-                              </button>
-                            );
-                          })}
+                        {sources.map((src) => {
+                          const c = m[key][src];
+                          const on = chosen === src;
+                          return (
+                            <button
+                              key={src}
+                              type="button"
+                              className={cx(styles.cand, on && styles.candOn, !on && chosen !== null && styles.candOut)}
+                              aria-pressed={on}
+                              disabled={c.value === null}
+                              onClick={() => setChoice((x) => ({ ...x, [key]: { pick: src } }))}
+                              data-demo={`pick-${key}-${src}`}
+                            >
+                              <span className={styles.candSrc}>{t.steps[src === "ocr" ? 0 : 1]}</span>
+                              <span className={styles.candValue}>{c.value ?? c.raw}</span>
+                              {c.value === null ? (
+                                <span className={styles.candIcon}>
+                                  <Mark kind="cross" />
+                                </span>
+                              ) : on ? (
+                                <Glyph name="check" stroke={3} className={styles.candIcon} />
+                              ) : null}
+                            </button>
+                          );
+                        })}
                       </span>
                     ) : null,
                   ];

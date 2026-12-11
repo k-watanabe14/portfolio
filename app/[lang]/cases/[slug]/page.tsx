@@ -20,9 +20,7 @@ export async function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[lang]/cases/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/cases/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!isLanguage(lang) || !isSlug(slug)) notFound();
   const c = caseStudy(lang, slug);
@@ -177,7 +175,11 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
             <dd>
               <ol className={styles.cpChips}>
                 {phases.map((p) => (
-                  <li key={p} className={c.phases.includes(p) ? styles.on : undefined} aria-hidden={c.phases.includes(p) ? undefined : true}>
+                  <li
+                    key={p}
+                    className={c.phases.includes(p) ? styles.on : undefined}
+                    aria-hidden={c.phases.includes(p) ? undefined : true}
+                  >
                     {w.phaseNames[p]}
                   </li>
                 ))}

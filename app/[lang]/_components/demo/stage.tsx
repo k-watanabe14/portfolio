@@ -251,7 +251,12 @@ export function Stage({
           ) : null}
         </span>
         {ripple ? (
-          <span key={ripple.id} className={styles.ripple} style={{ left: ripple.x, top: ripple.y }} aria-hidden="true" />
+          <span
+            key={ripple.id}
+            className={styles.ripple}
+            style={{ left: ripple.x, top: ripple.y }}
+            aria-hidden="true"
+          />
         ) : null}
       </div>
       <figcaption className={styles.foot}>

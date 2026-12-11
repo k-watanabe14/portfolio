@@ -117,7 +117,10 @@ function Spark({ it }: { it: Item }) {
   return (
     <svg viewBox="0 0 72 22" className={styles.spark} aria-hidden="true">
       <path d={line} />
-      <path d={`M${x(it.actual.length - 1)} ${y(it.actual.at(-1)!)}L${x(all.length - 1)} ${y(it.next)}`} className={styles.sparkNext} />
+      <path
+        d={`M${x(it.actual.length - 1)} ${y(it.actual.at(-1)!)}L${x(all.length - 1)} ${y(it.next)}`}
+        className={styles.sparkNext}
+      />
       <circle cx={x(all.length - 1)} cy={y(it.next)} r="2" />
     </svg>
   );
@@ -180,7 +183,13 @@ function Chart({ it, t }: { it: Item; t: (typeof text)["ja"] }) {
           </text>
         </g>
       ))}
-      <rect x={x(last) + 2} y={pad.t - 6} width={w - 8 - x(last) - 2} height={h - pad.t - pad.b + 6} className={styles.future} />
+      <rect
+        x={x(last) + 2}
+        y={pad.t - 6}
+        width={w - 8 - x(last) - 2}
+        height={h - pad.t - pad.b + 6}
+        className={styles.future}
+      />
       {x(end) - textWidth(t.tomorrow, small) / 2 > x(last) + 4 ? (
         <text x={x(last) - 4} y={h - 6} className={styles.tick} textAnchor="end">
           {t.today}
@@ -299,7 +308,13 @@ export function OrderDemo({ lang }: { lang: Language }) {
                 </span>
                 <Roll value={t.progress(done.length, items.length)} />
               </span>
-              <button type="button" className={styles.send} onClick={send} disabled={done.length < items.length} data-demo="send">
+              <button
+                type="button"
+                className={styles.send}
+                onClick={send}
+                disabled={done.length < items.length}
+                data-demo="send"
+              >
                 {t.send}
               </button>
             </div>

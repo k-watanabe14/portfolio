@@ -77,7 +77,12 @@ function start(days: Day[], from: number, weekday: (i: number) => number, s: Set
     weeks[x < 7 ? 0 : 1][weekday(from + x)] = ys[k] / line(x);
   });
   const pairs = weeks[0].flatMap((v, j) => (v !== null && weeks[1][j] !== null ? [[v, weeks[1][j]!]] : []));
-  const repeat = pairs.length >= 5 && correlation(pairs.map((p) => p[0]), pairs.map((p) => p[1])) >= 0.6;
+  const repeat =
+    pairs.length >= 5 &&
+    correlation(
+      pairs.map((p) => p[0]),
+      pairs.map((p) => p[1]),
+    ) >= 0.6;
   const season = weeks[0].map((v, j) => {
     if (!repeat) return 1;
     const both = [v, weeks[1][j]].filter((x): x is number => x !== null);
@@ -92,7 +97,9 @@ export function smooth(days: Day[], from: number, weekday: (i: number) => number
   const fitted: (number | null)[] = Array(n).fill(null);
   let first = from;
   while (first < n && days[first].y === null) first++;
-  const init = s.prior ? { level: s.prior.level, trend: 0, season: [...s.prior.season] } : start(days, first, weekday, s);
+  const init = s.prior
+    ? { level: s.prior.level, trend: 0, season: [...s.prior.season] }
+    : start(days, first, weekday, s);
   let { level, trend } = init;
   const season = init.season;
   const lifts: number[] = [];

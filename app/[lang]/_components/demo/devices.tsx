@@ -67,7 +67,15 @@ export function Tablet({ time, className, children }: { time: string; className?
   );
 }
 
-export function Browser({ address, className, children }: { address: string; className?: string; children: ReactNode }) {
+export function Browser({
+  address,
+  className,
+  children,
+}: {
+  address: string;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
     <div className={cx(styles.browser, className)}>
       <div className={styles.chrome} aria-hidden="true">

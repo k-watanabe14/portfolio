@@ -22,7 +22,9 @@ test("空のまま送ると、送らずに、必須の欄に誤りを出し、�
   }
   await expect(page.getByLabel("会社名")).not.toHaveAttribute("aria-invalid");
 
-  const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
   expect(violations.map((v) => v.id)).toEqual([]);
 });
 

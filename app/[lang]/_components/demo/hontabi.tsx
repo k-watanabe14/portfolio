@@ -265,21 +265,24 @@ export function HontabiDemo({ lang }: { lang: Language }) {
     setShipped(0);
   }, [t]);
 
-  const script = useCallback(async (s: Script) => {
-    await s.wait(700);
-    await s.tap("apply");
-    await s.wait(3300);
-    setFocus("staff");
-    await s.wait(700);
-    await s.tap("row-you");
-    await s.wait(650);
-    await s.tap("table-3");
-    await s.wait(450);
-    await s.tap("checkin");
-    await s.wait(2300);
-    runDev();
-    await s.wait(4300);
-  }, [runDev]);
+  const script = useCallback(
+    async (s: Script) => {
+      await s.wait(700);
+      await s.tap("apply");
+      await s.wait(3300);
+      setFocus("staff");
+      await s.wait(700);
+      await s.tap("row-you");
+      await s.wait(650);
+      await s.tap("table-3");
+      await s.wait(450);
+      await s.tap("checkin");
+      await s.wait(2300);
+      runDev();
+      await s.wait(4300);
+    },
+    [runDev],
+  );
 
   const bring = (side: Side) => (e: MouseEvent) => {
     if (focus === side) return;

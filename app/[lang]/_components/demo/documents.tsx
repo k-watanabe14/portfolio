@@ -87,7 +87,9 @@ function build(lang: Language): Built {
   const peekAt =
     first.members.find((i) => {
       const p = model.at[i];
-      return model.lines[i].toLowerCase().includes(q) && p.y > first.ly + 10 && Math.abs(p.x - first.x) < first.rx * 0.6;
+      return (
+        model.lines[i].toLowerCase().includes(q) && p.y > first.ly + 10 && Math.abs(p.x - first.x) < first.rx * 0.6
+      );
     }) ?? first.members[0];
   const out = { ...model, dots, peekAt };
   built.set(lang, out);
@@ -291,7 +293,9 @@ export function DocumentsDemo({ lang }: { lang: Language }) {
   const detail = (k: number) => {
     const cluster = model.clusters[k];
     const center = centerTerm(model, k, q);
-    const lines = hits ? [...cluster.members.filter((i) => hits[i]), ...cluster.members.filter((i) => !hits[i])] : cluster.members;
+    const lines = hits
+      ? [...cluster.members.filter((i) => hits[i]), ...cluster.members.filter((i) => !hits[i])]
+      : cluster.members;
     return (
       <div className={styles.view} key={`topic-${k}`}>
         <button type="button" className={styles.back} onClick={() => setSel(null)}>
@@ -460,12 +464,7 @@ export function DocumentsDemo({ lang }: { lang: Language }) {
 
         <div className={styles.body}>
           <div
-            className={cx(
-              styles.map,
-              placed && styles.placed,
-              hits && styles.searching,
-              sel !== null && styles.picked,
-            )}
+            className={cx(styles.map, placed && styles.placed, hits && styles.searching, sel !== null && styles.picked)}
             role="group"
             aria-label={t.map}
           >
@@ -475,7 +474,9 @@ export function DocumentsDemo({ lang }: { lang: Language }) {
                     <span
                       key={k}
                       className={cx(styles.halo, tones[k], sel === k && styles.haloOn)}
-                      style={{ "--x": c.x, "--y": c.y, "--sx": c.rx * 0.55, "--sy": c.ry * 0.55, "--i": k } as CSSProperties}
+                      style={
+                        { "--x": c.x, "--y": c.y, "--sx": c.rx * 0.55, "--sy": c.ry * 0.55, "--i": k } as CSSProperties
+                      }
                       aria-hidden="true"
                     />
                   ))

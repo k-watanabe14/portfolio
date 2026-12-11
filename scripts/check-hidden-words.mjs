@@ -45,10 +45,13 @@ if (words.length === 0) {
 
 // 見る文と、見つかったときにどこと伝えるか
 const targets =
-  mode === "--staged" ? staged() :
-  mode === "--message" ? [{ where: "コミットのメッセージ", text: message(arg) }] :
-  mode === "--claude-hook" ? claudeHook() :
-  fail(`使い方: --staged | --message <file> | --claude-hook（受け取ったもの: ${mode}）`);
+  mode === "--staged"
+    ? staged()
+    : mode === "--message"
+      ? [{ where: "コミットのメッセージ", text: message(arg) }]
+      : mode === "--claude-hook"
+        ? claudeHook()
+        : fail(`使い方: --staged | --message <file> | --claude-hook（受け取ったもの: ${mode}）`);
 
 const hits = [];
 for (const { where, text } of targets) {

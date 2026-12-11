@@ -314,7 +314,13 @@ function Chart({
     }
     body = (
       <>
-        <rect x={x(last) + step / 2} y={top} width={w - pad.r + 6 - x(last) - step / 2} height={bottom - top} className={styles.future} />
+        <rect
+          x={x(last) + step / 2}
+          y={top}
+          width={w - pad.r + 6 - x(last) - step / 2}
+          height={bottom - top}
+          className={styles.future}
+        />
         {grid}
         <line x1={x(last)} x2={x(last)} y1={top} y2={bottom} className={styles.todayLine} />
         <path d={band} className={styles.band} />
@@ -421,12 +427,7 @@ function Chart({
 type Tok = [string, "p" | "k" | "s" | "n"];
 
 function json(store: string, item: string, date: string, s: Series): Tok[][] {
-  const field = (key: string, value: Tok): Tok[] => [
-    [`  "${key}"`, "k"],
-    [": ", "p"],
-    value,
-    [",", "p"],
-  ];
+  const field = (key: string, value: Tok): Tok[] => [[`  "${key}"`, "k"], [": ", "p"], value, [",", "p"]];
   return [
     [["{", "p"]],
     field("store", [`"${store}"`, "s"]),
@@ -603,7 +604,10 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                 <div className={styles.heat}>
                   <span />
                   {productIds.map((p, j) => (
-                    <span key={p} className={cx(styles.colHead, j === c && styles.headOn, j === NEW && view.fresh && styles.colNew)}>
+                    <span
+                      key={p}
+                      className={cx(styles.colHead, j === c && styles.headOn, j === NEW && view.fresh && styles.colNew)}
+                    >
                       {p}
                     </span>
                   ))}
@@ -674,7 +678,15 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                         {t.band}
                       </span>
                     </span>
-                    <Chart s={s} mode="forecast" cause={cause} after={false} label={t.chart(pair)} t={t} id={`${r}-${c}-f`} />
+                    <Chart
+                      s={s}
+                      mode="forecast"
+                      cause={cause}
+                      after={false}
+                      label={t.chart(pair)}
+                      t={t}
+                      id={`${r}-${c}-f`}
+                    />
                     <span className={styles.stats}>
                       <span className={styles.stat}>
                         <small>{t.tomorrow}</small>
@@ -716,7 +728,15 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                         </span>
                       ) : null}
                     </span>
-                    <Chart s={s} mode="error" cause={cause} after={after} label={t.chart(pair)} t={t} id={`${r}-${c}-e`} />
+                    <Chart
+                      s={s}
+                      mode="error"
+                      cause={cause}
+                      after={after}
+                      label={t.chart(pair)}
+                      t={t}
+                      id={`${r}-${c}-e`}
+                    />
                     <div className={styles.causes}>
                       <span className={styles.causeTop}>
                         <small>{t.breakdown}</small>
@@ -772,7 +792,11 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                         <b>{t.caller}</b>
                       </span>
                       <span
-                        className={cx(styles.wire, call === "busy" && styles.wireBusy, call === "done" && styles.wireDone)}
+                        className={cx(
+                          styles.wire,
+                          call === "busy" && styles.wireBusy,
+                          call === "done" && styles.wireDone,
+                        )}
                         aria-hidden="true"
                       >
                         {call === "busy" ? <i key={callId} /> : null}
@@ -798,7 +822,13 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                           &amp;item=<b>{productIds[c]}</b>
                         </span>
                       </code>
-                      <button type="button" className={styles.send} onClick={send} disabled={call === "busy"} data-demo="send">
+                      <button
+                        type="button"
+                        className={styles.send}
+                        onClick={send}
+                        disabled={call === "busy"}
+                        data-demo="send"
+                      >
                         <Glyph name="send" stroke={2.2} />
                         {t.send}
                       </button>

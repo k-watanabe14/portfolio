@@ -125,9 +125,15 @@ export function ContactForm({ lang, texts }: { lang: Language; texts: ContactTex
 
   return (
     <form className={styles.contactForm} action={action} onSubmit={submit} noValidate ref={form}>
-      {field("company", w.company, (props) => <input {...props} type="text" autoComplete="organization" />)}
-      {field("name", w.yourName, (props) => <input {...props} type="text" autoComplete="name" />)}
-      {field("email", w.email, (props) => <input {...props} type="email" autoComplete="email" />)}
+      {field("company", w.company, (props) => (
+        <input {...props} type="text" autoComplete="organization" />
+      ))}
+      {field("name", w.yourName, (props) => (
+        <input {...props} type="text" autoComplete="name" />
+      ))}
+      {field("email", w.email, (props) => (
+        <input {...props} type="email" autoComplete="email" />
+      ))}
       {field(
         "message",
         w.message,

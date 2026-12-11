@@ -166,8 +166,7 @@ const initial: State = {
 
 const activeAt = (s: State, table: number) =>
   s.visits.find((v) => v.table === table && v.start <= s.minute && s.minute < v.end);
-const freeTables = (s: State) =>
-  tables.filter((tb) => !activeAt(s, tb.id) && !s.holds.some((h) => h.table === tb.id));
+const freeTables = (s: State) => tables.filter((tb) => !activeAt(s, tb.id) && !s.holds.some((h) => h.table === tb.id));
 const modeOf = (free: number): Mode => (free / tables.length > 0.4 ? "comfort" : "efficiency");
 
 function choose(party: number, free: Table[], mode: Mode) {
@@ -216,7 +215,10 @@ function reducer(s: State, a: Action): State {
         ...s,
         seq: id,
         holds: [...s.holds, { id, table: soon.tb.id, party: k.party, wait }],
-        log: [{ id, minute: s.minute, party: k.party, table: soon.tb.id, kind: "wait" as const, wait }, ...s.log].slice(0, 6),
+        log: [{ id, minute: s.minute, party: k.party, table: soon.tb.id, kind: "wait" as const, wait }, ...s.log].slice(
+          0,
+          6,
+        ),
         kiosk: { ...k, screen: "wait", table: soon.tb.id, wait },
       };
     }
@@ -233,7 +235,10 @@ function reducer(s: State, a: Action): State {
         seq: id,
         holds: s.holds.filter((x) => x !== h),
         visits: [...s.visits, visit(id, h.table, h.party, s.minute)],
-        log: [{ id, minute: s.minute, party: h.party, table: h.table, kind: "called" as const, wait: 0 }, ...s.log].slice(0, 6),
+        log: [
+          { id, minute: s.minute, party: h.party, table: h.table, kind: "called" as const, wait: 0 },
+          ...s.log,
+        ].slice(0, 6),
         kiosk,
       };
     }
@@ -299,7 +304,9 @@ export function SeatingDemo({ lang }: { lang: Language }) {
     if (!pending) return;
     const id = window.setTimeout(
       () =>
-        dispatch(until > 0 ? { type: "tick", by: Math.max(1, Math.ceil(until / 3)) } : { type: "call", id: pending.id }),
+        dispatch(
+          until > 0 ? { type: "tick", by: Math.max(1, Math.ceil(until / 3)) } : { type: "call", id: pending.id },
+        ),
       until > 0 ? 650 : 750,
     );
     return () => clearTimeout(id);
@@ -364,7 +371,10 @@ export function SeatingDemo({ lang }: { lang: Language }) {
                 <span className={styles.kClock}>{clock}</span>
               </div>
               <div className={styles.kBody}>
-                <div className={cx(styles.home, kiosk.screen !== "home" && styles.homeAway)} inert={kiosk.screen !== "home"}>
+                <div
+                  className={cx(styles.home, kiosk.screen !== "home" && styles.homeAway)}
+                  inert={kiosk.screen !== "home"}
+                >
                   <p className={styles.welcome}>{t.welcome}</p>
                   <p className={styles.howMany}>{t.howMany}</p>
                   <div className={styles.pad}>
@@ -511,7 +521,11 @@ export function SeatingDemo({ lang }: { lang: Language }) {
                       {Array.from({ length: tb.seats }, (_, k) => (
                         <i
                           key={k}
-                          className={cx(styles.chair, k % 2 ? styles.chairB : styles.chairT, v && k < v.party && styles.chairOn)}
+                          className={cx(
+                            styles.chair,
+                            k % 2 ? styles.chairB : styles.chairT,
+                            v && k < v.party && styles.chairOn,
+                          )}
                           style={{ "--slot": Math.floor(k / 2), "--n": tb.seats / 2, "--i": k } as CSSProperties}
                         />
                       ))}

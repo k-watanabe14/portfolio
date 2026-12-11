@@ -44,31 +44,31 @@ export default async function Image({ params }: { params: Promise<{ lang: string
   const { name, kicker, message } = lang === "ja" ? ja : lines("en");
 
   return new ImageResponse(
-    (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: colors.bg }}>
-        <img src={`data:image/jpeg;base64,${portrait}`} width={630} height={630} alt="" style={{ objectFit: "cover" }} />
-        <div
-          style={{
-            flex: 1,
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            padding: "0 72px",
-            borderTop: `12px solid ${colors.accent}`,
-          }}
-        >
-          <div style={{ fontSize: 28, color: colors.accent }}>{kicker}</div>
-          <div style={{ fontSize: 76, color: colors.ink, marginTop: 20 }}>{name}</div>
-          {lang === "ja" ? <div style={{ fontSize: 30, color: colors.secondary, marginTop: 4 }}>Kazuma Watanabe</div> : null}
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 34, color: colors.ink, marginTop: 48 }}>
-            {message.split(/(?<=、)/).map((line) => (
-              <div key={line}>{line}</div>
-            ))}
-          </div>
-          <div style={{ fontSize: 24, color: colors.muted, marginTop: 48 }}>{domain}</div>
+    <div style={{ width: "100%", height: "100%", display: "flex", background: colors.bg }}>
+      <img src={`data:image/jpeg;base64,${portrait}`} width={630} height={630} alt="" style={{ objectFit: "cover" }} />
+      <div
+        style={{
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          padding: "0 72px",
+          borderTop: `12px solid ${colors.accent}`,
+        }}
+      >
+        <div style={{ fontSize: 28, color: colors.accent }}>{kicker}</div>
+        <div style={{ fontSize: 76, color: colors.ink, marginTop: 20 }}>{name}</div>
+        {lang === "ja" ? (
+          <div style={{ fontSize: 30, color: colors.secondary, marginTop: 4 }}>Kazuma Watanabe</div>
+        ) : null}
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 34, color: colors.ink, marginTop: 48 }}>
+          {message.split(/(?<=、)/).map((line) => (
+            <div key={line}>{line}</div>
+          ))}
         </div>
+        <div style={{ fontSize: 24, color: colors.muted, marginTop: 48 }}>{domain}</div>
       </div>
-    ),
+    </div>,
     {
       ...size,
       fonts: font ? [{ name: "Noto Sans JP", data: font, weight: 500, style: "normal" }] : undefined,

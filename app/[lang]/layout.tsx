@@ -6,7 +6,6 @@ import { fonts } from "./_components/fonts";
 import { Track } from "./_components/track";
 import "../globals.css";
 
-
 export async function generateStaticParams() {
   return languages.map((lang) => ({ lang }));
 }
@@ -23,10 +22,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   };
 }
 
-export default async function Layout({
-  children,
-  params,
-}: LayoutProps<"/[lang]">) {
+export default async function Layout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
 
   return (

@@ -18,7 +18,6 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/contact">)
   return pageMetadata(lang, "/contact", [words[lang].contact], content(lang).contact.description);
 }
 
-
 function contactTexts(lang: Language): ContactTexts {
   const w = words[lang];
   const limits = Object.fromEntries(

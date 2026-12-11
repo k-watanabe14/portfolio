@@ -28,9 +28,7 @@ export function Text({ children, phrases = false }: { children: string; phrases?
 export function Heading({ children, level = 2 }: { children: ReactNode; level?: 1 | 2 }) {
   const Tag = level === 1 ? "h1" : "h2";
   return (
-    <Tag className={styles.heading}>
-      {typeof children === "string" ? <Phrases>{children}</Phrases> : children}
-    </Tag>
+    <Tag className={styles.heading}>{typeof children === "string" ? <Phrases>{children}</Phrases> : children}</Tag>
   );
 }
 
@@ -75,7 +73,15 @@ export function More<T extends string>({
 
 export function ExternalArrow({ size = 12 }: { size?: number }) {
   return (
-    <svg viewBox="0 0 12 12" width={size} height={size} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.2">
+    <svg
+      viewBox="0 0 12 12"
+      width={size}
+      height={size}
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.2"
+    >
       <path d="M3 9 9 3M4.5 3H9v4.5" />
     </svg>
   );
@@ -83,7 +89,16 @@ export function ExternalArrow({ size = 12 }: { size?: number }) {
 
 function Globe() {
   return (
-    <svg className={styles.globe} viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.2">
+    <svg
+      className={styles.globe}
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.2"
+    >
       <circle cx="12" cy="12" r="9" />
       <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9" />
     </svg>

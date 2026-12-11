@@ -91,7 +91,7 @@ function tokenizer(c: Corpus) {
   const split = (line: string) => {
     const u = units(c, line);
     const out: number[] = [];
-    for (let i = 0; i < u.length; ) {
+    for (let i = 0; i < u.length;) {
       let m = Math.min(longest, u.length - i);
       for (; m > 0; m--) {
         const id = dict.get(u.slice(i, i + m).join(" "));
@@ -269,7 +269,10 @@ function place(raw: (readonly [number, number])[], radii: number[], gaps: number
   for (let deg = 0; deg < 360; deg += 15) {
     for (const flip of [1, -1]) {
       const a = (deg * Math.PI) / 180;
-      const p = raw.map(([x, y]) => [x * Math.cos(a) - flip * y * Math.sin(a), x * Math.sin(a) + flip * y * Math.cos(a)]);
+      const p = raw.map(([x, y]) => [
+        x * Math.cos(a) - flip * y * Math.sin(a),
+        x * Math.sin(a) + flip * y * Math.cos(a),
+      ]);
       const span = (i: 0 | 1, lo: number, hi: number) => {
         const v = p.map((q) => q[i]);
         const min = Math.min(...v);
@@ -368,7 +371,9 @@ export function analyze(c: Corpus): Model {
   const at = vecs.map((v, i) => {
     const k = of[i];
     const sims = centers.map((c) => dot(v, c));
-    const other = sims.map((s, j) => (j === k ? -Infinity : s)).reduce((b, s, j, all) => (s > all[b] ? j : b), k === 0 ? 1 : 0);
+    const other = sims
+      .map((s, j) => (j === k ? -Infinity : s))
+      .reduce((b, s, j, all) => (s > all[b] ? j : b), k === 0 ? 1 : 0);
     const u = (members[k].indexOf(i) + 0.5) / members[k].length;
     const rho = Math.sqrt(-2 * Math.log(1 - 0.93 * u)) / 2.3;
     const angle = (hash(`${i}`) / 4294967296) * Math.PI * 2;
@@ -376,7 +381,9 @@ export function analyze(c: Corpus): Model {
     const r = random(hash(`at:${i}`));
     return {
       x: round(clamp(spots[k].x + Math.cos(angle) * rho * radii[k] + (spots[other].x - spots[k].x) * pull, 2, 98)),
-      y: round(clamp(spots[k].y + Math.sin(angle) * rho * radii[k] * aspect + (spots[other].y - spots[k].y) * pull, 3, 97)),
+      y: round(
+        clamp(spots[k].y + Math.sin(angle) * rho * radii[k] * aspect + (spots[other].y - spots[k].y) * pull, 3, 97),
+      ),
       x0: round(3 + r() * 94),
       y0: round(4 + r() * 92),
     };
@@ -387,7 +394,18 @@ export function analyze(c: Corpus): Model {
     const rx = radii[k];
     const ry = radii[k] * aspect;
     const { lx, ly, align } = tags[k];
-    return { n: m.length, words: words[k], x: round(x), y: round(y), rx: round(rx), ry: round(ry), lx: round(lx), ly: round(ly), align, members: m };
+    return {
+      n: m.length,
+      words: words[k],
+      x: round(x),
+      y: round(y),
+      rx: round(rx),
+      ry: round(ry),
+      lx: round(lx),
+      ly: round(ly),
+      align,
+      members: m,
+    };
   });
 
   const ids = lines.map((_, i) => 10231 + i * 3 + (hash(`id:${i}`) % 3));
@@ -435,13 +453,80 @@ export const ja: Corpus = {
     days: ["2日", "3日", "1週間", "数日"],
   },
   terms: [
-    "配送", "遅延", "再配達", "天候", "到着予定", "追跡", "日時", "予定日", "不在票", "状況", "連絡", "理由",
-    "請求", "料金", "二重", "支払い", "カード", "口座振替", "請求書", "宛名", "期限", "手数料", "通知", "領収書", "発行", "金額", "明細", "内訳",
-    "解約", "手続き", "書類", "郵送", "プラン", "相談", "ウェブ", "返金", "本人確認", "送り先", "流れ",
-    "ログイン", "エラー", "画面", "パスワード", "アプリ", "履歴", "反映", "再起動", "番号", "写し", "方法", "表示",
-    "住所", "変更", "登録", ["引っ越し", "引っ越"], "次回", "メールアドレス", "電話番号", "会員", "情報", "内容",
-    "梱包", "破損", "交換", "箱", "傷", "写真", "日数", "返品", "中身",
-    "商品", "注文", "荷物", "確認",
+    "配送",
+    "遅延",
+    "再配達",
+    "天候",
+    "到着予定",
+    "追跡",
+    "日時",
+    "予定日",
+    "不在票",
+    "状況",
+    "連絡",
+    "理由",
+    "請求",
+    "料金",
+    "二重",
+    "支払い",
+    "カード",
+    "口座振替",
+    "請求書",
+    "宛名",
+    "期限",
+    "手数料",
+    "通知",
+    "領収書",
+    "発行",
+    "金額",
+    "明細",
+    "内訳",
+    "解約",
+    "手続き",
+    "書類",
+    "郵送",
+    "プラン",
+    "相談",
+    "ウェブ",
+    "返金",
+    "本人確認",
+    "送り先",
+    "流れ",
+    "ログイン",
+    "エラー",
+    "画面",
+    "パスワード",
+    "アプリ",
+    "履歴",
+    "反映",
+    "再起動",
+    "番号",
+    "写し",
+    "方法",
+    "表示",
+    "住所",
+    "変更",
+    "登録",
+    ["引っ越し", "引っ越"],
+    "次回",
+    "メールアドレス",
+    "電話番号",
+    "会員",
+    "情報",
+    "内容",
+    "梱包",
+    "破損",
+    "交換",
+    "箱",
+    "傷",
+    "写真",
+    "日数",
+    "返品",
+    "中身",
+    "商品",
+    "注文",
+    "荷物",
+    "確認",
   ],
   topics: [
     {
@@ -456,7 +541,13 @@ export const ja: Corpus = {
         "到着予定が{days}先になっていますが、配送を早められますか。",
         "配送の状況が、追跡のページで更新されません。",
       ],
-      follow: ["再配達の日時を指定できますか。", "到着予定を教えてください。", "配送が遅延している理由を知りたいです。", "急ぎで使う予定があります。", ""],
+      follow: [
+        "再配達の日時を指定できますか。",
+        "到着予定を教えてください。",
+        "配送が遅延している理由を知りたいです。",
+        "急ぎで使う予定があります。",
+        "",
+      ],
     },
     {
       n: 46,
@@ -520,7 +611,13 @@ export const ja: Corpus = {
         "梱包の箱がつぶれて、{item}が破損していました。",
         "破損していたので、返品と交換のどちらがよいか知りたいです。",
       ],
-      follow: ["交換の品を送ってください。", "写真を添付します。", "交換の品はいつ届きますか。", "箱にも傷がありました。", ""],
+      follow: [
+        "交換の品を送ってください。",
+        "写真を添付します。",
+        "交換の品はいつ届きますか。",
+        "箱にも傷がありました。",
+        "",
+      ],
     },
   ],
 };
@@ -533,14 +630,69 @@ export const en: Corpus = {
     days: ["two days", "three days", "a week", "several days"],
   },
   terms: [
-    ["delivery", "deliveries", "delivered"], ["delay", "delayed", "delays"], "redelivery", "weather", "arrival", "tracking",
-    ["time slot", "time slots"], ["delivery date"], ["notice", "notices"], "status", ["reason", "why"],
-    ["invoice", "invoices"], ["fee", "fees"], ["payment", "payments"], ["twice"], ["card"], ["bank transfer"], ["addressee"], ["due date"], ["receipt", "receipts"], "issue", "amount", ["details", "detail"], "breakdown",
-    ["cancel", "cancellation", "cancelled", "canceled"], ["procedure", "procedures"], ["forms", "form"], ["mail", "mailed"], ["plan", "plans"], ["refund", "refunds"], ["id check"], "online", "deadline",
-    ["login", "log in", "logged in"], ["error", "errors"], ["screen", "screens"], ["password", "passwords"], ["app", "apps"], "history", ["restart", "restarted"], "screenshot", ["blank"], ["frozen"], ["error code"],
-    ["address", "addresses"], ["change", "changed", "changing"], ["register", "registered", "registration"], ["moved", "move", "moving"], ["email address"], ["phone number"], ["account"],
-    ["packaging"], ["damage", "damaged"], ["exchange"], ["box", "boxes"], ["scratch", "scratched"], ["photo", "photos"], ["return"], ["contents"],
-    ["order", "orders", "ordered"], ["package", "packages"], ["item", "items"], ["confirm", "confirmed", "confirmation"],
+    ["delivery", "deliveries", "delivered"],
+    ["delay", "delayed", "delays"],
+    "redelivery",
+    "weather",
+    "arrival",
+    "tracking",
+    ["time slot", "time slots"],
+    ["delivery date"],
+    ["notice", "notices"],
+    "status",
+    ["reason", "why"],
+    ["invoice", "invoices"],
+    ["fee", "fees"],
+    ["payment", "payments"],
+    ["twice"],
+    ["card"],
+    ["bank transfer"],
+    ["addressee"],
+    ["due date"],
+    ["receipt", "receipts"],
+    "issue",
+    "amount",
+    ["details", "detail"],
+    "breakdown",
+    ["cancel", "cancellation", "cancelled", "canceled"],
+    ["procedure", "procedures"],
+    ["forms", "form"],
+    ["mail", "mailed"],
+    ["plan", "plans"],
+    ["refund", "refunds"],
+    ["id check"],
+    "online",
+    "deadline",
+    ["login", "log in", "logged in"],
+    ["error", "errors"],
+    ["screen", "screens"],
+    ["password", "passwords"],
+    ["app", "apps"],
+    "history",
+    ["restart", "restarted"],
+    "screenshot",
+    ["blank"],
+    ["frozen"],
+    ["error code"],
+    ["address", "addresses"],
+    ["change", "changed", "changing"],
+    ["register", "registered", "registration"],
+    ["moved", "move", "moving"],
+    ["email address"],
+    ["phone number"],
+    ["account"],
+    ["packaging"],
+    ["damage", "damaged"],
+    ["exchange"],
+    ["box", "boxes"],
+    ["scratch", "scratched"],
+    ["photo", "photos"],
+    ["return"],
+    ["contents"],
+    ["order", "orders", "ordered"],
+    ["package", "packages"],
+    ["item", "items"],
+    ["confirm", "confirmed", "confirmation"],
   ],
   topics: [
     {
@@ -555,7 +707,13 @@ export const en: Corpus = {
         "The estimated arrival is {days} away. Can the delivery be sooner?",
         "The delivery status on the tracking page isn't updating.",
       ],
-      follow: ["Can I choose a redelivery time slot?", "When is the estimated arrival?", "Why is the delivery delayed?", "I need it soon.", ""],
+      follow: [
+        "Can I choose a redelivery time slot?",
+        "When is the estimated arrival?",
+        "Why is the delivery delayed?",
+        "I need it soon.",
+        "",
+      ],
     },
     {
       n: 46,
@@ -569,7 +727,12 @@ export const en: Corpus = {
         "Can you issue a receipt after payment?",
         "Why is my payment confirmation delayed?",
       ],
-      follow: ["Please send the invoice details.", "I'd like a breakdown of the fees.", "The payment has already gone through.", ""],
+      follow: [
+        "Please send the invoice details.",
+        "I'd like a breakdown of the fees.",
+        "The payment has already gone through.",
+        "",
+      ],
     },
     {
       n: 38,
@@ -582,7 +745,12 @@ export const en: Corpus = {
         "I was told my ID check forms are missing.",
         "Will the cancellation procedure finish before the deadline?",
       ],
-      follow: ["Where should I mail the forms?", "Please explain the cancellation procedure.", "When will the refund arrive?", ""],
+      follow: [
+        "Where should I mail the forms?",
+        "Please explain the cancellation procedure.",
+        "When will the refund arrive?",
+        "",
+      ],
     },
     {
       n: 36,
@@ -619,7 +787,13 @@ export const en: Corpus = {
         "The box was crushed, and the {item} was damaged.",
         "It was damaged. Should I ask for a return or an exchange?",
       ],
-      follow: ["Please send an exchange.", "Photos are attached.", "When will the exchange be sent?", "The box was scratched too.", ""],
+      follow: [
+        "Please send an exchange.",
+        "Photos are attached.",
+        "When will the exchange be sent?",
+        "The box was scratched too.",
+        "",
+      ],
     },
   ],
 };

@@ -121,7 +121,8 @@ export const words: Record<Language, typeof ja> = {
     optional: "Optional",
     required: "Required",
     maxChars: (n: number) => `Up to ${n.toLocaleString("en-US")} characters`,
-    privacy: "I will reply within one business day. What you send is used only to reply and to keep a record of inquiries.",
+    privacy:
+      "I will reply within one business day. What you send is used only to reply and to keep a record of inquiries.",
     send: "Send",
     sending: "Sending",
     sent: "Sent. I will reply within one business day.",

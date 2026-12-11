@@ -52,201 +52,81 @@ const caseFacts = {
   "demand-forecasting": {
     group: "work",
     area: "forecasting",
-    phases: [
-      "proposal",
-      "requirements",
-      "design",
-      "development",
-      "testing"
-    ],
+    phases: ["proposal", "requirements", "design", "development", "testing"],
     from: "2021-04",
     to: "2022-09",
-    technologies: [
-      "Python",
-      "R",
-      "AWS",
-      "PostgreSQL",
-      "Vue.js",
-      "GitHub"
-    ]
+    technologies: ["Python", "R", "AWS", "PostgreSQL", "Vue.js", "GitHub"],
   },
   "order-recommendation": {
     group: "work",
     area: "forecasting",
-    phases: [
-      "design",
-      "development",
-      "testing",
-      "operation"
-    ],
+    phases: ["design", "development", "testing", "operation"],
     from: "2022-10",
     to: "2023-05",
-    technologies: [
-      "Python",
-      "SQL",
-      "Spark",
-      "LightGBM",
-      "MLflow",
-      "AWS",
-      "GitLab"
-    ]
+    technologies: ["Python", "SQL", "Spark", "LightGBM", "MLflow", "AWS", "GitLab"],
   },
   "document-analysis": {
     group: "work",
     area: "language",
-    phases: [
-      "proposal",
-      "development",
-      "testing",
-      "operation"
-    ],
+    phases: ["proposal", "development", "testing", "operation"],
     from: "2018-07",
     to: "2020-06",
-    technologies: [
-      "Python",
-      "Java",
-      "Docker",
-      "Kubernetes",
-      "Spark",
-      "PostgreSQL"
-    ]
+    technologies: ["Python", "Java", "Docker", "Kubernetes", "Spark", "PostgreSQL"],
   },
-  "occupancy": {
+  occupancy: {
     group: "work",
     area: "vision",
-    phases: [
-      "proposal",
-      "requirements",
-      "design",
-      "development",
-      "testing"
-    ],
+    phases: ["proposal", "requirements", "design", "development", "testing"],
     from: "2024-03",
     to: "2025-04",
-    technologies: [
-      "Python",
-      "AWS",
-      "GitLab"
-    ]
+    technologies: ["Python", "AWS", "GitLab"],
   },
-  "seating": {
+  seating: {
     group: "work",
     area: "optimization",
-    phases: [
-      "requirements",
-      "design",
-      "development",
-      "testing",
-      "operation"
-    ],
+    phases: ["requirements", "design", "development", "testing", "operation"],
     from: "2023-05",
     to: "2024-12",
-    technologies: [
-      "Python",
-      "AWS",
-      "GitLab"
-    ]
+    technologies: ["Python", "AWS", "GitLab"],
   },
   "shift-optimization": {
     group: "work",
     area: "optimization",
-    phases: [
-      "proposal",
-      "requirements",
-      "design",
-      "development",
-      "testing"
-    ],
+    phases: ["proposal", "requirements", "design", "development", "testing"],
     from: "2025-12",
     to: "2026-07",
-    technologies: [
-      "Python"
-    ]
+    technologies: ["Python"],
   },
   "document-reading": {
     group: "work",
     area: "generative-ai",
-    phases: [
-      "proposal",
-      "requirements",
-      "design",
-      "development",
-      "testing"
-    ],
+    phases: ["proposal", "requirements", "design", "development", "testing"],
     from: "2025-08",
     to: "2025-12",
-    technologies: [
-      "Python",
-      "AWS",
-      "GitLab",
-      "PaddleOCR",
-      "Claude",
-      "Next.js"
-    ]
+    technologies: ["Python", "AWS", "GitLab", "PaddleOCR", "Claude", "Next.js"],
   },
   "generative-ai": {
     group: "work",
     area: "generative-ai",
-    phases: [
-      "requirements",
-      "design",
-      "development",
-      "testing",
-      "operation"
-    ],
+    phases: ["requirements", "design", "development", "testing", "operation"],
     from: "2024-06",
     to: "2026-03",
-    technologies: [
-      "Python",
-      "TypeScript",
-      "Next.js",
-      "Streamlit",
-      "Django",
-      "MySQL",
-      "Azure"
-    ]
+    technologies: ["Python", "TypeScript", "Next.js", "Streamlit", "Django", "MySQL", "Azure"],
   },
   "data-platform": {
     group: "work",
     area: "generative-ai",
-    phases: [
-      "proposal",
-      "requirements",
-      "design",
-      "development"
-    ],
+    phases: ["proposal", "requirements", "design", "development"],
     from: "2025-02",
-    technologies: [
-      "Python",
-      "SQL",
-      "BigQuery",
-      "Gemini",
-      "Power BI"
-    ]
+    technologies: ["Python", "SQL", "BigQuery", "Gemini", "Power BI"],
   },
-  "hontabi": {
+  hontabi: {
     group: "development",
     area: "ai-development",
-    phases: [
-      "proposal",
-      "requirements",
-      "design",
-      "development",
-      "testing",
-      "operation"
-    ],
+    phases: ["proposal", "requirements", "design", "development", "testing", "operation"],
     from: "2026-07",
-    technologies: [
-      "TypeScript",
-      "Next.js",
-      "React",
-      "Prisma",
-      "Supabase",
-      "Vercel",
-      "GitHub",
-      "Claude Code"
-    ],
-    link: site.hontotabibito
+    technologies: ["TypeScript", "Next.js", "React", "Prisma", "Supabase", "Vercel", "GitHub", "Claude Code"],
+    link: site.hontotabibito,
   },
 } satisfies Record<Slug, CaseFacts>;
 

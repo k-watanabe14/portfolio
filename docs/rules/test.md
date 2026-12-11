@@ -17,7 +17,7 @@
 | 固定ページが、ある言語だけ欠けている | **型かビルドで落ちる作りにする**（[languages.md](./languages.md) 3章） |
 | ページの中のリンクの行き先が無い | **型で落ちる**（`typedRoutes`）。言語の段は型が見ないので、リンクの言語は `Language` 型の値から組み、手で書かない |
 | 本文（MDX）の中のリンクの行き先が無い | 型は本文を読まない。**ビルドのときに行き先を確かめる** |
-| 型・lint・ビルドが通らない | `npm run check` |
+| 型・lint・書式・ビルドが通らない | `npm run check`。書式は Prettier で、`npm run format` で直す |
 | 公開する画像に位置情報が残っている（[content.md](./content.md) 2章） | `npm run check`（`scripts/check-images.mjs`）。**中を確かめられない形式**（HEIC・AVIF など）も落とす |
 | 伏せる語（[content.md](./content.md) 3章）が、コミットか、エージェントが `gh` で出す本文に入っている | 一覧と照合する。**一覧は repo の外**に置き、本人が書く。書くのは、公開してはいけない語だけ |
 | 組み合わせで相手が分かる書き方 | **照合では見えない。** repo を公開する前に、それまでに書いたもの（Issue・PR・コメント・コミット・ファイル）をまとめて読み直す（[0022](../decisions/0022-review-everything-once-before-the-repository-opens.md)）。非公開のあいだは、書き込むたびには止めない |

@@ -11,9 +11,7 @@ import { CaseIndex } from "./case-index";
 import ui from "../_components/site.module.css";
 import styles from "./cases.module.css";
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[lang]/cases">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/cases">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
   return pageMetadata(lang, "/cases", [words[lang].cases], content(lang).casesLead);

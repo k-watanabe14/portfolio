@@ -1,6 +1,15 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { cx } from "@/lib/cx";
 import { byLanguage, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
@@ -24,7 +33,11 @@ const text = byLanguage(
     searching: "社内文書を検索",
     writing: "回答を作成",
     sources: "出典",
-    suggest: ["出張の日当はいくらですか？", "有給休暇は何日前までに申請しますか？", "PC を社外に持ち出すときの手続きは？"],
+    suggest: [
+      "出張の日当はいくらですか？",
+      "有給休暇は何日前までに申請しますか？",
+      "PC を社外に持ち出すときの手続きは？",
+    ],
   },
   {
     en: {
@@ -241,7 +254,11 @@ export function ChatDemo({ lang }: { lang: Language }) {
                           {turn.phase === "search" || turn.shown === 0 ? (
                             <span className={styles.docs}>
                               {r.docs.slice(0, turn.found).map((d) => (
-                                <span key={d.file} className={styles.doc} style={{ "--hit": `${d.hit}%` } as CSSProperties}>
+                                <span
+                                  key={d.file}
+                                  className={styles.doc}
+                                  style={{ "--hit": `${d.hit}%` } as CSSProperties}
+                                >
                                   <Glyph name="doc" />
                                   <b>{d.file}</b>
                                   <i />
@@ -319,7 +336,13 @@ export function ChatDemo({ lang }: { lang: Language }) {
                 enterKeyHint="send"
                 data-demo="input"
               />
-              <button type="submit" className={styles.send} disabled={busy || !input.trim()} aria-label={t.send} data-demo="send">
+              <button
+                type="submit"
+                className={styles.send}
+                disabled={busy || !input.trim()}
+                aria-label={t.send}
+                data-demo="send"
+              >
                 <Glyph name="send" stroke={2.2} />
               </button>
             </form>

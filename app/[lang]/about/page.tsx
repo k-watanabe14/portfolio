@@ -15,9 +15,7 @@ import bookclub from "@/public/images/bookclub.jpg";
 import ui from "../_components/site.module.css";
 import styles from "./page.module.css";
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[lang]/about">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
   return pageMetadata(lang, "/about", [words[lang].about], content(lang).about.lead);
@@ -58,7 +56,13 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
 
         <section className={styles.aboutIntro}>
           <figure className={styles.aboutPhoto}>
-            <Image src={portrait} alt={home.portraitAlt} sizes="(max-width: 1055px) 100vw, 480px" loading="eager" fetchPriority="high" />
+            <Image
+              src={portrait}
+              alt={home.portraitAlt}
+              sizes="(max-width: 1055px) 100vw, 480px"
+              loading="eager"
+              fetchPriority="high"
+            />
           </figure>
           <div className={styles.aboutText}>
             <p className={`${styles.lead} ${ui.lead}`}>

@@ -71,7 +71,14 @@ for (const width of [320, 1280]) {
     const wrong: string[] = [];
     for (const slug of slugs) {
       await page.goto(`/ja/cases/${slug}`);
-      wrong.push(...(await wrongBreaks(page.locator("main section").filter({ has: page.getByRole("heading", { name: "結果" }) }).locator("p"))));
+      wrong.push(
+        ...(await wrongBreaks(
+          page
+            .locator("main section")
+            .filter({ has: page.getByRole("heading", { name: "結果" }) })
+            .locator("p"),
+        )),
+      );
     }
     expect(wrong).toEqual([]);
   });

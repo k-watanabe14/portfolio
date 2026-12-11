@@ -553,8 +553,7 @@
   aspect-ratio: 2 / 3;
   border-radius: 0.6cqi 1.4cqi 1.4cqi 0.6cqi;
   background:
-    linear-gradient(90deg, rgb(0 0 0 / 0.16) 0 1.4cqi, rgb(255 255 255 / 0.18) 1.4cqi 2cqi, transparent 2cqi),
-    #d9c7a7;
+    linear-gradient(90deg, rgb(0 0 0 / 0.16) 0 1.4cqi, rgb(255 255 255 / 0.18) 1.4cqi 2cqi, transparent 2cqi), #d9c7a7;
   box-shadow: 0 1.4cqi 2.4cqi -1.2cqi rgb(0 0 0 / 0.35);
 }
 .covers i:nth-child(2) {

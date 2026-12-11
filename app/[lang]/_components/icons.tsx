@@ -207,4 +207,3 @@ const skillIcons: Record<SkillGroup, React.ReactNode> = {
 export function SkillIcon({ group, size }: IconProps & { group: SkillGroup }) {
   return <Svg size={size}>{skillIcons[group]}</Svg>;
 }
-

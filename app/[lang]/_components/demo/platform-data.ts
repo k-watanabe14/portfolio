@@ -72,7 +72,9 @@ function generate(m: number, seed: number, factor: readonly number[]) {
         }
       }
       const rate = src === 0 ? 0.02 : src === 2 ? 0.04 : 0;
-      const copies = block.filter(() => r() < rate).map((s) => ({ ...s, dateV: src === 2 ? 1 - s.dateV : s.dateV, copy: true }));
+      const copies = block
+        .filter(() => r() < rate)
+        .map((s) => ({ ...s, dateV: src === 2 ? 1 - s.dateV : s.dateV, copy: true }));
       out.push(...block, ...copies);
     }
   }
@@ -84,7 +86,8 @@ const october = generate(month - 1, 20261001, [1, 1, 1]);
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const grouped = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-const wide = (s: string) => s.replace(/[0-9A-Za-z,]/g, (c) => (c === "," ? "，" : String.fromCharCode(c.charCodeAt(0) + 0xfee0)));
+const wide = (s: string) =>
+  s.replace(/[0-9A-Za-z,]/g, (c) => (c === "," ? "，" : String.fromCharCode(c.charCodeAt(0) + 0xfee0)));
 const iso = (m: number, d: number) => `${year}-${pad(m)}-${pad(d)}`;
 
 export const deptName = (dept: number, lang: Language) => (lang === "ja" ? `製造${dept + 1}課` : `Line ${dept + 1}`);
@@ -101,16 +104,40 @@ function render(s: Spec, lang: Language): Raw {
   ][s.src];
   const n = s.dept + 1;
   const deptVariant = (v: number) =>
-    v === 1 ? (ja ? `製造${kanji[s.dept]}課` : `Line ${words[s.dept]}`) : v === 2 ? (ja ? `製造${wide(String(n))}課` : `line ${n}`) : deptName(s.dept, lang);
+    v === 1
+      ? ja
+        ? `製造${kanji[s.dept]}課`
+        : `Line ${words[s.dept]}`
+      : v === 2
+        ? ja
+          ? `製造${wide(String(n))}課`
+          : `line ${n}`
+        : deptName(s.dept, lang);
   const dept =
-    s.src === 2 ? deptVariant(s.deptV < 0.25 ? 1 : s.deptV < 0.4 ? 2 : 0) : s.src === 3 ? deptVariant(s.deptV < 0.5 ? 2 : 0) : deptName(s.dept, lang);
+    s.src === 2
+      ? deptVariant(s.deptV < 0.25 ? 1 : s.deptV < 0.4 ? 2 : 0)
+      : s.src === 3
+        ? deptVariant(s.deptV < 0.5 ? 2 : 0)
+        : deptName(s.dept, lang);
   const part =
-    s.src === 2 && s.partV < 0.15 ? (ja ? `部品${wide(parts[s.part])}` : `part ${parts[s.part].toLowerCase()}`) : partName(s.part, lang);
+    s.src === 2 && s.partV < 0.15
+      ? ja
+        ? `部品${wide(parts[s.part])}`
+        : `part ${parts[s.part].toLowerCase()}`
+      : partName(s.part, lang);
   const q = s.qty;
   const qty = [
     q >= 1000 ? grouped(q) : String(q),
     String(q),
-    s.qtyV < 0.15 ? (ja ? wide(String(q)) : `${q}pcs`) : s.qtyV < 0.3 ? (ja ? wide(grouped(q)) : `${q} pcs`) : String(q),
+    s.qtyV < 0.15
+      ? ja
+        ? wide(String(q))
+        : `${q}pcs`
+      : s.qtyV < 0.3
+        ? ja
+          ? wide(grouped(q))
+          : `${q} pcs`
+        : String(q),
     ja ? `${q}個` : `${q} pcs`,
   ][s.src];
   return { src: s.src, cells: [date, dept, part, qty] };
@@ -121,9 +148,15 @@ export function rawRows(lang: Language) {
   return (cache[lang] ??= november.map((s) => render(s, lang)));
 }
 
-const key = (s: string) => s.normalize("NFKC").toLowerCase().replace(/[\s_-]/g, "");
+const key = (s: string) =>
+  s
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\s_-]/g, "");
 const deptDictionary = new Map<string, number>(
-  [0, 1, 2].flatMap((i) => [`製造${i + 1}課`, `製造${kanji[i]}課`, `line${i + 1}`, `line${words[i]}`].map((alias) => [key(alias), i] as const)),
+  [0, 1, 2].flatMap((i) =>
+    [`製造${i + 1}課`, `製造${kanji[i]}課`, `line${i + 1}`, `line${words[i]}`].map((alias) => [key(alias), i] as const),
+  ),
 );
 
 function cleanDate(s: string) {

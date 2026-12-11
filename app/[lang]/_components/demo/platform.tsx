@@ -1,11 +1,29 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { cx } from "@/lib/cx";
 import { byLanguage, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
 import { Glyph, type GlyphName } from "./glyph";
-import { changeOf, cleanCells, deptName, isWeekend, rawRows, runPipeline, type Item, type Result } from "./platform-data";
+import {
+  changeOf,
+  cleanCells,
+  deptName,
+  isWeekend,
+  rawRows,
+  runPipeline,
+  type Item,
+  type Result,
+} from "./platform-data";
 import { Stage, type Script } from "./stage";
 import styles from "./platform.module.css";
 
@@ -243,10 +261,18 @@ export function PlatformDemo({ lang }: { lang: Language }) {
     const missing = result.depts.flatMap((v, i) => (v > 0 ? [] : [names[i]]));
     const total = result.depts.reduce((a, b) => a + b, 0);
     const list = [...present].sort((a, b) => b[1] - a[1]).map(([i, v]) => [names[i], f(v)] as const);
-    const moves = present.map(([i, v]) => ({ name: names[i], before: f(result.prev[i]), now: f(v), pct: changeOf(v, result.prev[i]) }));
+    const moves = present.map(([i, v]) => ({
+      name: names[i],
+      before: f(result.prev[i]),
+      now: f(v),
+      pct: changeOf(v, result.prev[i]),
+    }));
     const down = moves.filter((m) => m.pct < 0).map((m) => ({ ...m, pct: -m.pct }));
     const up = moves.filter((m) => m.pct > 0);
-    return [t.summary(f(total), list, missing), t.decline(down, down.length === 1 && up.length > 0 && up.length === moves.length - 1, missing)];
+    return [
+      t.summary(f(total), list, missing),
+      t.decline(down, down.length === 1 && up.length > 0 && up.length === moves.length - 1, missing),
+    ];
   }, [lang, result, t]);
 
   const run = useCallback(() => {
@@ -376,7 +402,13 @@ export function PlatformDemo({ lang }: { lang: Language }) {
             <Glyph name="bolt" className={styles.nameIcon} />
             {t.pipeline}
           </span>
-          <button type="button" className={styles.run} onClick={run} disabled={busy || !include.some(Boolean)} data-demo="run">
+          <button
+            type="button"
+            className={styles.run}
+            onClick={run}
+            disabled={busy || !include.some(Boolean)}
+            data-demo="run"
+          >
             {busy ? <span className={styles.spinLight} aria-hidden="true" /> : <Glyph name="play" stroke={2} />}
             {t.run}
           </button>
@@ -409,7 +441,12 @@ export function PlatformDemo({ lang }: { lang: Language }) {
                   <span
                     key={`${runId}-${i}-${p}`}
                     className={cx(styles.packet, e.tone !== undefined && sourceTone[e.tone])}
-                    style={{ offsetPath: `path("${paths[i]}")`, "--d": `${(e.tone ?? 0) * 0.14 + p * 0.36}s` } as CSSProperties}
+                    style={
+                      {
+                        offsetPath: `path("${paths[i]}")`,
+                        "--d": `${(e.tone ?? 0) * 0.14 + p * 0.36}s`,
+                      } as CSSProperties
+                    }
                     aria-hidden="true"
                   />
                 ))
@@ -489,7 +526,11 @@ export function PlatformDemo({ lang }: { lang: Language }) {
               </span>
               <span className={styles.meta}>
                 <span className={styles.tool}>Power BI</span>
-                <span key={`${runId}-${stored}`} className={cx(styles.mini, stored && styles.miniOn)} aria-hidden="true">
+                <span
+                  key={`${runId}-${stored}`}
+                  className={cx(styles.mini, stored && styles.miniOn)}
+                  aria-hidden="true"
+                >
                   {bars.map((h, i) => (
                     <i key={i} style={{ "--h": h, "--i": i } as CSSProperties} />
                   ))}
@@ -541,7 +582,12 @@ export function PlatformDemo({ lang }: { lang: Language }) {
                   {t.include}
                 </button>
               </div>
-              <div className={cx(styles.table, styles.raw)} role="table" tabIndex={0} aria-label={t.sources[focus].name}>
+              <div
+                className={cx(styles.table, styles.raw)}
+                role="table"
+                tabIndex={0}
+                aria-label={t.sources[focus].name}
+              >
                 <div className={cx(styles.tr, styles.th)} role="row">
                   {t.columns.slice(0, 4).map((c) => (
                     <span key={c} role="columnheader">
@@ -552,7 +598,11 @@ export function PlatformDemo({ lang }: { lang: Language }) {
                 {bySource[focus].rows.map((r, i) => (
                   <div key={i} role="row" className={styles.tr}>
                     {r.cells.map((c, col) => (
-                      <span key={col} role="cell" className={cx(col === 3 && styles.numCell, c !== r.clean[col] && styles.messy)}>
+                      <span
+                        key={col}
+                        role="cell"
+                        className={cx(col === 3 && styles.numCell, c !== r.clean[col] && styles.messy)}
+                      >
                         {c}
                       </span>
                     ))}
@@ -593,7 +643,11 @@ export function PlatformDemo({ lang }: { lang: Language }) {
                           <span
                             key={`${col}-${done ? 1 : 0}`}
                             role="cell"
-                            className={cx(col === 3 && styles.numCell, messy && styles.messy, done && !r.dup && styles.fixed)}
+                            className={cx(
+                              col === 3 && styles.numCell,
+                              messy && styles.messy,
+                              done && !r.dup && styles.fixed,
+                            )}
                           >
                             {done ? r.clean[col] : c}
                           </span>
@@ -638,7 +692,9 @@ export function PlatformDemo({ lang }: { lang: Language }) {
                             </span>
                             <b>{v.toLocaleString(lang)}</b>
                             <span className={cx(styles.change, pct !== null && pct < 0 && styles.down)}>
-                              {pct === null ? "—" : `${t.change} ${pct > 0 ? "+" : pct < 0 ? "−" : "±"}${Math.abs(pct)}%`}
+                              {pct === null
+                                ? "—"
+                                : `${t.change} ${pct > 0 ? "+" : pct < 0 ? "−" : "±"}${Math.abs(pct)}%`}
                             </span>
                           </span>
                         );

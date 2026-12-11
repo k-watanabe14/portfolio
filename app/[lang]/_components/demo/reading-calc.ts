@@ -231,7 +231,11 @@ export function parseMoney(text: string): Parsed {
 }
 
 export const parseField = (field: Field, text: string): Parsed =>
-  field === "total" ? parseMoney(text) : field === "issuer" ? { raw: text.trim(), value: text.trim() || null } : parseDate(text);
+  field === "total"
+    ? parseMoney(text)
+    : field === "issuer"
+      ? { raw: text.trim(), value: text.trim() || null }
+      : parseDate(text);
 
 const amountOf = (value: string | null) => (value === null ? null : Number(value.replace(/,/g, "")));
 const dayOf = (value: string | null) => {
@@ -240,7 +244,12 @@ const dayOf = (value: string | null) => {
   return Date.UTC(y, m - 1, d) / 86400000;
 };
 
-export type Ledger = { amounts: (number | null)[]; subtotal: number | null; tax: number | null; tokens: Record<"amounts" | "subtotal" | "tax", string[]> };
+export type Ledger = {
+  amounts: (number | null)[];
+  subtotal: number | null;
+  tax: number | null;
+  tokens: Record<"amounts" | "subtotal" | "tax", string[]>;
+};
 
 export type Reading = {
   ocr: Record<string, string>;
@@ -294,10 +303,34 @@ export function checks(r: Reading, v: Values): Check[] {
   const term = from === null || to === null ? null : to - from;
   const anchor = (f: Field) => r.ai[f].anchor;
   return [
-    { key: "lines", ok: sum === null || subtotal === null ? null : sum === subtotal, shown: sum, fields: [], tokens: [...tokens.amounts, ...tokens.subtotal] },
-    { key: "tax", ok: due === null || tax === null ? null : due === tax, shown: due, fields: [], tokens: [...tokens.subtotal, ...tokens.tax] },
-    { key: "total", ok: total === null || given === null ? null : total === given, shown: total, fields: ["total"], tokens: [...tokens.subtotal, ...tokens.tax, anchor("total")] },
-    { key: "term", ok: term === null ? null : term >= 0, shown: term, fields: ["date", "due"], tokens: [anchor("date"), anchor("due")] },
+    {
+      key: "lines",
+      ok: sum === null || subtotal === null ? null : sum === subtotal,
+      shown: sum,
+      fields: [],
+      tokens: [...tokens.amounts, ...tokens.subtotal],
+    },
+    {
+      key: "tax",
+      ok: due === null || tax === null ? null : due === tax,
+      shown: due,
+      fields: [],
+      tokens: [...tokens.subtotal, ...tokens.tax],
+    },
+    {
+      key: "total",
+      ok: total === null || given === null ? null : total === given,
+      shown: total,
+      fields: ["total"],
+      tokens: [...tokens.subtotal, ...tokens.tax, anchor("total")],
+    },
+    {
+      key: "term",
+      ok: term === null ? null : term >= 0,
+      shown: term,
+      fields: ["date", "due"],
+      tokens: [anchor("date"), anchor("due")],
+    },
   ];
 }
 

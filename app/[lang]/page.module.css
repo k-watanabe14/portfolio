@@ -433,7 +433,12 @@
   width: 100%;
   aspect-ratio: 418 / 941;
   padding: 3.2%;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--ink), var(--bg) 12%), var(--ink) 40%, color-mix(in srgb, var(--ink), var(--bg) 5%));
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--ink), var(--bg) 12%),
+    var(--ink) 40%,
+    color-mix(in srgb, var(--ink), var(--bg) 5%)
+  );
   clip-path: inset(0 round 13% / 6%);
 }
 .phone::after {
@@ -704,7 +709,11 @@
   content: "";
   position: absolute;
   inset: -40%;
-  background: radial-gradient(40% 50% at var(--glow, 30%) 40%, color-mix(in srgb, var(--color-accent-bright) 55%, transparent), transparent 70%);
+  background: radial-gradient(
+    40% 50% at var(--glow, 30%) 40%,
+    color-mix(in srgb, var(--color-accent-bright) 55%, transparent),
+    transparent 70%
+  );
   pointer-events: none;
 }
 .closingBand > * {

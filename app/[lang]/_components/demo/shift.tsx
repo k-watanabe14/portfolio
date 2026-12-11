@@ -173,7 +173,16 @@ const start: World = {
 
 const cap = 6;
 const meetingLoad = 0.5;
-const autoPace = { start: 380, step: 1000, judge: 470, hunt: 600, huntLen: 1700, tickStart: 180, tick: 150, settle: 1500 };
+const autoPace = {
+  start: 380,
+  step: 1000,
+  judge: 470,
+  hunt: 600,
+  huntLen: 1700,
+  tickStart: 180,
+  tick: 150,
+  settle: 1500,
+};
 const handPace = { start: 150, step: 320, judge: 150, hunt: 200, huntLen: 600, tickStart: 80, tick: 60, settle: 600 };
 const ringScale = 8;
 
@@ -183,7 +192,9 @@ const rowOf = (seat: Seat) => (seat === "S" ? crew.length : crew.indexOf(seat));
 const other = (role: Role): Role => (role === "main" ? "sub" : "main");
 
 const postsOf = (w: World, seat: Seat): Post[] =>
-  dutyIds.flatMap((duty) => roles.filter((role) => w.assign[duty][role] === seat).map((role) => ({ seat, duty, role })));
+  dutyIds.flatMap((duty) =>
+    roles.filter((role) => w.assign[duty][role] === seat).map((role) => ({ seat, duty, role })),
+  );
 
 const loadOf = (w: World, who: Who) =>
   postsOf(w, who).reduce((n, p) => n + duties[p.duty].len, 0) + staff[who].meetings.length * meetingLoad;
@@ -298,8 +309,10 @@ const ruleTone: Record<RuleState, string> = { ok: styles.ruleOk, ng: styles.rule
 
 const paths = {
   moon: "M20.6 13.6A8.6 8.6 0 1 1 10.4 3.4a6.7 6.7 0 0 0 10.2 10.2z",
-  userX: "M10 11a3.6 3.6 0 1 0 0-7.2A3.6 3.6 0 0 0 10 11zM3.4 20.2a6.6 6.6 0 0 1 11.2-4.7M16.6 15.6l4.2 4.2M20.8 15.6l-4.2 4.2",
-  sprout: "M12 20.5v-8.2M12 12.3c0-4.3 2.9-6.8 7.4-6.8 0 4.3-2.9 6.8-7.4 6.8zM12 14.6c0-3.4-2.4-5.6-6.2-5.6 0 3.4 2.4 5.6 6.2 5.6z",
+  userX:
+    "M10 11a3.6 3.6 0 1 0 0-7.2A3.6 3.6 0 0 0 10 11zM3.4 20.2a6.6 6.6 0 0 1 11.2-4.7M16.6 15.6l4.2 4.2M20.8 15.6l-4.2 4.2",
+  sprout:
+    "M12 20.5v-8.2M12 12.3c0-4.3 2.9-6.8 7.4-6.8 0 4.3-2.9 6.8-7.4 6.8zM12 14.6c0-3.4-2.4-5.6-6.2-5.6 0 3.4 2.4 5.6 6.2 5.6z",
   xmark: "M7 7l10 10M17 7 7 17",
   alert: "M12 4.2 3 19.5h18zM12 10.2v4.1M12 16.9v.1",
 } as const;
@@ -626,7 +639,9 @@ export function ShiftDemo({ lang }: { lang: Language }) {
     const leaving = phase === "plan" && plan ? plan.leaving.filter((p) => p.seat === seat) : [];
     const coming = phase === "plan" && plan ? plan.moves.filter((m) => m.seat === seat) : [];
     return [
-      ...postsOf(world, seat).map((p) => ({ post: p, mode: leaving.some((l) => l.duty === p.duty) ? "leaving" : "set" }) as const),
+      ...postsOf(world, seat).map(
+        (p) => ({ post: p, mode: leaving.some((l) => l.duty === p.duty) ? "leaving" : "set" }) as const,
+      ),
       ...coming.map((m) => ({ post: m as Post, mode: "suggest" }) as const),
     ]
       .sort((a, b) => dutyIds.indexOf(a.post.duty) - dutyIds.indexOf(b.post.duty))

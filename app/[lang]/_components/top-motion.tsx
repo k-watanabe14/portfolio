@@ -13,7 +13,8 @@ export function TopMotion() {
   useEffect(() => {
     const top = document.querySelector<HTMLElement>("[data-top]");
     if (!top) return;
-    const all = <T extends Element = HTMLElement>(selector: string) => [...top.querySelectorAll<T & Element>(selector)] as T[];
+    const all = <T extends Element = HTMLElement>(selector: string) =>
+      [...top.querySelectorAll<T & Element>(selector)] as T[];
     const one = <T extends Element = HTMLElement>(selector: string) => top.querySelector(selector) as T | null;
     const cleanup: (() => void)[] = [];
     const listen = (target: EventTarget, type: string, fn: EventListener, options?: AddEventListenerOptions) => {
@@ -83,7 +84,11 @@ export function TopMotion() {
       flight = nodes.map((node, i) => {
         const from = sources[i].getBoundingClientRect();
         const to = node.getBoundingClientRect();
-        return { dx: from.left - to.left, dy: from.top - to.top, scale: sourceSize / parseFloat(getComputedStyle(node).fontSize) };
+        return {
+          dx: from.left - to.left,
+          dy: from.top - to.top,
+          scale: sourceSize / parseFloat(getComputedStyle(node).fontSize),
+        };
       });
     }
 
@@ -168,7 +173,10 @@ export function TopMotion() {
       const r = band.getBoundingClientRect();
       const width = document.documentElement.clientWidth;
       const p = easeOut(clamp((innerHeight - r.top) / (innerHeight * 0.6)));
-      band.style.setProperty("--inset", `${innerWidth < breakpoints.md ? 16 : Math.max(24, (width - content) / 2 + 24)}px`);
+      band.style.setProperty(
+        "--inset",
+        `${innerWidth < breakpoints.md ? 16 : Math.max(24, (width - content) / 2 + 24)}px`,
+      );
       band.style.setProperty("--p", p.toFixed(4));
     }
 

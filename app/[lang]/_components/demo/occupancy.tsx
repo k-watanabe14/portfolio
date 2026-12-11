@@ -126,7 +126,8 @@ const series = ((): Record<RoomId, number[]> => {
   };
 })();
 
-const valueAt = (id: RoomId, i: number, detected: boolean) => (id === "a" && i === past - 1 && !detected ? series.a[i - 1] : series[id][i]);
+const valueAt = (id: RoomId, i: number, detected: boolean) =>
+  id === "a" && i === past - 1 && !detected ? series.a[i - 1] : series[id][i];
 
 type Off = Partial<Record<RoomId, number>>;
 const simulate = (id: RoomId, stop?: number) => {
@@ -156,18 +157,66 @@ const furniture: Record<RoomId, { view: string; tables: [number, number, number,
       [10, 43, 80, 9],
     ],
     seats: [
-      [18, 20], [34, 20], [50, 20], [66, 20], [82, 20],
-      [18, 36], [34, 36], [50, 36], [66, 36], [82, 36],
+      [18, 20],
+      [34, 20],
+      [50, 20],
+      [66, 20],
+      [82, 20],
+      [18, 36],
+      [34, 36],
+      [50, 36],
+      [66, 36],
+      [82, 36],
     ],
   },
   b: {
     view: "0 0 120 30",
     tables: [[8, 3, 104, 9]],
-    seats: [[16, 21], [32, 21], [48, 21], [64, 21], [80, 21], [96, 21]],
+    seats: [
+      [16, 21],
+      [32, 21],
+      [48, 21],
+      [64, 21],
+      [80, 21],
+      [96, 21],
+    ],
   },
-  m1: { view: "11 0 38 34", tables: [[14, 11, 32, 12]], seats: [[20, 5], [30, 5], [40, 5], [20, 29], [30, 29], [40, 29]] },
-  m2: { view: "11 0 38 34", tables: [[14, 11, 32, 12]], seats: [[20, 5], [30, 5], [40, 5], [20, 29], [30, 29], [40, 29]] },
-  m3: { view: "11 0 38 34", tables: [[14, 11, 32, 12]], seats: [[20, 5], [30, 5], [40, 5], [20, 29], [30, 29], [40, 29]] },
+  m1: {
+    view: "11 0 38 34",
+    tables: [[14, 11, 32, 12]],
+    seats: [
+      [20, 5],
+      [30, 5],
+      [40, 5],
+      [20, 29],
+      [30, 29],
+      [40, 29],
+    ],
+  },
+  m2: {
+    view: "11 0 38 34",
+    tables: [[14, 11, 32, 12]],
+    seats: [
+      [20, 5],
+      [30, 5],
+      [40, 5],
+      [20, 29],
+      [30, 29],
+      [40, 29],
+    ],
+  },
+  m3: {
+    view: "11 0 38 34",
+    tables: [[14, 11, 32, 12]],
+    seats: [
+      [20, 5],
+      [30, 5],
+      [40, 5],
+      [20, 29],
+      [30, 29],
+      [40, 29],
+    ],
+  },
 };
 const seatOrder: Record<RoomId, number[]> = {
   a: [1, 7, 3, 5, 9, 0, 8, 2, 6, 4],
@@ -194,7 +243,11 @@ function Fan({ state, className }: { state: "on" | "off" | "stop"; className?: s
   return (
     <svg
       viewBox="0 0 24 24"
-      className={cx(styles.fan, state === "on" ? styles.fanOn : state === "stop" ? styles.fanStop : styles.fanOff, className)}
+      className={cx(
+        styles.fan,
+        state === "on" ? styles.fanOn : state === "stop" ? styles.fanStop : styles.fanOff,
+        className,
+      )}
       aria-hidden="true"
     >
       <g className={styles.blades}>
@@ -225,11 +278,13 @@ function Line({ d, className }: { d: string; className?: string }) {
 }
 
 const icons = {
-  camera: "M3.5 8.2A1.7 1.7 0 0 1 5.2 6.5h8.6a1.7 1.7 0 0 1 1.7 1.7v7.6a1.7 1.7 0 0 1-1.7 1.7H5.2a1.7 1.7 0 0 1-1.7-1.7zM15.5 10.4l4.2-2.6a.5.5 0 0 1 .8.4v7.6a.5.5 0 0 1-.8.4l-4.2-2.6",
+  camera:
+    "M3.5 8.2A1.7 1.7 0 0 1 5.2 6.5h8.6a1.7 1.7 0 0 1 1.7 1.7v7.6a1.7 1.7 0 0 1-1.7 1.7H5.2a1.7 1.7 0 0 1-1.7-1.7zM15.5 10.4l4.2-2.6a.5.5 0 0 1 .8.4v7.6a.5.5 0 0 1-.8.4l-4.2-2.6",
   eyeOff:
     "M3.5 3.5l17 17M10.4 6.1A9 9 0 0 1 12 6c4.8 0 8 4 9 6-.4.8-1.3 2.2-2.7 3.5M6.7 7.6C4.7 8.9 3.4 10.8 3 12c1 2 4.2 6 9 6 1.5 0 2.9-.4 4.1-1M9.9 9.9a3 3 0 0 0 4.2 4.2",
   clock: "M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 7.5V12l3 1.8",
-  building: "M5 20.5V5a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 15 5v15.5M15 9.5h3a1.5 1.5 0 0 1 1.5 1.5v9.5M3.5 20.5h17M8.5 7.5h3M8.5 11h3M8.5 14.5h3",
+  building:
+    "M5 20.5V5a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 15 5v15.5M15 9.5h3a1.5 1.5 0 0 1 1.5 1.5v9.5M3.5 20.5h17M8.5 7.5h3M8.5 11h3M8.5 14.5h3",
 } as const;
 
 function Trend({
@@ -276,7 +331,14 @@ function Trend({
       </div>
       <svg viewBox={`0 0 ${total - 1} 1`} preserveAspectRatio="none" className={styles.band} aria-hidden="true">
         {runs.map((r) => (
-          <rect key={r.from} x={r.from} y="0" width={r.to - r.from} height="1" className={r.on ? styles.bandOn : styles.bandOff} />
+          <rect
+            key={r.from}
+            x={r.from}
+            y="0"
+            width={r.to - r.from}
+            height="1"
+            className={r.on ? styles.bandOn : styles.bandOff}
+          />
         ))}
       </svg>
       <span className={styles.axis} aria-hidden="true">
@@ -392,7 +454,10 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
   const value = (id: RoomId) => valueAt(id, now, detected);
   const freeCount = roomIds.filter((id) => value(id) === 0).length;
   const time = `${startMinute}:${String(40 + minute).padStart(2, "0")}`;
-  const rooms = Object.fromEntries(roomIds.map((id) => [id, simulate(id, off[id])])) as Record<RoomId, ReturnType<typeof simulate>>;
+  const rooms = Object.fromEntries(roomIds.map((id) => [id, simulate(id, off[id])])) as Record<
+    RoomId,
+    ReturnType<typeof simulate>
+  >;
   const acNow = (id: RoomId) => rooms[id].ac[now];
   const notice = roomIds.find((id) => acNow(id) && rooms[id].idle[now] >= idleLimit);
   const stopAc = (id: RoomId) => {
@@ -495,10 +560,20 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
                 <b>{t.floor}</b>
                 <span className={cx(styles.seg, filter === "free" && styles.segFree)} role="group" aria-label={t.floor}>
                   <span className={styles.segThumb} aria-hidden="true" />
-                  <button type="button" onClick={() => setFilter("all")} aria-pressed={filter === "all"} data-demo="filter-all">
+                  <button
+                    type="button"
+                    onClick={() => setFilter("all")}
+                    aria-pressed={filter === "all"}
+                    data-demo="filter-all"
+                  >
                     {t.all}
                   </button>
-                  <button type="button" onClick={() => setFilter("free")} aria-pressed={filter === "free"} data-demo="filter-free">
+                  <button
+                    type="button"
+                    onClick={() => setFilter("free")}
+                    aria-pressed={filter === "free"}
+                    data-demo="filter-free"
+                  >
                     {t.free}
                     <span key={freeCount} className={styles.segCount}>
                       {freeCount}
@@ -539,7 +614,13 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
                           <rect key={`${x}-${y}`} x={x} y={y} width={w} height={h} rx="3" className={styles.table} />
                         ))}
                         {f.seats.map(([x, y], i) => (
-                          <circle key={i} cx={x} cy={y} r="3.6" className={cx(styles.seat, taken.has(i) && styles.seatOn)} />
+                          <circle
+                            key={i}
+                            cx={x}
+                            cy={y}
+                            r="3.6"
+                            className={cx(styles.seat, taken.has(i) && styles.seatOn)}
+                          />
                         ))}
                       </svg>
                       <span className={styles.roomFoot}>
@@ -572,7 +653,12 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
                       <span className={styles.noticeDot} aria-hidden="true" />
                       {t.empty(t.rooms[notice])}
                     </span>
-                    <button type="button" className={styles.noticeButton} onClick={() => stopAc(notice)} data-demo="ac-off">
+                    <button
+                      type="button"
+                      className={styles.noticeButton}
+                      onClick={() => stopAc(notice)}
+                      data-demo="ac-off"
+                    >
                       <Fan state="off" />
                       {t.stopAc}
                     </button>
@@ -591,7 +677,15 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
                     {t.ac} {acNow(sel) ? t.on : t.off}
                   </span>
                 </span>
-                <Trend key={sel} id={sel} now={now} detected={detected} ac={rooms[sel].ac} label={t.trend(t.rooms[sel])} t={t} />
+                <Trend
+                  key={sel}
+                  id={sel}
+                  now={now}
+                  detected={detected}
+                  ac={rooms[sel].ac}
+                  label={t.trend(t.rooms[sel])}
+                  t={t}
+                />
               </div>
             </section>
           </div>
@@ -600,7 +694,14 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
             <span
               key={fly.id}
               className={styles.packet}
-              style={{ "--x0": `${fly.x0}px`, "--y0": `${fly.y0}px`, "--x1": `${fly.x1}px`, "--y1": `${fly.y1}px` } as CSSProperties}
+              style={
+                {
+                  "--x0": `${fly.x0}px`,
+                  "--y0": `${fly.y0}px`,
+                  "--x1": `${fly.x1}px`,
+                  "--y1": `${fly.y1}px`,
+                } as CSSProperties
+              }
               aria-hidden="true"
             >
               <Glyph name="person" stroke={2.4} />
