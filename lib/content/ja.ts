@@ -7,9 +7,13 @@ export const ja: Content = {
     kicker: "AI コンサルティング・開発",
     message: "AI の構想から、システム開発まで。",
     accents: ["構想", "システム開発"],
-    lead: "要件やスコープが決まる前の論点の整理から、提案、PoC、設計、開発まで対応できます。",
-    steps: ["論点の整理", "提案", "PoC", "設計", "開発"],
-    history,
+    lead: "要件やスコープが決まる前の構想から、提案、PoC、設計、開発まで対応できます。",
+    steps: ["構想", "提案", "PoC", "設計", "開発"],
+    people: [
+      { value: 4093, unit: "人", label: "読書会「本と旅人」にのべ参加（2026年11月まで）" },
+      { value: 163, unit: "回", label: "開催" },
+      { value: 332, unit: "人", label: "アプリの登録者" },
+    ],
     portraitAlt: "渡部和馬の写真",
     consulting: {
       name: "コンサルティング・PM",

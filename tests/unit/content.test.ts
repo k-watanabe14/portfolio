@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { caseStudies, content } from "@/lib/content";
+import { caseStudies, caseStudy, content } from "@/lib/content";
 import { languages } from "@/lib/languages";
 
 const passedOnly = {
@@ -28,5 +28,10 @@ describe("トップページ", () => {
   test.each(languages)("%s では、強める言葉がどれも、メッセージに出てくる", (lang) => {
     const { message, accents } = content(lang).home;
     for (const accent of accents) expect(message).toContain(accent);
+  });
+
+  test.each(languages)("%s では、本と旅人の数字がどれも、事例の本文と同じ", (lang) => {
+    const text = JSON.stringify(caseStudy(lang, "hontabi"));
+    for (const { value } of content(lang).home.people) expect(text).toContain(value.toLocaleString("en-US"));
   });
 });

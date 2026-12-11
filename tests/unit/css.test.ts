@@ -52,7 +52,7 @@ describe("CSS の値を、JS からも同じ値で使う", () => {
 const widths: readonly number[] = Object.values(breakpoints);
 
 // トップと図は、ほかの作業で書き直している途中。そちらが直したら外す
-const pending = [join("app", "[lang]", "page.module.css"), join("app", "[lang]", "_components", "history.module.css"), join("app", "[lang]", "_components", "figures.module.css")];
+const pending = [join("app", "[lang]", "_components", "figures.module.css")];
 const checked = (list: string[]) => list.filter((f) => !pending.includes(f));
 
 describe("CSS の決まり", () => {

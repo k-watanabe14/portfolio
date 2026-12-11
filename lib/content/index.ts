@@ -307,7 +307,7 @@ export type Content = {
     accents: string[];
     lead: string;
     steps: string[];
-    history: string;
+    people: { value: number; unit: string; label: string }[];
     portraitAlt: string;
     consulting: { name: string; body: string };
     development: { name: string; body: string };

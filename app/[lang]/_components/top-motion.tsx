@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { breakpoints, content } from "@/lib/breakpoints";
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const span = (v: number, a: number, b: number) => clamp((v - a) / (b - a));
@@ -69,7 +70,7 @@ export function TopMotion() {
     const rests = all("[data-rest]");
     const nodes = all("[data-node]");
     const sources = all("[data-step]");
-    const brackets = all("[data-bracket]");
+    const zones = all("[data-zone]");
     const cards = all("[data-card]");
     const band = one("[data-band]");
     let flight: { dx: number; dy: number; scale: number }[] = [];
@@ -91,7 +92,7 @@ export function TopMotion() {
       const box = intro.getBoundingClientRect();
       const p = clamp(-box.top / (box.height - innerHeight));
       if (p < 0.38) measure();
-      const narrow = innerWidth <= 760;
+      const narrow = innerWidth < breakpoints.md;
       const out = easeInOut(span(p, 0.02, 0.2));
       const rise = message.offsetTop - (narrow ? 24 : 88);
       message.style.transform = `translate3d(0, ${-out * rise}px, 0) scale(${1 - out * (narrow ? 0.62 : 0.66)})`;
@@ -114,8 +115,8 @@ export function TopMotion() {
         node.parentElement?.style.setProperty("--dot", String(easeOut(span(p, 0.6 + i * 0.03, 0.66 + i * 0.03))));
       });
       flow.style.setProperty("--line", String(easeInOut(span(p, 0.56, 0.72))));
-      brackets[0]?.style.setProperty("--show", String(easeOut(span(p, 0.74, 0.84))));
-      brackets[1]?.style.setProperty("--show", String(easeOut(span(p, 0.8, 0.9))));
+      zones[0]?.style.setProperty("--show", String(easeOut(span(p, 0.74, 0.84))));
+      zones[1]?.style.setProperty("--show", String(easeOut(span(p, 0.8, 0.9))));
     }
 
     function frameCards() {
@@ -153,7 +154,7 @@ export function TopMotion() {
         show(Math.min(items.length - 1, Math.floor(p * items.length)));
         return;
       }
-      const middle = innerHeight * (innerWidth <= 760 ? 0.62 : 0.5);
+      const middle = innerHeight * (innerWidth < breakpoints.md ? 0.62 : 0.5);
       let best = 0;
       let distance = Infinity;
       items.forEach((item, i) => {
@@ -172,7 +173,7 @@ export function TopMotion() {
       const r = band.getBoundingClientRect();
       const width = document.documentElement.clientWidth;
       const p = easeOut(clamp((innerHeight - r.top) / (innerHeight * 0.6)));
-      band.style.setProperty("--inset", `${innerWidth <= 760 ? 16 : Math.max(24, (width - 1120) / 2 + 24)}px`);
+      band.style.setProperty("--inset", `${innerWidth < breakpoints.md ? 16 : Math.max(24, (width - content) / 2 + 24)}px`);
       band.style.setProperty("--p", p.toFixed(4));
     }
 

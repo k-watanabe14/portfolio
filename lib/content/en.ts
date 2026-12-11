@@ -7,9 +7,13 @@ export const en: Content = {
     kicker: "AI consulting and development",
     message: "From AI concepts to working systems.",
     accents: ["AI concepts", "working systems"],
-    lead: "I can handle everything from framing the issues before requirements and scope are set to proposals, PoCs, design and development.",
-    steps: ["framing the issues", "proposals", "PoCs", "design", "development"],
-    history,
+    lead: "I can handle everything from shaping the idea before requirements and scope are set to proposals, PoCs, design and development.",
+    steps: ["shaping the idea", "proposals", "PoCs", "design", "development"],
+    people: [
+      { value: 4093, unit: "", label: "people in total have joined Hon to Tabibito sessions (through November 2026)" },
+      { value: 163, unit: "", label: "sessions held" },
+      { value: 332, unit: "", label: "registered app users" },
+    ],
     portraitAlt: "Photo of Kazuma Watanabe",
     consulting: {
       name: "Consulting & PM",

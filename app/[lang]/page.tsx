@@ -3,16 +3,7 @@ import Image, { type StaticImageData } from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import {
-  areas,
-  career,
-  careerSteps,
-  caseStudy,
-  content,
-  type Area,
-  type Slug,
-} from "@/lib/content";
-import history from "@/lib/content/hontabi-history.json";
+import { areas, career, careerSteps, caseStudy, content, type Area, type Slug } from "@/lib/content";
 import { isLanguage } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
@@ -103,25 +94,24 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
               <Lead text={t.lead} steps={t.steps} />
             </p>
             <div className={styles.flow} data-flow>
+              <p className={`${styles.zone} ${styles.zoneMain}`} data-zone>
+                <span>{t.consulting.name}</span>
+              </p>
+              <p className={`${styles.zone} ${styles.zoneSub}`} data-zone>
+                <span>{t.development.name}</span>
+              </p>
               <ol className={styles.steps}>
                 {t.steps.map((step, i) => (
                   <li key={step}>
-                    <span data-node={i}>{step}</span>
+                    <span className={styles.stepNo} aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className={styles.stepName} data-node={i}>
+                      {step}
+                    </span>
                   </li>
                 ))}
               </ol>
-              <p
-                className={`${styles.bracket} ${styles.bracketMain}`}
-                data-bracket
-              >
-                <span>{t.consulting.name}</span>
-              </p>
-              <p
-                className={`${styles.bracket} ${styles.bracketSub}`}
-                data-bracket
-              >
-                <span>{t.development.name}</span>
-              </p>
             </div>
           </div>
         </section>
@@ -157,7 +147,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                       className={styles.casePhoto}
                       src={photoFor(slug)}
                       alt=""
-                      sizes="(max-width: 760px) 100vw, 640px"
+                      sizes="(max-width: 671px) 100vw, 640px"
                       data-drift
                     />
                     <CaseTitle>{caseStudy(lang, slug).title}</CaseTitle>
@@ -202,12 +192,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
           </article>
         </section>
 
-        <History
-          className={styles.history}
-          days={history}
-          screen={library.src}
-          lang={lang}
-        >
+        <History className={styles.history} screen={library.src} count={t.people[0].value} lang={lang}>
           <div className={styles.historyCopy}>
             <p className={styles.kicker}>{w.areaNames["ai-development"]}</p>
             <h2 className={styles.historyTitle} data-reveal>
@@ -216,14 +201,22 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
               </span>
             </h2>
           </div>
-          <div className={styles.historyPhone} data-history-phone>
-            <Phone src={library} sizes="(max-width: 760px) 60vw, 320px" />
-          </div>
-          <div className={styles.historyCaption}>
-            <p>
-              <Phrases>{t.history}</Phrases>
-            </p>
+          <div className={styles.historyStats}>
+            {t.people.map((item, i) => (
+              <p key={item.label} className={i ? styles.stat : `${styles.stat} ${styles.statMain}`}>
+                <span className={styles.statValue}>
+                  <span data-count={item.value}>{item.value.toLocaleString("en-US")}</span>
+                  {item.unit ? <span className={styles.statUnit}>{item.unit}</span> : null}
+                </span>
+                <span className={styles.statLabel}>
+                  <Phrases>{item.label}</Phrases>
+                </span>
+              </p>
+            ))}
             <More href={href(lang, "/cases/hontabi")}>{w.seeCases}</More>
+          </div>
+          <div className={styles.historyPhone} data-history-phone>
+            <Phone src={library} sizes="(max-width: 671px) 60vw, 320px" />
           </div>
         </History>
 
@@ -267,7 +260,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                     className={styles.areaPhoto}
                     src={areaPhoto(area)}
                     alt=""
-                    sizes="(max-width: 760px) 100vw, 480px"
+                    sizes="(max-width: 671px) 100vw, 480px"
                     fill
                     data-area-photo={i}
                     data-on={i === 0 ? "" : undefined}
