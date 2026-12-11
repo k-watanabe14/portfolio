@@ -136,18 +136,6 @@ export function PageTitle({ en, children }: { en: string; children: ReactNode })
   );
 }
 
-export function ContactEnd({ lang }: { lang: Language }) {
-  const w = words[lang];
-  return (
-    <section className="contact-end" aria-label={w.contact}>
-      <p>1営業日以内にお返事します。要件が決まっていなくてもかまいません。</p>
-      <More href={href(lang, "/contact")} primary>
-        {w.contact}
-      </More>
-    </section>
-  );
-}
-
 export function Footer({ lang, path }: { lang: Language; path: Path }) {
   return (
     <footer className="site-footer">
@@ -169,7 +157,6 @@ export function Page({ lang, path, children }: { lang: Language; path: Path; chi
     <>
       <Header lang={lang} path={path} />
       {children}
-      {path === "/contact" ? null : <ContactEnd lang={lang} />}
       <Footer lang={lang} path={path} />
     </>
   );

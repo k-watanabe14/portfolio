@@ -435,23 +435,6 @@ a:focus-visible {
   font-size: 13px;
 }
 
-.contact-end {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px 40px;
-  max-width: 1120px;
-  box-sizing: border-box;
-  margin: 112px auto 0;
-  padding: 48px 56px;
-  background: var(--panel);
-}
-.contact-end p {
-  margin: 0;
-  font-size: 17px;
-}
-
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -509,12 +492,6 @@ mark.ask {
   .site-nav .nav-cta {
     margin-left: auto;
     padding: 6px 14px;
-  }
-  .contact-end {
-    padding: 32px 24px;
-  }
-  .contact-end .button {
-    width: 100%;
   }
   .hero {
     grid-template-columns: 1fr;
