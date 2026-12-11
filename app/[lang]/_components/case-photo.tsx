@@ -31,8 +31,8 @@ export function photoFor(slug: string): StaticImageData | undefined {
   return photos[slug];
 }
 
-export function CasePhoto({ slug, sizes, priority }: { slug: string; sizes: string; priority?: boolean }) {
+export function CasePhoto({ slug, sizes }: { slug: string; sizes: string }) {
   const photo = photos[slug];
-  if (photo) return <Image src={photo} alt="" sizes={sizes} priority={priority} />;
+  if (photo) return <Image src={photo} alt="" sizes={sizes} />;
   return null;
 }

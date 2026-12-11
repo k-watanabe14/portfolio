@@ -48,12 +48,12 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
             </div>
           </div>
           <div className="hero-photo">
-            <Image src={portrait} alt={t.portraitAlt} priority sizes="(max-width: 860px) 128px, 280px" />
+            <Image src={portrait} alt={t.portraitAlt} loading="eager" fetchPriority="high" sizes="(max-width: 1055px) 128px, 320px" />
           </div>
         </section>
 
         <section className="band">
-          <Heading en="Service">{w.service}</Heading>
+          <Heading>{w.service}</Heading>
           <div className="service">
             <ol className="service-steps phases">
               {t.steps.map((step) => (
@@ -74,7 +74,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
         </section>
 
         <section className="panel">
-          <Heading en="Areas of experience">{w.areas}</Heading>
+          <Heading>{w.areas}</Heading>
           <div className="top-cases">
             <p className="top-cases-lead">{t.areasLead}</p>
             <Coverage lang={lang} />
@@ -85,9 +85,8 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
         </section>
 
         <section className="profile">
-          <Heading en="About">{w.timeline}</Heading>
+          <Heading>{w.timeline}</Heading>
           <div className="profile-body">
-            <Image className="profile-photo" src={portrait} alt="" sizes="160px" />
             <div>
               <p className="prose">{t.profile}</p>
               <div className="mores">

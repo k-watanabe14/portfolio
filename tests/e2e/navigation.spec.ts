@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { caseStudy, slugs } from "@/lib/content";
 import { languages } from "@/lib/languages";
+import { words } from "@/lib/words";
 import { pages } from "./pages";
 
 for (const { lang, path, url } of pages) {
@@ -28,5 +30,15 @@ for (const { lang, path, url } of pages) {
     const current = page.locator('header a[aria-current="page"]');
     await expect(current).toHaveCount(1);
     await expect(current).toHaveAttribute("href", section);
+  });
+}
+
+for (const lang of languages) {
+  test(`/${lang}/cases/${slugs[0]} のパンくずリストから、トップと事例の一覧へ戻れ、いまのページが分かる`, async ({ page }) => {
+    await page.goto(`/${lang}/cases/${slugs[0]}`);
+    const crumb = page.getByRole("navigation", { name: words[lang].breadcrumb });
+    const hrefs = await crumb.getByRole("link").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+    expect(hrefs).toEqual([`/${lang}`, `/${lang}/cases`]);
+    await expect(crumb.locator('[aria-current="page"]')).toHaveText(caseStudy(lang, slugs[0]).title);
   });
 }

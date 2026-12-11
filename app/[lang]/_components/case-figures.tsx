@@ -338,7 +338,7 @@ function Occupancy({ lang }: Props) {
       <div className="fig-row">
         <div className="fig-cam">
           <div className="fig-cam-view">
-            <Image src={occupancy} alt={t.alt} sizes="(max-width: 860px) 100vw, 560px" />
+            <Image src={occupancy} alt={t.alt} sizes="(max-width: 1055px) 100vw, 560px" />
             {people.map(([x, y, w, h, p]) => (
               <span
                 key={x}
@@ -520,7 +520,7 @@ function ShiftOptimization({ lang }: Props) {
   return (
     <Frame caption={t.caption}>
       <p className="fig-label">{t.title}</p>
-      <div className="fig-scroll">
+      <div className="fig-scroll" tabIndex={0} role="region" aria-label={t.label}>
         <div className="fig-shift" role="table" aria-label={t.label}>
           <div className="fig-shift-row fig-shift-head" role="row">
             <span role="columnheader" />
@@ -878,11 +878,11 @@ function Hontabi({ lang }: Props) {
         <Arrow />
         <div className="fig-shots">
           <figure className="screen">
-            <Image src={library} alt={t.libraryAlt} sizes="(max-width: 860px) 40vw, 200px" />
+            <Image src={library} alt={t.libraryAlt} sizes="(max-width: 1055px) 40vw, 200px" />
             <figcaption>{t.library}</figcaption>
           </figure>
           <figure className="screen">
-            <Image src={map} alt={t.mapAlt} sizes="(max-width: 860px) 40vw, 200px" />
+            <Image src={map} alt={t.mapAlt} sizes="(max-width: 1055px) 40vw, 200px" />
             <figcaption>{t.map}</figcaption>
           </figure>
         </div>
@@ -893,7 +893,7 @@ function Hontabi({ lang }: Props) {
         </div>
       </div>
       <figure className="photo">
-        <Image src={gathering} alt={t.photoAlt} sizes="(max-width: 860px) 100vw, 640px" />
+        <Image src={gathering} alt={t.photoAlt} sizes="(max-width: 1055px) 100vw, 640px" />
         <figcaption>{t.photo}</figcaption>
       </figure>
     </Frame>

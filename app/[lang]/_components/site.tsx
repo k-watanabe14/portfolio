@@ -22,16 +22,9 @@ export function Text({ children }: { children: string }) {
   ));
 }
 
-export function Heading({ en, children, level = 2 }: { en: string; children: ReactNode; level?: 1 | 2 }) {
+export function Heading({ children, level = 2 }: { children: ReactNode; level?: 1 | 2 }) {
   const Tag = level === 1 ? "h1" : "h2";
-  return (
-    <Tag className="heading">
-      <span className="heading-en" lang="en" aria-hidden="true">
-        {en}
-      </span>
-      <span className="heading-ja">{children}</span>
-    </Tag>
-  );
+  return <Tag className="heading">{children}</Tag>;
 }
 
 export function More<T extends string>({
@@ -127,12 +120,10 @@ export function Header({ lang, path }: { lang: Language; path: Path }) {
   );
 }
 
-export function PageTitle({ en, children }: { en: string; children: ReactNode }) {
+export function PageTitle({ children }: { children: ReactNode }) {
   return (
     <div className="page-title">
-      <Heading en={en} level={1}>
-        {children}
-      </Heading>
+      <Heading level={1}>{children}</Heading>
     </div>
   );
 }

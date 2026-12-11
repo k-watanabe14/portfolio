@@ -40,9 +40,17 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
   return (
     <Page lang={lang} path={path}>
       <main className="wrap page case-page">
-        <p className="crumb">
-          <Link href={href(lang, "/cases")}>{w.cases}</Link>
-        </p>
+        <nav aria-label={w.breadcrumb}>
+          <ol className="crumb">
+            <li>
+              <Link href={href(lang, "")}>{w.home}</Link>
+            </li>
+            <li>
+              <Link href={href(lang, "/cases")}>{w.cases}</Link>
+            </li>
+            <li aria-current="page">{c.title}</li>
+          </ol>
+        </nav>
 
         <header className="cp-head">
           <p className="cp-field">
@@ -58,7 +66,7 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
 
         {photo ? (
           <div className="cp-photo">
-            <Image src={photo} alt="" sizes="(max-width: 1100px) 100vw, 1100px" priority />
+            <Image src={photo} alt="" sizes="(max-width: 1100px) 100vw, 1100px" loading="eager" fetchPriority="high" />
           </div>
         ) : null}
 

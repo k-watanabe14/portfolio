@@ -295,12 +295,12 @@ export type Content = {
   };
   about: {
     lead: string;
-    photoAlt: string;
-    facts: { home: string; study: string; bike: string };
     note: string;
     career: Record<CareerStep, { name: string; points: string[] }>;
     education: Record<EducationYear, string>;
+    hometown: string;
     bookclub: { alt: string; lead: string; body: string; link: string };
+    triathlon: { alt: string; lead: string };
     travel: { alt: string; lead: string; body: string };
   };
   contact: { terms: { term: string; body: string }[] };

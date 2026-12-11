@@ -21,12 +21,6 @@ export const en: Content = {
   },
   about: {
     lead: "I lead AI projects as a PM and consultant. After leading internal systems projects at Japan Post, I decided I needed development experience and asked to be seconded to IBM Japan. At Accenture I built demand forecasting AI, and in 2023 I went independent.",
-    photoAlt: "Kazuma Watanabe cycling in a triathlon race",
-    facts: {
-      home: "Born and raised in Hyogo, now living in Tokyo",
-      study: "Master's degree in electrical, electronic and information engineering from Osaka University",
-      bike: "I race in triathlons",
-    },
     note: "An article on how I went independent (in Japanese)",
     career: {
       "japan-post": {
@@ -66,11 +60,16 @@ export const en: Content = {
       2018: "Passed the Database Specialist Examination",
       2019: "Passed the Project Manager Examination",
     },
+    hometown: "Born and raised in Hyogo, now living in Tokyo",
     bookclub: {
       alt: "Members of the Hon to Tabibito book club talking about books around a table",
       lead: "Head of the book club Hon to Tabibito",
       body: "I have headed the club since July 2023. It meets once or twice a week, and by November 2026 it had held 163 sessions with 4,093 participants in total. In October 2026, NHK's Ohayo Nippon aired a segment on the club.",
       link: "Hon to Tabibito website",
+    },
+    triathlon: {
+      alt: "Kazuma Watanabe cycling in a triathlon race",
+      lead: "I race in triathlons",
     },
     travel: {
       alt: "Kazuma Watanabe looking down over a mountain valley",

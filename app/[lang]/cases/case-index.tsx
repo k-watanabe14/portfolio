@@ -58,24 +58,26 @@ function View({ lang, items, area }: Props & { area: Area | null }) {
       <ol className="case-cards">
         {shown.map((c) => (
           <li key={c.slug} className="case-card">
-            <Link className="case-card-link" href={`/${lang}/cases/${c.slug}`}>
-              <div className="case-card-thumb" aria-hidden="true" inert>
-                {c.thumb}
-              </div>
-              <div className="case-card-body">
-                <p className="case-card-area">
-                  <span className="case-card-number">{c.number}</span>
-                  <AreaIcon area={c.area} size={14} />
-                  {w.areaNames[c.area]}
-                </p>
-                <h2 className="case-card-title">{c.title}</h2>
-                <p className="case-card-summary">{c.summary}</p>
-                <p className="case-card-meta">
-                  <span>{c.period}</span>
-                  <span>{c.role}</span>
-                </p>
-              </div>
-            </Link>
+            <div className="case-card-thumb" aria-hidden="true" inert>
+              {c.thumb}
+            </div>
+            <div className="case-card-body">
+              <p className="case-card-area">
+                <span className="case-card-number">{c.number}</span>
+                <AreaIcon area={c.area} size={14} />
+                {w.areaNames[c.area]}
+              </p>
+              <h2 className="case-card-title">
+                <Link className="case-card-link" href={`/${lang}/cases/${c.slug}`}>
+                  {c.title}
+                </Link>
+              </h2>
+              <p className="case-card-summary">{c.summary}</p>
+              <p className="case-card-meta">
+                <span>{c.period}</span>
+                <span>{c.role}</span>
+              </p>
+            </div>
           </li>
         ))}
       </ol>

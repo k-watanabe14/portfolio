@@ -30,7 +30,7 @@ export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
     period: w.dates(c.from, c.to),
     role: c.role,
     thumb: hasCasePhoto(c.slug) ? (
-      <CasePhoto slug={c.slug} sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 360px" />
+      <CasePhoto slug={c.slug} sizes="(max-width: 671px) 100vw, (max-width: 1100px) 50vw, 360px" />
     ) : (
       <div className="case-card-figure">
         <CaseFigure slug={c.slug} lang={lang} />
@@ -41,7 +41,7 @@ export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
   return (
     <Page lang={lang} path="/cases">
       <main className="wrap page">
-        <PageTitle en="Case studies">{w.cases}</PageTitle>
+        <PageTitle>{w.cases}</PageTitle>
         <div className="case-stage">
           <CaseIndex lang={lang} items={items} />
         </div>

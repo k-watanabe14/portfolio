@@ -138,16 +138,6 @@ export function HomeIcon({ size }: IconProps) {
   );
 }
 
-export function StudyIcon({ size }: IconProps) {
-  return (
-    <Svg size={size}>
-      <path d="M2.5 9 12 4.5 21.5 9 12 13.5z" />
-      <path d="M6.5 11v4.5c1.5 1.5 3.3 2.2 5.5 2.2s4-.7 5.5-2.2V11" />
-      <path d="M21.5 9v5" />
-    </Svg>
-  );
-}
-
 export function TravelIcon({ size }: IconProps) {
   return (
     <Svg size={size}>

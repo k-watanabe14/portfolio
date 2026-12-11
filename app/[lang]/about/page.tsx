@@ -5,19 +5,9 @@ import { career, careerSteps, content, educationYears, site } from "@/lib/conten
 import { isLanguage, languages, origin, type Language } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
-import {
-  BikeIcon,
-  BookIcon,
-  HomeIcon,
-  StudyIcon,
-  TravelIcon,
-} from "../_components/icons";
-import {
-  More,
-  Page,
-  PageTitle,
-  Text,
-} from "../_components/site";
+import { BikeIcon, BookIcon, HomeIcon, TravelIcon } from "../_components/icons";
+import { More, Page, PageTitle, Text } from "../_components/site";
+import portrait from "@/public/images/portrait.jpg";
 import triathlon from "@/public/images/triathlon.jpg";
 import travel from "@/public/images/travel.jpg";
 import bookclub from "@/public/images/bookclub.jpg";
@@ -67,7 +57,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
   const w = words[lang];
-  const t = content(lang).about;
+  const { home, about: t } = content(lang);
   const periods = careerSteps.map((step) => {
     const { from, to } = career[step];
     return { key: step, ...t.career[step], years: `${from}–${to ?? ""}`, span: (to ?? axis.to) - from, current: !to };
@@ -77,33 +67,14 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
     <Page lang={lang} path="/about">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(lang) }} />
       <main className="wrap page">
-        <PageTitle en="About">{w.about}</PageTitle>
+        <PageTitle>{w.about}</PageTitle>
 
         <section className="about-intro">
           <figure className="about-photo">
-            <Image
-              src={triathlon}
-              alt={t.photoAlt}
-              sizes="(max-width: 860px) 100vw, 480px"
-              priority
-            />
+            <Image src={portrait} alt={home.portraitAlt} sizes="(max-width: 1055px) 100vw, 480px" loading="eager" fetchPriority="high" />
           </figure>
           <div className="about-text">
             <p className="lead">{t.lead}</p>
-            <ul className="about-facts">
-              <li>
-                <HomeIcon size={22} />
-                {t.facts.home}
-              </li>
-              <li>
-                <StudyIcon size={22} />
-                {t.facts.study}
-              </li>
-              <li>
-                <BikeIcon size={22} />
-                {t.facts.bike}
-              </li>
-            </ul>
             <div className="mores">
               <More href={site.note} lang={lang}>
                 {t.note}
@@ -176,12 +147,16 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           <h2 id="person" className="section-h2">
             {w.person}
           </h2>
+          <p className="about-person-lead about-home">
+            <HomeIcon size={22} />
+            {t.hometown}
+          </p>
           <div className="about-person">
             <figure className="photo">
               <Image
                 src={bookclub}
                 alt={t.bookclub.alt}
-                sizes="(max-width: 860px) 100vw, 560px"
+                sizes="(max-width: 1055px) 100vw, 560px"
               />
             </figure>
             <div>
@@ -198,9 +173,24 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           <div className="about-person about-person-flip">
             <figure className="photo">
               <Image
+                src={triathlon}
+                alt={t.triathlon.alt}
+                sizes="(max-width: 1055px) 100vw, 560px"
+              />
+            </figure>
+            <div>
+              <p className="about-person-lead">
+                <BikeIcon size={22} />
+                {t.triathlon.lead}
+              </p>
+            </div>
+          </div>
+          <div className="about-person">
+            <figure className="photo">
+              <Image
                 src={travel}
                 alt={t.travel.alt}
-                sizes="(max-width: 860px) 100vw, 560px"
+                sizes="(max-width: 1055px) 100vw, 560px"
               />
             </figure>
             <div>

@@ -24,7 +24,7 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
   return (
     <Page lang={lang} path="/contact">
       <main className="wrap page">
-        <PageTitle en="Contact">{w.contact}</PageTitle>
+        <PageTitle>{w.contact}</PageTitle>
 
         <div className="contact-layout">
           <section className="contact-terms" aria-labelledby="before-contact">
