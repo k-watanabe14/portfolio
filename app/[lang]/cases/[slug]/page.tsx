@@ -58,9 +58,6 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
         <header className={styles.cpHead}>
           <p className={styles.cpLabel}>{c.field}</p>
           <h1 className={styles.cpTitle}>{c.title}</h1>
-          <p className={styles.cpLead}>
-            <Text>{c.summary}</Text>
-          </p>
           <ul className={styles.cpFacts}>
             <li>
               <PersonIcon size={18} />
