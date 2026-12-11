@@ -12,7 +12,7 @@ export const ja: Content = {
     history,
     portraitAlt: "渡部和馬の写真",
     consulting: {
-      name: "PM・コンサルティング",
+      name: "コンサルティング・PM",
       body: "要件やスコープが決まっていない段階から、PoC まで受け持ちます。プロジェクトの管理も含みます。",
     },
     development: {

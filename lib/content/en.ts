@@ -12,7 +12,7 @@ export const en: Content = {
     history,
     portraitAlt: "Photo of Kazuma Watanabe",
     consulting: {
-      name: "PM & consulting",
+      name: "Consulting & PM",
       body: "I take projects from the stage where requirements and scope are still open, through to the PoC. Project management is included.",
     },
     development: {
