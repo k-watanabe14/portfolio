@@ -31,7 +31,7 @@ const demos: Record<Slug, (props: Props) => ReactNode> = {
 export function CaseFigure({ slug, lang }: { slug: Slug; lang: Language }) {
   const Demo = demos[slug];
   return (
-    <figure className={styles.fig}>
+    <figure className={styles.fig} data-case-demo>
       <Demo lang={lang} />
     </figure>
   );
