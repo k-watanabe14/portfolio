@@ -28,7 +28,7 @@ export async function generateMetadata({
   };
 }
 
-// 経歴書のスライドと同じ中身で、縦1列に並べる（docs/decisions/0044）。上に題と事実、幅いっぱいに概念図、その下に「背景と課題 → 役割と取り組み → 結果」、工程と技術を縦に積む
+// 経歴書のスライドと同じ中身で、縦1列に並べる（docs/decisions/0044・0045）。上に題と事実、幅いっぱいに概念図、その下に「背景と課題 → 取り組み → 結果」、役割・工程・技術を縦に積む
 export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[slug]">) {
   const { lang, slug } = await params;
   const c = caseBySlug(slug);
@@ -63,7 +63,7 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
           <CaseFigure slug={c.slug} />
         </div>
 
-        {/* 1列に縦に積む。自分がやったことは、役割と組にして書く */}
+        {/* 1列に縦に積む。役割は取り組みと分け、結果の下（担当した工程の上）に置く */}
         <ol className="cp-flow">
           <li>
             <h2 className="cp-step">
@@ -79,10 +79,6 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
               <ActionIcon size={22} />
               {w.actions}
             </h2>
-            <p className="cp-role-line">
-              <span className="cp-role">{c.role}</span>
-              <Text>{c.roleDetail}</Text>
-            </p>
             <ul className="case-points">
               {c.actions.map((a) => (
                 <li key={a}>
@@ -103,6 +99,13 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
         </ol>
 
         <section className="cp-side">
+          <div>
+            <h2 className="cp-label">{w.role}</h2>
+            <p className="cp-role-line">
+              <span className="cp-role">{c.role}</span>
+              <Text>{c.roleDetail}</Text>
+            </p>
+          </div>
           <div>
             <h2 className="cp-label">{w.phases}</h2>
             <ol className="phases">

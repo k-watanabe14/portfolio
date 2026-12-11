@@ -860,7 +860,7 @@ mark.ask {
   color: var(--muted);
 }
 .cp-role-line {
-  margin: 0 0 14px !important;
+  line-height: 2;
 }
 .cp-role {
   margin-right: 12px;
