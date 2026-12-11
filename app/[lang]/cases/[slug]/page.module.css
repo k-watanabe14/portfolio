@@ -34,7 +34,6 @@
 }
 .cpHead {
   margin-top: var(--space-09);
-  text-align: center;
 }
 .cpLabel {
   display: inline-flex;
@@ -54,7 +53,7 @@
 }
 .cpTitle {
   max-width: 46rem;
-  margin: var(--space-05) auto 0;
+  margin: var(--space-05) 0 0;
   font-size: clamp(var(--text-2xl), 4vw, var(--text-4xl));
   font-weight: 700;
   line-height: 1.45;
@@ -63,7 +62,6 @@
 .cpFacts {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--space-03);
   list-style: none;
   margin: var(--space-07) 0 0;
@@ -115,19 +113,23 @@
 .cpPair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-06);
-  margin-top: var(--space-06);
+  gap: var(--space-06) var(--space-09);
 }
 .cpResult + .cpPair {
-  margin-top: var(--space-09);
+  margin-top: var(--space-11);
 }
 .cpCard {
+  padding-top: var(--space-07);
+  border-top: 1px solid var(--color-border-subtle);
+}
+.cpFigure {
   padding: var(--space-08);
+  border-top: 0;
   border-radius: var(--radius-lg);
   background: var(--panel);
 }
 .casePage > :is(.cpCard, .cpPair) + :is(.cpCard, .cpPair) {
-  margin-top: var(--space-06);
+  margin-top: var(--space-10);
 }
 .cpCard p {
   margin: 0;
@@ -201,12 +203,13 @@
   padding: 0;
 }
 .cpChips li {
-  padding: 4px 14px;
+  padding: 3px 13px;
+  border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-full);
-  background: var(--bg);
   font-size: var(--text-sm);
 }
 .cpChips li.on {
+  border-color: transparent;
   background: var(--accent-soft);
   color: var(--accent);
 }
@@ -219,10 +222,8 @@
 @media (max-width: 671px) {
   .cpHead {
     margin-top: var(--space-07);
-    text-align: left;
   }
   .cpFacts {
-    justify-content: flex-start;
     margin-top: var(--space-06);
   }
   .cpFacts li {
@@ -238,15 +239,18 @@
   }
   .cpPair {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-04);
+    gap: var(--space-08);
   }
   .cpResult + .cpPair {
-    margin-top: var(--space-07);
+    margin-top: var(--space-09);
   }
   .casePage > :is(.cpCard, .cpPair) + :is(.cpCard, .cpPair) {
-    margin-top: var(--space-04);
+    margin-top: var(--space-08);
   }
   .cpCard {
+    padding-top: var(--space-06);
+  }
+  .cpFigure {
     padding: var(--space-06) var(--space-05);
     border-radius: var(--radius-md);
   }

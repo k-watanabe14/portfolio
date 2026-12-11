@@ -42,3 +42,16 @@ for (const lang of languages) {
     await expect(crumb.locator('[aria-current="page"]')).toHaveText(caseStudy(lang, slugs[0]).title);
   });
 }
+
+for (const lang of languages) {
+  for (const [i, slug] of [slugs[0], slugs[slugs.length - 1]].entries()) {
+    test(`/${lang}/cases/${slug} から、前と次の事例へ行ける（${i === 0 ? "最初" : "最後"}の事例は、反対の端へつながる）`, async ({ page }) => {
+      await page.goto(`/${lang}/cases/${slug}`);
+      const nav = page.getByRole("navigation", { name: words[lang].cases, exact: true });
+      const hrefs = await nav.getByRole("link").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+      const at = slugs.indexOf(slug);
+      const around = (d: number) => `/${lang}/cases/${slugs[(at + d + slugs.length) % slugs.length]}`;
+      expect(hrefs).toEqual([around(-1), around(1)]);
+    });
+  }
+}

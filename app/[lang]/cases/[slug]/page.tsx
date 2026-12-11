@@ -36,8 +36,8 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
   const path = `/cases/${slug}` as const;
   const w = words[lang];
   const index = slugs.indexOf(slug);
-  const previous = index > 0 ? caseStudy(lang, slugs[index - 1]) : undefined;
-  const next = index < slugs.length - 1 ? caseStudy(lang, slugs[index + 1]) : undefined;
+  const previous = caseStudy(lang, slugs[(index - 1 + slugs.length) % slugs.length]);
+  const next = caseStudy(lang, slugs[(index + 1) % slugs.length]);
   const photo = photoFor(c.slug);
   const notes = c.notes ?? [];
 
@@ -202,22 +202,14 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
         </section>
 
         <nav className={styles.cpNav} aria-label={w.cases}>
-          {previous ? (
-            <Link href={href(lang, `/cases/${previous.slug}`)}>
-              <span className={styles.caseMeta}>{w.previousCase}</span>
-              {previous.title}
-            </Link>
-          ) : (
-            <span />
-          )}
-          {next ? (
-            <Link className={styles.cpNavNext} href={href(lang, `/cases/${next.slug}`)}>
-              <span className={styles.caseMeta}>{w.nextCase}</span>
-              {next.title}
-            </Link>
-          ) : (
-            <span />
-          )}
+          <Link href={href(lang, `/cases/${previous.slug}`)}>
+            <span className={styles.caseMeta}>{w.previousCase}</span>
+            {previous.title}
+          </Link>
+          <Link className={styles.cpNavNext} href={href(lang, `/cases/${next.slug}`)}>
+            <span className={styles.caseMeta}>{w.nextCase}</span>
+            {next.title}
+          </Link>
         </nav>
         <div className={ui.bandMore}>
           <More href={href(lang, "/cases")}>{w.cases}</More>

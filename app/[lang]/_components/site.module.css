@@ -63,6 +63,10 @@
 .siteNav .navCta:hover {
   background: var(--color-accent-hover);
 }
+.siteNav .navCta[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
 .button {
   display: inline-flex;
   justify-content: space-between;
