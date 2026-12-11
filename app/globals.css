@@ -1654,8 +1654,9 @@ mark.ask {
 }
 
 /* お問い合わせのページ（docs/decisions/0046）。上に送る前に知っておいてほしいこと、下にフォーム */
+/* 説明とフォームは同じ幅にそろえる。項目名は本文の上に置き、本文に幅を譲る */
 .contact-terms {
-  max-width: 60em;
+  max-width: 46em;
 }
 /* 日本語は文節で折り返し、1〜2字だけが次の行に落ちないようにする */
 .contact-terms :where(dd, li),
@@ -1668,13 +1669,12 @@ mark.ask {
 }
 .terms-list {
   display: grid;
-  gap: 20px;
+  gap: 24px;
   margin: 0;
 }
 .terms-list > div {
   display: grid;
-  grid-template-columns: 9em minmax(0, 1fr);
-  gap: 24px;
+  gap: 2px;
 }
 .terms-list dt {
   font-weight: 500;
@@ -1683,7 +1683,7 @@ mark.ask {
 .terms-list dd {
   margin: 0;
 }
-/* フォーム。入力欄は IBM Carbon Design System の Text input に沿う：薄い地に下の線、角を丸めない（docs/decisions/0056） */
+/* フォーム。入力欄は IBM Carbon Design System の Text input に沿う：薄い地に下の線、角を丸めない（docs/decisions/0052） */
 .contact-form-section {
   max-width: 46em;
   margin-top: 96px;
@@ -1849,10 +1849,6 @@ mark.ask {
   .coverage-phase-names span {
     font-size: 10px;
     letter-spacing: 0;
-  }
-  .terms-list > div {
-    grid-template-columns: 1fr;
-    gap: 2px;
   }
   .contact-form-section {
     margin-top: 64px;
