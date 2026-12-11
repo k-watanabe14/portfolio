@@ -34,12 +34,9 @@ export async function generateMetadata({
   };
 }
 
-// 年表の目盛り。2016年から2026年まで
 const from = 2016;
 const to = 2027;
 
-// 期間は年まで。出向先には「出向」と書く（docs/rules/content.md 3章）
-// 4つの矢羽を年の幅で並べる（2016–2018 が2年、2018–2020 が2年、2020–2023 が3年、2023– が4年）
 const periods: {
   years: string;
   name: string;
@@ -115,7 +112,6 @@ const technologies = [
   "GitLab",
 ];
 
-// 自己紹介のページ。経歴書のスライドのように、年表と写真で見せる
 export default async function About({ params }: PageProps<"/[lang]/about">) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();

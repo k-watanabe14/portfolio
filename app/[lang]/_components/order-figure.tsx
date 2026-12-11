@@ -3,14 +3,9 @@
 import { useId, useState, type ReactNode } from "react";
 import { PersonIcon } from "./icons";
 
-// 発注推奨の事例の、触って動く概念図。1件だけの試作
-// 導入前と導入後を切り替え、導入後は発注量の計算の値をスライダーで動かせる。
-// JavaScript が動かなくても、導入後の図が初めの値で出る。数値は説明用のイメージ
-
 const max = 120;
 const pct = (n: number) => `${(Math.max(0, n) / max) * 100}%`;
 
-// 導入前：同じ需要でも、担当者の経験で発注量がばらつく
 const need = 55;
 const stores = [
   { name: "店舗A", order: 72, result: "多すぎて廃棄", bad: true },
@@ -18,7 +13,6 @@ const stores = [
   { name: "店舗C", order: 57, result: "ほぼ見合う", bad: false },
 ];
 
-// 滝のように、需要から在庫を引き、安全在庫を足して、推奨に至る帯
 type Bar = { from: number; to: number; tone: "base" | "minus" | "plus" | "total" };
 
 function Track({ from, to, tone }: Bar) {

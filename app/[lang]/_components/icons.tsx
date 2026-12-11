@@ -1,8 +1,5 @@
 import type { Area } from "@/lib/content";
 
-// 細い線のアイコン。事例の領域と、事例の詳細のページの見出しに使う
-// 絵柄はこのサイトのために描いたもの。ロゴは使わない（docs/rules/content.md 3章）
-
 type IconProps = { size?: number };
 
 function Svg({ size = 24, children }: IconProps & { children: React.ReactNode }) {
@@ -77,7 +74,6 @@ export function AreaIcon({ area, size }: IconProps & { area: Area }) {
   return <Svg size={size}>{areaIcons[area]}</Svg>;
 }
 
-// 背景と課題
 export function ChallengeIcon({ size }: IconProps) {
   return (
     <Svg size={size}>
@@ -87,7 +83,6 @@ export function ChallengeIcon({ size }: IconProps) {
   );
 }
 
-// 取り組み
 export function ActionIcon({ size }: IconProps) {
   return (
     <Svg size={size}>
@@ -97,7 +92,6 @@ export function ActionIcon({ size }: IconProps) {
   );
 }
 
-// 結果
 export function ResultIcon({ size }: IconProps) {
   return (
     <Svg size={size}>
@@ -134,7 +128,6 @@ export function MergeIcon({ size }: IconProps) {
   );
 }
 
-// 経歴のページの自己紹介に使う
 export function HomeIcon({ size }: IconProps) {
   return (
     <Svg size={size}>

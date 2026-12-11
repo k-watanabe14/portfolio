@@ -5,9 +5,6 @@ import { words } from "@/lib/words";
 import { AreaIcon } from "./icons";
 import { href } from "./site";
 
-// 経験の領域と担当した工程の図。領域ごとに案件を並べ、担当した工程を帯で塗る
-// 何ができる人かを、読まずに見て分かるようにする。トップだけに置く
-// 見出しの行は目で見るためのもの。読み上げでは、各案件の帯が工程の名前ごと読まれる
 export function Coverage({ lang }: { lang: Language }) {
   const w = words[lang];
   return (

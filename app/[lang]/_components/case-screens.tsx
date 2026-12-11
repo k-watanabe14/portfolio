@@ -1,8 +1,5 @@
 import type { ReactNode } from "react";
 
-// 事例のカードの画のうち、写真の代わりに、その仕事の画面や帳票そのものを描いたもの。
-// 960×540 で描き、カードの幅に合わせて縮む。画面と数値は説明用のイメージで、お客さんの実物ではない
-
 const ink = "#1b1f24";
 const muted = "#7a828c";
 const line = "#e3e6ea";
@@ -19,7 +16,6 @@ function Screen({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-// アプリの窓。上に濃い帯と題
 function Window({ x, y, w, h, title, sub }: { x: number; y: number; w: number; h: number; title: string; sub?: string }) {
   return (
     <g>
@@ -155,7 +151,6 @@ function TextData() {
 function Shift() {
   const days = ["月", "火", "水", "木", "金", "土", "日"];
   const staff = ["スタッフA", "スタッフB", "スタッフC", "スタッフD", "スタッフE", "スタッフF", "スタッフG"];
-  // 0：休み、1：早番、2：遅番
   const plan = [
     [1, 1, 0, 2, 2, 1, 0],
     [2, 2, 1, 0, 1, 0, 2],
@@ -223,7 +218,6 @@ function Invoice() {
     ["部品 B-310", "120", "36,600"],
     ["梱包材", "1式", "8,400"],
   ];
-  // 読み取った項目の枠
   const marks = [
     [598, 92, 240, 34],
     [146, 152, 300, 40],

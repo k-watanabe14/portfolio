@@ -1,47 +1,33 @@
-// プロトタイプの本文（#1・#4）。日本語だけ。英語の版は、本文が固まってから書き直す（docs/rules/languages.md）。
-// 載せてよい範囲は docs/rules/content.md。
-// **［本人に聞く：…］は、まだ本人から事実をもらっていないところ。** 画面では色を変えて出す。公開の前にすべて埋める
-// 本文は MDX に移す。いまは中身と並びを確かめるために、ここに置く
 
 export const ask = /［本人に聞く：[^］]*］/g;
 
-// 担当した工程。経歴書の案件一覧の6つ
 export const phases = ["提案", "要件定義", "設計", "開発", "テスト", "運用"] as const;
 export type Phase = (typeof phases)[number];
 
-// 経験の領域。事例のページで、この順に並べる
 export const areas = ["需要予測", "自然言語処理", "画像認識", "回帰・最適化", "生成 AI", "AI 駆動開発"] as const;
 export type Area = (typeof areas)[number];
 
 export type CaseStudy = {
   slug: string;
-  // 仕事（依頼と前職）を主に、開発（自分で作ったもの）を副に置く
   group: "work" | "development";
   area: Area;
-  // 事例のいちばん上に出す分野。領域より細かい
   field: string;
   title: string;
-  // 経験の領域の一覧に出す短い名前
   short: string;
-  // 依頼の案件は「依頼」とだけ書き、どの委託元の案件かは書かない
   kind: string;
-  // お客さんの業種。無いものは書かない
   industry?: string;
   period: string;
   role: string;
   roleDetail: string;
   phases: Phase[];
-  // 題の下の要約。何をした案件かだけを書き、自分の担当や役割は書かない。役割は「役割」の項目が持つ
   summary: string;
   challenge: string;
   actions: string[];
   result: string;
-  // 図のほかに文で残すこと（使った情報、本と旅人のことなど）
   notes?: { heading: string; body: string }[];
   technologies: string[];
 };
 
-// 中身は本人の経歴書（career.pptx、2026-12-11 版）による。並びも題も経歴書のとおり
 export const caseStudies: CaseStudy[] = [
   {
     slug: "demand-forecasting",
@@ -320,7 +306,6 @@ export const caseStudies: CaseStudy[] = [
 
 export const caseBySlug = (slug: string) => caseStudies.find((c) => c.slug === slug);
 
-// 事例の上に出す1行。依頼か前職か、業種、期間
 export const caseMeta = (c: CaseStudy) => [[c.kind, c.industry].filter(Boolean).join("・"), c.period].join("　");
 
 export const site = {

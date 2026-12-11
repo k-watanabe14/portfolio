@@ -3,27 +3,21 @@ import { Cormorant_Garamond, Lato, Noto_Sans_JP } from "next/font/google";
 import { isLanguage, languages, original } from "@/lib/languages";
 import "../globals.css";
 
-// 本文は細い書体。見出しの英字は太字
 const font = Noto_Sans_JP({ subsets: ["latin"], weight: ["300", "400", "500"], display: "swap", variable: "--font-ja" });
 const latin = Lato({ subsets: ["latin"], weight: ["300", "400", "700"], style: ["normal", "italic"], display: "swap", variable: "--font-en" });
 const numerals = Cormorant_Garamond({ subsets: ["latin"], weight: ["300"], display: "swap", variable: "--font-num" });
 
-// 言語ごとの版をビルドのときに作り、一覧に無い言語（/fr など）は 404 にする
 export async function generateStaticParams() {
   return languages.map((lang) => ({ lang }));
 }
 
 export const dynamicParams = false;
 
-// canonical と hreflang を、プレビューでも本番の URL で出す
 export const metadata: Metadata = {
   metadataBase: new URL("https://kazumawatanabe.com"),
-  // **準備中のあいだは検索エンジンに載せない。** 名前で検索したときに「準備中」が出ないように。
-  // 最小リリースで外す
   robots: { index: false },
 };
 
-// 根の layout を言語の下に置き、`html` の `lang` を言語ごとに出す（WCAG 2.2 SC 3.1.1）
 export default async function Layout({
   children,
   params,

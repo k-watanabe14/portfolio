@@ -2,9 +2,6 @@
 
 import { site } from "@/lib/content";
 
-// お問い合わせのフォームの送り先。Vercel の関数から Resend で送り、内容は保存しない
-// 要る環境変数：RESEND_API_KEY（Resend の鍵）、CONTACT_FROM（送り主。Resend で確かめたドメインのアドレス）
-
 export type ContactState = { status: "idle" | "sent" | "invalid" | "failed" };
 
 const limits = { company: 100, name: 100, email: 254, message: 5000 } as const;
@@ -15,7 +12,6 @@ function field(form: FormData, name: string) {
 }
 
 export async function sendContact(_: ContactState, form: FormData): Promise<ContactState> {
-  // 人には見えない欄。埋まっていれば機械が送ったものとみなし、送ったふりをして捨てる
   if (field(form, "website")) return { status: "sent" };
 
   const company = field(form, "company");

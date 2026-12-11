@@ -14,7 +14,6 @@ import seating from "@/public/images/cases/seating.jpg";
 import dataPlatform from "@/public/images/cases/data-platform.jpg";
 import bookclub from "@/public/images/bookclub.jpg";
 
-// カードの上の画。仕事の場面がそのまま分かる写真か、その仕事の画面・帳票を描いたもの
 const photos: Record<string, StaticImageData> = {
   "demand-forecasting": demandForecasting,
   occupancy,
@@ -31,7 +30,6 @@ export async function generateMetadata({
   return { title: `${words[lang].cases} | ${words[lang].name}`, alternates: alternates(lang, "/cases") };
 }
 
-// 全件をカードで並べ、領域で絞り込めるようにする。経験の領域の図はトップだけに置く
 export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();

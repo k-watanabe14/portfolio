@@ -1,9 +1,5 @@
 @import "tailwindcss";
 
-/* 決まった手本のサイトは無い。人が挙げたサイトは参考で、その通りには作らない。
-   部品はいまのサイトとアプリの定石に沿う。
-   AI が作ったように見える型（数字の枠、角の丸い箱と丸いラベル）は使わない（docs/rules/design.md 4章）。
-   色と大きさの値はプロトタイプの仮の値 */
 :root {
   --bg: #f5f5f5;
   --panel: #ffffff;
@@ -12,7 +8,6 @@
   --rule: #bdbdbd;
   --ask: #fff1c2;
   --placeholder: #e6e6e6;
-  /* 事例の図と経験の領域に使う1色 */
   --accent: #1f4f8f;
   --accent-soft: #e8eef6;
   --step: #4a5561;
@@ -50,8 +45,6 @@ a:focus-visible {
   padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 
-/* ヘッダー。左に名前、右上の白い帯にメニュー */
-/* ヘッダー。全幅のバーで、PC では上に残す。お問い合わせだけを塗りのボタンにする */
 .site-header {
   position: sticky;
   top: 0;
@@ -120,8 +113,6 @@ a:focus-visible {
   background: var(--accent);
 }
 
-/* リンクとボタン。IBM Carbon Design System の Button に沿う。
-   主な行き先は塗りのボタン、ほかは下線の文字と矢印。角は丸めない */
 .button {
   display: inline-flex;
   justify-content: space-between;
@@ -171,7 +162,6 @@ a:focus-visible {
 .more:hover .arrow {
   transform: translateX(4px);
 }
-/* ほかのサイトへ飛ぶリンクは、斜めの矢印を斜めに動かす */
 .more-external:hover .arrow {
   transform: translate(2px, -2px);
 }
@@ -210,7 +200,6 @@ a:focus-visible {
   gap: 8px 28px;
 }
 
-/* 見出し。大きな英字の下に、日本語を添える。読み上げは日本語だけ */
 .heading {
   display: grid;
   gap: 10px;
@@ -231,7 +220,6 @@ a:focus-visible {
   letter-spacing: 0.2em;
 }
 
-/* 最初の画面。文字を左に、丸く切り抜いた写真を右に。写真は控えめな大きさにする */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -268,7 +256,6 @@ a:focus-visible {
   font-size: 17px;
   line-height: 2.1;
 }
-/* 何をする人かを1行で */
 .hero-message {
   margin: 40px 0 0;
   word-break: auto-phrase;
@@ -296,7 +283,6 @@ a:focus-visible {
   object-fit: cover;
 }
 
-/* 灰色の地の段。上に見出し、下に中身 */
 .band,
 .panel {
   display: grid;
@@ -306,7 +292,6 @@ a:focus-visible {
   margin-inline: auto;
   padding: 96px var(--gutter);
 }
-/* 白い段。左右とも画面の端まで地を敷き、中身は 1120px の中に置く */
 .panel {
   position: relative;
   max-width: none;
@@ -318,7 +303,6 @@ a:focus-visible {
   justify-self: end;
 }
 
-/* 頼めること。流れを矢羽で示し、その下に2つの仕事を、受け持つ範囲の幅の帯で重ねる */
 .service {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -386,7 +370,6 @@ a:focus-visible {
   margin: 0 0 28px;
 }
 
-/* 経歴の段。左に縦書きの見出し、右に丸い写真と3行 */
 .profile {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -409,7 +392,6 @@ a:focus-visible {
   border-radius: 50%;
 }
 
-/* 下のページ */
 .page {
   padding-block: 48px 24px;
 }
@@ -423,7 +405,6 @@ a:focus-visible {
 .page .lead {
   margin-top: 0;
 }
-/* 経歴と頼み方のページの段 */
 .case-points {
   list-style: disc;
   margin: 0;
@@ -453,8 +434,6 @@ a:focus-visible {
   font-size: 13px;
 }
 
-
-/* ページの終わりの、お問い合わせへの1行 */
 .contact-end {
   display: flex;
   flex-wrap: wrap;
@@ -472,7 +451,6 @@ a:focus-visible {
   font-size: 17px;
 }
 
-/* フッター。言語の切り替えと著作権の表示 */
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -504,7 +482,6 @@ a:focus-visible {
   flex: none;
 }
 
-/* ［本人に聞く：…］。プロトタイプのあいだだけ */
 mark.ask {
   background: var(--ask);
   color: inherit;
@@ -515,7 +492,6 @@ mark.ask {
 }
 
 @media (max-width: 860px) {
-  /* スマホではヘッダーを上に残さない。メニューは隠さず、ロゴの下に並べる */
   .site-header {
     position: static;
   }
@@ -590,7 +566,6 @@ mark.ask {
   }
 }
 
-/* 本文の中の写真と画面 */
 .screen,
 .photo {
   margin: 40px 0;
@@ -627,7 +602,6 @@ mark.ask {
   width: 100%;
 }
 
-/* 下のページの段の見出し */
 .section-h2 {
   margin: 0 0 32px;
   font-size: 20px;
@@ -640,7 +614,6 @@ mark.ask {
   color: var(--accent);
 }
 
-/* 事例の詳細のページ。縦1列に並べる */
 .crumb {
   margin: 0 0 32px;
   font-size: 13px;
@@ -787,7 +760,6 @@ mark.ask {
   text-align: right;
 }
 
-/* 事例の概念図。角は丸めない */
 .icon {
   display: inline-block;
 }
@@ -1020,7 +992,6 @@ mark.ask {
 .fig-calc .fig-calc-total strong {
   color: #fff;
 }
-/* 触って動く図 */
 .fig-switch {
   display: flex;
   margin: 0 0 20px !important;
@@ -1187,7 +1158,6 @@ mark.ask {
     grid-row: 2;
   }
 }
-/* 写真に検出の枠を重ねる */
 .fig-cam {
   flex: 3 1 0;
   min-width: 0;
@@ -1743,7 +1713,6 @@ mark.ask {
   }
 }
 
-/* 経験の領域と担当した工程の図。帯は工程ごとの区切りを白い細い隙間で見せる */
 .top-cases {
   max-width: 920px;
 }
@@ -1823,7 +1792,6 @@ mark.ask {
   white-space: nowrap;
 }
 
-/* お問い合わせのページ。PC では左に条件の要約、右にフォーム。スマホでは条件が先 */
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -1837,7 +1805,6 @@ mark.ask {
 .contact-terms .section-h2 {
   margin-top: 0;
 }
-/* 日本語は文節で折り返し、1〜2字だけが次の行に落ちないようにする */
 .contact-terms :where(dd, li),
 .contact-form-section :where(p, label) {
   word-break: auto-phrase;
@@ -1859,7 +1826,6 @@ mark.ask {
 .terms-list dd {
   margin: 0;
 }
-/* フォーム。入力欄は IBM Carbon Design System の Text input に沿う：薄い地に下の線、角を丸めない */
 .contact-form-section {
   padding: 48px;
   background: var(--panel);
@@ -1894,13 +1860,11 @@ mark.ask {
   width: 100%;
   padding: 14px 16px;
   border: 0;
-  /* 欄の境目は、白い地に対して 3:1 以上（WCAG 2.2 の 1.4.11） */
   border-bottom: 1px solid #8a8a8a;
   border-radius: 0;
   background: #f4f4f4;
   color: var(--ink);
   font: inherit;
-  /* 16px 未満だと、iPhone の Safari は欄に触れたとき画面を拡大する */
   font-size: 16px;
   line-height: 1.7;
   letter-spacing: 0.02em;
@@ -1909,7 +1873,6 @@ mark.ask {
 .form-field textarea {
   min-height: 12em;
   resize: vertical;
-  /* 書いた分だけ欄が伸びる。対応しないブラウザでは rows の高さのまま */
   field-sizing: content;
 }
 .form-field input:hover,
@@ -1922,7 +1885,6 @@ mark.ask {
   outline-offset: -2px;
   background: #f4f4f4;
 }
-/* 触ったあとで中身が合わないときだけ、赤くする。開いたばかりの空の欄は赤くしない */
 .form-field input:user-invalid,
 .form-field textarea:user-invalid {
   border-bottom: 2px solid #a3261c;
@@ -2019,7 +1981,6 @@ mark.ask {
   }
 }
 
-/* 経歴のページ。写真と自己紹介、年表、技術、学歴と試験、人となり */
 .about-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -2068,7 +2029,6 @@ mark.ask {
   gap: 8px;
   color: var(--ink);
 }
-/* 目盛りと矢羽は、同じ11年の幅で並ぶ */
 .tl-axis,
 .tl-periods {
   display: grid;
@@ -2092,7 +2052,6 @@ mark.ask {
 .tl-periods > li {
   padding-right: 20px;
 }
-/* 矢羽。左を切り欠き、右を尖らせる。最初の1つだけ左をまっすぐにする */
 .tl-periods .tl-arrow {
   margin: 0 -10px 0 0;
   padding: 12px 24px 12px 26px;
@@ -2160,7 +2119,6 @@ mark.ask {
 .about-person + .about-person {
   margin-top: 56px;
 }
-/* 2つ目は、写真を右に置いて互い違いにする */
 .about-person-flip {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
 }
@@ -2197,7 +2155,6 @@ mark.ask {
   .about-section {
     margin-top: 80px;
   }
-  /* スマホでは目盛りを外し、矢羽を縦に積む */
   .tl-axis {
     display: none;
   }
@@ -2217,7 +2174,6 @@ mark.ask {
   }
 }
 
-/* 事例のページ：画を上に置いたカードを3列で並べる */
 .case-stage {
   color: var(--ink);
 }
@@ -2287,14 +2243,12 @@ mark.ask {
 .case-card-link:hover .case-card-thumb img {
   transform: scale(1.04);
 }
-/* 画面や帳票を描いた画。カードの幅に合わせて縮む */
 .case-screen {
   display: block;
   width: 100%;
   height: 100%;
   font-family: var(--ja);
 }
-/* 画の無い事例は、図を 960px の幅で組み、縮めて見せる */
 .case-card-figure {
   flex: none;
   width: 960px;

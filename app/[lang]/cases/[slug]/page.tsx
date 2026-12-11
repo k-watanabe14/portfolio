@@ -8,7 +8,6 @@ import { CaseFigure } from "../../_components/case-figures";
 import { ActionIcon, AreaIcon, ChallengeIcon, ResultIcon } from "../../_components/icons";
 import { ComingSoon, More, Page, Text, hasBody, href } from "../../_components/site";
 
-// 事例は1件ずつのページにする。一覧に無い事例は 404
 export async function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
 }
@@ -28,7 +27,6 @@ export async function generateMetadata({
   };
 }
 
-// 経歴書のスライドと同じ中身で、縦1列に並べる。上に題と事実、幅いっぱいに概念図、その下に「背景と課題 → 取り組み → 結果」、役割・工程・技術を縦に積む
 export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[slug]">) {
   const { lang, slug } = await params;
   const c = caseBySlug(slug);
@@ -63,7 +61,6 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
           <CaseFigure slug={c.slug} />
         </div>
 
-        {/* 1列に縦に積む。役割は取り組みと分け、結果の下（担当した工程の上）に置く */}
         <ol className="cp-flow">
           <li>
             <h2 className="cp-step">

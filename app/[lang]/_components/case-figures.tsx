@@ -7,10 +7,6 @@ import occupancy from "@/public/images/cases/occupancy.jpg";
 import { AreaIcon, MergeIcon, PersonIcon, ScanIcon } from "./icons";
 import { OrderFigure } from "./order-figure";
 
-// 事例の詳細のページの概念図。経歴書の図を、このサイトの見た目で描き直したもの。
-// 帳票・画面・数値は説明用のイメージで、お客さんの実物ではない。お客さんを推し量れる例（商品名など）は出さない。
-// 実物の画面と写真は、ほんたびだけ。空室の事例の写真は経歴書と同じ素材の写真
-
 function Arrow({ dir = "right" }: { dir?: "right" | "down" }) {
   return <span className={`fig-arrow fig-arrow-${dir}`} aria-hidden="true" />;
 }
@@ -37,7 +33,6 @@ function Node({
   );
 }
 
-// 画面のイメージ。上に窓の帯と題
 function Mock({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="fig-mock">
@@ -59,7 +54,6 @@ function Frame({ caption, children }: { caption: string; children: ReactNode }) 
   );
 }
 
-// 実績（灰色）と予測（青）の折れ線
 function LineChart({ actual, forecast, label }: { actual: number[]; forecast: number[]; label: string }) {
   const all = [...actual, ...forecast];
   const max = Math.max(...all) * 1.1;
@@ -128,7 +122,6 @@ function DemandForecasting() {
   );
 }
 
-// 触って動く図の試作。折れ線はここで描き、切り替えと計算は OrderFigure が受け持つ
 function OrderRecommendation() {
   return (
     <Frame caption="画面と数値はイメージです">
@@ -217,9 +210,7 @@ function DocumentAnalysis() {
   );
 }
 
-// 経歴書と同じ写真に、検出の枠を重ねる。枠の位置は経歴書のスライドのまま、写真に対する割合で置く
 function Occupancy() {
-  // 左・上・幅・高さ（%）と確信度
   const people = [
     [9.7, 47.3, 11.9, 20.8, 0.95],
     [28.4, 47.9, 19.6, 42.0, 0.98],
@@ -227,7 +218,6 @@ function Occupancy() {
     [70.2, 44.0, 5.4, 14.0, 0.88],
     [74.0, 44.6, 3.6, 6.8, 0.62],
   ] as const;
-  // 小さい枠のラベルは、隣の枠と重ならないよう右に出す（経歴書と同じ）
   const tagRight = new Set([0.62]);
   return (
     <Frame caption="写真と検出の結果はイメージです">
@@ -323,7 +313,6 @@ function Seating() {
 }
 
 function ShiftOptimization() {
-  // 1〜7日のシフト。[開始日, 日数, 中身, 種類]
   type Cell = [number, number, string, "main" | "sub" | "swap" | "meet" | "gap" | "ok" | "ng" | "idle"];
   const rows: [string, string, Cell[]][] = [
     ["スタッフA", "主・機材①②", [[1, 1, "会議", "meet"], [3, 3, "主　勤務Y（機材①・2泊3日）", "swap"], [6, 2, "✓ 主はBの代わりになれる", "ok"]]],

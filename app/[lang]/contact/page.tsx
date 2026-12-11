@@ -11,7 +11,6 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/contact">)
   return { title: `${words[lang].contact} | ${words[lang].name}`, alternates: alternates(lang, "/contact") };
 }
 
-// PC では左に条件の要約、右にフォーム。スマホでは条件が先
 const terms: { term: string; body: string }[] = [
   { term: "料金", body: "1時間あたり12,500円から（税別）。最後は、中身と稼働で見積もります。" },
   { term: "稼働", body: "月120時間までで、短い稼働でも受けます。日ごとの時間でも、週の日数でも、ご調整します。" },

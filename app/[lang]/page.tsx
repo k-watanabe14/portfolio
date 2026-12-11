@@ -39,7 +39,6 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                 Kazuma Watanabe
               </span>
             </h1>
-            {/* 何をする人かを1行で言い、範囲を1文で足す。経歴の事実は自己紹介のページに置く */}
             <p className="hero-message">AI の構想から、動くシステムまで。</p>
             <p className="lead">
               要件やスコープが決まる前の論点の整理から、PoC、提案、推進まで受け持ちます。必要なら、自分で作って確かめます。
@@ -56,7 +55,6 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
           </div>
         </section>
 
-        {/* 2つの仕事を、同じ流れの上に帯で重ねて見せる */}
         <section className="band">
           <Heading en="Service">頼めること</Heading>
           <div className="service">
@@ -89,7 +87,6 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
           </div>
         </section>
 
-        {/* 丸い写真と3行。LinkedIn はほかのサイトへ飛ぶと分かる矢印にする */}
         <section className="profile">
           <Heading en="About">経歴</Heading>
           <div className="profile-body">

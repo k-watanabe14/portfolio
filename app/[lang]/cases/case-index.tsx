@@ -19,8 +19,6 @@ export type CaseIndexItem = {
   thumb: ReactNode;
 };
 
-// 事例のページ。全件を、上に画を置いた暗いカードで並べ、領域で絞り込む
-// 画は事例を見分けるためのもの。読み上げでは飛ばす。JavaScript が動かなくても、全件が出る
 export function CaseIndex({ lang, items }: { lang: Language; items: CaseIndexItem[] }) {
   const w = words[lang];
   const [area, setArea] = useState<Area | null>(null);

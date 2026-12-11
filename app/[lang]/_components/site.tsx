@@ -5,17 +5,12 @@ import { ask } from "@/lib/content";
 import { languages, original, type Language } from "@/lib/languages";
 import { words } from "@/lib/words";
 
-// 見出しは横書き。大きな英字の下に日本語を添える
-
-// 言語より後ろの道。ヘッダーと言語の切り替えが同じ値を見る
 export type Path = "" | "/cases" | `/cases/${string}` | "/about" | "/contact";
 
-// typedRoutes は、事例の詳細の道（/ja/cases/${string}）を和の型のままでは受けないので、Route として渡す
 export function href(lang: Language, path: Path) {
   return `/${lang}${path}` as Route;
 }
 
-// ［本人に聞く：…］を、色を変えて出す（lib/content.ts）
 export function Text({ children }: { children: string }) {
   const parts = children.split(ask);
   const marks = children.match(ask) ?? [];
@@ -27,7 +22,6 @@ export function Text({ children }: { children: string }) {
   ));
 }
 
-// 縦書きの見出しに、小さな英字のラベルを添える。スマホでは横に寝かせる
 export function Heading({ en, children, level = 2 }: { en: string; children: ReactNode; level?: 1 | 2 }) {
   const Tag = level === 1 ? "h1" : "h2";
   return (
@@ -40,8 +34,6 @@ export function Heading({ en, children, level = 2 }: { en: string; children: Rea
   );
 }
 
-// リンクとボタン。IBM Carbon Design System の Button に沿い、主な行き先は塗りのボタン（primary）、
-// ほかは文字と矢印にする。ほかのサイトへ飛ぶものは、矢印を斜めにして分ける
 export function More({
   href: to,
   children,
@@ -74,7 +66,6 @@ export function More({
   );
 }
 
-// ほかのサイトへ飛ぶことを示す、斜めの矢印
 export function ExternalArrow({ size = 12 }: { size?: number }) {
   return (
     <svg className="external-arrow" viewBox="0 0 12 12" width={size} height={size} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.2">
@@ -92,14 +83,11 @@ function Globe() {
   );
 }
 
-// いま開いているページか。事例の詳細は、事例の中にいるとみなす
 function current(path: Path, to: Path) {
   if (to === "") return path === "";
   return path === to || path.startsWith(`${to}/`);
 }
 
-// 全幅のバー。PC では上に残す。お問い合わせだけを塗りのボタンにする
-// 言語の切り替えはフッターにある
 export function Header({ lang, path }: { lang: Language; path: Path }) {
   const w = words[lang];
   const nav: { to: Path; label: string }[] = [
@@ -115,7 +103,6 @@ export function Header({ lang, path }: { lang: Language; path: Path }) {
             Kazuma Watanabe
           </span>
           <span className="logo-sub">
-            {/* 英語の版では、名前が上の行と同じになるので出さない */}
             {w.name === "Kazuma Watanabe" ? null : <span>{w.name}</span>}
             <span>AI コンサルティング・開発</span>
           </span>
@@ -139,7 +126,6 @@ export function Header({ lang, path }: { lang: Language; path: Path }) {
   );
 }
 
-// 下のページの題。英字のラベルと、縦書きの見出し
 export function PageTitle({ en, children }: { en: string; children: ReactNode }) {
   return (
     <div className="page-title">
@@ -150,7 +136,6 @@ export function PageTitle({ en, children }: { en: string; children: ReactNode })
   );
 }
 
-// どのページも、お問い合わせへの1行で終える
 export function ContactEnd({ lang }: { lang: Language }) {
   const w = words[lang];
   return (
@@ -163,11 +148,9 @@ export function ContactEnd({ lang }: { lang: Language }) {
   );
 }
 
-// 言語の切り替えと、著作権の表示。LinkedIn はトップの経歴の段と自己紹介のページにある
 export function Footer({ lang, path }: { lang: Language; path: Path }) {
   return (
     <footer className="site-footer">
-      {/* 地球のアイコンに、言語の名前をその言語で添える。旗は使わない（docs/rules/screen.md 2章） */}
       {languages
         .filter((l) => l !== lang)
         .map((l) => (
@@ -181,7 +164,6 @@ export function Footer({ lang, path }: { lang: Language; path: Path }) {
   );
 }
 
-// お問い合わせのページは、それ自体が入口なので、終わりの入口を置かない
 export function Page({ lang, path, children }: { lang: Language; path: Path; children: ReactNode }) {
   return (
     <>
@@ -193,7 +175,6 @@ export function Page({ lang, path, children }: { lang: Language; path: Path; chi
   );
 }
 
-// 本文がまだ無い言語の版。プロトタイプのあいだだけ（公開の前に、全言語の本文をそろえる。docs/rules/languages.md 3章）
 export function ComingSoon({ lang, path }: { lang: Language; path: Path }) {
   return (
     <>
