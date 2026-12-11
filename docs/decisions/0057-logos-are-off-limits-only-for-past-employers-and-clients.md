@@ -1,7 +1,7 @@
 # 0057. 使わないロゴは前職・出向先・委託元のものだけにし、フッターには著作権の表示だけを置く
 
-- **状態**：採用（2026-12-11）
-- **置き換え先**：—
+- **状態**：採用（2026-12-11）。フッターの中身は 0062 が置き換え（2026-12-11）
+- **置き換え先**：[0062](./0062-a-sticky-header-with-a-contact-button-and-the-language-link-in-the-footer.md)（フッター）
 
 この決定は、[content.md](../rules/content.md) 3章の「ロゴは使わない」の範囲と、
 [0047](./0047-the-footer-carries-only-copyright-and-linkedin.md) の「フッターに LinkedIn を置く」を置き換える。

@@ -51,93 +51,137 @@ a:focus-visible {
 }
 
 /* ヘッダー。左に名前、右上の白い帯にメニュー */
+/* ヘッダー。全幅のバーで、PC では上に残す。お問い合わせだけを塗りのボタンにする（docs/decisions/0062） */
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid #e2e2e2;
+}
+.site-header-inner {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px 40px;
-  padding: 0 0 0 var(--gutter);
+  align-items: center;
+  gap: 12px 40px;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 12px var(--gutter);
 }
 .logo {
   display: grid;
-  margin-top: 52px;
+  gap: 2px;
   text-decoration: none;
-  line-height: 1.5;
-}
-.logo-role {
-  font-size: 11px;
+  line-height: 1.3;
 }
 .logo-name {
   font-family: var(--en);
-  font-style: italic;
-  font-weight: 300;
-  font-size: 24px;
-  letter-spacing: 0.04em;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.01em;
 }
-.logo-ja {
+.logo-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
   font-size: 11px;
+  letter-spacing: 0.04em;
   color: var(--muted);
 }
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 4px 32px;
-  padding: 14px var(--gutter) 14px 48px;
-  background: var(--panel);
-  font-size: 13px;
+  align-items: center;
+  gap: 4px 28px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
 }
 .site-nav a {
   text-decoration: none;
+  text-underline-offset: 8px;
+  text-decoration-thickness: 1px;
 }
-.site-nav .lang {
-  color: var(--muted);
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  text-decoration-line: underline;
+}
+.site-nav .nav-cta {
+  margin-left: 4px;
+  padding: 10px 18px;
+  background: var(--ink);
+  color: #fff;
+  transition: background-color 0.15s;
+}
+.site-nav .nav-cta:hover,
+.site-nav .nav-cta[aria-current="page"] {
+  text-decoration-line: none;
+}
+.site-nav .nav-cta:hover {
+  background: var(--accent);
 }
 
-/* 丸い矢印のリンク */
+/* リンクとボタン。IBM Carbon Design System の Button に沿う（docs/decisions/0062）。
+   主な行き先は塗りのボタン、ほかは下線の文字と矢印。角は丸めない */
+.button {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 48px;
+  min-width: 14em;
+  padding: 15px 20px 15px 24px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.button:hover {
+  background: var(--accent);
+}
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 .more {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  font-size: 14px;
-  text-decoration: none;
+  gap: 10px;
+  padding-block: 4px;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
 }
+.more:hover {
+  color: var(--accent);
+}
+.button .arrow,
 .more .arrow {
-  position: relative;
-  width: 64px;
-  height: 34px;
-}
-.more .arrow::before {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--ink);
-  border-radius: 50%;
-  transition: transform 0.3s;
-}
-.more .arrow::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 46px;
-  border-top: 1px solid var(--ink);
-}
-.more:hover .arrow::before {
-  transform: scale(1.12);
-}
-/* ほかのサイトへ飛ぶリンク。線を引かず、丸の中に斜めの矢印を置く */
-.more-external .arrow {
-  display: grid;
+  display: inline-grid;
   place-items: center;
-  width: 34px;
+  transition: transform 0.2s;
 }
-.more-external .arrow::after {
-  display: none;
+.button:hover .arrow,
+.more:hover .arrow {
+  transform: translateX(4px);
+}
+/* ほかのサイトへ飛ぶリンクは、斜めの矢印を斜めに動かす */
+.more-external:hover .arrow {
+  transform: translate(2px, -2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button .arrow,
+  .more .arrow,
+  .site-nav .nav-cta {
+    transition: none;
+  }
 }
 .visually-hidden {
   position: absolute;
@@ -262,13 +306,12 @@ a:focus-visible {
   margin-inline: auto;
   padding: 96px var(--gutter);
 }
-/* 白い帯。右へ画面の端まで伸ばす */
+/* 白い段。左右とも画面の端まで地を敷き、中身は 1120px の中に置く（docs/decisions/0062） */
 .panel {
   position: relative;
   max-width: none;
-  margin: 0 0 0 max(var(--gutter), calc((100vw - 1120px) / 2));
-  padding-left: 56px;
-  padding-right: max(var(--gutter), calc((100vw - 1120px) / 2 + var(--gutter)));
+  margin: 0;
+  padding-inline: max(var(--gutter), calc((100% - 1120px) / 2 + var(--gutter)));
   background: var(--panel);
 }
 .band-more {
@@ -417,31 +460,48 @@ a:focus-visible {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 16px 40px;
+  gap: 20px 40px;
   max-width: 1120px;
+  box-sizing: border-box;
   margin: 112px auto 0;
-  padding: 40px var(--gutter);
+  padding: 48px 56px;
   background: var(--panel);
 }
 .contact-end p {
   margin: 0;
+  font-size: 17px;
 }
 
+/* フッター。言語の切り替えと著作権の表示（docs/decisions/0062） */
 .site-footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 6px 28px;
+  align-items: center;
+  gap: 12px 28px;
   max-width: 1120px;
   margin-inline: auto;
   padding: 48px var(--gutter) 56px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 .site-footer small {
   font-family: var(--en);
   font-size: 12px;
+}
+.site-footer .lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.site-footer .lang:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.globe {
+  flex: none;
 }
 
 /* ［本人に聞く：…］。プロトタイプのあいだだけ */
@@ -455,18 +515,29 @@ mark.ask {
 }
 
 @media (max-width: 860px) {
+  /* スマホではヘッダーを上に残さない。メニューは隠さず、ロゴの下に並べる */
   .site-header {
-    flex-direction: column-reverse;
-    padding: 0;
+    position: static;
   }
-  .logo {
-    margin: 20px var(--gutter) 0;
+  .site-header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 14px 10px;
   }
   .site-nav {
-    justify-content: flex-start;
-    width: 100%;
     gap: 4px 20px;
-    padding: 12px var(--gutter);
+    width: 100%;
+    font-size: 13px;
+  }
+  .site-nav .nav-cta {
+    margin-left: auto;
+    padding: 6px 14px;
+  }
+  .contact-end {
+    padding: 32px 24px;
+  }
+  .contact-end .button {
+    width: 100%;
   }
   .hero {
     grid-template-columns: 1fr;
@@ -489,9 +560,7 @@ mark.ask {
     padding-block: 64px;
   }
   .panel {
-    margin-left: var(--gutter);
-    padding-left: 24px;
-    padding-right: var(--gutter);
+    padding-inline: var(--gutter);
   }
   .numbered {
     padding-left: 20px;
@@ -519,14 +588,6 @@ mark.ask {
   .shots {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-.site-nav .lang {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.globe {
-  flex: none;
 }
 
 /* 本文の中の写真と画面 */
@@ -1762,19 +1823,25 @@ mark.ask {
   white-space: nowrap;
 }
 
-/* お問い合わせのページ（docs/decisions/0046）。上に送る前に知っておいてほしいこと、下にフォーム */
-/* 説明とフォームは同じ幅にそろえる。項目名は本文の上に置き、本文に幅を譲る */
+/* お問い合わせのページ（docs/decisions/0046・0062）。PC では左に条件の要約、右にフォーム。スマホでは条件が先 */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: 64px;
+}
 .contact-terms {
-  max-width: 46em;
+  position: sticky;
+  top: 112px;
+}
+.contact-terms .section-h2 {
+  margin-top: 0;
 }
 /* 日本語は文節で折り返し、1〜2字だけが次の行に落ちないようにする */
 .contact-terms :where(dd, li),
 .contact-form-section :where(p, label) {
   word-break: auto-phrase;
   text-wrap: pretty;
-}
-.contact-flow {
-  margin-bottom: 40px;
 }
 .terms-list {
   display: grid;
@@ -1794,9 +1861,7 @@ mark.ask {
 }
 /* フォーム。入力欄は IBM Carbon Design System の Text input に沿う：薄い地に下の線、角を丸めない（docs/decisions/0052） */
 .contact-form-section {
-  max-width: 46em;
-  margin-top: 96px;
-  padding: 56px;
+  padding: 48px;
   background: var(--panel);
   color: var(--ink);
 }
@@ -1885,49 +1950,29 @@ mark.ask {
   margin: 0;
   color: #a3261c;
 }
+.contact-form .form-hint {
+  margin: -2px 0 2px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
 .form-send {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 48px;
   justify-self: start;
   min-width: 16em;
-  padding: 16px 20px 16px 24px;
-  border: 0;
-  border-radius: 0;
-  background: var(--ink);
-  color: #fff;
-  font: inherit;
-  font-size: 15px;
-  letter-spacing: 0.12em;
-  cursor: pointer;
-  transition: background-color 0.15s;
-}
-.form-send-arrow {
-  transition: transform 0.2s;
-}
-.form-send:hover {
-  background: var(--accent);
-}
-.form-send:hover .form-send-arrow {
-  transform: translateX(4px);
-}
-.form-send:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
 }
 .form-send:disabled {
   opacity: 0.6;
   cursor: default;
 }
-.form-send:disabled .form-send-arrow {
+.form-send:disabled:hover {
+  background: var(--ink);
+}
+.form-send:disabled .arrow {
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .form-field input,
-  .form-field textarea,
-  .form-send,
-  .form-send-arrow {
+  .form-field textarea {
     transition: none;
   }
 }
@@ -1959,8 +2004,14 @@ mark.ask {
     font-size: 10px;
     letter-spacing: 0;
   }
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .contact-terms {
+    position: static;
+  }
   .contact-form-section {
-    margin-top: 64px;
     padding: 32px 20px;
   }
   .form-send {

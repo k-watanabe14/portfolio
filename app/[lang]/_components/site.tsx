@@ -40,13 +40,26 @@ export function Heading({ en, children, level = 2 }: { en: string; children: Rea
   );
 }
 
-// 丸い矢印のリンク。ほかのサイトへ飛ぶものは、矢印を斜めにして分ける（docs/decisions/0048）
-export function More({ href: to, children, lang }: { href: string; children: ReactNode; lang?: Language }) {
+// リンクとボタン。IBM Carbon Design System の Button に沿い、主な行き先は塗りのボタン（primary）、
+// ほかは文字と矢印にする（docs/decisions/0062）。ほかのサイトへ飛ぶものは、矢印を斜めにして分ける（docs/decisions/0048）
+export function More({
+  href: to,
+  children,
+  lang,
+  primary = false,
+}: {
+  href: string;
+  children: ReactNode;
+  lang?: Language;
+  primary?: boolean;
+}) {
   if (to.startsWith("/")) {
     return (
-      <Link className="more" href={to as Parameters<typeof Link>[0]["href"]}>
+      <Link className={primary ? "button" : "more"} href={to as Parameters<typeof Link>[0]["href"]}>
         <span>{children}</span>
-        <span className="arrow" aria-hidden="true" />
+        <span className="arrow" aria-hidden="true">
+          →
+        </span>
       </Link>
     );
   }
@@ -79,32 +92,49 @@ function Globe() {
   );
 }
 
+// いま開いているページか。事例の詳細は、事例の中にいるとみなす
+function current(path: Path, to: Path) {
+  if (to === "") return path === "";
+  return path === to || path.startsWith(`${to}/`);
+}
+
+// 全幅のバー。PC では上に残す。お問い合わせだけを塗りのボタンにする（docs/decisions/0062）
+// 言語の切り替えはフッターにある
 export function Header({ lang, path }: { lang: Language; path: Path }) {
   const w = words[lang];
+  const nav: { to: Path; label: string }[] = [
+    { to: "", label: w.home },
+    { to: "/cases", label: w.cases },
+    { to: "/about", label: w.about },
+  ];
   return (
     <header className="site-header">
-      <Link className="logo" href={href(lang, "")}>
-        <span className="logo-role">AI コンサルティング・開発</span>
-        <span className="logo-name" lang="en">
-          Kazuma Watanabe
-        </span>
-        <span className="logo-ja">{w.name}</span>
-      </Link>
-      <nav className="site-nav" aria-label={w.menu}>
-        <Link href={href(lang, "")}>{w.home}</Link>
-        <Link href={href(lang, "/cases")}>{w.cases}</Link>
-        <Link href={href(lang, "/about")}>{w.about}</Link>
-        <Link href={href(lang, "/contact")}>{w.contact}</Link>
-        {/* 地球のアイコンに、言語の名前をその言語で添える。旗は使わない（docs/rules/screen.md 2章） */}
-        {languages
-          .filter((l) => l !== lang)
-          .map((l) => (
-            <Link key={l} className="lang" href={href(l, path)} lang={l} hrefLang={l}>
-              <Globe />
-              {l === "ja" ? "日本語" : "English"}
+      <div className="site-header-inner">
+        <Link className="logo" href={href(lang, "")}>
+          <span className="logo-name" lang="en">
+            Kazuma Watanabe
+          </span>
+          <span className="logo-sub">
+            {/* 英語の版では、名前が上の行と同じになるので出さない */}
+            {w.name === "Kazuma Watanabe" ? null : <span>{w.name}</span>}
+            <span>AI コンサルティング・開発</span>
+          </span>
+        </Link>
+        <nav className="site-nav" aria-label={w.menu}>
+          {nav.map((n) => (
+            <Link key={n.to} href={href(lang, n.to)} aria-current={current(path, n.to) ? "page" : undefined}>
+              {n.label}
             </Link>
           ))}
-      </nav>
+          <Link
+            className="nav-cta"
+            href={href(lang, "/contact")}
+            aria-current={current(path, "/contact") ? "page" : undefined}
+          >
+            {w.contact}
+          </Link>
+        </nav>
+      </div>
     </header>
   );
 }
@@ -126,15 +156,26 @@ export function ContactEnd({ lang }: { lang: Language }) {
   return (
     <section className="contact-end" aria-label={w.contact}>
       <p>1営業日以内にお返事します。要件が決まっていなくてもかまいません。</p>
-      <More href={href(lang, "/contact")}>{w.contact}</More>
+      <More href={href(lang, "/contact")} primary>
+        {w.contact}
+      </More>
     </section>
   );
 }
 
-// 著作権の表示だけを置く。LinkedIn はトップの経歴の段と自己紹介のページにある（docs/decisions/0057）
-export function Footer() {
+// 言語の切り替えと、著作権の表示。LinkedIn はトップの経歴の段と自己紹介のページにある（docs/decisions/0057・0062）
+export function Footer({ lang, path }: { lang: Language; path: Path }) {
   return (
     <footer className="site-footer">
+      {/* 地球のアイコンに、言語の名前をその言語で添える。旗は使わない（docs/rules/screen.md 2章） */}
+      {languages
+        .filter((l) => l !== lang)
+        .map((l) => (
+          <Link key={l} className="lang" href={href(l, path)} lang={l} hrefLang={l}>
+            <Globe />
+            {l === "ja" ? "日本語" : "English"}
+          </Link>
+        ))}
       <small lang="en">© {new Date().getFullYear()} Kazuma Watanabe</small>
     </footer>
   );
@@ -147,7 +188,7 @@ export function Page({ lang, path, children }: { lang: Language; path: Path; chi
       <Header lang={lang} path={path} />
       {children}
       {path === "/contact" ? null : <ContactEnd lang={lang} />}
-      <Footer />
+      <Footer lang={lang} path={path} />
     </>
   );
 }
@@ -160,6 +201,7 @@ export function ComingSoon({ lang, path }: { lang: Language; path: Path }) {
       <main className="wrap coming-soon">
         <h1>{words[lang].comingSoon}</h1>
       </main>
+      <Footer lang={lang} path={path} />
     </>
   );
 }

@@ -45,6 +45,8 @@ W3C は「Translate the menu options into the target language」と書いてい�
 
 **旗を使わない。** 旗は国を指し、言語を指さない。英語を話す国は1つではない。
 
+言語の切り替えは、全ページのフッターに置く。ヘッダーに置くと、メニューの1つに見える（[0062](../decisions/0062-a-sticky-header-with-a-contact-button-and-the-language-link-in-the-footer.md)）。
+
 ## 3. 読みやすさ
 
 **本文が中身なので、読む面の形を先に決める。**

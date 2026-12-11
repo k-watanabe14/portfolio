@@ -49,17 +49,21 @@ export function ContactForm({ lang }: { lang: Language }) {
         <label htmlFor="message">
           {w.message}
           <span className="form-mark">{w.required}</span>
-          <span className="form-mark" id="message-hint">
+          <span className="form-mark" id="message-limit">
             {w.messageLimit}
           </span>
         </label>
+        {/* 欄の中の薄い字（placeholder）にはしない。書き始めると消えて読めなくなる */}
+        <p className="form-hint" id="message-hint">
+          {w.messageHint}
+        </p>
         <textarea
           id="message"
           name="message"
           rows={8}
           maxLength={5000}
           required
-          aria-describedby="message-hint"
+          aria-describedby="message-hint message-limit"
           onInput={(e) => setCount(e.currentTarget.value.length)}
         />
         {/* 上限は欄の説明で読み上げる。数は目で見る人のため */}
@@ -74,7 +78,9 @@ export function ContactForm({ lang }: { lang: Language }) {
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <p className="form-privacy">いただいた内容は、お返事と、問い合わせの記録にだけ使います。</p>
+      <p className="form-privacy">
+        1営業日以内にお返事します。いただいた内容は、お返事と、問い合わせの記録にだけ使います。
+      </p>
 
       {state.status === "invalid" || state.status === "failed" ? (
         <p className="form-error" role="alert">
@@ -88,9 +94,9 @@ export function ContactForm({ lang }: { lang: Language }) {
         </p>
       ) : null}
 
-      <button className="form-send" type="submit" disabled={pending}>
+      <button className="button form-send" type="submit" disabled={pending}>
         <span>{pending ? w.sending : w.send}</span>
-        <span className="form-send-arrow" aria-hidden="true">
+        <span className="arrow" aria-hidden="true">
           →
         </span>
       </button>
