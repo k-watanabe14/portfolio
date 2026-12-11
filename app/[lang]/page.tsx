@@ -46,8 +46,12 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                 </span>
               )}
             </h1>
-            <p className={styles.heroMessage}>{t.message}</p>
-            <p className={ui.lead}>{t.lead}</p>
+            <p className={styles.heroMessage}>
+              <Phrases>{t.message}</Phrases>
+            </p>
+            <p className={ui.lead}>
+              <Phrases>{t.lead}</Phrases>
+            </p>
             <div className={styles.actions}>
               <More href={href(lang, "/contact")} primary track="hero">
                 {w.contact}

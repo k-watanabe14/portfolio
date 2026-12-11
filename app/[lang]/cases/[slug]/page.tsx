@@ -94,7 +94,7 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
             <Phrases>{w.result}</Phrases>
           </h2>
           <p>
-            <Text>{c.result}</Text>
+            <Text phrases>{c.result}</Text>
           </p>
         </section>
 

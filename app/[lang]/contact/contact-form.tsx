@@ -34,7 +34,17 @@ function focusFirst(form: HTMLFormElement | null, found: ContactErrors) {
   if (first) form?.querySelector<HTMLElement>(`#${first}`)?.focus();
 }
 
-export function ContactForm({ lang }: { lang: Language }) {
+export type ContactTexts = {
+  hint: ReactNode;
+  privacy: ReactNode;
+  sent: ReactNode;
+  sendFailed: ReactNode;
+  errorRequired: ReactNode;
+  errorEmail: ReactNode;
+  errorTooLong: Record<ContactField, ReactNode>;
+};
+
+export function ContactForm({ lang, texts }: { lang: Language; texts: ContactTexts }) {
   const w = words[lang];
   const [state, action, pending] = useActionState(sendContact, initial);
   const [seen, setSeen] = useState(state);
@@ -73,15 +83,15 @@ export function ContactForm({ lang }: { lang: Language }) {
   }
 
   function message(error: ContactError, field: ContactField) {
-    if (error === "required") return w.errorRequired;
-    if (error === "email") return w.errorEmail;
-    return w.errorTooLong(contactLimits[field]);
+    if (error === "required") return texts.errorRequired;
+    if (error === "email") return texts.errorEmail;
+    return texts.errorTooLong[field];
   }
 
   if (state.status === "sent") {
     return (
       <p className={styles.formDone} role="status" tabIndex={-1} ref={done}>
-        {w.sent}
+        {texts.sent}
       </p>
     );
   }
@@ -139,7 +149,7 @@ export function ContactForm({ lang }: { lang: Language }) {
           </>
         ),
         <p className={styles.formHint} id="message-hint">
-          {w.messageHint} {w.maxChars(contactLimits.message)}
+          {texts.hint}
         </p>,
       )}
 
@@ -148,11 +158,11 @@ export function ContactForm({ lang }: { lang: Language }) {
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <p className={styles.formPrivacy}>{w.privacy}</p>
+      <p className={styles.formPrivacy}>{texts.privacy}</p>
 
       {state.status === "failed" ? (
         <p className={styles.formError} role="alert">
-          {w.sendFailed} <a href={`mailto:${site.email}`}>{site.email}</a>
+          {texts.sendFailed} <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
       ) : null}
 

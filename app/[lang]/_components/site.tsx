@@ -13,13 +13,14 @@ export function href<P extends Path>(lang: Language, path: P) {
   return `/${lang}${path}` as const;
 }
 
-export function Text({ children }: { children: string }) {
+export function Text({ children, phrases = false }: { children: string; phrases?: boolean }) {
   const parts = children.split(ask);
   const marks = children.match(ask) ?? [];
+  const show = (text: string) => (phrases ? <Phrases>{text}</Phrases> : text);
   return parts.map((part, i) => (
     <Fragment key={i}>
-      {part}
-      {marks[i] ? <mark className={styles.ask}>{marks[i]}</mark> : null}
+      {show(part)}
+      {marks[i] ? <mark className={styles.ask}>{show(marks[i])}</mark> : null}
     </Fragment>
   ));
 }

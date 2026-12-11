@@ -1,5 +1,5 @@
 :lang(ja) .lead {
-  word-break: auto-phrase;
+  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 .wrap {

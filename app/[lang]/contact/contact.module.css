@@ -13,7 +13,7 @@
 }
 .contactTerms :where(dd, li),
 .contactFormSection :where(p, label) {
-  word-break: auto-phrase;
+  word-break: keep-all;
   overflow-wrap: anywhere;
   text-wrap: pretty;
 }

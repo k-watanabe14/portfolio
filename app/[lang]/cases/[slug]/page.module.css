@@ -109,7 +109,7 @@
   letter-spacing: 0.01em;
 }
 :lang(ja) .cpResult p {
-  word-break: auto-phrase;
+  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 .cpPair {

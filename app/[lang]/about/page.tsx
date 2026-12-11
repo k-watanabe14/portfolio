@@ -61,7 +61,9 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
             <Image src={portrait} alt={home.portraitAlt} sizes="(max-width: 1055px) 100vw, 480px" loading="eager" fetchPriority="high" />
           </figure>
           <div className={styles.aboutText}>
-            <p className={`${styles.lead} ${ui.lead}`}>{t.lead}</p>
+            <p className={`${styles.lead} ${ui.lead}`}>
+              <Phrases>{t.lead}</Phrases>
+            </p>
             <div className={`${styles.mores} ${ui.mores}`}>
               <More href={site.note} lang={lang}>
                 {t.note}

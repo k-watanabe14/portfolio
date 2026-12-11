@@ -1,5 +1,5 @@
 :lang(ja) .heroMessage {
-  word-break: auto-phrase;
+  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 .hero {
