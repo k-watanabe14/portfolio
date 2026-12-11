@@ -1,4 +1,10 @@
+import type { Area, Phase, YearMonth } from "./content";
 import type { Language } from "./languages";
+
+function month(locale: string, value: YearMonth, options: Intl.DateTimeFormatOptions) {
+  const [year, m] = value.split("-").map(Number);
+  return new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" }).format(Date.UTC(year, m - 1, 1));
+}
 
 const ja = {
   name: "渡部和馬",
@@ -47,6 +53,30 @@ const ja = {
   skills: "技術",
   education: "学歴と試験",
   person: "人となり",
+  service: "頼めること",
+  areaNames: {
+    forecasting: "需要予測",
+    language: "自然言語処理",
+    vision: "画像認識",
+    optimization: "回帰・最適化",
+    "generative-ai": "生成 AI",
+    "ai-development": "AI 駆動開発",
+  } satisfies Record<Area, string> as Record<Area, string>,
+  phaseNames: {
+    proposal: "提案",
+    requirements: "要件定義",
+    design: "設計",
+    development: "開発",
+    testing: "テスト",
+    operation: "運用",
+  } satisfies Record<Phase, string> as Record<Phase, string>,
+  dates: (from: YearMonth, to?: YearMonth) => {
+    const f = (v: YearMonth) => month("ja-JP", v, { year: "numeric", month: "long" });
+    return `${f(from)}〜${to ? f(to) : ""}`;
+  },
+  list: (items: string[]) => items.join("・"),
+  meta: (kind: string, industry: string | undefined, period: string) =>
+    `${[kind, industry].filter(Boolean).join("・")}　${period}`,
 };
 
 export const words: Record<Language, typeof ja> = {
@@ -98,5 +128,29 @@ export const words: Record<Language, typeof ja> = {
     skills: "Technologies",
     education: "Education and exams",
     person: "About me",
+    service: "What I offer",
+    areaNames: {
+      forecasting: "Demand forecasting",
+      language: "Natural language processing",
+      vision: "Image recognition",
+      optimization: "Regression and optimization",
+      "generative-ai": "Generative AI",
+      "ai-development": "AI-driven development",
+    },
+    phaseNames: {
+      proposal: "Proposal",
+      requirements: "Requirements",
+      design: "Design",
+      development: "Development",
+      testing: "Testing",
+      operation: "Operation",
+    },
+    dates: (from: YearMonth, to?: YearMonth) => {
+      const f = (v: YearMonth) => month("en-US", v, { year: "numeric", month: "short" });
+      return `${f(from)} – ${to ? f(to) : "present"}`;
+    },
+    list: (items: string[]) => items.join(", "),
+    meta: (kind: string, industry: string | undefined, period: string) =>
+      `${[kind, industry].filter(Boolean).join(", ")} · ${period}`,
   },
 };

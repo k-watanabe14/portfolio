@@ -21,13 +21,13 @@ export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
   if (!isLanguage(lang)) notFound();
   if (!hasBody(lang)) return <ComingSoon lang={lang} path="/cases" />;
   const w = words[lang];
-  const items = caseStudies.map((c, i) => ({
+  const items = caseStudies(lang).map((c, i) => ({
     slug: c.slug,
     number: String(i + 1).padStart(2, "0"),
     area: c.area,
     title: c.title,
     summary: c.summary,
-    period: c.period,
+    period: w.dates(c.from, c.to),
     role: c.role,
     thumb: hasCasePhoto(c.slug) ? (
       <CasePhoto slug={c.slug} sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 360px" />

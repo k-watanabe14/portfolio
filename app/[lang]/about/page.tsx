@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { site } from "@/lib/content";
+import { career, careerSteps, content, educationYears, site } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
 import {
@@ -34,69 +34,7 @@ export async function generateMetadata({
   };
 }
 
-const from = 2016;
-const to = 2027;
-
-const periods: {
-  years: string;
-  name: string;
-  span: number;
-  points: string[];
-  current?: boolean;
-}[] = [
-  {
-    years: "2016–2018",
-    name: "日本郵政",
-    span: 2,
-    points: ["社内のファイル共有などのシステム構築で、プロジェクトリーダー（ベンダーを含め約150人）"],
-  },
-  {
-    years: "2018–2020",
-    name: "日本 IBM（出向）",
-    span: 2,
-    points: [
-      "大量の文書を検索・分析する、機械学習を使った製品の開発と、そのプリセールス",
-      "出向から戻ったあとは、日本郵政で中期 IT 戦略とリモートワークの環境の展開",
-    ],
-  },
-  {
-    years: "2020–2023",
-    name: "アクセンチュア",
-    span: 3,
-    points: [
-      "コンサルタントから、2022年にマネージャー",
-      "小売業の需要予測の AI の開発と精度の改善",
-      "本格導入でのテストチームのリード",
-      "チャットボットの開発",
-    ],
-  },
-  {
-    years: "2023–",
-    name: "個人事業",
-    span: 4,
-    current: true,
-    points: [
-      "AI プロジェクトの PM とコンサルタント、開発",
-      "コーピー（2023–2025、PM・コンサルタント）",
-      "SIGNATE（2024–、PM・コンサルタント）",
-      "JPデジタル（2024–2026、開発者）",
-    ],
-  },
-];
-
-const education: { year: string; body: string }[] = [
-  { year: "2014", body: "大阪大学 工学部 卒業" },
-  {
-    year: "2016",
-    body: "大阪大学 大学院 工学研究科（電気電子情報工学）修士課程 修了。研究は、モバイルセンサネットワークの分散協調制御で、電子情報通信学会の技術研究報告に第一著者として3件を出しました",
-  },
-  {
-    year: "2017",
-    body: "ネットワークスペシャリスト試験 合格、情報処理安全確保支援士試験 合格",
-  },
-  { year: "2018", body: "データベーススペシャリスト試験 合格" },
-  { year: "2019", body: "プロジェクトマネージャ試験 合格" },
-];
+const axis = { from: 2016, to: 2027 };
 
 const technologies = [
   "Python",
@@ -117,6 +55,11 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
   if (!isLanguage(lang)) notFound();
   if (!hasBody(lang)) return <ComingSoon lang={lang} path="/about" />;
   const w = words[lang];
+  const t = content(lang).about;
+  const periods = careerSteps.map((step) => {
+    const { from, to } = career[step];
+    return { key: step, ...t.career[step], years: `${from}–${to ?? ""}`, span: (to ?? axis.to) - from, current: !to };
+  });
 
   return (
     <Page lang={lang} path="/about">
@@ -127,35 +70,30 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           <figure className="about-photo">
             <Image
               src={triathlon}
-              alt="トライアスロンの大会で自転車をこぐ渡部和馬"
+              alt={t.photoAlt}
               sizes="(max-width: 860px) 100vw, 480px"
               priority
             />
           </figure>
           <div className="about-text">
-            <p className="lead">
-              AI のプロジェクトを、PM
-              とコンサルタントとして受け持っています。日本郵政で社内システムの構築を率いたあと、開発の経験が要ると考え、日本
-              IBM への出向を自分で申し出ました。アクセンチュアで需要予測の AI
-              を作り、2023年に独立しました。
-            </p>
+            <p className="lead">{t.lead}</p>
             <ul className="about-facts">
               <li>
                 <HomeIcon size={22} />
-                兵庫で生まれ育ち、いまは東京に住んでいます
+                {t.facts.home}
               </li>
               <li>
                 <StudyIcon size={22} />
-                大阪大学 大学院で、電気電子情報工学の修士課程を修了しました
+                {t.facts.study}
               </li>
               <li>
                 <BikeIcon size={22} />
-                トライアスロンの大会に出ています
+                {t.facts.bike}
               </li>
             </ul>
             <div className="mores">
               <More href={site.note} lang={lang}>
-                独立までのことを書いた記事
+                {t.note}
               </More>
               <More href={site.linkedin} lang={lang}>
                 LinkedIn
@@ -170,14 +108,14 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           </h2>
           <div className="tl">
             <div className="tl-axis" aria-hidden="true">
-              {Array.from({ length: to - from }, (_, i) => from + i).map((y) => (
+              {Array.from({ length: axis.to - axis.from }, (_, i) => axis.from + i).map((y) => (
                 <span key={y}>{y}</span>
               ))}
             </div>
             <ol className="tl-periods">
               {periods.map((p) => (
                 <li
-                  key={p.name}
+                  key={p.key}
                   className={p.current ? "tl-now" : undefined}
                   style={{ gridColumn: `span ${p.span}` }}
                 >
@@ -212,10 +150,10 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
             {w.education}
           </h2>
           <dl className="years-list">
-            {education.map((e) => (
-              <div key={e.body}>
-                <dt>{e.year}</dt>
-                <dd>{e.body}</dd>
+            {educationYears.map((year) => (
+              <div key={year}>
+                <dt>{year}</dt>
+                <dd>{t.education[year]}</dd>
               </div>
             ))}
           </dl>
@@ -229,20 +167,18 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
             <figure className="photo">
               <Image
                 src={bookclub}
-                alt="本と旅人の読書会で、卓を囲んで本の話をする参加者"
+                alt={t.bookclub.alt}
                 sizes="(max-width: 860px) 100vw, 560px"
               />
             </figure>
             <div>
               <p className="about-person-lead">
                 <BookIcon size={22} />
-                読書会「本と旅人」の代表
+                {t.bookclub.lead}
               </p>
-              <p>
-                2023年7月から代表を務めています。週に1〜2回開き、2026年11月までに163回、のべ4,093人が参加しました。2026年10月には、NHK「おはよう日本」で読書会の様子が放送されました。
-              </p>
+              <p>{t.bookclub.body}</p>
               <More href={site.hontotabibito} lang={lang}>
-                本と旅人のサイト
+                {t.bookclub.link}
               </More>
             </div>
           </div>
@@ -250,15 +186,16 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
             <figure className="photo">
               <Image
                 src={travel}
-                alt="山あいの谷を見下ろす渡部和馬"
+                alt={t.travel.alt}
                 sizes="(max-width: 860px) 100vw, 560px"
               />
             </figure>
             <div>
               <p className="about-person-lead">
-                <TravelIcon size={22} />旅
+                <TravelIcon size={22} />
+                {t.travel.lead}
               </p>
-              <p>旅が好きで、これまでに約25か国を訪れました。</p>
+              <p>{t.travel.body}</p>
             </div>
           </div>
         </section>

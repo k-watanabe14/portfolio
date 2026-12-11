@@ -4,6 +4,7 @@ import library from "@/public/images/hontabi/library.png";
 import map from "@/public/images/hontabi/map.png";
 import gathering from "@/public/images/hontabi/gathering.jpg";
 import occupancy from "@/public/images/cases/occupancy.jpg";
+import type { Slug } from "@/lib/content";
 import { AreaIcon, MergeIcon, PersonIcon, ScanIcon } from "./icons";
 import { OrderFigure } from "./order-figure";
 
@@ -96,7 +97,7 @@ function DemandForecasting() {
           </ul>
         </div>
         <Arrow />
-        <Node title="需要予測のモデル" icon={<AreaIcon area="需要予測" size={20} />} tone="accent">
+        <Node title="需要予測のモデル" icon={<AreaIcon area="forecasting" size={20} />} tone="accent">
           店舗×商品×日ごとに予測
         </Node>
         <Arrow />
@@ -162,7 +163,7 @@ function DocumentAnalysis() {
           <p className="fig-label">大量の文書</p>
         </div>
         <Arrow />
-        <Node title="取り込み・自動で分類" icon={<AreaIcon area="自然言語処理" size={20} />} tone="accent">
+        <Node title="取り込み・自動で分類" icon={<AreaIcon area="language" size={20} />} tone="accent">
           正解データなしで、似た文書をまとめる
         </Node>
         <Arrow />
@@ -238,7 +239,7 @@ function Occupancy() {
           </div>
         </div>
         <Arrow />
-        <Node title="執務室A" icon={<AreaIcon area="画像認識" size={20} />} tone="accent">
+        <Node title="執務室A" icon={<AreaIcon area="vision" size={20} />} tone="accent">
           <p className="fig-big">在室 5人</p>
         </Node>
         <Arrow />
@@ -379,7 +380,7 @@ function DocumentReading() {
             文字とその位置を、確信度を付けて読む
           </Node>
           <p className="fig-parallel">並行して読む</p>
-          <Node title="生成 AI" icon={<AreaIcon area="生成 AI" size={20} />} tone="accent">
+          <Node title="生成 AI" icon={<AreaIcon area="generative-ai" size={20} />} tone="accent">
             どこに何の項目があるかを読む
           </Node>
         </div>
@@ -440,7 +441,7 @@ function GenerativeAi() {
             <Arrow />
             <Node title="関連する文書を探す">Azure AI Search</Node>
             <Arrow />
-            <Node title="回答を生成する" icon={<AreaIcon area="生成 AI" size={20} />} tone="accent">
+            <Node title="回答を生成する" icon={<AreaIcon area="generative-ai" size={20} />} tone="accent">
               Azure OpenAI
             </Node>
           </div>
@@ -491,7 +492,7 @@ function DataPlatform() {
               <li>統合</li>
             </ol>
             <Arrow />
-            <Node title="集めたデータ" icon={<AreaIcon area="需要予測" size={20} />} tone="accent">
+            <Node title="集めたデータ" icon={<AreaIcon area="forecasting" size={20} />} tone="accent">
               1か所に集める（BigQuery）
             </Node>
           </div>
@@ -507,7 +508,7 @@ function DataPlatform() {
               <span style={{ height: 19 }} />
             </span>
           </Node>
-          <Node title="生成 AI の活用" icon={<AreaIcon area="生成 AI" size={20} />} tone="line">
+          <Node title="生成 AI の活用" icon={<AreaIcon area="generative-ai" size={20} />} tone="line">
             Gemini。問い合わせ・要約・報告書づくり
           </Node>
         </div>
@@ -557,7 +558,7 @@ function Hontabi() {
   );
 }
 
-const figures: Record<string, () => ReactNode> = {
+const figures: Record<Slug, () => ReactNode> = {
   "demand-forecasting": DemandForecasting,
   "order-recommendation": OrderRecommendation,
   "document-analysis": DocumentAnalysis,
@@ -570,7 +571,7 @@ const figures: Record<string, () => ReactNode> = {
   hontabi: Hontabi,
 };
 
-export function CaseFigure({ slug }: { slug: string }) {
+export function CaseFigure({ slug }: { slug: Slug }) {
   const Figure = figures[slug];
-  return Figure ? <Figure /> : null;
+  return <Figure />;
 }

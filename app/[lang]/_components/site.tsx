@@ -1,14 +1,14 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { ask } from "@/lib/content";
-import { languages, original, type Language } from "@/lib/languages";
+import { ask, hasContent, type Slug } from "@/lib/content";
+import { languages, type Language } from "@/lib/languages";
 import { words } from "@/lib/words";
 
-export type Path = "" | "/cases" | `/cases/${string}` | "/about" | "/contact";
+export type Path = "" | "/cases" | `/cases/${Slug}` | "/about" | "/contact";
 
-export function href(lang: Language, path: Path) {
-  return `/${lang}${path}` as Route;
+export function href<P extends Path>(lang: Language, path: P) {
+  return `/${lang}${path}` as const;
 }
 
 export function Text({ children }: { children: string }) {
@@ -34,20 +34,20 @@ export function Heading({ en, children, level = 2 }: { en: string; children: Rea
   );
 }
 
-export function More({
+export function More<T extends string>({
   href: to,
   children,
   lang,
   primary = false,
 }: {
-  href: string;
+  href: Route<T>;
   children: ReactNode;
   lang?: Language;
   primary?: boolean;
 }) {
   if (to.startsWith("/")) {
     return (
-      <Link className={primary ? "button" : "more"} href={to as Parameters<typeof Link>[0]["href"]}>
+      <Link className={primary ? "button" : "more"} href={to}>
         <span>{children}</span>
         <span className="arrow" aria-hidden="true">
           →
@@ -166,4 +166,4 @@ export function ComingSoon({ lang, path }: { lang: Language; path: Path }) {
   );
 }
 
-export const hasBody = (lang: Language) => lang === original;
+export const hasBody = (lang: Language) => hasContent(lang);

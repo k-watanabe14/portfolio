@@ -14,7 +14,7 @@ export function Coverage({ lang }: { lang: Language }) {
         <span className="coverage-role-col">{w.role}</span>
         <span className="coverage-track coverage-phase-names">
           {phases.map((p) => (
-            <span key={p}>{p}</span>
+            <span key={p}>{w.phaseNames[p]}</span>
           ))}
         </span>
       </div>
@@ -23,10 +23,10 @@ export function Coverage({ lang }: { lang: Language }) {
           <li key={area} className="coverage-group">
             <p className="coverage-area">
               <AreaIcon area={area} size={20} />
-              {area}
+              {w.areaNames[area]}
             </p>
             <ul>
-              {caseStudies
+              {caseStudies(lang)
                 .filter((c) => c.area === area)
                 .map((c) => (
                   <li key={c.slug} className="coverage-row">
@@ -38,7 +38,7 @@ export function Coverage({ lang }: { lang: Language }) {
                     <span className="coverage-role-col coverage-role">{c.role}</span>
                     <span className="coverage-track">
                       <span className="visually-hidden">
-                        {w.phases}：{c.phases.join("・")}
+                        {w.phases}：{w.list(c.phases.map((p) => w.phaseNames[p]))}
                       </span>
                       {phases.map((p) => (
                         <span key={p} className={c.phases.includes(p) ? "on" : undefined} aria-hidden="true" />

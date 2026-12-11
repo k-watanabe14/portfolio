@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { caseBySlug, caseMeta, caseStudies, phases, site } from "@/lib/content";
-import { alternates, isLanguage } from "@/lib/languages";
+import { caseStudy, hasContent, isSlug, phases, slugs } from "@/lib/content";
+import { alternates, isLanguage, original } from "@/lib/languages";
 import { words } from "@/lib/words";
 import { CaseFigure } from "../../_components/case-figures";
 import { photoFor } from "../../_components/case-photo";
@@ -11,7 +11,7 @@ import { ActionIcon, AreaIcon, ChallengeIcon, ResultIcon } from "../../_componen
 import { ComingSoon, More, Page, Text, hasBody, href } from "../../_components/site";
 
 export async function generateStaticParams() {
-  return caseStudies.map((c) => ({ slug: c.slug }));
+  return slugs.map((slug) => ({ slug }));
 }
 
 export const dynamicParams = false;
@@ -20,8 +20,8 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/cases/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
-  const c = caseBySlug(slug);
-  if (!isLanguage(lang) || !c) notFound();
+  if (!isLanguage(lang) || !isSlug(slug)) notFound();
+  const c = caseStudy(hasContent(lang) ? lang : original, slug);
   return {
     title: `${c.title} | ${words[lang].cases} | ${words[lang].name}`,
     description: c.summary,
@@ -31,14 +31,14 @@ export async function generateMetadata({
 
 export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[slug]">) {
   const { lang, slug } = await params;
-  const c = caseBySlug(slug);
-  if (!isLanguage(lang) || !c) notFound();
+  if (!isLanguage(lang) || !isSlug(slug)) notFound();
+  const c = caseStudy(hasContent(lang) ? lang : original, slug);
   const path = `/cases/${slug}` as const;
   if (!hasBody(lang)) return <ComingSoon lang={lang} path={path} />;
   const w = words[lang];
-  const index = caseStudies.indexOf(c);
-  const previous = caseStudies[index - 1];
-  const next = caseStudies[index + 1];
+  const index = slugs.indexOf(slug);
+  const previous = index > 0 ? caseStudy(lang, slugs[index - 1]) : undefined;
+  const next = index < slugs.length - 1 ? caseStudy(lang, slugs[index + 1]) : undefined;
   const photo = photoFor(c.slug);
 
   return (
@@ -54,7 +54,7 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
             {c.field}
           </p>
           <h1 className="cp-title">{c.title}</h1>
-          <p className="case-meta">{caseMeta(c)}</p>
+          <p className="case-meta">{w.meta(c.kind, c.industry, w.dates(c.from, c.to))}</p>
           <p className="lead">
             <Text>{c.summary}</Text>
           </p>
@@ -117,7 +117,7 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
             <ol className="phases">
               {phases.map((p) => (
                 <li key={p} className={c.phases.includes(p) ? "on" : undefined} aria-hidden={c.phases.includes(p) ? undefined : true}>
-                  {p}
+                  {w.phaseNames[p]}
                 </li>
               ))}
             </ol>
@@ -138,10 +138,10 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
               </p>
             </div>
           ))}
-          {c.slug === "hontabi" ? (
+          {c.link && c.linkLabel ? (
             <p className="links">
-              <a className="text-link" href={site.hontotabibito}>
-                本と旅人のサイト
+              <a className="text-link" href={c.link}>
+                {c.linkLabel}
               </a>
             </p>
           ) : null}

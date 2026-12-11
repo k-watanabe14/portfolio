@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { site } from "@/lib/content";
+import { content, site } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
 import { Coverage } from "./_components/coverage";
@@ -26,23 +26,22 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
   if (!isLanguage(lang)) notFound();
   if (!hasBody(lang)) return <ComingSoon lang={lang} path="" />;
   const w = words[lang];
+  const t = content(lang).home;
 
   return (
     <Page lang={lang} path="">
       <main>
         <section className="hero">
           <div className="hero-text">
-            <p className="kicker">AI コンサルティング・開発</p>
+            <p className="kicker">{t.kicker}</p>
             <h1 className="name">
               <span>{w.name}</span>
               <span className="name-en" lang="en">
                 Kazuma Watanabe
               </span>
             </h1>
-            <p className="hero-message">AI の構想から、システム開発まで。</p>
-            <p className="lead">
-              要件やスコープが決まる前の論点の整理から、提案、PoC、設計、開発まで受け持ちます。
-            </p>
+            <p className="hero-message">{t.message}</p>
+            <p className="lead">{t.lead}</p>
             <div className="actions">
               <More href={href(lang, "/contact")} primary>
                 {w.contact}
@@ -51,27 +50,27 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
             </div>
           </div>
           <div className="hero-photo">
-            <Image src={portrait} alt="渡部和馬の写真" priority sizes="(max-width: 860px) 128px, 280px" />
+            <Image src={portrait} alt={t.portraitAlt} priority sizes="(max-width: 860px) 128px, 280px" />
           </div>
         </section>
 
         <section className="band">
-          <Heading en="Service">頼めること</Heading>
+          <Heading en="Service">{w.service}</Heading>
           <div className="service">
             <ol className="service-steps phases">
-              {["論点の整理", "提案", "PoC", "設計", "開発"].map((step) => (
+              {t.steps.map((step) => (
                 <li key={step} className="on">
                   {step}
                 </li>
               ))}
             </ol>
             <div className="service-lane service-main">
-              <h3 className="service-bar">コンサルティング</h3>
-              <p>要件やスコープが決まっていない段階から、PoC まで受け持ちます。プロジェクトの管理も含みます。</p>
+              <h3 className="service-bar">{t.consulting.name}</h3>
+              <p>{t.consulting.body}</p>
             </div>
             <div className="service-lane service-sub">
-              <h3 className="service-bar">開発</h3>
-              <p>AI と Web アプリの設計と実装。PoC では、技術の選定から実装と検証まで自分で行います。</p>
+              <h3 className="service-bar">{t.development.name}</h3>
+              <p>{t.development.body}</p>
             </div>
           </div>
         </section>
@@ -79,7 +78,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
         <section className="panel">
           <Heading en="Areas of experience">{w.areas}</Heading>
           <div className="top-cases">
-            <p className="top-cases-lead">需要予測から生成 AI まで。提案から運用まで。</p>
+            <p className="top-cases-lead">{t.areasLead}</p>
             <Coverage lang={lang} />
           </div>
           <div className="band-more">
@@ -88,13 +87,11 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
         </section>
 
         <section className="profile">
-          <Heading en="About">経歴</Heading>
+          <Heading en="About">{w.timeline}</Heading>
           <div className="profile-body">
             <Image className="profile-photo" src={portrait} alt="" sizes="160px" />
             <div>
-              <p className="prose">
-                日本郵政で社内システムの構築を率い、日本 IBM に出向して自然言語処理の製品を開発しました。アクセンチュアで需要予測の AI を作り、マネージャーに。2023年に独立しました。
-              </p>
+              <p className="prose">{t.profile}</p>
               <div className="mores">
                 <More href={href(lang, "/about")}>{w.about}</More>
                 <More href={site.linkedin} lang={lang}>

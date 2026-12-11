@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { content } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
 import { ComingSoon, Page, PageTitle, hasBody } from "../_components/site";
@@ -11,12 +12,6 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/contact">)
   return { title: `${words[lang].contact} | ${words[lang].name}`, alternates: alternates(lang, "/contact") };
 }
 
-const terms: { term: string; body: string }[] = [
-  { term: "料金", body: "1時間あたり12,500円から（税別）。最後は、中身と稼働で見積もります。" },
-  { term: "稼働", body: "月120時間までで、短い稼働でも受けます。日ごとの時間でも、週の日数でも、ご調整します。" },
-  { term: "契約と場所", body: "業務委託（準委任）で受けます。リモートが基本で、対面もできます。" },
-  { term: "初回の相談", body: "無料です。" },
-];
 
 export default async function Contact({ params }: PageProps<"/[lang]/contact">) {
   const { lang } = await params;
@@ -35,7 +30,7 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
               {w.beforeContact}
             </h2>
             <dl className="terms-list">
-              {terms.map((t) => (
+              {content(lang).contact.terms.map((t) => (
                 <div key={t.term}>
                   <dt>{t.term}</dt>
                   <dd>{t.body}</dd>
