@@ -19,8 +19,9 @@ export const en: Content = {
       "I led internal systems projects at Japan Post, then developed a natural language processing product on secondment to IBM Japan. At Accenture I built demand forecasting AI and became a manager. I went independent in 2023.",
   },
   about: {
-    lead: "I lead AI projects as a PM and consultant. After leading internal systems projects at Japan Post, I decided I needed development experience and asked to be seconded to IBM Japan. At Accenture I built demand forecasting AI, and in 2023 I went independent.",
-    note: "An article on how I went independent (in Japanese)",
+    lead: "I lead AI projects as a PM and consultant.",
+    description: "I lead AI projects as a PM and consultant. After leading internal systems projects at Japan Post, I decided I needed development experience and asked to be seconded to IBM Japan. At Accenture I built demand forecasting AI, and in 2023 I went independent.",
+    note: "How I went independent, on note (in Japanese)",
     career: {
       "japan-post": {
         name: "Japan Post",

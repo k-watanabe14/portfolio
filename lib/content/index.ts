@@ -303,6 +303,7 @@ export type Content = {
   };
   about: {
     lead: string;
+    description: string;
     note: string;
     career: Record<CareerStep, { name: string; points: string[] }>;
     skillsLead: string;
