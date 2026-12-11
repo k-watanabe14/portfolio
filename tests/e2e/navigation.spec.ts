@@ -17,15 +17,15 @@ for (const { lang, path, url } of pages) {
     }
   });
 
-  test(`${url} のヘッダーから4つのページへ行け、開いているページが分かる`, async ({ page }) => {
+  test(`${url} のヘッダーから、ロゴでトップへ、ナビで3つのページへ行け、開いているページが分かる`, async ({ page }) => {
     await page.goto(url);
+    await expect(page.locator("header a.logo")).toHaveAttribute("href", `/${lang}`);
     const nav = page.locator("header nav a");
-    await expect(nav).toHaveCount(4);
     const hrefs = await nav.evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-    expect(hrefs).toEqual([`/${lang}`, `/${lang}/cases`, `/${lang}/about`, `/${lang}/contact`]);
+    expect(hrefs).toEqual([`/${lang}/cases`, `/${lang}/about`, `/${lang}/contact`]);
 
     const section = path === "" ? `/${lang}` : `/${lang}/${path.split("/")[1]}`;
-    const current = page.locator('header nav a[aria-current="page"]');
+    const current = page.locator('header a[aria-current="page"]');
     await expect(current).toHaveCount(1);
     await expect(current).toHaveAttribute("href", section);
   });

@@ -84,28 +84,20 @@ function Globe() {
 }
 
 function current(path: Path, to: Path) {
-  if (to === "") return path === "";
   return path === to || path.startsWith(`${to}/`);
 }
 
 export function Header({ lang, path }: { lang: Language; path: Path }) {
   const w = words[lang];
   const nav: { to: Path; label: string }[] = [
-    { to: "", label: w.home },
     { to: "/cases", label: w.cases },
     { to: "/about", label: w.about },
   ];
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <Link className="logo" href={href(lang, "")}>
-          <span className="logo-name" lang="en">
-            Kazuma Watanabe
-          </span>
-          <span className="logo-sub">
-            {w.name === "Kazuma Watanabe" ? null : <span>{w.name}</span>}
-            <span>AI コンサルティング・開発</span>
-          </span>
+        <Link className="logo" href={href(lang, "")} lang="en" aria-current={path === "" ? "page" : undefined}>
+          Kazuma Watanabe
         </Link>
         <nav className="site-nav" aria-label={w.menu}>
           {nav.map((n) => (
