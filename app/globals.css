@@ -321,8 +321,9 @@ a {
 }
 .hero-photo {
   width: min(28vw, 320px);
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
   overflow: hidden;
+  border-radius: 50%;
   background: var(--color-layer);
 }
 .hero-photo img {
