@@ -169,8 +169,8 @@ AI は学んだものの平均に寄り、同じ部品と既定の色・書体�
 
 **エージェントが決まりから見た目を作ると、この平均に寄る。** そうして作った見た目の案は、本人に4回外された
 （2026-10-29 に最初の画面で3回、2026-10-30 にトップの全体で1回。[screen.md](./screen.md) 4章）。
-見た目は、本人が選んだ、人が作ったサイトを方針の参考にし、部品はいまのサイトとアプリの定石に沿う。沿う先は名指しする
-（#1、2026-10-30。[0052](../decisions/0052-the-model-site-sets-the-direction-and-the-ui-follows-current-practice.md)、2026-12-11）。
+見た目は、本人が挙げた、人が作ったサイトを参考にする。その通りには作らず、決まった手本も置かない。部品はいまのサイトとアプリの定石に沿い、沿う先は名指しする
+（#1、2026-10-30。[0052](../decisions/0052-the-model-site-sets-the-direction-and-the-ui-follows-current-practice.md)・[0061](../decisions/0061-no-model-site-and-headings-run-horizontally.md)、2026-12-11）。
 
 ### 説明の文で補わない
 

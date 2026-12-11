@@ -1,7 +1,7 @@
 # 0039. 見た目は yasudayuko.com を手本にし、メニューはホーム・事例・経歴・相談するの4つにする
 
-- **状態**：採用（2026-10-30）。見た目を手本に寄せる部分は置き換え済み（2026-12-11）
-- **置き換え先**：見た目は [0052](./0052-the-model-site-sets-the-direction-and-the-ui-follows-current-practice.md)
+- **状態**：採用（2026-10-30）。見た目を手本に寄せる部分は置き換え済み（2026-12-11）。手本を置くことは 0061 が置き換え（2026-12-11）
+- **置き換え先**：見た目は [0052](./0052-the-model-site-sets-the-direction-and-the-ui-follows-current-practice.md)、[0061](./0061-no-model-site-and-headings-run-horizontally.md)（手本）
 
 この決定は、[screen.md](../rules/screen.md) 4章の「白い地、黒い文字、青を1色。太いゴシック体」と、
 [0035](./0035-the-order-on-each-page.md) のヘッダー（事例・作り方・経歴）とトップの「作り方」の段と作り方のページの並び、

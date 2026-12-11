@@ -72,7 +72,7 @@ W3C は「Translate the menu options into the target language」と書いてい�
 本人は、それを見れば AI が作ったと分かり、多くのサイトに紛れるとしている（本人の見方、2026-10-30）。
 使わない型は [design.md](./design.md) 4章にある。
 
-yasudayuko.com は、デザインの方針の参考にとどめる。画面の作りは、いまのサイトとアプリの定石に沿い、沿う先を名指しする（本人の判断、2026-12-11。[0052](../decisions/0052-the-model-site-sets-the-direction-and-the-ui-follows-current-practice.md)）。
+決まった手本のサイトは置かない。本人が挙げたサイトは参考で、その通りには作らない（本人の判断、2026-12-11。[0061](../decisions/0061-no-model-site-and-headings-run-horizontally.md)）。画面の作りは、いまのサイトとアプリの定石に沿い、沿う先を名指しする（[0052](../decisions/0052-the-model-site-sets-the-direction-and-the-ui-follows-current-practice.md)）。
 最初の画面の並べ方は、本人が出した例（codingnepalweb.com の「Build a Responsive Portfolio Website」）に沿う。
 最初の画面の並べ方は [0037](../decisions/0037-the-first-screen-puts-text-left-and-a-round-photo-right.md)、
 ロゴ・ファビコン・共有されたときの画像は [0038](../decisions/0038-make-the-logo-favicon-and-share-image-from-my-name-and-photo.md) にある。

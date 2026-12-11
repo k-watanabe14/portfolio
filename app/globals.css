@@ -1,8 +1,7 @@
 @import "tailwindcss";
 
-/* いまの地・書体・見出しは yasudayuko.com を手本にして作ったもの（docs/decisions/0039）。灰色の地に白い帯、細い書体、
-   広い行間と字間、縦書きの見出しに小さな英字のラベル、細い大きな数字、丸い矢印のリンク。
-   手本は方針の参考にとどめ、部品はいまのサイトとアプリの定石に沿う（docs/decisions/0052）。手を入れるページから直す。
+/* 決まった手本のサイトは無い。人が挙げたサイトは参考で、その通りには作らない（docs/decisions/0061）。
+   部品はいまのサイトとアプリの定石に沿う（docs/decisions/0052）。
    AI が作ったように見える型（数字の枠、角の丸い箱と丸いラベル）は使わない（docs/rules/design.md 4章）。
    色と大きさの値はプロトタイプの仮の値 */
 :root {
@@ -167,29 +166,25 @@ a:focus-visible {
   gap: 8px 28px;
 }
 
-/* 縦書きの見出し。英字のラベルを右に添える */
-.v-heading {
-  display: flex;
-  flex-direction: row-reverse;
-  justify-content: flex-end;
-  align-items: flex-start;
-  gap: 6px;
+/* 見出し。大きな英字の下に、日本語を添える（docs/decisions/0061）。読み上げは日本語だけ */
+.heading {
+  display: grid;
+  gap: 10px;
   margin: 0;
   font-weight: 400;
 }
-.v-ja {
-  writing-mode: vertical-rl;
-  font-size: 24px;
-  letter-spacing: 0.14em;
-  line-height: 1.4;
-}
-.v-en {
-  writing-mode: vertical-rl;
+.heading-en {
   font-family: var(--en);
-  font-weight: 300;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  color: var(--muted);
+  font-weight: 700;
+  font-size: clamp(30px, 4.2vw, 48px);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.heading-ja {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
 }
 
 /* 最初の画面。文字を左に、丸く切り抜いた写真を右に（docs/decisions/0037）。写真は控えめな大きさにする（docs/decisions/0041） */
@@ -257,23 +252,15 @@ a:focus-visible {
   object-fit: cover;
 }
 
-/* 灰色の地の段。左に縦書きの見出し、右に中身 */
+/* 灰色の地の段。上に見出し、下に中身 */
 .band,
 .panel {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
-  gap: 32px 56px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
   max-width: 1120px;
   margin-inline: auto;
   padding: 96px var(--gutter);
-}
-.band > :not(.v-heading),
-.panel > :not(.v-heading) {
-  grid-column: 2;
-}
-.band > .v-heading,
-.panel > .v-heading {
-  grid-row: 1 / span 4;
 }
 /* 白い帯。右へ画面の端まで伸ばす */
 .panel {
@@ -359,8 +346,8 @@ a:focus-visible {
 /* 経歴の段。左に縦書きの見出し、右に丸い写真と3行（docs/decisions/0048） */
 .profile {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
-  gap: 32px 56px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
   max-width: 1120px;
   margin-inline: auto;
   padding: 96px var(--gutter);
@@ -384,18 +371,7 @@ a:focus-visible {
   padding-block: 48px 24px;
 }
 .page-title {
-  display: grid;
-  justify-items: center;
-  gap: 24px;
-  margin-bottom: 72px;
-}
-.page-label {
-  margin: 0;
-  padding: 6px 18px;
-  background: var(--panel);
-  font-family: var(--en);
-  font-size: 13px;
-  letter-spacing: 0.08em;
+  margin-bottom: 64px;
 }
 .page .lead,
 .page p {
@@ -502,31 +478,11 @@ mark.ask {
     order: -1;
     width: 128px;
   }
-  .v-heading {
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: baseline;
-    gap: 12px;
-  }
-  .v-ja,
-  .v-en {
-    writing-mode: horizontal-tb;
-  }
-  .v-ja {
-    font-size: 22px;
-  }
   .band,
   .panel,
   .profile,
   .profile-body {
     grid-template-columns: 1fr;
-  }
-  .band > :not(.v-heading),
-  .panel > :not(.v-heading),
-  .band > .v-heading,
-  .panel > .v-heading {
-    grid-column: 1;
-    grid-row: auto;
   }
   .band,
   .panel {

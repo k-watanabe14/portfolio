@@ -5,7 +5,7 @@ import { ask } from "@/lib/content";
 import { languages, original, type Language } from "@/lib/languages";
 import { words } from "@/lib/words";
 
-// 見た目の手本は yasudayuko.com（docs/rules/screen.md 4章）。縦書きの見出しと英字のラベル、丸い矢印のリンク
+// 見出しは横書き。大きな英字の下に日本語を添える（docs/decisions/0061）
 
 // 言語より後ろの道。ヘッダーと言語の切り替えが同じ値を見る
 export type Path = "" | "/cases" | `/cases/${string}` | "/about" | "/contact";
@@ -31,11 +31,11 @@ export function Text({ children }: { children: string }) {
 export function Heading({ en, children, level = 2 }: { en: string; children: ReactNode; level?: 1 | 2 }) {
   const Tag = level === 1 ? "h1" : "h2";
   return (
-    <Tag className="v-heading">
-      <span className="v-ja">{children}</span>
-      <span className="v-en" lang="en">
+    <Tag className="heading">
+      <span className="heading-en" lang="en" aria-hidden="true">
         {en}
       </span>
+      <span className="heading-ja">{children}</span>
     </Tag>
   );
 }
@@ -113,9 +113,6 @@ export function Header({ lang, path }: { lang: Language; path: Path }) {
 export function PageTitle({ en, children }: { en: string; children: ReactNode }) {
   return (
     <div className="page-title">
-      <p className="page-label" lang="en">
-        {en}
-      </p>
       <Heading en={en} level={1}>
         {children}
       </Heading>

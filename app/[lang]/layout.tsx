@@ -3,9 +3,9 @@ import { Cormorant_Garamond, Lato, Noto_Sans_JP } from "next/font/google";
 import { isLanguage, languages, original } from "@/lib/languages";
 import "../globals.css";
 
-// 細い書体。手本は yasudayuko.com（docs/rules/screen.md 4章）
+// 本文は細い書体。見出しの英字は太字（docs/decisions/0061）
 const font = Noto_Sans_JP({ subsets: ["latin"], weight: ["300", "400", "500"], display: "swap", variable: "--font-ja" });
-const latin = Lato({ subsets: ["latin"], weight: ["300", "400"], style: ["normal", "italic"], display: "swap", variable: "--font-en" });
+const latin = Lato({ subsets: ["latin"], weight: ["300", "400", "700"], style: ["normal", "italic"], display: "swap", variable: "--font-en" });
 const numerals = Cormorant_Garamond({ subsets: ["latin"], weight: ["300"], display: "swap", variable: "--font-num" });
 
 // 言語ごとの版をビルドのときに作り、一覧に無い言語（/fr など）は 404 にする
