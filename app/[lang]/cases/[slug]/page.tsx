@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { CaseFigure } from "../../_components/case-figures";
 import { photoFor } from "../../_components/case-photo";
-import { ActionIcon, AreaIcon, ChallengeIcon, ResultIcon } from "../../_components/icons";
+import { CalendarIcon, IndustryIcon, PersonIcon, WorkIcon } from "../../_components/icons";
 import { More, Page, Text, href } from "../../_components/site";
 
 export async function generateStaticParams() {
@@ -36,6 +36,7 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
   const previous = index > 0 ? caseStudy(lang, slugs[index - 1]) : undefined;
   const next = index < slugs.length - 1 ? caseStudy(lang, slugs[index + 1]) : undefined;
   const photo = photoFor(c.slug);
+  const notes = c.notes ?? [];
 
   return (
     <Page lang={lang} path={path}>
@@ -53,97 +54,133 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
         </nav>
 
         <header className="cp-head">
-          <p className="cp-field">
-            <AreaIcon area={c.area} size={22} />
-            {c.field}
-          </p>
+          <p className="cp-label">{c.field}</p>
           <h1 className="cp-title">{c.title}</h1>
-          <p className="case-meta">{w.meta(c.kind, c.industry, w.dates(c.from, c.to))}</p>
-          <p className="lead">
+          <p className="cp-lead">
             <Text>{c.summary}</Text>
           </p>
+          <ul className="cp-facts">
+            <li>
+              <PersonIcon size={18} />
+              {c.role}
+            </li>
+            <li>
+              <WorkIcon size={18} />
+              {c.kind}
+            </li>
+            {c.industry ? (
+              <li>
+                <IndustryIcon size={18} />
+                {c.industry}
+              </li>
+            ) : null}
+            <li>
+              <CalendarIcon size={18} />
+              {w.dates(c.from, c.to)}
+            </li>
+          </ul>
         </header>
 
         {photo ? (
           <div className="cp-photo">
-            <Image src={photo} alt="" sizes="(max-width: 1100px) 100vw, 1100px" loading="eager" fetchPriority="high" />
+            <Image src={photo} alt="" sizes="(max-width: 1120px) 100vw, 1120px" loading="eager" fetchPriority="high" />
           </div>
         ) : null}
 
-        <div className="cp-figure">
-          <CaseFigure slug={c.slug} lang={lang} />
-        </div>
+        <section className="cp-result">
+          <h2 className="cp-label">{w.result}</h2>
+          <p>
+            <Text>{c.result}</Text>
+          </p>
+        </section>
 
-        <ol className="cp-flow">
-          <li>
-            <h2 className="cp-step">
-              <ChallengeIcon size={22} />
+        <div className="cp-pair">
+          <section className="cp-card">
+            <h2 className="cp-card-h">
+              <span className="cp-num">1</span>
               {w.challenge}
             </h2>
             <p>
               <Text>{c.challenge}</Text>
             </p>
-          </li>
-          <li>
-            <h2 className="cp-step">
-              <ActionIcon size={22} />
+          </section>
+          <section className="cp-card">
+            <h2 className="cp-card-h">
+              <span className="cp-num">2</span>
               {w.actions}
             </h2>
-            <ul className="case-points">
+            <ol className="cp-actions">
               {c.actions.map((a) => (
                 <li key={a}>
                   <Text>{a}</Text>
                 </li>
               ))}
-            </ul>
-          </li>
-          <li className="cp-result">
-            <h2 className="cp-step">
-              <ResultIcon size={22} />
-              {w.result}
-            </h2>
-            <p>
-              <Text>{c.result}</Text>
-            </p>
-          </li>
-        </ol>
-
-        <section className="cp-side">
-          <div>
-            <h2 className="cp-label">{w.role}</h2>
-            <p className="cp-role-line">
-              <span className="cp-role">{c.role}</span>
-              <Text>{c.roleDetail}</Text>
-            </p>
-          </div>
-          <div>
-            <h2 className="cp-label">{w.phases}</h2>
-            <ol className="phases">
-              {phases.map((p) => (
-                <li key={p} className={c.phases.includes(p) ? "on" : undefined} aria-hidden={c.phases.includes(p) ? undefined : true}>
-                  {w.phaseNames[p]}
-                </li>
-              ))}
             </ol>
+          </section>
+        </div>
+
+        <section className="cp-card cp-figure">
+          <h2 className="cp-card-h">
+            <span className="cp-num">3</span>
+            {w.mechanism}
+          </h2>
+          <CaseFigure slug={c.slug} lang={lang} />
+        </section>
+
+        {notes.length > 0 ? (
+          <div className="cp-pair">
+            {notes.map((n, i) => (
+              <section key={n.heading} className="cp-card">
+                <h2 className="cp-card-h">
+                  <span className="cp-num">{4 + i}</span>
+                  {n.heading}
+                </h2>
+                <p>
+                  <Text>{n.body}</Text>
+                </p>
+                {i === notes.length - 1 && c.link && c.linkLabel ? (
+                  <p className="cp-link">
+                    <a className="text-link" href={c.link}>
+                      {c.linkLabel}
+                    </a>
+                  </p>
+                ) : null}
+              </section>
+            ))}
           </div>
-          <div>
-            <h2 className="cp-label">{w.technologies}</h2>
-            <ul className="techs">
-              {c.technologies.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          </div>
-          {c.notes?.map((n) => (
-            <div key={n.heading}>
-              <h2 className="cp-label">{n.heading}</h2>
-              <p>
-                <Text>{n.body}</Text>
-              </p>
-            </div>
-          ))}
-          {c.link && c.linkLabel ? (
-            <p className="links">
+        ) : null}
+
+        <section className="cp-card cp-role">
+          <h2 className="cp-card-h">
+            <span className="cp-num">{4 + notes.length}</span>
+            {w.role}
+          </h2>
+          <p>
+            <strong className="cp-role-name">{c.role}</strong>
+            <Text>{c.roleDetail}</Text>
+          </p>
+          <dl className="cp-terms">
+            <dt>{w.phases}</dt>
+            <dd>
+              <ol className="cp-chips">
+                {phases.map((p) => (
+                  <li key={p} className={c.phases.includes(p) ? "on" : undefined} aria-hidden={c.phases.includes(p) ? undefined : true}>
+                    {w.phaseNames[p]}
+                  </li>
+                ))}
+              </ol>
+            </dd>
+            <dt>{w.technologies}</dt>
+            <dd>
+              <ul className="cp-chips">
+                {c.technologies.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </dd>
+          </dl>
+          {notes.length === 0 && c.link && c.linkLabel ? (
+            <p className="cp-link">
               <a className="text-link" href={c.link}>
                 {c.linkLabel}
               </a>

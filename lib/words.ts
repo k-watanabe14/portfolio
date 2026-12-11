@@ -23,6 +23,7 @@ const ja = {
   challenge: "背景と課題",
   actions: "取り組み",
   result: "結果",
+  mechanism: "仕組み",
   role: "役割",
   phases: "担当した工程",
   technologies: "使った技術",
@@ -76,8 +77,6 @@ const ja = {
   },
   list: (items: string[]) => items.join("・"),
   term: (term: string, body: string) => `${term}：${body}`,
-  meta: (kind: string, industry: string | undefined, period: string) =>
-    `${[kind, industry].filter(Boolean).join("・")}　${period}`,
 };
 
 export const words: Record<Language, typeof ja> = {
@@ -99,6 +98,7 @@ export const words: Record<Language, typeof ja> = {
     challenge: "Background and challenge",
     actions: "What I did",
     result: "Result",
+    mechanism: "How it works",
     role: "Role",
     phases: "Phases covered",
     technologies: "Technologies",
@@ -152,7 +152,5 @@ export const words: Record<Language, typeof ja> = {
     },
     list: (items: string[]) => items.join(", "),
     term: (term: string, body: string) => `${term}: ${body}`,
-    meta: (kind: string, industry: string | undefined, period: string) =>
-      `${[kind, industry].filter(Boolean).join(", ")} · ${period}`,
   },
 };

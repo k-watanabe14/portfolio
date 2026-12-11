@@ -74,29 +74,28 @@ export function AreaIcon({ area, size }: IconProps & { area: Area }) {
   return <Svg size={size}>{areaIcons[area]}</Svg>;
 }
 
-export function ChallengeIcon({ size }: IconProps) {
+export function WorkIcon({ size }: IconProps) {
   return (
     <Svg size={size}>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 7.5v5.5M12 16v.5" />
+      <rect x="3.5" y="7" width="17" height="12.5" rx="2" />
+      <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17" />
     </Svg>
   );
 }
 
-export function ActionIcon({ size }: IconProps) {
+export function IndustryIcon({ size }: IconProps) {
   return (
     <Svg size={size}>
-      <path d="M4 6h10M4 12h16M4 18h12" />
-      <path d="M17 3.5L19.5 6 17 8.5" />
+      <path d="M3 20h18M5 20V9l5 3V9l5 3V5h4v15" />
     </Svg>
   );
 }
 
-export function ResultIcon({ size }: IconProps) {
+export function CalendarIcon({ size }: IconProps) {
   return (
     <Svg size={size}>
-      <path d="M5.5 21V3.5" />
-      <path d="M5.5 4h12l-2.5 4 2.5 4h-12" />
+      <rect x="3.5" y="5" width="17" height="15" rx="2" />
+      <path d="M3.5 10h17M8 3v4M16 3v4" />
     </Svg>
   );
 }
