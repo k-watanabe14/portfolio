@@ -15,7 +15,7 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/cases">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
-  return pageMetadata(lang, "/cases", [words[lang].cases], content(lang).home.areasLead);
+  return pageMetadata(lang, "/cases", [words[lang].cases], content(lang).casesLead);
 }
 
 export default async function Cases({ params }: PageProps<"/[lang]/cases">) {

@@ -287,7 +287,6 @@ export type Content = {
     message: string;
     lead: string;
     portraitAlt: string;
-    steps: string[];
     consulting: { name: string; body: string };
     development: { name: string; body: string };
     areasLead: string;
@@ -304,6 +303,7 @@ export type Content = {
     travel: { alt: string; lead: string; body: string };
   };
   contact: { terms: { term: string; body: string }[] };
+  casesLead: string;
   cases: Record<Slug, CaseText>;
 };
 

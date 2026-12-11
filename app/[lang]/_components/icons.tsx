@@ -164,3 +164,28 @@ export function BikeIcon({ size }: IconProps) {
     </Svg>
   );
 }
+
+export function CompassIcon({ size }: IconProps) {
+  return (
+    <Svg size={size}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m15.5 8.5-2 5-5 2 2-5z" />
+    </Svg>
+  );
+}
+
+export function CodeIcon({ size }: IconProps) {
+  return (
+    <Svg size={size}>
+      <path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5" />
+    </Svg>
+  );
+}
+
+export function ArrowIcon({ size }: IconProps) {
+  return (
+    <Svg size={size}>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </Svg>
+  );
+}

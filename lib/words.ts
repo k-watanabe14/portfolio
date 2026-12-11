@@ -18,7 +18,7 @@ const ja = {
   contact: "お問い合わせ",
   external: "（外部サイト）",
   seeCases: "事例を見る",
-  areas: "経験の領域",
+  areas: "経験領域",
   all: "すべて",
   challenge: "背景と課題",
   actions: "取り組み",

@@ -6,16 +6,15 @@ export const en: Content = {
     message: "From AI concepts to working systems.",
     lead: "I take on the whole path: framing the issues before requirements and scope are set, then proposals, PoCs, design and development.",
     portraitAlt: "Photo of Kazuma Watanabe",
-    steps: ["Framing the issues", "Proposal", "PoC", "Design", "Development"],
     consulting: {
-      name: "Consulting",
+      name: "PM & consulting",
       body: "I take projects from the stage where requirements and scope are still open, through to the PoC. Project management is included.",
     },
     development: {
       name: "Development",
       body: "Design and implementation of AI and web applications. In PoCs, I do the work myself, from choosing the technology to building and validating it.",
     },
-    areasLead: "From demand forecasting to generative AI. From proposal to operation.",
+    areasLead: "From demand forecasting to generative AI.",
     profile:
       "I led internal systems projects at Japan Post, then developed a natural language processing product on secondment to IBM Japan. At Accenture I built demand forecasting AI and became a manager. I went independent in 2023.",
   },
@@ -77,6 +76,7 @@ export const en: Content = {
       body: "I love to travel and have visited about 25 countries.",
     },
   },
+  casesLead: "From demand forecasting to generative AI. From proposal to operation.",
   contact: {
     terms: [
       { term: "Rate", body: "From 12,500 yen per hour, excluding tax. The final quote depends on the work and the hours." },

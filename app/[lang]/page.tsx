@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { notFound } from "next/navigation";
-import { content, site } from "@/lib/content";
-import { isLanguage } from "@/lib/languages";
+import Link from "next/link";
+import { areas, caseStudies, caseStudy, content, site, type Area, type Slug } from "@/lib/content";
+import { isLanguage, type Language } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
-import { Coverage } from "./_components/coverage";
+import { photoFor } from "./_components/case-photo";
+import { AreaIcon, ArrowIcon, CodeIcon, CompassIcon } from "./_components/icons";
 import { Heading, More, Page, href } from "./_components/site";
 import portrait from "@/public/images/portrait.jpg";
+import appScreens from "@/public/images/hontabi/screens.jpg";
+import appMap from "@/public/images/hontabi/map-phone.jpg";
 import ui from "./_components/site.module.css";
 import styles from "./page.module.css";
 
@@ -25,6 +29,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
   if (!isLanguage(lang)) notFound();
   const w = words[lang];
   const t = content(lang).home;
+  const cases = caseStudies(lang);
 
   return (
     <Page lang={lang} path="">
@@ -56,31 +61,54 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
 
         <section className={styles.band}>
           <Heading>{w.service}</Heading>
-          <div className={styles.service}>
-            <ol className={`${styles.serviceSteps} ${styles.phases}`}>
-              {t.steps.map((step) => (
-                <li key={step} className={styles.on}>
-                  {step}
-                </li>
-              ))}
-            </ol>
-            <div className={`${styles.serviceLane} ${styles.serviceMain}`}>
-              <h3 className={styles.serviceBar}>{t.consulting.name}</h3>
-              <p>{t.consulting.body}</p>
+          <div className={styles.services}>
+            <div className={`${styles.serviceCard} ${styles.serviceMain}`}>
+              <span className={styles.serviceIcon}>
+                <CompassIcon size={26} />
+              </span>
+              <h3 className={styles.serviceName}>{t.consulting.name}</h3>
+              <p className={styles.serviceBody}>{t.consulting.body}</p>
+              <ul className={styles.serviceCases}>
+                {consultingCases.map((slug) => (
+                  <ServiceCase key={slug} lang={lang} slug={slug} />
+                ))}
+              </ul>
             </div>
-            <div className={`${styles.serviceLane} ${styles.serviceSub}`}>
-              <h3 className={styles.serviceBar}>{t.development.name}</h3>
-              <p>{t.development.body}</p>
+            <div className={styles.serviceCard}>
+              <span className={styles.serviceIcon}>
+                <CodeIcon size={26} />
+              </span>
+              <h3 className={styles.serviceName}>{t.development.name}</h3>
+              <p className={styles.serviceBody}>{t.development.body}</p>
+              <ul className={`${styles.serviceCases} ${styles.serviceCasesOne}`}>
+                <ServiceCase lang={lang} slug="hontabi" photo={appScreens} />
+              </ul>
             </div>
           </div>
         </section>
 
         <section className={styles.panel}>
           <Heading>{w.areas}</Heading>
-          <div className={styles.topCases}>
-            <p className={styles.topCasesLead}>{t.areasLead}</p>
-            <Coverage lang={lang} />
-          </div>
+          <p className={styles.areasLead}>{t.areasLead}</p>
+          <ul className={styles.areaTiles}>
+            {areas.map((area) => (
+              <li key={area}>
+                <Link className={styles.areaTile} href={`${href(lang, "/cases")}?area=${area}`}>
+                  <Image src={areaPhoto(area)} alt="" sizes="(max-width: 671px) 50vw, 360px" fill />
+                  <span className={styles.areaArrow} aria-hidden="true">
+                    <ArrowIcon size={16} />
+                  </span>
+                  <span className={styles.areaText}>
+                    <span className={styles.areaName}>
+                      <AreaIcon area={area} size={20} />
+                      {w.areaNames[area]}
+                    </span>
+                    <span className={styles.areaCount}>{w.shownCases(cases.filter((c) => c.area === area).length)}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
           <div className={ui.bandMore}>
             <More href={href(lang, "/cases")}>{w.cases}</More>
           </div>
@@ -102,5 +130,34 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
         </section>
       </main>
     </Page>
+  );
+}
+
+const consultingCases: Slug[] = ["document-reading", "data-platform"];
+
+const areaPhotos: Record<Area, Slug> = {
+  forecasting: "order-recommendation",
+  language: "document-analysis",
+  vision: "occupancy",
+  optimization: "seating",
+  "generative-ai": "generative-ai",
+  "ai-development": "hontabi",
+};
+
+function areaPhoto(area: Area) {
+  return area === "ai-development" ? appMap : photoFor(areaPhotos[area]);
+}
+
+function ServiceCase({ lang, slug, photo }: { lang: Language; slug: Slug; photo?: StaticImageData }) {
+  const c = caseStudy(lang, slug);
+  return (
+    <li>
+      <Link className={styles.serviceCase} href={href(lang, `/cases/${slug}`)}>
+        <span className={styles.serviceCasePhoto}>
+          <Image src={photo ?? photoFor(slug)} alt="" sizes="(max-width: 671px) 100vw, 320px" />
+        </span>
+        {c.title}
+      </Link>
+    </li>
   );
 }
