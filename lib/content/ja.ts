@@ -207,7 +207,7 @@ export const ja: Content = {
     },
     "document-reading": {
       field: "OCR＋生成 AI",
-      title: "多数のフォーマットの帳票読み取り",
+      title: "多種多様な書式の帳票の読み取り",
       short: "帳票の読み取り",
       kind: "依頼",
       industry: "製造業",

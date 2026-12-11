@@ -207,7 +207,7 @@ export const en: Content = {
     },
     "document-reading": {
       field: "OCR + generative AI",
-      title: "Reading business forms in many formats",
+      title: "Reading business forms in widely varied formats",
       short: "Reading business forms",
       kind: "Client project",
       industry: "Manufacturing",
