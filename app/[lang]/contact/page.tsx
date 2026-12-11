@@ -45,7 +45,7 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
     <Page lang={lang} path="/contact">
       <main className={`${ui.wrap} ${ui.page}`}>
         <div className={styles.contactColumn}>
-          <PageTitle>{w.contact}</PageTitle>
+          <PageTitle lead={<Phrases>{w.contactLead}</Phrases>}>{w.contact}</PageTitle>
 
           <section className={styles.contactFormSection} aria-label={w.contact}>
             <ContactForm lang={lang} texts={contactTexts(lang)} />

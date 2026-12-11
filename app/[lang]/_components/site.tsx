@@ -127,10 +127,11 @@ export function Header({ lang, path }: { lang: Language; path: Path }) {
   );
 }
 
-export function PageTitle({ children }: { children: ReactNode }) {
+export function PageTitle({ children, lead }: { children: ReactNode; lead?: ReactNode }) {
   return (
     <div className={styles.pageTitle}>
       <Heading level={1}>{children}</Heading>
+      {lead ? <p className={styles.lead}>{lead}</p> : null}
     </div>
   );
 }
