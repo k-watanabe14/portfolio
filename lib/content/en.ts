@@ -47,7 +47,7 @@ export const en: Content = {
         name: "Self-employed",
         points: [
           "PM, consultant and developer on AI projects",
-          "［本人に聞く：コーピーの英語の社名］ (2023–2025, PM and consultant)",
+          "Coopy Inc. (2023–2025, PM and consultant)",
           "SIGNATE (2024–, PM and consultant)",
           "JP Digital (2024–2026, Developer)",
         ],
