@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { content } from "@/lib/content";
 import { contactFields, contactLimits, type ContactField } from "@/lib/contact";
@@ -12,7 +11,6 @@ import { Page, PageTitle } from "../_components/site";
 import { ContactForm, type ContactTexts } from "./contact-form";
 import ui from "../_components/site.module.css";
 import styles from "./contact.module.css";
-import portrait from "@/public/images/portrait.jpg";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = await params;
@@ -45,16 +43,8 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
   return (
     <Page lang={lang} path="/contact">
       <main className={`${ui.wrap} ${ui.page}`}>
-        <PageTitle>{w.contact}</PageTitle>
-
-        <div className={styles.contactLayout}>
-          <div className={styles.contactWho}>
-            <Image src={portrait} alt="" sizes="96px" />
-            <p>
-              <strong>{w.name}</strong>
-              {content(lang).home.kicker}
-            </p>
-          </div>
+        <div className={styles.contactColumn}>
+          <PageTitle>{w.contact}</PageTitle>
 
           <section className={styles.contactFormSection} aria-label={w.contact}>
             <ContactForm lang={lang} texts={contactTexts(lang)} />

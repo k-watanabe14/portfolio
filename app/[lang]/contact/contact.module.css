@@ -1,35 +1,7 @@
-.contactLayout {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: start;
-  gap: 64px;
+.contactColumn {
+  max-width: 640px;
+  margin-inline: auto;
 }
-.contactWho {
-  position: sticky;
-  top: 112px;
-  display: flex;
-  align-items: center;
-  gap: var(--space-06);
-}
-.contactWho img {
-  flex: none;
-  width: 96px;
-  height: 96px;
-  object-fit: cover;
-  border-radius: var(--space-05);
-}
-.contactWho p {
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.6;
-}
-.contactWho strong {
-  display: block;
-  font-size: var(--text-lg);
-  font-weight: 700;
-  color: var(--ink);
-}
-.contactWho p,
 .contactFormSection :where(p, label) {
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -156,17 +128,6 @@
   font-size: var(--text-base);
 }
 @media (max-width: 1055px) {
-  .contactLayout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
-  }
-  .contactWho {
-    position: static;
-  }
-  .contactWho img {
-    width: 72px;
-    height: 72px;
-  }
   .contactFormSection {
     padding: var(--space-07) var(--space-05);
     border-radius: var(--space-05);
