@@ -7,7 +7,7 @@ export const en: Content = {
     kicker: "AI consulting and development",
     message: "From AI concepts to working systems.",
     accents: ["AI concepts", "working systems"],
-    lead: "I take on the whole path: framing the issues before requirements and scope are set, then proposals, PoCs, design and development.",
+    lead: "I can handle everything from framing the issues before requirements and scope are set to proposals, PoCs, design and development.",
     steps: ["framing the issues", "proposals", "PoCs", "design", "development"],
     history,
     portraitAlt: "Photo of Kazuma Watanabe",
@@ -66,10 +66,12 @@ export const en: Content = {
       },
     ],
     exams: [
-      { year: 2017, name: "Passed the Network Specialist Examination" },
+      { year: 2017, name: "Passed the Japan Chamber of Commerce and Industry Bookkeeping Examination, Grade 2" },
       { year: 2017, name: "Passed the Registered Information Security Specialist Examination" },
+      { year: 2017, name: "Passed the Network Specialist Examination" },
       { year: 2018, name: "Passed the Database Specialist Examination" },
       { year: 2019, name: "Passed the Project Manager Examination" },
+      { year: 2020, name: "TOEIC Listening & Reading Test: 795" },
     ],
     hometown: "Born and raised in Hyogo, now living in Tokyo",
     bookclub: {

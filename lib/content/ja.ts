@@ -7,7 +7,7 @@ export const ja: Content = {
     kicker: "AI コンサルティング・開発",
     message: "AI の構想から、システム開発まで。",
     accents: ["構想", "システム開発"],
-    lead: "要件やスコープが決まる前の論点の整理から、提案、PoC、設計、開発まで受け持ちます。",
+    lead: "要件やスコープが決まる前の論点の整理から、提案、PoC、設計、開発まで対応できます。",
     steps: ["論点の整理", "提案", "PoC", "設計", "開発"],
     history,
     portraitAlt: "渡部和馬の写真",
@@ -66,10 +66,12 @@ export const ja: Content = {
       },
     ],
     exams: [
-      { year: 2017, name: "ネットワークスペシャリスト試験 合格" },
+      { year: 2017, name: "日商簿記検定試験 2級 合格" },
       { year: 2017, name: "情報処理安全確保支援士試験 合格" },
+      { year: 2017, name: "ネットワークスペシャリスト試験 合格" },
       { year: 2018, name: "データベーススペシャリスト試験 合格" },
       { year: 2019, name: "プロジェクトマネージャ試験 合格" },
+      { year: 2020, name: "TOEIC Listening & Reading Test 795点" },
     ],
     hometown: "兵庫で生まれ育ち、いまは東京に住んでいます",
     bookclub: {
