@@ -59,7 +59,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
           <Heading en="Service">頼めること</Heading>
           <div className="service">
             <ol className="service-steps phases">
-              {["論点の整理", "PoC", "提案", "推進"].map((step) => (
+              {["論点の整理", "提案", "PoC", "設計", "開発"].map((step) => (
                 <li key={step} className="on">
                   {step}
                 </li>
@@ -67,11 +67,11 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
             </ol>
             <div className="service-lane service-main">
               <h3 className="service-bar">コンサルティング</h3>
-              <p>要件やスコープが決まっていない段階から、最後まで受け持ちます。プロジェクトの管理も含みます。</p>
+              <p>要件やスコープが決まっていない段階から、PoC まで受け持ちます。プロジェクトの管理も含みます。</p>
             </div>
             <div className="service-lane service-sub">
               <h3 className="service-bar">開発</h3>
-              <p>AI と Web アプリの検証と実装。PoC では、技術の選定から実装と検証まで自分で行います。</p>
+              <p>AI と Web アプリの設計と実装。PoC では、技術の選定から実装と検証まで自分で行います。</p>
             </div>
           </div>
         </section>

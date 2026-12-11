@@ -305,14 +305,14 @@ a:focus-visible {
 
 .service {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 20px 0;
   max-width: 860px;
 }
 .service .service-steps {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   flex-wrap: nowrap;
 }
 .service .service-steps li {
@@ -322,10 +322,10 @@ a:focus-visible {
   text-align: center;
 }
 .service-main {
-  grid-column: 1 / -1;
+  grid-column: 1 / 4;
 }
 .service-sub {
-  grid-column: 2 / -1;
+  grid-column: 3 / -1;
 }
 .service .service-bar {
   margin: 0;
@@ -346,9 +346,10 @@ a:focus-visible {
 }
 @media (max-width: 600px) {
   .service .service-steps li {
-    padding-left: 16px;
-    padding-right: 8px;
-    font-size: 11px;
+    padding-left: 12px;
+    padding-right: 4px;
+    font-size: 10px;
+    letter-spacing: 0;
     white-space: nowrap;
   }
 }
