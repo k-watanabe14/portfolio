@@ -7,8 +7,8 @@ import orderRecommendation from "@/public/images/cases/order-recommendation.jpg"
 import documentAnalysis from "@/public/images/cases/document-analysis.jpg";
 import shiftOptimization from "@/public/images/cases/shift-optimization.jpg";
 import documentReading from "@/public/images/cases/document-reading.jpg";
+import generativeAi from "@/public/images/cases/generative-ai.jpg";
 import hontabi from "@/public/images/cases/hontabi.jpg";
-import { ChatScreen } from "./chat-screen";
 
 const photos: Record<string, StaticImageData> = {
   "demand-forecasting": demandForecasting,
@@ -18,12 +18,13 @@ const photos: Record<string, StaticImageData> = {
   seating,
   "shift-optimization": shiftOptimization,
   "document-reading": documentReading,
+  "generative-ai": generativeAi,
   "data-platform": dataPlatform,
   hontabi,
 };
 
 export function hasCasePhoto(slug: string) {
-  return slug in photos || slug === "generative-ai";
+  return slug in photos;
 }
 
 export function photoFor(slug: string): StaticImageData | undefined {
@@ -33,6 +34,5 @@ export function photoFor(slug: string): StaticImageData | undefined {
 export function CasePhoto({ slug, sizes, priority }: { slug: string; sizes: string; priority?: boolean }) {
   const photo = photos[slug];
   if (photo) return <Image src={photo} alt="" sizes={sizes} priority={priority} />;
-  if (slug === "generative-ai") return <ChatScreen />;
   return null;
 }
