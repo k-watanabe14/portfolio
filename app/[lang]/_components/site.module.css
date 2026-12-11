@@ -51,7 +51,7 @@
 }
 .siteNav .navCta {
   padding: var(--space-03) var(--space-05);
-  border-radius: var(--space-03);
+  border-radius: var(--radius-sm);
   background: var(--accent);
   color: #fff;
   transition: background-color 0.15s;
@@ -73,7 +73,7 @@
   padding: 0 var(--space-05) 0 var(--space-06);
   box-sizing: border-box;
   border: 0;
-  border-radius: var(--space-03);
+  border-radius: var(--radius-sm);
   background: var(--accent);
   color: #fff;
   font: inherit;
@@ -177,7 +177,7 @@
   color: var(--muted);
 }
 .siteFooter small {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
 }
 .siteFooter .lang {
   display: inline-flex;

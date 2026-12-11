@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { isLanguage, languages, origin, original } from "@/lib/languages";
 import { siteMetadata } from "@/lib/metadata";
+import { fonts } from "./_components/fonts";
 import { Track } from "./_components/track";
 import "../globals.css";
 
@@ -29,7 +30,7 @@ export default async function Layout({
   const { lang } = await params;
 
   return (
-    <html lang={isLanguage(lang) ? lang : original}>
+    <html lang={isLanguage(lang) ? lang : original} className={fonts}>
       <body>
         {children}
         <Track />

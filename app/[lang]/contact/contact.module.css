@@ -29,7 +29,7 @@
   line-height: 1.6;
 }
 .formMark {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 400;
   color: var(--muted);
 }
@@ -41,7 +41,7 @@
   min-width: 0;
   padding: 14px 16px;
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--space-03);
+  border-radius: var(--radius-sm);
   background: var(--bg);
   color: var(--ink);
   font: inherit;
@@ -73,7 +73,7 @@
 .formCount {
   margin: 0;
   justify-self: end;
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }

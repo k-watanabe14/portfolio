@@ -3,6 +3,7 @@ import Link from "next/link";
 import { languages, original } from "@/lib/languages";
 import { words } from "@/lib/words";
 import "./globals.css";
+import { fonts } from "./[lang]/_components/fonts";
 import { Phrases } from "./[lang]/_components/phrases";
 import ui from "./[lang]/_components/site.module.css";
 import styles from "./not-found.module.css";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang={original}>
+    <html lang={original} className={fonts}>
       <body>
         <main className={`${ui.wrap} ${styles.notFound}`}>
           <p className={styles.notFoundCode} aria-hidden="true">

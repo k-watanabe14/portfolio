@@ -6,7 +6,7 @@
 }
 .caseMeta {
   margin: 0;
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 .caseMeta :global(.icon) {
@@ -41,7 +41,7 @@
   align-items: center;
   gap: var(--space-03);
   margin: 0;
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--accent);
@@ -76,7 +76,7 @@
   padding: 6px 14px 6px 12px;
   background: var(--bg);
   border: 1px solid var(--color-border-subtle);
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   font-size: var(--text-sm);
   line-height: 1.5;
 }
@@ -88,7 +88,7 @@
   margin-top: var(--space-10);
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: var(--space-06);
+  border-radius: var(--radius-lg);
   background: var(--panel);
 }
 .cpPhoto img {
@@ -123,7 +123,7 @@
 }
 .cpCard {
   padding: var(--space-08);
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   background: var(--panel);
 }
 .casePage > :is(.cpCard, .cpPair) + :is(.cpCard, .cpPair) {
@@ -147,7 +147,7 @@
   flex: none;
   width: 30px;
   height: 30px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   background: var(--accent);
   color: #fff;
   font-size: var(--text-sm);
@@ -184,7 +184,7 @@
   margin: var(--space-07) 0 0;
 }
 .cpTerms dt {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   letter-spacing: 0.08em;
   color: var(--muted);
   white-space: nowrap;
@@ -202,7 +202,7 @@
 }
 .cpChips li {
   padding: 4px 14px;
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background: var(--bg);
   font-size: var(--text-sm);
 }
@@ -227,11 +227,11 @@
   }
   .cpFacts li {
     padding: 5px 12px 5px 10px;
-    font-size: var(--text-xs);
+    font-size: var(--text-sm);
   }
   .cpPhoto {
     margin-top: var(--space-07);
-    border-radius: var(--space-05);
+    border-radius: var(--radius-md);
   }
   .cpResult {
     margin-top: var(--space-09);
@@ -248,7 +248,7 @@
   }
   .cpCard {
     padding: var(--space-06) var(--space-05);
-    border-radius: var(--space-05);
+    border-radius: var(--radius-md);
   }
   .cpCardH {
     font-size: var(--text-md);
