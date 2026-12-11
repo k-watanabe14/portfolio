@@ -16,7 +16,6 @@ import { TopMotion } from "./_components/top-motion";
 import portrait from "@/public/images/portrait.jpg";
 import appMap from "@/public/images/hontabi/map-phone.jpg";
 import library from "@/public/images/hontabi/library.jpg";
-import map from "@/public/images/hontabi/map.jpg";
 import styles from "./page.module.css";
 
 export async function generateMetadata({
@@ -171,20 +170,15 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
             </div>
             <ul className={styles.cardCases}>
               <li>
-                <Link
-                  className={`${styles.caseLink} ${styles.duo}`}
-                  href={href(lang, "/cases/hontabi")}
-                >
-                  <span className={styles.duoPhone} data-float="16">
-                    <Phone src={library} sizes="200px" />
-                  </span>
-                  <span
-                    className={`${styles.duoPhone} ${styles.duoLow}`}
-                    data-float="40"
-                  >
-                    <Phone src={map} sizes="200px" />
-                  </span>
-                  <CaseTitle>{app.title}</CaseTitle>
+                <Link className={styles.caseLink} href={href(lang, "/cases/generative-ai")}>
+                  <Image
+                    className={styles.casePhoto}
+                    src={photoFor("generative-ai")}
+                    alt=""
+                    sizes="(max-width: 671px) 100vw, 640px"
+                    data-drift
+                  />
+                  <CaseTitle>{caseStudy(lang, "generative-ai").title}</CaseTitle>
                 </Link>
               </li>
             </ul>

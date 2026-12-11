@@ -136,11 +136,6 @@ export function TopMotion() {
         const r = img.parentElement!.getBoundingClientRect();
         img.style.setProperty("--drift", `${((r.top + r.height / 2 - vh / 2) / vh) * -24}px`);
       });
-      all("[data-float]").forEach((phone) => {
-        const r = phone.getBoundingClientRect();
-        const amount = Number(phone.dataset.float);
-        phone.style.setProperty("--float", `${((r.top + r.height / 2 - vh / 2) / vh) * -amount}px`);
-      });
     }
 
     const track = one("[data-area-track]");

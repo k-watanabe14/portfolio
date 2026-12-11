@@ -423,39 +423,6 @@
 .caseLink:hover .caseArrow {
   transform: translateX(4px);
 }
-.duo {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6%;
-  background: linear-gradient(160deg, var(--color-accent-soft), color-mix(in srgb, var(--color-accent-soft), var(--accent) 10%));
-  color: var(--ink);
-}
-.duo::after {
-  background: linear-gradient(to top, color-mix(in srgb, var(--color-accent-soft) 97%, transparent), transparent 38%);
-}
-.duo .caseArrow {
-  background: var(--ink);
-  color: var(--on-fill);
-}
-.duoPhone {
-  display: block;
-  height: 80%;
-  aspect-ratio: 418 / 941;
-  filter: drop-shadow(0 30px 30px color-mix(in srgb, var(--color-shadow) 30%, transparent));
-  transform: translateY(var(--float, 0)) rotate(var(--tilt, 0deg));
-  transition: transform 0.9s var(--ease);
-}
-.duoLow {
-  margin-top: 10%;
-}
-.duo:hover .duoPhone {
-  --tilt: -2deg;
-}
-.duo:hover .duoLow {
-  --tilt: 2deg;
-}
-
 .phone {
   position: relative;
   display: block;
@@ -1002,13 +969,6 @@
   .cardCases {
     grid-template-rows: 19rem;
   }
-  .duo {
-    align-items: flex-start;
-    padding-top: var(--space-05);
-  }
-  .duoPhone {
-    height: 64%;
-  }
   .cardMain .cardCases {
     grid-template-rows: repeat(2, 10.5rem);
   }
@@ -1105,7 +1065,6 @@
 @media (prefers-reduced-motion: reduce) {
   .casePhoto,
   .caseArrow,
-  .duoPhone,
   .areaLink,
   .areaName,
   .areaArrow,
