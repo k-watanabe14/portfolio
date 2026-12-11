@@ -4,9 +4,9 @@ import { notFound } from "next/navigation";
 import { site } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
-import { CaseGroups, ComingSoon, Heading, More, Page, hasBody, href } from "./_components/site";
+import { Coverage } from "./_components/coverage";
+import { ComingSoon, Heading, More, Page, hasBody, href } from "./_components/site";
 import portrait from "@/public/images/portrait.jpg";
-import portraitWide from "@/public/images/portrait-wide.jpg";
 
 export async function generateMetadata({
   params,
@@ -21,7 +21,7 @@ export async function generateMetadata({
   };
 }
 
-// 並びは docs/decisions/0035、最初の画面は docs/decisions/0037
+// 並びは docs/decisions/0035・0048、最初の画面は docs/decisions/0037
 export default async function Top({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
@@ -47,7 +47,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
               アクセンチュアでマネージャーを務め、2023年に独立。コーピー、SIGNATE、JPデジタルから依頼を受け、うち2社とは2年以上続いています。
             </p>
             <div className="actions">
-              <More href={href(lang, "/work-with-me")}>{w.contact}</More>
+              <More href={href(lang, "/contact")}>{w.contact}</More>
               <More href={href(lang, "/cases")}>{w.seeCases}</More>
             </div>
           </div>
@@ -80,34 +80,34 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
               </div>
             </li>
           </ol>
-          <p className="terms">
-            料金は1時間あたり12,500円から（税別）。稼働は月120時間までで、短い稼働でも受けます。
-          </p>
-          <div className="band-more">
-            <More href={href(lang, "/work-with-me")}>{w.workWithMe}</More>
-          </div>
         </section>
 
         <section className="panel">
           <Heading en="Case studies">事例</Heading>
-          <CaseGroups lang={lang} />
+          <div className="top-cases">
+            <p className="top-cases-lead">需要予測から生成 AI まで。提案から運用まで。</p>
+            <Coverage lang={lang} />
+          </div>
           <div className="band-more">
             <More href={href(lang, "/cases")}>{w.cases}</More>
           </div>
         </section>
 
+        {/* 丸い写真と3行。LinkedIn はほかのサイトへ飛ぶと分かる矢印にする（docs/decisions/0048） */}
         <section className="profile">
-          <div className="profile-photo">
-            <Image src={portraitWide} alt="" sizes="(max-width: 860px) 100vw, 50vw" />
-          </div>
-          <div className="profile-text">
-            <Heading en="About">経歴</Heading>
-            <p className="prose">
-              日本郵政で社内システムの構築を率い、日本 IBM に出向して自然言語処理の製品を開発しました。アクセンチュアで需要予測の AI を作り、マネージャーに。2023年に独立しました。
-            </p>
-            <div className="mores">
-              <More href={href(lang, "/about")}>{w.about}</More>
-              <More href={site.linkedin}>LinkedIn</More>
+          <Heading en="About">経歴</Heading>
+          <div className="profile-body">
+            <Image className="profile-photo" src={portrait} alt="" sizes="160px" />
+            <div>
+              <p className="prose">
+                日本郵政で社内システムの構築を率い、日本 IBM に出向して自然言語処理の製品を開発しました。アクセンチュアで需要予測の AI を作り、マネージャーに。2023年に独立しました。
+              </p>
+              <div className="mores">
+                <More href={href(lang, "/about")}>{w.about}</More>
+                <More href={site.linkedin} lang={lang}>
+                  LinkedIn
+                </More>
+              </div>
             </div>
           </div>
         </section>

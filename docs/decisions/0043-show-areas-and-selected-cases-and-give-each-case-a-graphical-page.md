@@ -1,7 +1,7 @@
 # 0043. 事例のページには経験の領域と代表的な事例を置き、1件ずつを図のある詳細のページにする
 
-- **状態**：採用（2026-12-11）。詳細のページの並びは 0044 が置き換え（2026-12-11）
-- **置き換え先**：[0044](./0044-stack-each-case-page-and-pair-the-role-with-what-i-did.md)（詳細のページの並び）
+- **状態**：採用（2026-12-11）。詳細のページの並びは 0044 が置き換え（2026-12-11）。トップと、経験の領域の表は 0048 が置き換え（2026-12-11）
+- **置き換え先**：[0044](./0044-stack-each-case-page-and-pair-the-role-with-what-i-did.md)（詳細のページの並び）、[0048](./0048-show-what-i-can-do-at-a-glance-on-the-top-page.md)（トップと、経験の領域の表）
 
 この決定は、[0040](./0040-put-all-case-studies-on-one-page.md) の全体と、
 [0042](./0042-write-each-case-from-my-career-deck-without-naming-its-client.md) の「並び」と「トップ」を置き換える。

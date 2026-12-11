@@ -133,3 +133,52 @@ export function MergeIcon({ size }: IconProps) {
     </Svg>
   );
 }
+
+// 経歴のページの自己紹介に使う（docs/decisions/0049）
+export function HomeIcon({ size }: IconProps) {
+  return (
+    <Svg size={size}>
+      <path d="M3.5 11 12 4l8.5 7" />
+      <path d="M6 9.5V20h12V9.5" />
+      <path d="M10 20v-5h4v5" />
+    </Svg>
+  );
+}
+
+export function StudyIcon({ size }: IconProps) {
+  return (
+    <Svg size={size}>
+      <path d="M2.5 9 12 4.5 21.5 9 12 13.5z" />
+      <path d="M6.5 11v4.5c1.5 1.5 3.3 2.2 5.5 2.2s4-.7 5.5-2.2V11" />
+      <path d="M21.5 9v5" />
+    </Svg>
+  );
+}
+
+export function TravelIcon({ size }: IconProps) {
+  return (
+    <Svg size={size}>
+      <path d="M10.5 13.5 3 11l1.5-1.5 8 .5 4.5-4.5c.8-.8 2.2-.8 3 0s.8 2.2 0 3L15.5 13l.5 8-1.5 1.5-2.5-7.5" />
+      <path d="M6 18l1.5-1.5M4 16.5l1.5 1.5" />
+    </Svg>
+  );
+}
+
+export function BookIcon({ size }: IconProps) {
+  return (
+    <Svg size={size}>
+      <path d="M12 6.5c-2-1.5-5-2-8.5-1.5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z" />
+      <path d="M12 6.5v13" />
+    </Svg>
+  );
+}
+
+export function BikeIcon({ size }: IconProps) {
+  return (
+    <Svg size={size}>
+      <circle cx="6" cy="16" r="3.5" />
+      <circle cx="18" cy="16" r="3.5" />
+      <path d="M6 16l4-7h6l2 7M10 9l3 7h-7M14.5 6.5H17l-1 2.5" />
+    </Svg>
+  );
+}

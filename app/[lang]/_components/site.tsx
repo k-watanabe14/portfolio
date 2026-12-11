@@ -9,7 +9,7 @@ import { AreaIcon } from "./icons";
 // 見た目の手本は yasudayuko.com（docs/rules/screen.md 4章）。縦書きの見出しと英字のラベル、丸い矢印のリンク
 
 // 言語より後ろの道。ヘッダーと言語の切り替えが同じ値を見る
-export type Path = "" | "/cases" | `/cases/${string}` | "/about" | "/work-with-me";
+export type Path = "" | "/cases" | `/cases/${string}` | "/about" | "/contact";
 
 // typedRoutes は、事例の詳細の道（/ja/cases/${string}）を和の型のままでは受けないので、Route として渡す
 export function href(lang: Language, path: Path) {
@@ -41,22 +41,33 @@ export function Heading({ en, children, level = 2 }: { en: string; children: Rea
   );
 }
 
-// 丸い矢印のリンク
-export function More({ href: to, children }: { href: string; children: ReactNode }) {
-  const inner = (
-    <>
+// 丸い矢印のリンク。ほかのサイトへ飛ぶものは、矢印を斜めにして分ける（docs/decisions/0048）
+export function More({ href: to, children, lang }: { href: string; children: ReactNode; lang?: Language }) {
+  if (to.startsWith("/")) {
+    return (
+      <Link className="more" href={to as Parameters<typeof Link>[0]["href"]}>
+        <span>{children}</span>
+        <span className="arrow" aria-hidden="true" />
+      </Link>
+    );
+  }
+  return (
+    <a className="more more-external" href={to}>
       <span>{children}</span>
-      <span className="arrow" aria-hidden="true" />
-    </>
-  );
-  return to.startsWith("/") ? (
-    <Link className="more" href={to as Parameters<typeof Link>[0]["href"]}>
-      {inner}
-    </Link>
-  ) : (
-    <a className="more" href={to}>
-      {inner}
+      {lang ? <span className="visually-hidden">（{words[lang].external}）</span> : null}
+      <span className="arrow" aria-hidden="true">
+        <ExternalArrow />
+      </span>
     </a>
+  );
+}
+
+// ほかのサイトへ飛ぶことを示す、斜めの矢印
+export function ExternalArrow({ size = 12 }: { size?: number }) {
+  return (
+    <svg className="external-arrow" viewBox="0 0 12 12" width={size} height={size} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.2">
+      <path d="M3 9 9 3M4.5 3H9v4.5" />
+    </svg>
   );
 }
 
@@ -84,7 +95,7 @@ export function Header({ lang, path }: { lang: Language; path: Path }) {
         <Link href={href(lang, "")}>{w.home}</Link>
         <Link href={href(lang, "/cases")}>{w.cases}</Link>
         <Link href={href(lang, "/about")}>{w.about}</Link>
-        <Link href={href(lang, "/work-with-me")}>{w.contact}</Link>
+        <Link href={href(lang, "/contact")}>{w.contact}</Link>
         {/* 地球のアイコンに、言語の名前をその言語で添える。旗は使わない（docs/rules/screen.md 2章） */}
         {languages
           .filter((l) => l !== lang)
@@ -113,48 +124,44 @@ export function PageTitle({ en, children }: { en: string; children: ReactNode })
   );
 }
 
-// どのページも、同じ相談の入口で終える（docs/decisions/0035）
+// どのページも、同じお問い合わせの入口で終える（docs/decisions/0035・0046）
 export function ContactEnd({ lang }: { lang: Language }) {
+  const w = words[lang];
   return (
     <section className="contact-end">
       <div className="panel">
-        <Heading en="Contact">ご相談・ご依頼</Heading>
+        <Heading en="Contact">{w.contact}</Heading>
         <div className="contact-body">
-          <p>ご相談は、メールでどうぞ。1営業日以内にお返事します。要件が決まっていなくてもかまいません。</p>
-          <p>
-            <a className="mail" href={`mailto:${site.email}`}>
-              {site.email}
-            </a>
-          </p>
-          <More href={href(lang, "/work-with-me")}>料金と、ご相談からの流れ</More>
+          <p>1営業日以内にお返事します。要件が決まっていなくてもかまいません。</p>
+          <More href={href(lang, "/contact")}>{w.toForm}</More>
         </div>
       </div>
     </section>
   );
 }
 
+// 著作権の表示と LinkedIn だけを置く（docs/decisions/0047）
 export function Footer({ lang }: { lang: Language }) {
   const w = words[lang];
   return (
     <footer className="site-footer">
-      <span className="footer-name" lang="en">
-        Kazuma Watanabe
-      </span>
-      <a href={site.linkedin}>LinkedIn</a>
-      <a href={site.repository}>{w.thisRepository}</a>
-      <span>
-        {w.updated} {site.updated}
-      </span>
+      <small lang="en">© {new Date().getFullYear()} Kazuma Watanabe</small>
+      <a className="footer-link" href={site.linkedin}>
+        LinkedIn
+        <span className="visually-hidden">（{w.external}）</span>
+        <ExternalArrow />
+      </a>
     </footer>
   );
 }
 
+// お問い合わせのページは、それ自体が入口なので、終わりの入口を置かない
 export function Page({ lang, path, children }: { lang: Language; path: Path; children: ReactNode }) {
   return (
     <>
       <Header lang={lang} path={path} />
       {children}
-      <ContactEnd lang={lang} />
+      {path === "/contact" ? null : <ContactEnd lang={lang} />}
       <Footer lang={lang} />
     </>
   );

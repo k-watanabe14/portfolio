@@ -331,8 +331,6 @@ export const caseMeta = (c: CaseStudy) => [[c.kind, c.industry].filter(Boolean).
 export const site = {
   email: "info@kazumawatanabe.com",
   linkedin: "https://www.linkedin.com/in/kazuma-watanabe/",
-  repository: "https://github.com/k-watanabe14/portfolio",
   note: "https://note.com/kazuma_watanabe0/n/n480e8525c447",
   hontotabibito: "https://hontotabibito.com/",
-  updated: "2026-12-11",
 };

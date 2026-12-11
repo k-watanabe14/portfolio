@@ -1,0 +1,83 @@
+"use client";
+
+import { useActionState } from "react";
+import { site } from "@/lib/content";
+import type { Language } from "@/lib/languages";
+import { words } from "@/lib/words";
+import { sendContact, type ContactState } from "./actions";
+
+const initial: ContactState = { status: "idle" };
+
+// ラベルは欄の上に置く。補足は文字数の上限だけ（docs/rules/words.md）
+export function ContactForm({ lang }: { lang: Language }) {
+  const w = words[lang];
+  const [state, action, pending] = useActionState(sendContact, initial);
+
+  if (state.status === "sent") {
+    return (
+      <p className="form-done" role="status">
+        {w.sent}
+      </p>
+    );
+  }
+
+  return (
+    <form className="contact-form" action={action}>
+      <div className="form-field">
+        <label htmlFor="company">
+          {w.company}
+          <span className="form-mark">{w.optional}</span>
+        </label>
+        <input id="company" name="company" type="text" autoComplete="organization" maxLength={100} />
+      </div>
+      <div className="form-field">
+        <label htmlFor="name">
+          {w.yourName}
+          <span className="form-mark">{w.required}</span>
+        </label>
+        <input id="name" name="name" type="text" autoComplete="name" maxLength={100} required />
+      </div>
+      <div className="form-field">
+        <label htmlFor="email">
+          {w.email}
+          <span className="form-mark">{w.required}</span>
+        </label>
+        <input id="email" name="email" type="email" autoComplete="email" maxLength={254} required />
+      </div>
+      <div className="form-field">
+        <label htmlFor="message">
+          {w.message}
+          <span className="form-mark">{w.required}</span>
+        </label>
+        <p className="form-hint" id="message-hint">
+          {w.messageLimit}
+        </p>
+        <textarea id="message" name="message" rows={8} maxLength={5000} required aria-describedby="message-hint" />
+      </div>
+
+      {/* 人には見えない欄。機械が埋めたら捨てる */}
+      <div className="form-trap" aria-hidden="true">
+        <label htmlFor="website">website</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      <p className="form-privacy">いただいた内容は、お返事と、問い合わせの記録にだけ使います。</p>
+
+      {state.status === "invalid" || state.status === "failed" ? (
+        <p className="form-error" role="alert">
+          {state.status === "invalid" ? w.invalid : w.sendFailed}
+          {state.status === "failed" ? (
+            <>
+              {" "}
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </>
+          ) : null}
+        </p>
+      ) : null}
+
+      <button className="form-send" type="submit" disabled={pending}>
+        {pending ? w.sending : w.send}
+      </button>
+    </form>
+  );
+}

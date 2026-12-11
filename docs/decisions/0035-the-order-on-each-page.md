@@ -1,7 +1,7 @@
 # 0035. 各ページは要点を先に置き、どのページも相談の入口で終える
 
-- **状態**：採用（2026-10-30）。ヘッダーと作り方は 0039、事例の一覧とほかの事例へのリンクは 0040 が置き換え（2026-10-30）
-- **置き換え先**：[0039](./0039-the-look-follows-yasudayuko-and-the-menu-has-four-items.md)（ヘッダーと作り方）、[0040](./0040-put-all-case-studies-on-one-page.md)（事例の一覧とほかの事例へのリンク）
+- **状態**：採用（2026-10-30）。ヘッダーと作り方は 0039、事例の一覧とほかの事例へのリンクは 0040 が置き換え（2026-10-30）。頼み方とページの終わりの入口は 0046、フッターは 0047、トップは 0048、経歴は 0049 が置き換え（2026-12-11）
+- **置き換え先**：[0039](./0039-the-look-follows-yasudayuko-and-the-menu-has-four-items.md)（ヘッダーと作り方）、[0040](./0040-put-all-case-studies-on-one-page.md)（事例の一覧とほかの事例へのリンク）、[0046](./0046-take-inquiries-with-a-form-on-a-page-named-contact.md)（頼み方とページの終わりの入口）、[0047](./0047-the-footer-carries-only-copyright-and-linkedin.md)（フッター）、[0048](./0048-show-what-i-can-do-at-a-glance-on-the-top-page.md)（トップ）、[0049](./0049-show-the-about-page-as-a-timeline-with-photos.md)（経歴）
 
 ## 背景
 
