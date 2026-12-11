@@ -1,7 +1,7 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { ask, hasContent, type Slug } from "@/lib/content";
+import { ask, type Slug } from "@/lib/content";
 import { languages, type Language } from "@/lib/languages";
 import { words } from "@/lib/words";
 
@@ -58,7 +58,7 @@ export function More<T extends string>({
   return (
     <a className="more more-external" href={to}>
       <span>{children}</span>
-      {lang ? <span className="visually-hidden">（{words[lang].external}）</span> : null}
+      {lang ? <span className="visually-hidden">{words[lang].external}</span> : null}
       <span className="arrow" aria-hidden="true">
         <ExternalArrow />
       </span>
@@ -153,17 +153,3 @@ export function Page({ lang, path, children }: { lang: Language; path: Path; chi
     </>
   );
 }
-
-export function ComingSoon({ lang, path }: { lang: Language; path: Path }) {
-  return (
-    <>
-      <Header lang={lang} path={path} />
-      <main className="wrap coming-soon">
-        <h1>{words[lang].comingSoon}</h1>
-      </main>
-      <Footer lang={lang} path={path} />
-    </>
-  );
-}
-
-export const hasBody = (lang: Language) => hasContent(lang);

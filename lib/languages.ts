@@ -36,3 +36,7 @@ export function alternates(lang: Language, path: string) {
     },
   };
 }
+
+export function byLanguage<T>(ja: T, others: Record<Exclude<Language, "ja">, NoInfer<T>>): Record<Language, T> {
+  return { ja, ...others };
+}

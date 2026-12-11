@@ -5,7 +5,7 @@ import { content, site } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
 import { Coverage } from "./_components/coverage";
-import { ComingSoon, Heading, More, Page, hasBody, href } from "./_components/site";
+import { Heading, More, Page, href } from "./_components/site";
 import portrait from "@/public/images/portrait.jpg";
 
 export async function generateMetadata({
@@ -24,7 +24,6 @@ export async function generateMetadata({
 export default async function Top({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
-  if (!hasBody(lang)) return <ComingSoon lang={lang} path="" />;
   const w = words[lang];
   const t = content(lang).home;
 
@@ -36,9 +35,11 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
             <p className="kicker">{t.kicker}</p>
             <h1 className="name">
               <span>{w.name}</span>
-              <span className="name-en" lang="en">
-                Kazuma Watanabe
-              </span>
+              {lang === "en" ? null : (
+                <span className="name-en" lang="en">
+                  Kazuma Watanabe
+                </span>
+              )}
             </h1>
             <p className="hero-message">{t.message}</p>
             <p className="lead">{t.lead}</p>

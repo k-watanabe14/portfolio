@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { caseStudy, hasContent, isSlug, phases, slugs } from "@/lib/content";
-import { alternates, isLanguage, original } from "@/lib/languages";
+import { caseStudy, isSlug, phases, slugs } from "@/lib/content";
+import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
 import { CaseFigure } from "../../_components/case-figures";
 import { photoFor } from "../../_components/case-photo";
 import { ActionIcon, AreaIcon, ChallengeIcon, ResultIcon } from "../../_components/icons";
-import { ComingSoon, More, Page, Text, hasBody, href } from "../../_components/site";
+import { More, Page, Text, href } from "../../_components/site";
 
 export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
@@ -21,7 +21,7 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/cases/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!isLanguage(lang) || !isSlug(slug)) notFound();
-  const c = caseStudy(hasContent(lang) ? lang : original, slug);
+  const c = caseStudy(lang, slug);
   return {
     title: `${c.title} | ${words[lang].cases} | ${words[lang].name}`,
     description: c.summary,
@@ -32,9 +32,8 @@ export async function generateMetadata({
 export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[slug]">) {
   const { lang, slug } = await params;
   if (!isLanguage(lang) || !isSlug(slug)) notFound();
-  const c = caseStudy(hasContent(lang) ? lang : original, slug);
+  const c = caseStudy(lang, slug);
   const path = `/cases/${slug}` as const;
-  if (!hasBody(lang)) return <ComingSoon lang={lang} path={path} />;
   const w = words[lang];
   const index = slugs.indexOf(slug);
   const previous = index > 0 ? caseStudy(lang, slugs[index - 1]) : undefined;
@@ -67,7 +66,7 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
         ) : null}
 
         <div className="cp-figure">
-          <CaseFigure slug={c.slug} />
+          <CaseFigure slug={c.slug} lang={lang} />
         </div>
 
         <ol className="cp-flow">

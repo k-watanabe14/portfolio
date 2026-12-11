@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
+import { byLanguage, type Language } from "@/lib/languages";
 import { PersonIcon } from "./icons";
 
 const max = 120;
@@ -8,10 +9,61 @@ const pct = (n: number) => `${(Math.max(0, n) / max) * 100}%`;
 
 const need = 55;
 const stores = [
-  { name: "店舗A", order: 72, result: "多すぎて廃棄", bad: true },
-  { name: "店舗B", order: 38, result: "足りずに欠品", bad: true },
-  { name: "店舗C", order: 57, result: "ほぼ見合う", bad: false },
+  { order: 72, bad: true },
+  { order: 38, bad: true },
+  { order: 57, bad: false },
 ];
+
+const text = byLanguage(
+  {
+    units: (n: number) => `${n}個`,
+    stores: [
+      { name: "店舗A", result: "多すぎて廃棄" },
+      { name: "店舗B", result: "足りずに欠品" },
+      { name: "店舗C", result: "ほぼ見合う" },
+    ],
+    staff: (store: string) => `${store}の担当者`,
+    need: "必要",
+    beforeAfter: "導入の前と後",
+    before: "導入前",
+    after: "導入後",
+    calc: "発注量の計算",
+    demand: "予測の需要",
+    stock: "− 在庫",
+    safety: "＋ 安全在庫",
+    order: "＝ 発注の推奨",
+    screen: "発注の画面",
+    product: "商品",
+    recommended: "推奨",
+    products: ["商品A", "商品B", "商品C", "商品D"],
+    confirm: "発注を確定",
+  },
+  {
+    en: {
+      units: (n: number) => `${n} units`,
+      stores: [
+        { name: "Store A", result: "Too many, wasted" },
+        { name: "Store B", result: "Too few, out of stock" },
+        { name: "Store C", result: "About right" },
+      ],
+      staff: (store: string) => `Staff at ${store}`,
+      need: "Needed",
+      beforeAfter: "Before and after the rollout",
+      before: "Before",
+      after: "After",
+      calc: "Calculating the order",
+      demand: "Forecast demand",
+      stock: "− Stock",
+      safety: "+ Safety stock",
+      order: "= Recommended order",
+      screen: "Ordering screen",
+      product: "Product",
+      recommended: "Recommended",
+      products: ["Product A", "Product B", "Product C", "Product D"],
+      confirm: "Confirm order",
+    },
+  },
+);
 
 type Bar = { from: number; to: number; tone: "base" | "minus" | "plus" | "total" };
 
@@ -26,6 +78,7 @@ function Track({ from, to, tone }: Bar) {
 }
 
 function Slider({
+  units,
   label,
   value,
   min,
@@ -33,6 +86,7 @@ function Slider({
   onChange,
   bar,
 }: {
+  units: (n: number) => string;
   label: string;
   value: number;
   min: number;
@@ -44,7 +98,7 @@ function Slider({
   return (
     <div className="fig-slider">
       <label htmlFor={id}>{label}</label>
-      <strong>{value}個</strong>
+      <strong>{units(value)}</strong>
       <input
         id={id}
         type="range"
@@ -58,7 +112,8 @@ function Slider({
   );
 }
 
-export function OrderFigure({ chart }: { chart: ReactNode }) {
+export function OrderFigure({ lang, chart }: { lang: Language; chart: ReactNode }) {
+  const t = text[lang];
   const [view, setView] = useState<"before" | "after">("after");
   const [demand, setDemand] = useState(55);
   const [stock, setStock] = useState(12);
@@ -68,12 +123,12 @@ export function OrderFigure({ chart }: { chart: ReactNode }) {
 
   return (
     <>
-      <div className="fig-switch" role="group" aria-label="導入の前と後">
+      <div className="fig-switch" role="group" aria-label={t.beforeAfter}>
         <button type="button" aria-pressed={view === "before"} onClick={() => setView("before")}>
-          導入前
+          {t.before}
         </button>
         <button type="button" aria-pressed={view === "after"} onClick={() => setView("after")}>
-          導入後
+          {t.after}
         </button>
       </div>
 
@@ -81,20 +136,22 @@ export function OrderFigure({ chart }: { chart: ReactNode }) {
         <div className="fig-col">
           <ul className="fig-stores">
             {stores.map((s, i) => (
-              <li key={s.name}>
+              <li key={t.stores[i].name}>
                 <p className="fig-node-h">
                   <PersonIcon size={16} />
-                  {s.name}の担当者
+                  {t.staff(t.stores[i].name)}
                 </p>
                 <div className="fig-store-track" aria-hidden="true">
                   <span className="fig-store-bar" style={{ width: pct(s.order) }} />
                   <span className="fig-store-need" style={{ left: pct(need) }}>
-                    {i === 0 ? <span className="fig-store-need-label">必要 {need}</span> : null}
+                    {i === 0 ? <span className="fig-store-need-label">
+                        {t.need} {need}
+                      </span> : null}
                   </span>
                 </div>
                 <p>
-                  <strong>{s.order}個</strong>
-                  <span className={s.bad ? "fig-store-bad" : undefined}>{s.result}</span>
+                  <strong>{t.units(s.order)}</strong>
+                  <span className={s.bad ? "fig-store-bad" : undefined}>{t.stores[i].result}</span>
                 </p>
               </li>
             ))}
@@ -105,15 +162,15 @@ export function OrderFigure({ chart }: { chart: ReactNode }) {
           {chart}
           <span className="fig-arrow fig-arrow-right" aria-hidden="true" />
           <div className="fig-col fig-calc fig-calc-live">
-            <p className="fig-label">発注量の計算</p>
-            <Slider label="予測の需要" value={demand} min={0} maxValue={100} onChange={setDemand} bar={{ from: 0, to: demand, tone: "base" }} />
-            <Slider label="− 在庫" value={stock} min={0} maxValue={60} onChange={setStock} bar={{ from: afterStock, to: demand, tone: "minus" }} />
-            <Slider label="＋ 安全在庫" value={safety} min={0} maxValue={20} onChange={setSafety} bar={{ from: afterStock, to: afterStock + safety, tone: "plus" }} />
+            <p className="fig-label">{t.calc}</p>
+            <Slider units={t.units} label={t.demand} value={demand} min={0} maxValue={100} onChange={setDemand} bar={{ from: 0, to: demand, tone: "base" }} />
+            <Slider units={t.units} label={t.stock} value={stock} min={0} maxValue={60} onChange={setStock} bar={{ from: afterStock, to: demand, tone: "minus" }} />
+            <Slider units={t.units} label={t.safety} value={safety} min={0} maxValue={20} onChange={setSafety} bar={{ from: afterStock, to: afterStock + safety, tone: "plus" }} />
             <div className="fig-calc-total">
               <p>
-                ＝ 発注の推奨
+                {t.order}
                 <output aria-live="polite">
-                  <strong>{order}個</strong>
+                  <strong>{t.units(order)}</strong>
                 </output>
               </p>
               <Track from={0} to={order} tone="total" />
@@ -123,33 +180,26 @@ export function OrderFigure({ chart }: { chart: ReactNode }) {
           <div className="fig-mock">
             <p className="fig-mock-bar">
               <span aria-hidden="true" />
-              発注の画面
+              {t.screen}
             </p>
             <div className="fig-mock-b">
               <table className="fig-table fig-table-plain">
                 <thead>
                   <tr>
-                    <th scope="col">商品</th>
-                    <th scope="col">推奨</th>
+                    <th scope="col">{t.product}</th>
+                    <th scope="col">{t.recommended}</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {(
-                    [
-                      ["商品A", order],
-                      ["商品B", 22],
-                      ["商品C", 15],
-                      ["商品D", 30],
-                    ] as const
-                  ).map(([name, n], i) => (
-                    <tr key={name} className={i === 0 ? "fig-row-on" : undefined}>
-                      <td>{name}</td>
+                  {[order, 22, 15, 30].map((n, i) => (
+                    <tr key={t.products[i]} className={i === 0 ? "fig-row-on" : undefined}>
+                      <td>{t.products[i]}</td>
                       <td>{n}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-              <p className="fig-button">発注を確定</p>
+              <p className="fig-button">{t.confirm}</p>
             </div>
           </div>
         </div>

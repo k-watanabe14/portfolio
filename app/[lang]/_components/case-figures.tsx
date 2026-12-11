@@ -5,6 +5,7 @@ import map from "@/public/images/hontabi/map.png";
 import gathering from "@/public/images/hontabi/gathering.jpg";
 import occupancy from "@/public/images/cases/occupancy.jpg";
 import type { Slug } from "@/lib/content";
+import { byLanguage, type Language } from "@/lib/languages";
 import { AreaIcon, MergeIcon, PersonIcon, ScanIcon } from "./icons";
 import { OrderFigure } from "./order-figure";
 
@@ -74,47 +75,99 @@ function LineChart({ actual, forecast, label }: { actual: number[]; forecast: nu
   );
 }
 
-function Legend() {
+type Props = { lang: Language };
+
+const common = byLanguage(
+  {
+    actual: "実績",
+    forecast: "予測",
+    illustrative: "画面と数値はイメージです",
+    store: "店舗A ／ 商品A",
+  },
+  {
+    en: {
+      actual: "Actual",
+      forecast: "Forecast",
+      illustrative: "Screens and figures are illustrative",
+      store: "Store A / Product A",
+    },
+  },
+);
+
+function Legend({ lang }: Props) {
+  const t = common[lang];
   return (
     <p className="fig-legend">
-      <span className="fig-legend-actual">実績</span>
-      <span className="fig-legend-forecast">予測</span>
+      <span className="fig-legend-actual">{t.actual}</span>
+      <span className="fig-legend-forecast">{t.forecast}</span>
     </p>
   );
 }
 
-function DemandForecasting() {
-  const features = ["店舗", "商品・カテゴリ", "曜日・祝日", "天気・気温", "新商品", "イベント・販促", "欠品"];
+const demandText = byLanguage(
+  {
+    features: ["店舗", "商品・カテゴリ", "曜日・祝日", "天気・気温", "新商品", "イベント・販促", "欠品"],
+    inputs: "使った情報",
+    model: "需要予測のモデル",
+    modelBody: "店舗×商品×日ごとに予測",
+    dashboard: "予測のダッシュボード",
+    chart: "商品Aの売上の実績と予測の折れ線",
+    tomorrow: "明日の予測",
+    tomorrowValue: "55個",
+    error: "誤差の要因",
+    errorValue: "イベントの日",
+  },
+  {
+    en: {
+      features: ["Store", "Product and category", "Day of week and holidays", "Weather and temperature", "New products", "Events and promotions", "Stockouts"],
+      inputs: "Inputs",
+      model: "Demand forecasting model",
+      modelBody: "Forecasts by store × product × day",
+      dashboard: "Forecast dashboard",
+      chart: "Line chart of actual and forecast sales of product A",
+      tomorrow: "Tomorrow's forecast",
+      tomorrowValue: "55 units",
+      error: "Source of error",
+      errorValue: "Event day",
+    },
+  },
+);
+
+function DemandForecasting({ lang }: Props) {
+  const t = demandText[lang];
+  const c = common[lang];
   return (
-    <Frame caption="画面と数値はイメージです">
+    <Frame caption={c.illustrative}>
       <div className="fig-row">
         <div className="fig-col">
-          <p className="fig-label">使った情報</p>
+          <p className="fig-label">{t.inputs}</p>
           <ul className="fig-tags">
-            {features.map((f) => (
+            {t.features.map((f) => (
               <li key={f}>{f}</li>
             ))}
           </ul>
         </div>
         <Arrow />
-        <Node title="需要予測のモデル" icon={<AreaIcon area="forecasting" size={20} />} tone="accent">
-          店舗×商品×日ごとに予測
+        <Node title={t.model} icon={<AreaIcon area="forecasting" size={20} />} tone="accent">
+          {t.modelBody}
         </Node>
         <Arrow />
-        <Mock title="予測のダッシュボード">
-          <p className="fig-mock-h">店舗A ／ 商品A</p>
-          <Legend />
+        <Mock title={t.dashboard}>
+          <p className="fig-mock-h">{c.store}</p>
+          <Legend lang={lang} />
           <LineChart
-            label="商品Aの売上の実績と予測の折れ線"
+            label={t.chart}
             actual={[42, 38, 40, 45, 52, 70, 64, 41, 39, 43]}
             forecast={[47, 55, 74, 66]}
           />
           <div className="fig-kv">
             <p>
-              明日の予測<strong>55個</strong>
+              {t.tomorrow}
+              <strong>{t.tomorrowValue}</strong>
             </p>
             <p className="fig-kv-warn">
-              誤差の要因<strong>イベントの日</strong>
+              {t.error}
+              <strong>{t.errorValue}</strong>
             </p>
           </div>
         </Mock>
@@ -123,16 +176,24 @@ function DemandForecasting() {
   );
 }
 
-function OrderRecommendation() {
+const orderText = byLanguage(
+  { daily: "毎日の需要予測", chart: "商品Aの需要の実績と予測の折れ線" },
+  { en: { daily: "Daily demand forecast", chart: "Line chart of actual and forecast demand for product A" } },
+);
+
+function OrderRecommendation({ lang }: Props) {
+  const t = orderText[lang];
+  const c = common[lang];
   return (
-    <Frame caption="画面と数値はイメージです">
+    <Frame caption={c.illustrative}>
       <OrderFigure
+        lang={lang}
         chart={
-          <Mock title="毎日の需要予測">
-            <p className="fig-mock-h">店舗A ／ 商品A</p>
-            <Legend />
+          <Mock title={t.daily}>
+            <p className="fig-mock-h">{c.store}</p>
+            <Legend lang={lang} />
             <LineChart
-              label="商品Aの需要の実績と予測の折れ線"
+              label={t.chart}
               actual={[58, 54, 56, 53, 60, 36, 32, 57, 55, 52, 55]}
               forecast={[61, 38, 34]}
             />
@@ -143,16 +204,44 @@ function OrderRecommendation() {
   );
 }
 
-function DocumentAnalysis() {
-  const categories = [
-    ["配送・物流", 100],
-    ["料金・請求", 74],
-    ["手続き", 56],
-    ["システム障害", 40],
-    ["その他", 22],
-  ] as const;
+const documentText = byLanguage(
+  {
+    categories: ["配送・物流", "料金・請求", "手続き", "システム障害", "その他"],
+    documents: "大量の文書",
+    ingest: "取り込み・自動で分類",
+    ingestBody: "正解データなしで、似た文書をまとめる",
+    screen: "検索・分析の画面",
+    search: "例：遅延",
+    category: "分類",
+    clusters: "似た文書のまとまり",
+    clustersLabel: "トピックAからEのまとまりの大きさ",
+    topic: "トピックA",
+    cooccurrence: "共起語",
+    words: ["配送", "再配達", "遅延", "天候", "問い合わせ"],
+  },
+  {
+    en: {
+      categories: ["Delivery and logistics", "Fees and billing", "Procedures", "System outages", "Other"],
+      documents: "Large volumes of documents",
+      ingest: "Ingest and classify automatically",
+      ingestBody: "Group similar documents without labeled data",
+      screen: "Search and analysis screen",
+      search: "e.g. delay",
+      category: "Categories",
+      clusters: "Clusters of similar documents",
+      clustersLabel: "Sizes of the clusters for topics A to E",
+      topic: "Topic A",
+      cooccurrence: "Co-occurring words",
+      words: ["delivery", "redelivery", "delay", "weather", "inquiry"],
+    },
+  },
+);
+
+function DocumentAnalysis({ lang }: Props) {
+  const t = documentText[lang];
+  const sizes = [100, 74, 56, 40, 22];
   return (
-    <Frame caption="画面と数値はイメージです">
+    <Frame caption={common[lang].illustrative}>
       <div className="fig-row">
         <div className="fig-col fig-docs">
           <span className="fig-pages" aria-hidden="true">
@@ -160,32 +249,34 @@ function DocumentAnalysis() {
             <span />
             <span />
           </span>
-          <p className="fig-label">大量の文書</p>
+          <p className="fig-label">{t.documents}</p>
         </div>
         <Arrow />
-        <Node title="取り込み・自動で分類" icon={<AreaIcon area="language" size={20} />} tone="accent">
-          正解データなしで、似た文書をまとめる
+        <Node title={t.ingest} icon={<AreaIcon area="language" size={20} />} tone="accent">
+          {t.ingestBody}
         </Node>
         <Arrow />
-        <Mock title="検索・分析の画面">
-          <p className="fig-search">例：遅延</p>
+        <Mock title={t.screen}>
+          <p className="fig-search">{t.search}</p>
           <div className="fig-split">
             <div>
-              <p className="fig-label">分類</p>
+              <p className="fig-label">{t.category}</p>
               <ul className="fig-bars">
-                {categories.map(([name, v]) => (
+                {t.categories.map((name, i) => (
                   <li key={name}>
                     <span>{name}</span>
-                    <span className="fig-bar" style={{ width: `${v * 0.6}px` }} />
+                    <span className="fig-bar" style={{ width: `${sizes[i] * 0.6}px` }} />
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <p className="fig-label">似た文書のまとまり</p>
-              <svg className="fig-bubbles" viewBox="0 0 160 110" role="img" aria-label="トピックAからEのまとまりの大きさ">
+              <p className="fig-label">{t.clusters}</p>
+              <svg className="fig-bubbles" viewBox="0 0 160 110" role="img" aria-label={t.clustersLabel}>
                 <circle cx="48" cy="42" r="34" className="fig-bubble-main" />
-                <text x="48" y="46">トピックA</text>
+                <text x="48" y="46">
+                  {t.topic}
+                </text>
                 <circle cx="112" cy="34" r="22" />
                 <text x="112" y="38">B</text>
                 <circle cx="96" cy="86" r="18" />
@@ -197,13 +288,9 @@ function DocumentAnalysis() {
               </svg>
             </div>
           </div>
-          <p className="fig-label">共起語</p>
+          <p className="fig-label">{t.cooccurrence}</p>
           <p className="fig-cooc">
-            <span>配送</span>
-            <span>再配達</span>
-            <strong>遅延</strong>
-            <span>天候</span>
-            <span>問い合わせ</span>
+            {t.words.map((word, i) => (i === 2 ? <strong key={word}>{word}</strong> : <span key={word}>{word}</span>))}
           </p>
         </Mock>
       </div>
@@ -211,7 +298,33 @@ function DocumentAnalysis() {
   );
 }
 
-function Occupancy() {
+const occupancyText = byLanguage(
+  {
+    caption: "写真と検出の結果はイメージです",
+    alt: "カメラの映像のイメージ。部屋の中の5人を、人として検出している",
+    room: "執務室A",
+    count: "在室 5人",
+    vacancy: "空室状況の表示",
+    vacancyBody: "会議室や執務室の空きを見られる",
+    air: "空調の制御",
+    airBody: "人のいない部屋の空調を止める",
+  },
+  {
+    en: {
+      caption: "Photo and detection results are illustrative",
+      alt: "Illustrative camera view, with the five people in the room detected as people",
+      room: "Work area A",
+      count: "5 people in the room",
+      vacancy: "Room availability",
+      vacancyBody: "See which meeting rooms and work areas are free",
+      air: "Air conditioning control",
+      airBody: "Turn off air conditioning in empty rooms",
+    },
+  },
+);
+
+function Occupancy({ lang }: Props) {
+  const t = occupancyText[lang];
   const people = [
     [9.7, 47.3, 11.9, 20.8, 0.95],
     [28.4, 47.9, 19.6, 42.0, 0.98],
@@ -221,11 +334,11 @@ function Occupancy() {
   ] as const;
   const tagRight = new Set([0.62]);
   return (
-    <Frame caption="写真と検出の結果はイメージです">
+    <Frame caption={t.caption}>
       <div className="fig-row">
         <div className="fig-cam">
           <div className="fig-cam-view">
-            <Image src={occupancy} alt="カメラの映像のイメージ。部屋の中の5人を、人として検出している" sizes="(max-width: 860px) 100vw, 560px" />
+            <Image src={occupancy} alt={t.alt} sizes="(max-width: 860px) 100vw, 560px" />
             {people.map(([x, y, w, h, p]) => (
               <span
                 key={x}
@@ -239,73 +352,113 @@ function Occupancy() {
           </div>
         </div>
         <Arrow />
-        <Node title="執務室A" icon={<AreaIcon area="vision" size={20} />} tone="accent">
-          <p className="fig-big">在室 5人</p>
+        <Node title={t.room} icon={<AreaIcon area="vision" size={20} />} tone="accent">
+          <p className="fig-big">{t.count}</p>
         </Node>
         <Arrow />
         <div className="fig-col">
-          <Node title="空室状況の表示">会議室や執務室の空きを見られる</Node>
-          <Node title="空調の制御">人のいない部屋の空調を止める</Node>
+          <Node title={t.vacancy}>{t.vacancyBody}</Node>
+          <Node title={t.air}>{t.airBody}</Node>
         </div>
       </div>
     </Frame>
   );
 }
 
-function Seating() {
-  const tables = [
-    ["1番", "あと25分"],
-    ["2番", "あと12分"],
-    ["3番", "空席"],
-    ["4番", "あと5分"],
-    ["5番", "あと40分"],
-    ["6番", "あと18分"],
-  ] as const;
+const seatingText = byLanguage(
+  {
+    caption: "店内と画面はイメージです",
+    table: (n: number) => `${n}番`,
+    left: (minutes: number) => `あと${minutes}分`,
+    free: "空席",
+    kiosk: "受付の端末",
+    party: "2名様",
+    to: "4番席へ",
+    when: "約5分後にご案内",
+    policy: "空席の割合に応じて、配席の方針を変える",
+    efficiency: "効率：人数にちょうど合う席",
+    comfort: "快適さ：広い席、隣を空ける",
+    cloud: "お客さんの AWS の環境",
+    alb: "入口",
+    eventbridge: "定期実行",
+    ecs: "予測・配席の API",
+    lambda: "自動で学習し直す",
+    documentdb: "設定・履歴",
+    s3: "モデル・実績",
+  },
+  {
+    en: {
+      caption: "Store and screens are illustrative",
+      table: (n: number) => `No. ${n}`,
+      left: (minutes: number) => `${minutes} min left`,
+      free: "Free",
+      kiosk: "Reception terminal",
+      party: "Party of 2",
+      to: "To table 4",
+      when: "Seated in about 5 minutes",
+      policy: "Change the seating policy with the share of free seats",
+      efficiency: "Efficiency: a table that fits the party exactly",
+      comfort: "Comfort: a larger table, with the next one left free",
+      cloud: "The client's AWS environment",
+      alb: "Entry point",
+      eventbridge: "Scheduled runs",
+      ecs: "Prediction and seating API",
+      lambda: "Automatic retraining",
+      documentdb: "Settings and history",
+      s3: "Models and records",
+    },
+  },
+);
+
+function Seating({ lang }: Props) {
+  const t = seatingText[lang];
+  const tables = [25, 12, null, 5, 40, 18];
+  const next = 4;
   return (
-    <Frame caption="店内と画面はイメージです">
+    <Frame caption={t.caption}>
       <div className="fig-row">
         <div className="fig-col">
           <div className="fig-seat">
             <ul className="fig-tables">
-              {tables.map(([n, t]) => (
-                <li key={n} className={n === "4番" ? "fig-table-next" : t === "空席" ? "fig-table-free" : undefined}>
-                  <strong>{n}</strong>
-                  {t}
+              {tables.map((minutes, i) => (
+                <li key={i} className={i + 1 === next ? "fig-table-next" : minutes === null ? "fig-table-free" : undefined}>
+                  <strong>{t.table(i + 1)}</strong>
+                  {minutes === null ? t.free : t.left(minutes)}
                 </li>
               ))}
             </ul>
             <div className="fig-kiosk">
-              <p className="fig-label">受付の端末</p>
-              <p>2名様</p>
-              <p className="fig-big">4番席へ</p>
-              <p className="fig-note">約5分後にご案内</p>
+              <p className="fig-label">{t.kiosk}</p>
+              <p>{t.party}</p>
+              <p className="fig-big">{t.to}</p>
+              <p className="fig-note">{t.when}</p>
             </div>
           </div>
-          <p className="fig-label">空席の割合に応じて、配席の方針を変える</p>
+          <p className="fig-label">{t.policy}</p>
           <p className="fig-scale">
-            <span>効率：人数にちょうど合う席</span>
+            <span>{t.efficiency}</span>
             <span className="fig-scale-bar" aria-hidden="true" />
-            <span>快適さ：広い席、隣を空ける</span>
+            <span>{t.comfort}</span>
           </p>
         </div>
         <Arrow />
         <div className="fig-col fig-cloud">
-          <p className="fig-label">お客さんの AWS の環境</p>
+          <p className="fig-label">{t.cloud}</p>
           <div className="fig-arch">
             <Node title="ALB" tone="line">
-              入口
+              {t.alb}
             </Node>
             <Node title="EventBridge" tone="line">
-              定期実行
+              {t.eventbridge}
             </Node>
             <Node title="ECS" tone="accent">
-              予測・配席の API
+              {t.ecs}
             </Node>
             <Node title="Lambda" tone="accent">
-              自動で学習し直す
+              {t.lambda}
             </Node>
-            <Node title="DocumentDB">設定・履歴</Node>
-            <Node title="S3">モデル・実績</Node>
+            <Node title="DocumentDB">{t.documentdb}</Node>
+            <Node title="S3">{t.s3}</Node>
           </div>
         </div>
       </div>
@@ -313,44 +466,84 @@ function Seating() {
   );
 }
 
-function ShiftOptimization() {
-  type Cell = [number, number, string, "main" | "sub" | "swap" | "meet" | "gap" | "ok" | "ng" | "idle"];
-  const rows: [string, string, Cell[]][] = [
-    ["スタッフA", "主・機材①②", [[1, 1, "会議", "meet"], [3, 3, "主　勤務Y（機材①・2泊3日）", "swap"], [6, 2, "✓ 主はBの代わりになれる", "ok"]]],
-    ["スタッフB", "主・機材①", [[3, 3, "欠員", "gap"]]],
-    ["スタッフC", "主・機材②", [[1, 2, "主　勤務X（②・1泊2日）", "main"], [3, 3, "✕ 機材①を担当できない", "ng"], [6, 1, "会議", "meet"]]],
-    ["スタッフD", "副・機材①②", [[2, 4, "✕ 副は主の代わりになれない", "ng"], [6, 2, "副　勤務Z", "sub"]]],
-    ["スタッフE", "副・機材①・経験が浅い", [[3, 3, "副　勤務Y", "sub"], [6, 2, "✓ 経験のあるAと組む", "ok"]]],
-    ["スタッフF", "副・機材①②", [[1, 2, "副　勤務X", "sub"], [3, 3, "✕ 週の勤務時間が上限に近い", "ng"]]],
-    ["待機の要員", "", [[3, 3, "できるだけ使わない", "idle"]]],
-  ];
+type ShiftRow = [string, string, string[]];
+
+const shiftText = byLanguage(
+  {
+    caption: "スタッフと勤務はイメージです",
+    title: "欠員が出たときの組み直し",
+    label: "欠員が出たときのシフトの組み直しの例",
+    day: (d: number) => `${d}日`,
+    rows: [
+      ["スタッフA", "主・機材①②", ["会議", "主　勤務Y（機材①・2泊3日）", "✓ 主はBの代わりになれる"]],
+      ["スタッフB", "主・機材①", ["欠員"]],
+      ["スタッフC", "主・機材②", ["主　勤務X（②・1泊2日）", "✕ 機材①を担当できない", "会議"]],
+      ["スタッフD", "副・機材①②", ["✕ 副は主の代わりになれない", "副　勤務Z"]],
+      ["スタッフE", "副・機材①・経験が浅い", ["副　勤務Y", "✓ 経験のあるAと組む"]],
+      ["スタッフF", "副・機材①②", ["副　勤務X", "✕ 週の勤務時間が上限に近い"]],
+      ["待機の要員", "", ["できるだけ使わない"]],
+    ] as ShiftRow[],
+  },
+  {
+    en: {
+      caption: "Staff and duties are illustrative",
+      title: "Reworking shifts after an absence",
+      label: "Example of reworking shifts after an absence",
+      day: (d: number) => `Day ${d}`,
+      rows: [
+        ["Staff A", "Main · equipment ①②", ["Meeting", "Main: duty Y (equipment ①, 3 days, 2 nights)", "✓ A main can cover for B"]],
+        ["Staff B", "Main · equipment ①", ["Absent"]],
+        ["Staff C", "Main · equipment ②", ["Main: duty X (②, 2 days, 1 night)", "✕ Can't handle equipment ①", "Meeting"]],
+        ["Staff D", "Sub · equipment ①②", ["✕ A sub can't cover for a main", "Sub: duty Z"]],
+        ["Staff E", "Sub · equipment ① · less experienced", ["Sub: duty Y", "✓ Paired with experienced A"]],
+        ["Staff F", "Sub · equipment ①②", ["Sub: duty X", "✕ Close to the weekly hours cap"]],
+        ["Standby staff", "", ["Use as little as possible"]],
+      ],
+    },
+  },
+);
+
+type CellKind = "main" | "sub" | "swap" | "meet" | "gap" | "ok" | "ng" | "idle";
+
+const shiftCells: [number, number, CellKind][][] = [
+  [[1, 1, "meet"], [3, 3, "swap"], [6, 2, "ok"]],
+  [[3, 3, "gap"]],
+  [[1, 2, "main"], [3, 3, "ng"], [6, 1, "meet"]],
+  [[2, 4, "ng"], [6, 2, "sub"]],
+  [[3, 3, "sub"], [6, 2, "ok"]],
+  [[1, 2, "sub"], [3, 3, "ng"]],
+  [[3, 3, "idle"]],
+];
+
+function ShiftOptimization({ lang }: Props) {
+  const t = shiftText[lang];
   return (
-    <Frame caption="スタッフと勤務はイメージです">
-      <p className="fig-label">欠員が出たときの組み直し</p>
+    <Frame caption={t.caption}>
+      <p className="fig-label">{t.title}</p>
       <div className="fig-scroll">
-        <div className="fig-shift" role="table" aria-label="欠員が出たときのシフトの組み直しの例">
+        <div className="fig-shift" role="table" aria-label={t.label}>
           <div className="fig-shift-row fig-shift-head" role="row">
             <span role="columnheader" />
             {[1, 2, 3, 4, 5, 6, 7].map((d) => (
               <span key={d} role="columnheader">
-                {d}日
+                {t.day(d)}
               </span>
             ))}
           </div>
-          {rows.map(([name, skill, cells]) => (
+          {t.rows.map(([name, skill, texts], row) => (
             <div key={name} className="fig-shift-row" role="row">
               <span role="rowheader" className="fig-shift-name">
                 {name}
                 {skill ? <small>{skill}</small> : null}
               </span>
-              {cells.map(([start, span, text, kind]) => (
+              {shiftCells[row].map(([start, span, kind], i) => (
                 <span
                   key={start}
                   role="cell"
                   className={`fig-shift-cell fig-shift-${kind}`}
                   style={{ gridColumn: `${start + 1} / span ${span}` }}
                 >
-                  {text}
+                  {texts[i]}
                 </span>
               ))}
             </div>
@@ -361,43 +554,83 @@ function ShiftOptimization() {
   );
 }
 
-function DocumentReading() {
+const readingText = byLanguage(
+  {
+    caption: "帳票と値はイメージです",
+    paperLabel: "帳票の画像の例",
+    paper: ["請求書", "株式会社サンプル商事 御中", "請求日 2026/10/31", "合計金額 ¥128,700", "作業費A　1　90,000", "作業費B　3　27,000", "支払期限 2026/11/30"],
+    ocr: "文字とその位置を、確信度を付けて読む",
+    parallel: "並行して読む",
+    ai: "生成 AI",
+    aiBody: "どこに何の項目があるかを読む",
+    merge: "突合",
+    mergeBody: "独自のアルゴリズムで照らし合わせ、値を確定する",
+    fields: "取り出した項目",
+    rows: [
+      ["請求元", "サンプル商事"],
+      ["請求日", "2026-10-31"],
+      ["合計", "128,700"],
+      ["支払期限", "2026-11-30"],
+    ],
+    team: "PM と、外国籍の開発者3名のチームで開発",
+  },
+  {
+    en: {
+      caption: "Forms and values are illustrative",
+      paperLabel: "Example of a form image",
+      paper: ["Invoice", "To: Sample Trading Co., Ltd.", "Date 2026/10/31", "Total ¥128,700", "Labor A　1　90,000", "Labor B　3　27,000", "Due 2026/11/30"],
+      ocr: "Reads characters and their positions, with confidence scores",
+      parallel: "Read in parallel",
+      ai: "Generative AI",
+      aiBody: "Reads which field is where",
+      merge: "Reconcile",
+      mergeBody: "Cross-checks with a custom algorithm and settles the values",
+      fields: "Extracted fields",
+      rows: [
+        ["Issuer", "Sample Trading"],
+        ["Date", "2026-10-31"],
+        ["Total", "128,700"],
+        ["Due", "2026-11-30"],
+      ],
+      team: "Developed by a PM and a team of three developers of other nationalities",
+    },
+  },
+);
+
+function DocumentReading({ lang }: Props) {
+  const t = readingText[lang];
+  const [heading, to, date, total, ...lines] = t.paper;
   return (
-    <Frame caption="帳票と値はイメージです">
+    <Frame caption={t.caption}>
       <div className="fig-row">
-        <div className="fig-paper" aria-label="帳票の画像の例">
-          <p className="fig-paper-h">請求書</p>
-          <p>株式会社サンプル商事 御中</p>
-          <p className="fig-paper-r">請求日 2026/10/31</p>
-          <p className="fig-paper-total">合計金額 ¥128,700</p>
-          <p>作業費A　1　90,000</p>
-          <p>作業費B　3　27,000</p>
-          <p>支払期限 2026/11/30</p>
+        <div className="fig-paper" aria-label={t.paperLabel}>
+          <p className="fig-paper-h">{heading}</p>
+          <p>{to}</p>
+          <p className="fig-paper-r">{date}</p>
+          <p className="fig-paper-total">{total}</p>
+          {lines.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
         </div>
         <Arrow />
         <div className="fig-col">
           <Node title="OCR" icon={<ScanIcon size={20} />}>
-            文字とその位置を、確信度を付けて読む
+            {t.ocr}
           </Node>
-          <p className="fig-parallel">並行して読む</p>
-          <Node title="生成 AI" icon={<AreaIcon area="generative-ai" size={20} />} tone="accent">
-            どこに何の項目があるかを読む
+          <p className="fig-parallel">{t.parallel}</p>
+          <Node title={t.ai} icon={<AreaIcon area="generative-ai" size={20} />} tone="accent">
+            {t.aiBody}
           </Node>
         </div>
         <Arrow />
-        <Node title="突合" icon={<MergeIcon size={20} />} tone="line">
-          独自のアルゴリズムで照らし合わせ、値を確定する
+        <Node title={t.merge} icon={<MergeIcon size={20} />} tone="line">
+          {t.mergeBody}
         </Node>
         <Arrow />
         <table className="fig-table">
-          <caption>取り出した項目</caption>
+          <caption>{t.fields}</caption>
           <tbody>
-            {[
-              ["請求元", "サンプル商事"],
-              ["請求日", "2026-10-31"],
-              ["合計", "128,700"],
-              ["支払期限", "2026-11-30"],
-            ].map(([k, v]) => (
+            {t.rows.map(([k, v]) => (
               <tr key={k}>
                 <th scope="row">{k}</th>
                 <td>{v}</td>
@@ -415,47 +648,93 @@ function DocumentReading() {
           <PersonIcon size={22} />
           <PersonIcon size={22} />
         </span>
-        <p>PM と、外国籍の開発者3名のチームで開発</p>
+        <p>{t.team}</p>
       </div>
     </Frame>
   );
 }
 
-function GenerativeAi() {
+const chatText = byLanguage(
+  {
+    caption: "画面と回答はイメージです",
+    bot: "社内向けのチャットボット",
+    question: "出張の日当はいくらですか？",
+    answer: "国内出張の日当は、旅費規程の第12条により、1日あたり○○円です。",
+    source: "出典：旅費規程.pdf（4ページ）",
+    input: "質問を入力",
+    how: "回答の仕組み（RAG）と構成",
+    ask: "質問",
+    ui: "Next.js（画面）",
+    search: "関連する文書を探す",
+    generate: "回答を生成する",
+    index: "↑ 索引",
+    ingest: "文書の取り込み（索引を作る）",
+    documents: "社内文書",
+    batch: "取り込みのバッチ",
+    vectorize: "Python（ベクトル化）",
+    dashboard: "ダッシュボード",
+    stack: "Django＋MySQL",
+  },
+  {
+    en: {
+      caption: "Screen and answer are illustrative",
+      bot: "Internal chatbot",
+      question: "What is the daily allowance for business trips?",
+      answer: "Under Article 12 of the travel expense rules, the daily allowance for domestic trips is ○○ yen per day.",
+      source: "Source: Travel expense rules.pdf (page 4)",
+      input: "Ask a question",
+      how: "How answers are made (RAG) and the architecture",
+      ask: "Question",
+      ui: "Next.js (UI)",
+      search: "Find related documents",
+      generate: "Generate the answer",
+      index: "↑ Index",
+      ingest: "Ingest documents (build the index)",
+      documents: "Internal documents",
+      batch: "Ingestion batch",
+      vectorize: "Python (vectorization)",
+      dashboard: "Dashboard",
+      stack: "Django + MySQL",
+    },
+  },
+);
+
+function GenerativeAi({ lang }: Props) {
+  const t = chatText[lang];
   return (
-    <Frame caption="画面と回答はイメージです">
+    <Frame caption={t.caption}>
       <div className="fig-row">
-        <Mock title="社内向けのチャットボット">
-          <p className="fig-chat-q">出張の日当はいくらですか？</p>
+        <Mock title={t.bot}>
+          <p className="fig-chat-q">{t.question}</p>
           <div className="fig-chat-a">
-            <p>国内出張の日当は、旅費規程の第12条により、1日あたり○○円です。</p>
-            <p className="fig-chat-src">出典：旅費規程.pdf（4ページ）</p>
+            <p>{t.answer}</p>
+            <p className="fig-chat-src">{t.source}</p>
           </div>
-          <p className="fig-chat-input">質問を入力</p>
+          <p className="fig-chat-input">{t.input}</p>
         </Mock>
         <Arrow />
         <div className="fig-col fig-grow">
-          <p className="fig-label">回答の仕組み（RAG）と構成</p>
+          <p className="fig-label">{t.how}</p>
           <div className="fig-rag">
-            <Node title="質問">Next.js（画面）</Node>
+            <Node title={t.ask}>{t.ui}</Node>
             <Arrow />
-            <Node title="関連する文書を探す">Azure AI Search</Node>
+            <Node title={t.search}>Azure AI Search</Node>
             <Arrow />
-            <Node title="回答を生成する" icon={<AreaIcon area="generative-ai" size={20} />} tone="accent">
+            <Node title={t.generate} icon={<AreaIcon area="generative-ai" size={20} />} tone="accent">
               Azure OpenAI
             </Node>
           </div>
           <p className="fig-up">
-            <span className="fig-up-wide">↑ 索引</span>
-            <span className="fig-up-narrow">文書の取り込み（索引を作る）</span>
+            <span className="fig-up-wide">{t.index}</span>
+            <span className="fig-up-narrow">{t.ingest}</span>
           </p>
           <div className="fig-rag">
-            <Node title="社内文書">Azure Blob Storage</Node>
+            <Node title={t.documents}>Azure Blob Storage</Node>
             <Arrow />
-            <Node title="取り込みのバッチ">Python（ベクトル化）</Node>
+            <Node title={t.batch}>{t.vectorize}</Node>
             <span className="fig-gap" aria-hidden="true" />
-            <Node title="ダッシュボード" tone="line">
-              Django＋MySQL
+            <Node title={t.dashboard} tone="line">
+              {t.stack}
             </Node>
           </div>
         </div>
@@ -464,13 +743,41 @@ function GenerativeAi() {
   );
 }
 
-function DataPlatform() {
-  const roadmap = ["ロードマップ策定", "As-Is／To-Be の整理", "データ基盤の構築", "分析・生成 AI の活用"];
-  const sources = ["Excel・CSV", "業務システム", "申請・帳票", "部署ごとのファイル"];
+const platformText = byLanguage(
+  {
+    caption: "データの流れはイメージです",
+    roadmap: ["ロードマップ策定", "As-Is／To-Be の整理", "データ基盤の構築", "分析・生成 AI の活用"],
+    sources: ["Excel・CSV", "業務システム", "申請・帳票", "部署ごとのファイル"],
+    platform: "データ基盤",
+    steps: ["収集", "整形・クレンジング", "統合"],
+    collected: "集めたデータ",
+    collectedBody: "1か所に集める（BigQuery）",
+    analysis: "分析・可視化",
+    ai: "生成 AI の活用",
+    aiBody: "Gemini。問い合わせ・要約・報告書づくり",
+  },
+  {
+    en: {
+      caption: "The data flow is illustrative",
+      roadmap: ["Roadmap", "As-Is / To-Be", "Building the data platform", "Analysis and generative AI"],
+      sources: ["Excel and CSV", "Business systems", "Applications and forms", "Department files"],
+      platform: "Data platform",
+      steps: ["Collect", "Shape and clean", "Integrate"],
+      collected: "Collected data",
+      collectedBody: "Gathered in one place (BigQuery)",
+      analysis: "Analysis and visualization",
+      ai: "Using generative AI",
+      aiBody: "Gemini, for inquiries, summaries and reports",
+    },
+  },
+);
+
+function DataPlatform({ lang }: Props) {
+  const t = platformText[lang];
   return (
-    <Frame caption="データの流れはイメージです">
+    <Frame caption={t.caption}>
       <ol className="fig-roadmap">
-        {roadmap.map((r, i) => (
+        {t.roadmap.map((r, i) => (
           <li key={r} className={i < 2 ? "done" : i === 2 ? "now" : undefined}>
             {r}
           </li>
@@ -478,28 +785,28 @@ function DataPlatform() {
       </ol>
       <div className="fig-row">
         <ul className="fig-col fig-sources">
-          {sources.map((s) => (
+          {t.sources.map((s) => (
             <li key={s}>{s}</li>
           ))}
         </ul>
         <Arrow />
         <div className="fig-platform">
-          <p className="fig-label">データ基盤</p>
+          <p className="fig-label">{t.platform}</p>
           <div className="fig-row fig-row-tight">
             <ol className="fig-steps-mini">
-              <li>収集</li>
-              <li>整形・クレンジング</li>
-              <li>統合</li>
+              {t.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
             </ol>
             <Arrow />
-            <Node title="集めたデータ" icon={<AreaIcon area="forecasting" size={20} />} tone="accent">
-              1か所に集める（BigQuery）
+            <Node title={t.collected} icon={<AreaIcon area="forecasting" size={20} />} tone="accent">
+              {t.collectedBody}
             </Node>
           </div>
         </div>
         <Arrow />
         <div className="fig-col">
-          <Node title="分析・可視化">
+          <Node title={t.analysis}>
             Power BI
             <span className="fig-minibars" aria-hidden="true">
               <span style={{ height: 14 }} />
@@ -508,8 +815,8 @@ function DataPlatform() {
               <span style={{ height: 19 }} />
             </span>
           </Node>
-          <Node title="生成 AI の活用" icon={<AreaIcon area="generative-ai" size={20} />} tone="line">
-            Gemini。問い合わせ・要約・報告書づくり
+          <Node title={t.ai} icon={<AreaIcon area="generative-ai" size={20} />} tone="line">
+            {t.aiBody}
           </Node>
         </div>
       </div>
@@ -517,18 +824,53 @@ function DataPlatform() {
   );
 }
 
-function Hontabi() {
-  const flow = ["方針・承認・出荷の判断（私）", "実装とテスト（AI エージェント）", "lint・テスト・CI", "Vercel で公開"];
+const hontabiText = byLanguage(
+  {
+    caption: "画面は実際のアプリです",
+    flow: ["方針・承認・出荷の判断（私）", "実装とテスト（AI エージェント）", "lint・テスト・CI", "Vercel で公開"],
+    development: "開発（1人＋AI）",
+    libraryAlt: "ほんたびの画面。参加者が読みたい本の一覧",
+    library: "読みたい本と読んだ本を、みんなで見られる",
+    mapAlt: "ほんたびの画面。会で使う書店やカフェの地図",
+    map: "会で使う書店やカフェを、地図で探せる",
+    members: "参加者",
+    membersBody: "申込み・本の記録・地図",
+    organizers: "運営",
+    organizersBody: "受付・開催レポート・返信待ちの判断",
+    photoAlt: "本と旅人の読書会の参加者が、本を手に集まった写真",
+    photo: "アプリが回している読書会「本と旅人」",
+  },
+  {
+    en: {
+      caption: "Screens are from the actual app",
+      flow: ["Direction, approval and ship decisions (me)", "Implementation and tests (AI agents)", "Lint, tests and CI", "Published on Vercel"],
+      development: "Development (one person + AI)",
+      libraryAlt: "Hontabi screen: the list of books members want to read",
+      library: "Everyone can see the books members want to read and have read",
+      mapAlt: "Hontabi screen: a map of the bookstores and cafes the club uses",
+      map: "Find the bookstores and cafes the club uses on a map",
+      members: "Members",
+      membersBody: "Sign-ups, book records, map",
+      organizers: "Organizers",
+      organizersBody: "Check-in, event reports, deciding on pending replies",
+      photoAlt: "Members of the Hon to Tabibito book club gathered with books in hand",
+      photo: "Hon to Tabibito, the book club the app runs",
+    },
+  },
+);
+
+function Hontabi({ lang }: Props) {
+  const t = hontabiText[lang];
   return (
-    <Frame caption="画面は実際のアプリです">
+    <Frame caption={t.caption}>
       <div className="fig-row">
         <div className="fig-col">
-          <p className="fig-label">開発（1人＋AI）</p>
+          <p className="fig-label">{t.development}</p>
           <ol className="fig-steps">
-            {flow.map((step, i) => (
+            {t.flow.map((step, i) => (
               <li key={step}>
                 {step}
-                {i < flow.length - 1 ? <Arrow dir="down" /> : null}
+                {i < t.flow.length - 1 ? <Arrow dir="down" /> : null}
               </li>
             ))}
           </ol>
@@ -536,29 +878,29 @@ function Hontabi() {
         <Arrow />
         <div className="fig-shots">
           <figure className="screen">
-            <Image src={library} alt="ほんたびの画面。参加者が読みたい本の一覧" sizes="(max-width: 860px) 40vw, 200px" />
-            <figcaption>読みたい本と読んだ本を、みんなで見られる</figcaption>
+            <Image src={library} alt={t.libraryAlt} sizes="(max-width: 860px) 40vw, 200px" />
+            <figcaption>{t.library}</figcaption>
           </figure>
           <figure className="screen">
-            <Image src={map} alt="ほんたびの画面。会で使う書店やカフェの地図" sizes="(max-width: 860px) 40vw, 200px" />
-            <figcaption>会で使う書店やカフェを、地図で探せる</figcaption>
+            <Image src={map} alt={t.mapAlt} sizes="(max-width: 860px) 40vw, 200px" />
+            <figcaption>{t.map}</figcaption>
           </figure>
         </div>
         <Arrow />
         <div className="fig-col">
-          <Node title="参加者">申込み・本の記録・地図</Node>
-          <Node title="運営">受付・開催レポート・返信待ちの判断</Node>
+          <Node title={t.members}>{t.membersBody}</Node>
+          <Node title={t.organizers}>{t.organizersBody}</Node>
         </div>
       </div>
       <figure className="photo">
-        <Image src={gathering} alt="本と旅人の読書会の参加者が、本を手に集まった写真" sizes="(max-width: 860px) 100vw, 640px" />
-        <figcaption>アプリが回している読書会「本と旅人」</figcaption>
+        <Image src={gathering} alt={t.photoAlt} sizes="(max-width: 860px) 100vw, 640px" />
+        <figcaption>{t.photo}</figcaption>
       </figure>
     </Frame>
   );
 }
 
-const figures: Record<Slug, () => ReactNode> = {
+const figures: Record<Slug, (props: Props) => ReactNode> = {
   "demand-forecasting": DemandForecasting,
   "order-recommendation": OrderRecommendation,
   "document-analysis": DocumentAnalysis,
@@ -571,7 +913,7 @@ const figures: Record<Slug, () => ReactNode> = {
   hontabi: Hontabi,
 };
 
-export function CaseFigure({ slug }: { slug: Slug }) {
+export function CaseFigure({ slug, lang }: { slug: Slug; lang: Language }) {
   const Figure = figures[slug];
-  return <Figure />;
+  return <Figure lang={lang} />;
 }

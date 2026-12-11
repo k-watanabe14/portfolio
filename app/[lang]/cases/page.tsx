@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { caseStudies } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
-import { ComingSoon, Page, PageTitle, hasBody } from "../_components/site";
+import { Page, PageTitle } from "../_components/site";
 import { CaseFigure } from "../_components/case-figures";
 import { CasePhoto, hasCasePhoto } from "../_components/case-photo";
 import { CaseIndex } from "./case-index";
@@ -19,7 +19,6 @@ export async function generateMetadata({
 export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
-  if (!hasBody(lang)) return <ComingSoon lang={lang} path="/cases" />;
   const w = words[lang];
   const items = caseStudies(lang).map((c, i) => ({
     slug: c.slug,
@@ -33,7 +32,7 @@ export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
       <CasePhoto slug={c.slug} sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 360px" />
     ) : (
       <div className="case-card-figure">
-        <CaseFigure slug={c.slug} />
+        <CaseFigure slug={c.slug} lang={lang} />
       </div>
     ),
   }));

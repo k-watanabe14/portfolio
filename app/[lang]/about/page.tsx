@@ -12,12 +12,10 @@ import {
   TravelIcon,
 } from "../_components/icons";
 import {
-  ComingSoon,
   More,
   Page,
   PageTitle,
   Text,
-  hasBody,
 } from "../_components/site";
 import triathlon from "@/public/images/triathlon.jpg";
 import travel from "@/public/images/travel.jpg";
@@ -53,7 +51,6 @@ const technologies = [
 export default async function About({ params }: PageProps<"/[lang]/about">) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
-  if (!hasBody(lang)) return <ComingSoon lang={lang} path="/about" />;
   const w = words[lang];
   const t = content(lang).about;
   const periods = careerSteps.map((step) => {

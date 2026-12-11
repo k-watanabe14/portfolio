@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { content } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
-import { ComingSoon, Page, PageTitle, hasBody } from "../_components/site";
+import { Page, PageTitle } from "../_components/site";
 import { ContactForm } from "./contact-form";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
@@ -16,7 +16,6 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/contact">)
 export default async function Contact({ params }: PageProps<"/[lang]/contact">) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
-  if (!hasBody(lang)) return <ComingSoon lang={lang} path="/contact" />;
   const w = words[lang];
 
   return (

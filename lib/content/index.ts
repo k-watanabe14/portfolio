@@ -1,4 +1,5 @@
 import type { Language } from "../languages";
+import { en } from "./en";
 import { ja } from "./ja";
 
 export const ask = /［本人に聞く：[^］]*］/g;
@@ -306,16 +307,10 @@ export type Content = {
   cases: Record<Slug, CaseText>;
 };
 
-const contents: Partial<Record<Language, Content>> = { ja };
-
-export function hasContent(lang: Language) {
-  return lang in contents;
-}
+const contents: Record<Language, Content> = { ja, en };
 
 export function content(lang: Language): Content {
-  const found = contents[lang];
-  if (!found) throw new Error(`${lang} の本文が無い`);
-  return found;
+  return contents[lang];
 }
 
 export function caseStudies(lang: Language): CaseStudy[] {
