@@ -67,7 +67,7 @@
   background: var(--accent);
   box-shadow: 0 0 0 5px var(--accent-soft);
 }
-.page .tlYears {
+.tlYears {
   margin: 0;
   font-size: var(--text-sm);
   font-weight: 600;
@@ -134,7 +134,7 @@
   font-size: var(--text-sm);
   color: var(--color-secondary);
 }
-.page .sectionSub {
+.sectionSub {
   display: flex;
   align-items: center;
   gap: var(--space-03);
@@ -254,7 +254,7 @@
   gap: var(--space-02);
   padding: var(--space-04) var(--space-05);
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--glass);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   font-size: var(--text-sm);

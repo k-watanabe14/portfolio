@@ -27,7 +27,7 @@
 .caseFilter button[aria-pressed="true"] {
   border-color: var(--ink);
   background: var(--ink);
-  color: #fff;
+  color: var(--on-fill);
 }
 .caseFilterCount {
   font-size: var(--text-sm);
@@ -75,7 +75,7 @@
   justify-content: center;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #fff;
+  background: var(--bg);
 }
 .caseCardThumb img {
   width: 100%;
@@ -92,7 +92,7 @@
   flex: 1;
   padding: 20px 22px 24px;
 }
-.page .caseCardArea {
+.caseCardArea {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -112,14 +112,14 @@
   line-height: 1.6;
   letter-spacing: 0.02em;
 }
-.page .caseCardSummary {
+.caseCardSummary {
   flex: 1;
   margin: 10px 0 0;
   font-size: var(--text-sm);
   line-height: 1.8;
   color: var(--muted);
 }
-.page .caseCardMeta {
+.caseCardMeta {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 20px;

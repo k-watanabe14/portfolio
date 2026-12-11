@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme static {
-  --font-sans: var(--font-inter), var(--font-noto-sans-jp), -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
 
   --radius-sm: 8px;
   --radius-md: 16px;
@@ -35,6 +35,7 @@
   --text-4xl: 2.625rem;
   --text-5xl: 3.375rem;
 
+  --breakpoint-sm: 390px;
   --breakpoint-md: 672px;
   --breakpoint-lg: 1056px;
   --breakpoint-xl: 1312px;
@@ -60,6 +61,8 @@
   --measure: 40em;
 
   --bg: #ffffff;
+  --on-fill: var(--bg);
+  --glass: rgb(255 255 255 / 0.9);
   --panel: var(--color-layer);
   --ink: var(--color-ink);
   --muted: var(--color-muted);

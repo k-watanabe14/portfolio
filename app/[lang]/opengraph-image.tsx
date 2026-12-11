@@ -4,6 +4,7 @@ import { ImageResponse } from "next/og";
 import { content } from "@/lib/content";
 import { isLanguage, languages, type Language } from "@/lib/languages";
 import { words } from "@/lib/words";
+import { colors } from "@/lib/colors";
 
 export const alt = "Kazuma Watanabe";
 export const size = { width: 1200, height: 630 };
@@ -44,7 +45,7 @@ export default async function Image({ params }: { params: Promise<{ lang: string
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#ffffff" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: colors.bg }}>
         <img src={`data:image/jpeg;base64,${portrait}`} width={630} height={630} alt="" style={{ objectFit: "cover" }} />
         <div
           style={{
@@ -53,18 +54,18 @@ export default async function Image({ params }: { params: Promise<{ lang: string
             flexDirection: "column",
             justifyContent: "center",
             padding: "0 72px",
-            borderTop: "12px solid #1f4f8f",
+            borderTop: `12px solid ${colors.accent}`,
           }}
         >
-          <div style={{ fontSize: 28, color: "#1f4f8f" }}>{kicker}</div>
-          <div style={{ fontSize: 76, color: "#161616", marginTop: 20 }}>{name}</div>
-          {lang === "ja" ? <div style={{ fontSize: 30, color: "#525252", marginTop: 4 }}>Kazuma Watanabe</div> : null}
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 34, color: "#161616", marginTop: 48 }}>
+          <div style={{ fontSize: 28, color: colors.accent }}>{kicker}</div>
+          <div style={{ fontSize: 76, color: colors.ink, marginTop: 20 }}>{name}</div>
+          {lang === "ja" ? <div style={{ fontSize: 30, color: colors.secondary, marginTop: 4 }}>Kazuma Watanabe</div> : null}
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 34, color: colors.ink, marginTop: 48 }}>
             {message.split(/(?<=、)/).map((line) => (
               <div key={line}>{line}</div>
             ))}
           </div>
-          <div style={{ fontSize: 24, color: "#6f6f6f", marginTop: 48 }}>{domain}</div>
+          <div style={{ fontSize: 24, color: colors.muted, marginTop: 48 }}>{domain}</div>
         </div>
       </div>
     ),

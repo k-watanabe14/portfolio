@@ -43,7 +43,7 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
 
   return (
     <Page lang={lang} path={path}>
-      <main className={`${ui.wrap} ${styles.page} ${ui.page} ${styles.casePage}`}>
+      <main className={`${ui.wrap} ${ui.page} ${styles.casePage}`}>
         <nav aria-label={w.breadcrumb}>
           <ol className={styles.crumb}>
             <li>

@@ -53,7 +53,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
   return (
     <Page lang={lang} path="/about">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(lang) }} />
-      <main className={`${ui.wrap} ${styles.page} ${ui.page}`}>
+      <main className={`${ui.wrap} ${ui.page}`}>
         <PageTitle>{w.about}</PageTitle>
 
         <section className={styles.aboutIntro}>

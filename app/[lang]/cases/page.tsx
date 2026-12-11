@@ -36,7 +36,7 @@ export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
 
   return (
     <Page lang={lang} path="/cases">
-      <main className={`${ui.wrap} ${styles.page} ${ui.page}`}>
+      <main className={`${ui.wrap} ${ui.page}`}>
         <PageTitle>{w.cases}</PageTitle>
         <div className={styles.caseStage}>
           <CaseIndex lang={lang} items={items} />

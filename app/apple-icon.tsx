@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { colors } from "@/lib/colors";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
@@ -13,8 +14,8 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#1f4f8f",
-          color: "#ffffff",
+          background: colors.accent,
+          color: colors.bg,
           fontSize: 112,
           fontWeight: 700,
         }}

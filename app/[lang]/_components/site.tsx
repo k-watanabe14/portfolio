@@ -147,7 +147,7 @@ export function Footer({ lang, path }: { lang: Language; path: Path }) {
             {l === "ja" ? "日本語" : "English"}
           </Link>
         ))}
-      <small lang="en">© {new Date().getFullYear()} Kazuma Watanabe</small>
+      <small lang="en">© Kazuma Watanabe</small>
     </footer>
   );
 }

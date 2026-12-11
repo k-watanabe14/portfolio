@@ -11,7 +11,7 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgb(255 255 255 / 0.92);
+  background: var(--glass);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--color-border-subtle);
 }
@@ -53,7 +53,7 @@
   padding: var(--space-03) var(--space-05);
   border-radius: var(--radius-sm);
   background: var(--accent);
-  color: #fff;
+  color: var(--on-fill);
   transition: background-color 0.15s;
 }
 .siteNav .navCta:hover,
@@ -79,7 +79,7 @@
   border: 0;
   border-radius: var(--radius-sm);
   background: var(--accent);
-  color: #fff;
+  color: var(--on-fill);
   font: inherit;
   font-size: var(--text-base);
   font-weight: 500;
@@ -160,11 +160,10 @@
 .pageTitle {
   margin-bottom: var(--space-10);
 }
-.page .lead,
-.page p {
+:where(.page) :is(.lead, p) {
   max-width: var(--measure);
 }
-.page .lead {
+.lead {
   margin-top: 0;
 }
 .siteFooter {
