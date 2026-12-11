@@ -102,7 +102,7 @@ export const en: Content = {
       short: "Demand forecasting for store products",
       kind: "Previous employer (Accenture)",
       industry: "Retail",
-      role: "Developer and consultant",
+      role: "Developer",
       roleDetail: "I handled requirements definition, the migration to Python, the API implementation and forecast improvements. The team was about 50 people, with 2 reporting to me.",
       summary: "Moved a retailer's demand forecast from R code written for analysis into a production system that runs every day.",
       challenge: "The demand forecast ran on R code written for analysis, and the next step was to run it every day as a production system. Forecast accuracy for new products and event days was also an issue.",
