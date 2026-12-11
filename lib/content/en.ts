@@ -105,7 +105,7 @@ export const en: Content = {
       industry: "Retail",
       role: "Developer",
       roleDetail: "I handled requirements definition, the migration to Python, the API implementation and forecast improvements. The team was about 50 people, with 2 reporting to me.",
-      summary: "A retailer's demand forecast ran on R code written for analysis, and accuracy on new products and event days was also an issue. Moved it into a production system that runs every day, and made improvements for each source of error.",
+      summary: "Moved a retailer's demand forecast from R code written for analysis into a production system that runs every day.",
       challenge: "The demand forecast ran on R code written for analysis, and the next step was to run it every day as a production system. Forecast accuracy for new products and event days was also an issue.",
       actions: [
         "Move the R analysis code to a production system in Python",
@@ -123,7 +123,7 @@ export const en: Content = {
       industry: "Retail",
       role: "Developer and test lead",
       roleDetail: "I handled test planning, leading the team and the development guidelines. The team was about 100 people, with 4 reporting to me.",
-      summary: "At a retailer, order quantities depended on staff experience, and stockouts and waste varied from store to store. Ordering staff can now check a recommended quantity before placing their orders.",
+      summary: "At a retailer where stockouts and waste varied from store to store, ordering staff can now check a recommended quantity before ordering.",
       challenge: "The demand forecast had proven effective in a trial, and the next step was to make it usable in stores' daily ordering. Order quantities depended on staff experience, and stockouts and waste varied from store to store.",
       actions: [
         "Calculate order quantities from daily demand forecasts, taking stock and safety stock into account",
@@ -141,7 +141,7 @@ export const en: Content = {
       industry: "In-house product",
       role: "Developer and presales",
       roleDetail: "I handled development of the classification feature and demos for clients.",
-      summary: "Finding what you need in internal documents and inquiries takes time, and many clients could not prepare labeled data. Developed a product that groups similar documents even without it.",
+      summary: "Developed a product that groups similar documents, even for clients who cannot prepare labeled data.",
       challenge: "Finding what you need in large volumes of text, such as internal documents and inquiries, takes time. Many clients also could not prepare labeled data.",
       actions: [
         "Develop a product that ingests large volumes of text for search and analysis",
@@ -160,7 +160,7 @@ export const en: Content = {
       industry: "Construction",
       role: "PM and developer",
       roleDetail: "I handled requirements definition, data analysis, model validation and coordination with the client.",
-      summary: "In a construction company's office, finding a free room took effort, and air conditioning was sometimes left on in empty rooms. Counted the people in each room from cameras already installed, and established that the counts can be used to show free rooms and control the air conditioning.",
+      summary: "Counted people in a construction company's office from existing cameras, and found the counts usable to show free rooms and control air conditioning.",
       challenge: "In a construction company's office, nobody could tell how much the meeting rooms and work areas were used, and finding a free room took effort. Air conditioning was sometimes left on in empty rooms.",
       actions: [
         "Work out with the client what to detect, at what granularity and for what use, with the cameras already installed",
@@ -178,7 +178,7 @@ export const en: Content = {
       industry: "Manufacturing",
       role: "PM and developer",
       roleDetail: "I handled coordination and planning with the client, and development of the model, the API and automatic retraining.",
-      summary: "At a busy reception, staff could not tell which table would free up when, so guiding guests relied on experience. Built a system that predicts this from past arrivals and departures, and automatically guides guests to a seat that suits how busy the store is.",
+      summary: "Built a system that predicts when tables free up and guides guests to a seat that suits how busy the store is.",
       challenge: "At the stores the client runs, staff at a busy reception could not tell which table would free up when, so guiding and seating guests relied on experience. The client also wanted to change which tables to offer depending on how busy the store was.",
       actions: [
         "Build a regression model that predicts departure times from arrival and departure records",
@@ -197,7 +197,7 @@ export const en: Content = {
       industry: "Transportation",
       role: "PM",
       roleDetail: "I handled organizing the requirements and constraints, and running the project.",
-      summary: "In transportation, every sudden absence meant staff reworked the shifts by hand, working around overnight duties, the equipment each person can handle and more. Defined the unwritten rules as constraints, so reworked plans are now generated automatically.",
+      summary: "In transportation, shift plans that staff reworked by hand after each sudden absence are now generated automatically.",
       challenge: "Shifts involve pairing main and sub staff, overnight duties, the equipment each person can handle, caps on working hours, and meetings. Every time someone was suddenly absent, staff reworked the shifts by hand.",
       actions: [
         "Map the current adjustment work and list the conditions that have to be met",
@@ -215,7 +215,7 @@ export const en: Content = {
       industry: "Manufacturing",
       role: "PM",
       roleDetail: "I handled requirements coordination and planning, and led a development team of three developers of other nationalities.",
-      summary: "At a manufacturing site, staff read the invoices and delivery notes that business partners send by eye and typed them into a business system. Combined OCR and generative AI to extract the needed fields.",
+      summary: "At a manufacturer, combined OCR and generative AI to extract the needed fields from invoices and delivery notes once typed in by hand.",
       challenge: "At a manufacturing site, staff read invoices and delivery notes, in formats that differ by business partner, by eye and typed them into a business system. Because the contents are checked on the spot when received, reading speed also mattered.",
       actions: [
         "Read the text with OCR and the layout (where each field is and what it means) with generative AI, in parallel",
@@ -233,7 +233,7 @@ export const en: Content = {
       kind: "Client project",
       role: "Developer",
       roleDetail: "I handled everything from requirements and design to implementation, including the dashboard and batch jobs.",
-      summary: "With many company rules and manuals, finding the information you needed took time. Built a system that answers with sources, and several thousand employees use it.",
+      summary: "Built a system that answers from company rules and manuals with sources, and several thousand employees use it.",
       challenge: "There were many internal rules and manuals, and finding the information you needed took time. The company also needed an environment where generative AI could be used safely.",
       actions: [
         "Find documents related to a question and generate an answer with sources",
@@ -251,7 +251,7 @@ export const en: Content = {
       industry: "Manufacturing",
       role: "PM and consultant",
       roleDetail: "I handle interviews, organizing issues and planning, and hands-on support for the client.",
-      summary: "At a manufacturer, business data was scattered across each department's files and systems, so aggregating and analyzing it took effort. Created a roadmap, and the platform that brings the data into one place is now being built.",
+      summary: "At a manufacturer with data scattered across departments, created a roadmap; a platform to bring it into one place is now being built.",
       challenge: "Business data was scattered across each department's files and systems, so aggregating and analyzing it took effort. There was also no foundation for using generative AI in the business.",
       actions: [
         "Understand each department's data and workflow through interviews",
@@ -268,7 +268,7 @@ export const en: Content = {
       kind: "My own project",
       role: "Head",
       roleDetail: "I handle everything: planning, design, development and operation. AI agents (Claude Code) write the code. I approve the direction and specifications, check the screens and decide whether to ship, and I keep a record of what was decided.",
-      summary: "Sign-ups and check-in for Hon to Tabibito, the book club I head, were split across several tools. Since July 2026, I have been bringing them into one app, built alone with AI agents. It has 332 registered users (as of November 2026).",
+      summary: "Bringing sign-ups and check-in for the book club Hon to Tabibito into one app, built alone with AI agents.",
       challenge: "Sign-ups, check-in and records ran on Google Apps Script, AppSheet and spreadsheets. The setup was split across tools, updates lagged, and managing participation took effort.",
       actions: [
         "Bring sign-ups, check-in, event reports and book records into one app",
