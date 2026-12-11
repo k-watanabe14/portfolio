@@ -15,5 +15,6 @@ export default defineConfig({
     command: `npx next start -p ${port}`,
     url: `http://localhost:${port}/ja`,
     reuseExistingServer: false,
+    env: { RESEND_API_KEY: "", CONTACT_FROM: "" },
   },
 });
