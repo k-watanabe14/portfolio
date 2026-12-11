@@ -134,6 +134,7 @@
   display: grid;
   grid-template-columns: 7fr 5fr;
   gap: var(--space-06);
+  container-type: inline-size;
 }
 .serviceCard {
   display: flex;
@@ -198,6 +199,10 @@
   overflow: hidden;
   border-radius: var(--space-04);
   background: var(--color-layer-accent);
+}
+.serviceCasesOne .serviceCasePhoto {
+  aspect-ratio: auto;
+  height: calc(((100cqw - var(--space-06)) * 7 / 12 - 2 * var(--space-08) - var(--space-05)) / 2 * 9 / 16);
 }
 .serviceCasePhoto img {
   display: block;
@@ -312,6 +317,10 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-06);
     padding-top: var(--space-06);
+  }
+  .serviceCasesOne .serviceCasePhoto {
+    aspect-ratio: 16 / 9;
+    height: auto;
   }
   .areaTiles {
     gap: var(--space-04);
