@@ -8,10 +8,22 @@ import { ComingSoon, Page, PageTitle, hasBody } from "../_components/site";
 import { CaseFigure } from "../_components/case-figures";
 import { CaseIndex } from "./case-index";
 import occupancy from "@/public/images/cases/occupancy.jpg";
+import demandForecasting from "@/public/images/cases/demand-forecasting.jpg";
+import orderRecommendation from "@/public/images/cases/order-recommendation.jpg";
+import documentAnalysis from "@/public/images/cases/document-analysis.jpg";
+import seating from "@/public/images/cases/seating.jpg";
+import shiftOptimization from "@/public/images/cases/shift-optimization.jpg";
+import documentReading from "@/public/images/cases/document-reading.jpg";
+import generativeAi from "@/public/images/cases/generative-ai.jpg";
+import dataPlatform from "@/public/images/cases/data-platform.jpg";
 import gathering from "@/public/images/hontabi/gathering.jpg";
 
-// カードの上の画。写真のある事例は写真、まだ無い事例は概念図を縮めて置く（docs/decisions/0060）
-const photos: Record<string, StaticImageData> = { occupancy, hontabi: gathering };
+// カードの上の画。CC0 の写真と、空室の事例の写真、本と旅人の開催の写真（docs/decisions/0060・0062）。写真の無い事例は概念図を縮めて置く
+const photos: Record<string, StaticImageData> = {
+  "demand-forecasting": demandForecasting, "order-recommendation": orderRecommendation, "document-analysis": documentAnalysis, "seating": seating, "shift-optimization": shiftOptimization, "document-reading": documentReading, "generative-ai": generativeAi, "data-platform": dataPlatform,
+  occupancy,
+  hontabi: gathering,
+};
 
 export async function generateMetadata({
   params,
