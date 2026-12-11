@@ -6,7 +6,7 @@ import { AreaIcon } from "./icons";
 import { href } from "./site";
 
 // 経験の領域と担当した工程の図。領域ごとに案件を並べ、担当した工程を帯で塗る（docs/decisions/0048）
-// 何ができる人かを、読まずに見て分かるようにする。トップと事例のページで同じものを使う
+// 何ができる人かを、読まずに見て分かるようにする。トップだけに置く（docs/decisions/0051）
 // 見出しの行は目で見るためのもの。読み上げでは、各案件の帯が工程の名前ごと読まれる
 export function Coverage({ lang }: { lang: Language }) {
   const w = words[lang];

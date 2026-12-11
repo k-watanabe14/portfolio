@@ -39,8 +39,6 @@ export type CaseStudy = {
   // 図のほかに文で残すこと（使った情報、本と旅人のことなど）
   notes?: { heading: string; body: string }[];
   technologies: string[];
-  // 事例のページの「代表的な事例」に出す（docs/decisions/0043）
-  representative?: boolean;
 };
 
 // 中身は本人の経歴書（career.pptx、2026-12-11 版）による（docs/decisions/0042）。並びも題も経歴書のとおり
@@ -227,7 +225,6 @@ export const caseStudies: CaseStudy[] = [
     result:
       "OCR の正確な文字と、生成 AI のレイアウトの理解を組み合わせ、書式の違う帳票からも必要な項目を取り出せるようにしました。",
     technologies: ["Python", "AWS", "GitLab", "PaddleOCR", "Claude", "Next.js"],
-    representative: true,
   },
   {
     slug: "generative-ai",
@@ -254,7 +251,6 @@ export const caseStudies: CaseStudy[] = [
     result:
       "数千人規模の社員が使う社内向けのチャットボットを作り、社内文書をもとにした回答を得られるようにしました。運用と審査に要る仕組みも整えました。",
     technologies: ["Python", "TypeScript", "Next.js", "Streamlit", "Django", "MySQL", "Azure"],
-    representative: true,
   },
   {
     slug: "data-platform",
@@ -282,7 +278,6 @@ export const caseStudies: CaseStudy[] = [
     result:
       "社内のデータ活用のロードマップを作りました。As-Is と To-Be の整理をもとに、いまはデータ基盤の構築を進めています。",
     technologies: ["Python", "SQL", "BigQuery", "Gemini", "Power BI"],
-    representative: true,
   },
   {
     slug: "hontabi",
@@ -320,7 +315,6 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     technologies: ["TypeScript", "Next.js", "React", "Prisma", "Supabase", "Vercel", "GitHub", "Claude Code"],
-    representative: true,
   },
 ];
 

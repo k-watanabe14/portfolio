@@ -1,10 +1,9 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { ask, caseMeta, caseStudies, site, type CaseStudy } from "@/lib/content";
+import { ask, site } from "@/lib/content";
 import { languages, original, type Language } from "@/lib/languages";
 import { words } from "@/lib/words";
-import { AreaIcon } from "./icons";
 
 // 見た目の手本は yasudayuko.com（docs/rules/screen.md 4章）。縦書きの見出しと英字のラベル、丸い矢印のリンク
 
@@ -180,40 +179,3 @@ export function ComingSoon({ lang, path }: { lang: Language; path: Path }) {
 }
 
 export const hasBody = (lang: Language) => lang === original;
-
-// トップでは題だけを並べる。件数が多いので、要約は事例のページに任せる（docs/decisions/0042）
-// 代表的な事例を、要約つきで並べる。各件は詳細のページへ飛ぶ（docs/decisions/0043）
-export function CaseList({ lang, items }: { lang: Language; items: CaseStudy[] }) {
-  return (
-    <ol className="case-list">
-      {items.map((c) => (
-        <li key={c.slug}>
-          <p className="case-meta">
-            <AreaIcon area={c.area} size={18} />
-            {c.field}　{caseMeta(c)}
-          </p>
-          <Link className="case-title" href={href(lang, `/cases/${c.slug}`)}>
-            {c.title}
-          </Link>
-          <p>
-            <Text>{c.summary}</Text>
-          </p>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-// 事例は、仕事（依頼と前職）を主に、開発（自分で作ったもの）を副に置く（docs/decisions/0039）
-export function CaseGroups({ lang }: { lang: Language }) {
-  const w = words[lang];
-  return (
-    <>
-      <CaseList lang={lang} items={caseStudies.filter((c) => c.group === "work" && c.representative)} />
-      <div className="sub">
-        <h3 className="sub-heading">{w.development}</h3>
-        <CaseList lang={lang} items={caseStudies.filter((c) => c.group === "development" && c.representative)} />
-      </div>
-    </>
-  );
-}
