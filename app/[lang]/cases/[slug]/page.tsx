@@ -8,7 +8,7 @@ import { CaseFigure } from "../../_components/case-figures";
 import { ActionIcon, AreaIcon, ChallengeIcon, ResultIcon } from "../../_components/icons";
 import { ComingSoon, More, Page, Text, hasBody, href } from "../../_components/site";
 
-// 事例は1件ずつのページにする（docs/decisions/0043）。一覧に無い事例は 404
+// 事例は1件ずつのページにする。一覧に無い事例は 404
 export async function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
 }
@@ -28,7 +28,7 @@ export async function generateMetadata({
   };
 }
 
-// 経歴書のスライドと同じ中身で、縦1列に並べる（docs/decisions/0044・0045）。上に題と事実、幅いっぱいに概念図、その下に「背景と課題 → 取り組み → 結果」、役割・工程・技術を縦に積む
+// 経歴書のスライドと同じ中身で、縦1列に並べる。上に題と事実、幅いっぱいに概念図、その下に「背景と課題 → 取り組み → 結果」、役割・工程・技術を縦に積む
 export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[slug]">) {
   const { lang, slug } = await params;
   const c = caseBySlug(slug);

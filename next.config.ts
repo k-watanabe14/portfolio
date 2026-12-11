@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // **Cache Components は入れない**（ひな形の既定はオン。docs/decisions/0006）
+  // **Cache Components は入れない**（ひな形の既定はオン）
   // 内部リンクの行き先が無ければ、型検査で落ちる（docs/rules/test.md）
   typedRoutes: true,
   experimental: {

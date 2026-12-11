@@ -2,7 +2,7 @@
 
 import { site } from "@/lib/content";
 
-// お問い合わせのフォームの送り先。Vercel の関数から Resend で送り、内容は保存しない（docs/decisions/0002・0046）
+// お問い合わせのフォームの送り先。Vercel の関数から Resend で送り、内容は保存しない
 // 要る環境変数：RESEND_API_KEY（Resend の鍵）、CONTACT_FROM（送り主。Resend で確かめたドメインのアドレス）
 
 export type ContactState = { status: "idle" | "sent" | "invalid" | "failed" };

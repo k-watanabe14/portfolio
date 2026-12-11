@@ -5,7 +5,7 @@ import { ask } from "@/lib/content";
 import { languages, original, type Language } from "@/lib/languages";
 import { words } from "@/lib/words";
 
-// 見出しは横書き。大きな英字の下に日本語を添える（docs/decisions/0061）
+// 見出しは横書き。大きな英字の下に日本語を添える
 
 // 言語より後ろの道。ヘッダーと言語の切り替えが同じ値を見る
 export type Path = "" | "/cases" | `/cases/${string}` | "/about" | "/contact";
@@ -41,7 +41,7 @@ export function Heading({ en, children, level = 2 }: { en: string; children: Rea
 }
 
 // リンクとボタン。IBM Carbon Design System の Button に沿い、主な行き先は塗りのボタン（primary）、
-// ほかは文字と矢印にする（docs/decisions/0062）。ほかのサイトへ飛ぶものは、矢印を斜めにして分ける（docs/decisions/0048）
+// ほかは文字と矢印にする。ほかのサイトへ飛ぶものは、矢印を斜めにして分ける
 export function More({
   href: to,
   children,
@@ -98,7 +98,7 @@ function current(path: Path, to: Path) {
   return path === to || path.startsWith(`${to}/`);
 }
 
-// 全幅のバー。PC では上に残す。お問い合わせだけを塗りのボタンにする（docs/decisions/0062）
+// 全幅のバー。PC では上に残す。お問い合わせだけを塗りのボタンにする
 // 言語の切り替えはフッターにある
 export function Header({ lang, path }: { lang: Language; path: Path }) {
   const w = words[lang];
@@ -150,7 +150,7 @@ export function PageTitle({ en, children }: { en: string; children: ReactNode })
   );
 }
 
-// どのページも、お問い合わせへの1行で終える（docs/decisions/0035・0053）
+// どのページも、お問い合わせへの1行で終える
 export function ContactEnd({ lang }: { lang: Language }) {
   const w = words[lang];
   return (
@@ -163,7 +163,7 @@ export function ContactEnd({ lang }: { lang: Language }) {
   );
 }
 
-// 言語の切り替えと、著作権の表示。LinkedIn はトップの経歴の段と自己紹介のページにある（docs/decisions/0057・0062）
+// 言語の切り替えと、著作権の表示。LinkedIn はトップの経歴の段と自己紹介のページにある
 export function Footer({ lang, path }: { lang: Language; path: Path }) {
   return (
     <footer className="site-footer">

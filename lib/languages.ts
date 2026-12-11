@@ -1,4 +1,4 @@
-// **言語の一覧はここだけが持つ**（docs/decisions/0003）。足せば /[lang] の全ページに広がる
+// **言語の一覧はここだけが持つ**。足せば /[lang] の全ページに広がる
 export const languages = ["ja", "en"] as const;
 
 export type Language = (typeof languages)[number];
@@ -6,7 +6,7 @@ export type Language = (typeof languages)[number];
 // 原本の言語。ほかの言語はここから書き直す（docs/rules/languages.md）
 export const original: Language = "ja";
 
-// `/` で、ブラウザの言語設定がどの言語にも当たらない人の行き先（docs/decisions/0005）
+// `/` で、ブラウザの言語設定がどの言語にも当たらない人の行き先
 export const fallback: Language = "en";
 
 export function isLanguage(value: string): value is Language {

@@ -3,7 +3,7 @@ import { Cormorant_Garamond, Lato, Noto_Sans_JP } from "next/font/google";
 import { isLanguage, languages, original } from "@/lib/languages";
 import "../globals.css";
 
-// 本文は細い書体。見出しの英字は太字（docs/decisions/0061）
+// 本文は細い書体。見出しの英字は太字
 const font = Noto_Sans_JP({ subsets: ["latin"], weight: ["300", "400", "500"], display: "swap", variable: "--font-ja" });
 const latin = Lato({ subsets: ["latin"], weight: ["300", "400", "700"], style: ["normal", "italic"], display: "swap", variable: "--font-en" });
 const numerals = Cormorant_Garamond({ subsets: ["latin"], weight: ["300"], display: "swap", variable: "--font-num" });

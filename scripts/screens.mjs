@@ -6,7 +6,7 @@
 //       npm run screens -- http://localhost:3200 /works   各言語の /works
 //
 // 撮った画像は .screens/ に置く（git に入れない）。撮るたびに前のものは消す。
-// **言語の一覧は lib/languages.ts だけが持つ**（docs/decisions/0003）。足せば、撮る言語も増える。
+// **言語の一覧は lib/languages.ts だけが持つ**。足せば、撮る言語も増える。
 // 開けなかったページ（400 以上）と、ブラウザの中で起きたエラーがあれば、撮ったうえで落とす
 import { mkdirSync, rmSync } from "node:fs";
 import { chromium } from "playwright";

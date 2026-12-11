@@ -1,7 +1,7 @@
 // プロトタイプの本文（#1・#4）。日本語だけ。英語の版は、本文が固まってから書き直す（docs/rules/languages.md）。
-// 並びは docs/decisions/0035、載せてよい範囲は docs/rules/content.md。
+// 載せてよい範囲は docs/rules/content.md。
 // **［本人に聞く：…］は、まだ本人から事実をもらっていないところ。** 画面では色を変えて出す。公開の前にすべて埋める
-// 本文は MDX に移す（docs/decisions/0002）。いまは中身と並びを確かめるために、ここに置く
+// 本文は MDX に移す。いまは中身と並びを確かめるために、ここに置く
 
 export const ask = /［本人に聞く：[^］]*］/g;
 
@@ -23,7 +23,7 @@ export type CaseStudy = {
   title: string;
   // 経験の領域の一覧に出す短い名前
   short: string;
-  // 依頼の案件は「依頼」とだけ書き、どの委託元の案件かは書かない（docs/decisions/0042）
+  // 依頼の案件は「依頼」とだけ書き、どの委託元の案件かは書かない
   kind: string;
   // お客さんの業種。無いものは書かない
   industry?: string;
@@ -31,7 +31,7 @@ export type CaseStudy = {
   role: string;
   roleDetail: string;
   phases: Phase[];
-  // 題の下の要約。何をした案件かだけを書き、自分の担当や役割は書かない。役割は「役割」の項目が持つ（docs/decisions/0050）
+  // 題の下の要約。何をした案件かだけを書き、自分の担当や役割は書かない。役割は「役割」の項目が持つ
   summary: string;
   challenge: string;
   actions: string[];
@@ -41,7 +41,7 @@ export type CaseStudy = {
   technologies: string[];
 };
 
-// 中身は本人の経歴書（career.pptx、2026-12-11 版）による（docs/decisions/0042）。並びも題も経歴書のとおり
+// 中身は本人の経歴書（career.pptx、2026-12-11 版）による。並びも題も経歴書のとおり
 export const caseStudies: CaseStudy[] = [
   {
     slug: "demand-forecasting",

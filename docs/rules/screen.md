@@ -32,8 +32,7 @@ language version of a site」と書き、理由を、人にも検索エンジン
 **選ぶのは読む人。** 全ページに、ほかの言語の版へのリンクを置く。
 
 **例外は `/` だけ。** どの言語の版でもない入口なので、ブラウザの言語設定で各言語のトップへ送る。
-Google Search Central も、x-default の例に「auto-redirecting home pages」を挙げている
-（[0005](../decisions/0005-the-root-sends-visitors-by-browser-language.md)）。
+Google Search Central も、x-default の例に「auto-redirecting home pages」を挙げている。
 
 **飛び先は、同じページのほかの言語の版。** トップへ戻さない。
 その言語の版が無いページ（1言語の記事）では、その言語を出さない。
@@ -45,7 +44,7 @@ W3C は「Translate the menu options into the target language」と書いてい�
 
 **旗を使わない。** 旗は国を指し、言語を指さない。英語を話す国は1つではない。
 
-言語の切り替えは、全ページのフッターに置く。ヘッダーに置くと、メニューの1つに見える（[0062](../decisions/0062-a-sticky-header-with-a-contact-button-and-the-language-link-in-the-footer.md)）。
+言語の切り替えは、全ページのフッターに置く。ヘッダーに置くと、メニューの1つに見える。
 
 ## 3. 読みやすさ
 
@@ -64,7 +63,7 @@ W3C は「Translate the menu options into the target language」と書いてい�
 
 ## 4. 見た目
 
-**見た目は好みで決めない。目的（[0001](../decisions/0001-the-site-exists-to-bring-in-contract-work.md)）に合うかで決める。**
+**見た目は好みで決めない。目的（[design.md](./design.md)「目的と読み手」）に合うかで決める。**
 良し悪しを決めるのは訪問者で、本人ではない。
 好みは、目的に合う案が複数あるときの決め手と、「営業でこの URL を渡したくない」という拒否権にだけ使う。
 
@@ -74,17 +73,14 @@ W3C は「Translate the menu options into the target language」と書いてい�
 本人は、それを見れば AI が作ったと分かり、多くのサイトに紛れるとしている（本人の見方、2026-10-30）。
 使わない型は [design.md](./design.md) 4章にある。
 
-決まった手本のサイトは置かない。本人が挙げたサイトは参考で、その通りには作らない（本人の判断、2026-12-11。[0061](../decisions/0061-no-model-site-and-headings-run-horizontally.md)）。画面の作りは、いまのサイトとアプリの定石に沿い、沿う先を名指しする（[0052](../decisions/0052-the-model-site-sets-the-direction-and-the-ui-follows-current-practice.md)）。
+決まった手本のサイトは置かない。本人が挙げたサイトは参考で、その通りには作らない（本人の判断、2026-12-11）。画面の作りは、いまのサイトとアプリの定石に沿い、沿う先を名指しする。
 最初の画面の並べ方は、本人が出した例（codingnepalweb.com の「Build a Responsive Portfolio Website」）に沿う。
-最初の画面の並べ方は [0037](../decisions/0037-the-first-screen-puts-text-left-and-a-round-photo-right.md)、
-ロゴ・ファビコン・共有されたときの画像は [0038](../decisions/0038-make-the-logo-favicon-and-share-image-from-my-name-and-photo.md) にある。
 
 | 決まり | 理由 |
 |---|---|
-| **最初の画面には、本人の写真を1枚、控えめな大きさで置く**（[0041](../decisions/0041-keep-the-photo-on-the-first-screen-small.md)）。飾り（カード・帯・数字の並び・手順・傾けた重ね・影）を足さない。その下に続く事例の並びは、中身の並びであって飾りではない（[0035](../decisions/0035-the-order-on-each-page.md)） | 実在の人の写真はよく見られ、素材写真は無視される。狙いは「顔の見えない組織に、実在の人を結びつけること」（Nielsen「Photos as Web Content」NN/g、2010）。**主役が無く飾りの多い画面は、いかにも生成AIが作ったものに見える**（3回作って3回とも本人に外された、2026-10-29） |
+| **最初の画面には、本人の写真を1枚、控えめな大きさで置く**。飾り（カード・帯・数字の並び・手順・傾けた重ね・影）を足さない。その下に続く事例の並びは、中身の並びであって飾りではない | 実在の人の写真はよく見られ、素材写真は無視される。狙いは「顔の見えない組織に、実在の人を結びつけること」（Nielsen「Photos as Web Content」NN/g、2010）。**主役が無く飾りの多い画面は、いかにも生成AIが作ったものに見える**（3回作って3回とも本人に外された、2026-10-29） |
 | **最初の画面で、何をする人かを伝える。** 小さな見出しに役割を主役から順に、大きく名前、その下に2〜3行 | 利用者は10〜20秒でページを離れることが多い。「数分の注意を得るには、10秒以内に価値の提案をはっきり伝えなければならない」（Nielsen「How Long Do Users Stay on Web Pages?」NN/g、2011） |
-| **次の一手は2つだけ。** 相談する（主）と、事例を見る | 相談は目的の1（[0001](../decisions/0001-the-site-exists-to-bring-in-contract-work.md)）。事例は、買い手が相手を選ぶ基準の1位（関係する経験と専門性、Hinge Research Institute「Inside the Buyer's Brain」）を示す。経歴の要点は、最初の画面の確かめられる事実で伝える（0035）（本人の判断、2026-10-30） |
-| **灰色の地に白い帯、細い書体、縦書きの見出しと英字のラベル** | 0039 で手本に合わせたもの。0052 で手本をなぞるのはやめたので、そのページに手を入れるときに見直す |
+| **次の一手は2つだけ。** 相談する（主）と、事例を見る | 相談は目的の1（[design.md](./design.md)「目的と読み手」）。事例は、買い手が相手を選ぶ基準の1位（関係する経験と専門性、Hinge Research Institute「Inside the Buyer's Brain」）を示す。経歴の要点は、最初の画面の確かめられる事実で伝える（本人の判断、2026-10-30） |
 
 ### 目的に合うかは、5秒テストで確かめる
 

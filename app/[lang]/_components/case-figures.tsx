@@ -7,9 +7,9 @@ import occupancy from "@/public/images/cases/occupancy.jpg";
 import { AreaIcon, MergeIcon, PersonIcon, ScanIcon } from "./icons";
 import { OrderFigure } from "./order-figure";
 
-// 事例の詳細のページの概念図（docs/decisions/0043）。経歴書の図を、このサイトの見た目で描き直したもの。
+// 事例の詳細のページの概念図。経歴書の図を、このサイトの見た目で描き直したもの。
 // 帳票・画面・数値は説明用のイメージで、お客さんの実物ではない。お客さんを推し量れる例（商品名など）は出さない。
-// 実物の画面と写真は、ほんたびだけ。空室の事例の写真は経歴書と同じ素材の写真（docs/decisions/0059）
+// 実物の画面と写真は、ほんたびだけ。空室の事例の写真は経歴書と同じ素材の写真
 
 function Arrow({ dir = "right" }: { dir?: "right" | "down" }) {
   return <span className={`fig-arrow fig-arrow-${dir}`} aria-hidden="true" />;
@@ -128,7 +128,7 @@ function DemandForecasting() {
   );
 }
 
-// 触って動く図の試作（docs/decisions/0058）。折れ線はここで描き、切り替えと計算は OrderFigure が受け持つ
+// 触って動く図の試作。折れ線はここで描き、切り替えと計算は OrderFigure が受け持つ
 function OrderRecommendation() {
   return (
     <Frame caption="画面と数値はイメージです">
@@ -217,7 +217,7 @@ function DocumentAnalysis() {
   );
 }
 
-// 経歴書と同じ写真に、検出の枠を重ねる（docs/decisions/0059）。枠の位置は経歴書のスライドのまま、写真に対する割合で置く
+// 経歴書と同じ写真に、検出の枠を重ねる。枠の位置は経歴書のスライドのまま、写真に対する割合で置く
 function Occupancy() {
   // 左・上・幅・高さ（%）と確信度
   const people = [

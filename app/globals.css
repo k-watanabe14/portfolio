@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-/* 決まった手本のサイトは無い。人が挙げたサイトは参考で、その通りには作らない（docs/decisions/0061）。
-   部品はいまのサイトとアプリの定石に沿う（docs/decisions/0052）。
+/* 決まった手本のサイトは無い。人が挙げたサイトは参考で、その通りには作らない。
+   部品はいまのサイトとアプリの定石に沿う。
    AI が作ったように見える型（数字の枠、角の丸い箱と丸いラベル）は使わない（docs/rules/design.md 4章）。
    色と大きさの値はプロトタイプの仮の値 */
 :root {
@@ -12,7 +12,7 @@
   --rule: #bdbdbd;
   --ask: #fff1c2;
   --placeholder: #e6e6e6;
-  /* 事例の図と経験の領域に使う1色（docs/decisions/0043） */
+  /* 事例の図と経験の領域に使う1色 */
   --accent: #1f4f8f;
   --accent-soft: #e8eef6;
   --step: #4a5561;
@@ -51,7 +51,7 @@ a:focus-visible {
 }
 
 /* ヘッダー。左に名前、右上の白い帯にメニュー */
-/* ヘッダー。全幅のバーで、PC では上に残す。お問い合わせだけを塗りのボタンにする（docs/decisions/0062） */
+/* ヘッダー。全幅のバーで、PC では上に残す。お問い合わせだけを塗りのボタンにする */
 .site-header {
   position: sticky;
   top: 0;
@@ -120,7 +120,7 @@ a:focus-visible {
   background: var(--accent);
 }
 
-/* リンクとボタン。IBM Carbon Design System の Button に沿う（docs/decisions/0062）。
+/* リンクとボタン。IBM Carbon Design System の Button に沿う。
    主な行き先は塗りのボタン、ほかは下線の文字と矢印。角は丸めない */
 .button {
   display: inline-flex;
@@ -210,7 +210,7 @@ a:focus-visible {
   gap: 8px 28px;
 }
 
-/* 見出し。大きな英字の下に、日本語を添える（docs/decisions/0061）。読み上げは日本語だけ */
+/* 見出し。大きな英字の下に、日本語を添える。読み上げは日本語だけ */
 .heading {
   display: grid;
   gap: 10px;
@@ -231,7 +231,7 @@ a:focus-visible {
   letter-spacing: 0.2em;
 }
 
-/* 最初の画面。文字を左に、丸く切り抜いた写真を右に（docs/decisions/0037）。写真は控えめな大きさにする（docs/decisions/0041） */
+/* 最初の画面。文字を左に、丸く切り抜いた写真を右に。写真は控えめな大きさにする */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -268,7 +268,7 @@ a:focus-visible {
   font-size: 17px;
   line-height: 2.1;
 }
-/* 何をする人かを1行で（docs/decisions/0054） */
+/* 何をする人かを1行で */
 .hero-message {
   margin: 40px 0 0;
   word-break: auto-phrase;
@@ -306,7 +306,7 @@ a:focus-visible {
   margin-inline: auto;
   padding: 96px var(--gutter);
 }
-/* 白い段。左右とも画面の端まで地を敷き、中身は 1120px の中に置く（docs/decisions/0062） */
+/* 白い段。左右とも画面の端まで地を敷き、中身は 1120px の中に置く */
 .panel {
   position: relative;
   max-width: none;
@@ -318,7 +318,7 @@ a:focus-visible {
   justify-self: end;
 }
 
-/* 頼めること。流れを矢羽で示し、その下に2つの仕事を、受け持つ範囲の幅の帯で重ねる（docs/decisions/0054） */
+/* 頼めること。流れを矢羽で示し、その下に2つの仕事を、受け持つ範囲の幅の帯で重ねる */
 .service {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -386,7 +386,7 @@ a:focus-visible {
   margin: 0 0 28px;
 }
 
-/* 経歴の段。左に縦書きの見出し、右に丸い写真と3行（docs/decisions/0048） */
+/* 経歴の段。左に縦書きの見出し、右に丸い写真と3行 */
 .profile {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -454,7 +454,7 @@ a:focus-visible {
 }
 
 
-/* ページの終わりの、お問い合わせへの1行（docs/decisions/0053） */
+/* ページの終わりの、お問い合わせへの1行 */
 .contact-end {
   display: flex;
   flex-wrap: wrap;
@@ -472,7 +472,7 @@ a:focus-visible {
   font-size: 17px;
 }
 
-/* フッター。言語の切り替えと著作権の表示（docs/decisions/0062） */
+/* フッター。言語の切り替えと著作権の表示 */
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -640,7 +640,7 @@ mark.ask {
   color: var(--accent);
 }
 
-/* 事例の詳細のページ。縦1列に並べる（docs/decisions/0044） */
+/* 事例の詳細のページ。縦1列に並べる */
 .crumb {
   margin: 0 0 32px;
   font-size: 13px;
@@ -787,7 +787,7 @@ mark.ask {
   text-align: right;
 }
 
-/* 事例の概念図（docs/decisions/0043）。角は丸めない */
+/* 事例の概念図。角は丸めない */
 .icon {
   display: inline-block;
 }
@@ -1020,7 +1020,7 @@ mark.ask {
 .fig-calc .fig-calc-total strong {
   color: #fff;
 }
-/* 触って動く図（docs/decisions/0058） */
+/* 触って動く図 */
 .fig-switch {
   display: flex;
   margin: 0 0 20px !important;
@@ -1187,7 +1187,7 @@ mark.ask {
     grid-row: 2;
   }
 }
-/* 写真に検出の枠を重ねる（docs/decisions/0059） */
+/* 写真に検出の枠を重ねる */
 .fig-cam {
   flex: 3 1 0;
   min-width: 0;
@@ -1743,7 +1743,7 @@ mark.ask {
   }
 }
 
-/* 経験の領域と担当した工程の図（docs/decisions/0048）。帯は工程ごとの区切りを白い細い隙間で見せる */
+/* 経験の領域と担当した工程の図。帯は工程ごとの区切りを白い細い隙間で見せる */
 .top-cases {
   max-width: 920px;
 }
@@ -1823,7 +1823,7 @@ mark.ask {
   white-space: nowrap;
 }
 
-/* お問い合わせのページ（docs/decisions/0046・0062）。PC では左に条件の要約、右にフォーム。スマホでは条件が先 */
+/* お問い合わせのページ。PC では左に条件の要約、右にフォーム。スマホでは条件が先 */
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -1859,7 +1859,7 @@ mark.ask {
 .terms-list dd {
   margin: 0;
 }
-/* フォーム。入力欄は IBM Carbon Design System の Text input に沿う：薄い地に下の線、角を丸めない（docs/decisions/0052） */
+/* フォーム。入力欄は IBM Carbon Design System の Text input に沿う：薄い地に下の線、角を丸めない */
 .contact-form-section {
   padding: 48px;
   background: var(--panel);
@@ -2019,7 +2019,7 @@ mark.ask {
   }
 }
 
-/* 経歴のページ（docs/decisions/0049）。写真と自己紹介、年表、技術、学歴と試験、人となり */
+/* 経歴のページ。写真と自己紹介、年表、技術、学歴と試験、人となり */
 .about-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -2217,7 +2217,7 @@ mark.ask {
   }
 }
 
-/* 事例のページ：画を上に置いたカードを3列で並べる（docs/decisions/0060・0064）。絞り込みは 0051 */
+/* 事例のページ：画を上に置いたカードを3列で並べる */
 .case-stage {
   color: var(--ink);
 }

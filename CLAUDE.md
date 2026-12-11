@@ -4,10 +4,7 @@ Next.js App Router / MDX / Vercel。
 
 ## 手を動かす前に読む
 
-**このサイトが何のためにあるかは
-[decisions/0001](docs/decisions/0001-the-site-exists-to-bring-in-contract-work.md) にある。**
-目的と優先順はそこだけが持つ。ページを足す前に開く。
-**誰が読むかは [decisions/0010](docs/decisions/0010-write-for-the-company-choosing-who-runs-its-ai-work.md) にある。** 言葉を選ぶ前に開く。
+このサイトが何のためにあり、誰が読むかは [design.md](docs/rules/design.md) の「目的と読み手」にある。ページを足す前と、言葉を選ぶ前に開く。
 
 **決まりはすべて `docs/rules/` にある。** ここには索引しか置かない。
 **同じ規則が2か所にあると、片方だけ直って不整合が起きる。**

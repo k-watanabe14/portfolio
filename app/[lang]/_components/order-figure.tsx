@@ -3,7 +3,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { PersonIcon } from "./icons";
 
-// 発注推奨の事例の、触って動く概念図（docs/decisions/0058）。1件だけの試作
+// 発注推奨の事例の、触って動く概念図。1件だけの試作
 // 導入前と導入後を切り替え、導入後は発注量の計算の値をスライダーで動かせる。
 // JavaScript が動かなくても、導入後の図が初めの値で出る。数値は説明用のイメージ
 

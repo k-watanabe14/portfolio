@@ -1,6 +1,6 @@
 import type { Area } from "@/lib/content";
 
-// 細い線のアイコン。事例の領域と、事例の詳細のページの見出しに使う（docs/decisions/0043）
+// 細い線のアイコン。事例の領域と、事例の詳細のページの見出しに使う
 // 絵柄はこのサイトのために描いたもの。ロゴは使わない（docs/rules/content.md 3章）
 
 type IconProps = { size?: number };
@@ -134,7 +134,7 @@ export function MergeIcon({ size }: IconProps) {
   );
 }
 
-// 経歴のページの自己紹介に使う（docs/decisions/0049）
+// 経歴のページの自己紹介に使う
 export function HomeIcon({ size }: IconProps) {
   return (
     <Svg size={size}>
