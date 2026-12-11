@@ -9,7 +9,7 @@
 
 /* reception kiosk */
 .kioskSide {
-  --kw: clamp(150px, 25cqi, 212px);
+  --kw: min(13.25rem, max(9.375rem, 25cqi), 44cqi);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -78,7 +78,7 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center;
   padding: 0 7cqi 5cqi;
   transition:
     opacity 0.35s,
@@ -183,7 +183,8 @@
   border-radius: 7cqi 7cqi 0 0;
   background: #fff;
   box-shadow: 0 -10px 30px -10px rgb(15 23 42 / 0.28);
-  translate: 0 100%;
+  opacity: 1;
+  translate: 0 110%;
 }
 .searchSheet.sheetOn {
   translate: 0 0;
@@ -509,7 +510,7 @@
 .opt {
   position: relative;
   padding: 4px 10px;
-  color: #6b7280;
+  color: #4b5563;
   text-align: center;
   transition: color 0.35s;
 }
@@ -746,14 +747,12 @@
   animation: entry 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .entryTime {
-  color: #9ca3af;
+  color: #6b7280;
   font-variant-numeric: tabular-nums;
 }
 .entryText {
-  overflow: hidden;
+  min-width: 0;
   font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .chip {
   padding: 2px 8px;
@@ -772,11 +771,11 @@
 }
 .chipWait {
   background: #fff1db;
-  color: #b45309;
+  color: #92400e;
 }
 .chipCalled {
   background: #e4f6ea;
-  color: #15803d;
+  color: #166534;
 }
 
 @keyframes spin {
@@ -839,8 +838,11 @@
 }
 @keyframes entry {
   from {
-    opacity: 0;
+    clip-path: inset(-2px -2px 100% -2px);
     transform: translateY(-6px);
+  }
+  to {
+    clip-path: inset(-2px);
   }
 }
 @keyframes inH {
@@ -933,7 +935,7 @@
     grid-template-columns: auto 72px minmax(0, 1fr);
   }
   .kioskSide {
-    --kw: clamp(140px, 24cqi, 170px);
+    --kw: min(10.625rem, max(8.75rem, 24cqi), 44cqi);
   }
 }
 
@@ -944,7 +946,7 @@
     padding-top: 0;
   }
   .kioskSide {
-    --kw: min(152px, 46cqi);
+    --kw: min(9.5rem, 88cqi);
   }
   .stand {
     height: calc(var(--kw) * 0.09);

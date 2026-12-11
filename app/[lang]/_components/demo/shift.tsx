@@ -1,12 +1,26 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { cx } from "@/lib/cx";
 import { byLanguage, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
 import { Glyph } from "./glyph";
 import { Stage, type Script } from "./stage";
 import styles from "./shift.module.css";
+
+type Who = "A" | "B" | "C" | "D" | "E" | "F";
+type Seat = Who | "S";
+type Role = "main" | "sub";
+type DutyId = "W" | "X" | "Y" | "Z";
+type Phase = "idle" | "absent" | "solving" | "plan" | "done";
+type Reason = "role" | "gear" | "hours" | "duty" | "meeting" | "absent" | "ok";
+type Assign = Record<DutyId, Record<Role, Seat | null>>;
+type World = { assign: Assign; absences: { who: Who; duty: DutyId }[] };
+type Gap = { duty: DutyId; role: Role; who: Who };
+type Trial = { who: Who; rule: number; reason: Reason };
+type Post = { seat: Seat; duty: DutyId; role: Role };
+type Move = Post & { from: Seat };
+type Plan = { moves: Move[]; leaving: Post[]; standby: number; unmet: number[] };
 
 const text = byLanguage(
   {
@@ -17,25 +31,27 @@ const text = byLanguage(
     label: "スタッフごと、日ごとの勤務の表",
     dayBefore: "",
     dayAfter: "日",
+    days: (a: number, b: number) => `${a}〜${b}日`,
+    dot: " ・ ",
     staff: (w: string) => `スタッフ${w}`,
     standby: "待機の要員",
     role: { main: "主", sub: "副" },
     dutyWord: "勤務",
+    duty: (d: string) => `勤務${d}`,
     novice: "経験が浅い",
     meeting: "会議",
     absent: "欠員",
     overnight: "泊まり",
     load: "週の勤務時間",
-    menuTitle: "スタッフB ・ 勤務Y",
-    menuSub: "3〜5日 ・ 主",
     markAbsent: "欠員にする",
     allSet: "すべての勤務に、主と副がそろっています",
-    gap: "3〜5日の勤務Yに、主がいません",
+    gap: (days: string, d: string, role: string) => `${days}の勤務${d}に、${role}がいません`,
     solve: "組み直し案を作る",
     solving: "組み直し案を作っています",
     trying: (w: string) => `スタッフ${w}を確かめています`,
-    plan: "案：スタッフAが、勤務Yの主に入る",
-    planMeta: "変更 1件 ・ 待機の要員 0人",
+    swapping: "入れ替えを探しています",
+    plan: (who: string, d: string, role: string) => `案：${who}が、勤務${d}の${role}に入る`,
+    planMeta: (n: number, s: number) => `変更 ${n}件 ・ 待機の要員 ${s}人`,
     discard: "やめる",
     apply: "この案で確定",
     applied: "組み直しを確定しました",
@@ -46,14 +62,23 @@ const text = byLanguage(
       "主と副を組む",
       "担当できる機材",
       "週の勤務時間の上限",
-      "会議と重ねない",
+      "ほかの勤務・会議と重ねない",
       "待機の要員を使わない",
       "経験の浅い人は、経験のある人と組む",
     ],
     allMet: "すべて満たす",
     notMet: (n: number) => `${n}件を満たさない`,
     checking: "確かめています",
-    reasons: ["機材①を担当できない", "副は、主の代わりになれない", "週の勤務時間の上限を超える", "条件をすべて満たす"],
+    reason: (r: Reason, gear: string) =>
+      ({
+        role: "副は、主の代わりになれない",
+        gear: `機材${gear}を担当できない`,
+        hours: "週の勤務時間の上限を超える",
+        duty: "ほかの勤務と重なる",
+        meeting: "会議と重なる",
+        absent: "その日は欠員",
+        ok: "条件をすべて満たす",
+      })[r],
   },
   {
     en: {
@@ -64,25 +89,27 @@ const text = byLanguage(
       label: "Duties by staff member and day",
       dayBefore: "Day ",
       dayAfter: "",
+      days: (a: number, b: number) => `Days ${a}–${b}`,
+      dot: " · ",
       staff: (w: string) => `Staff ${w}`,
       standby: "Standby staff",
       role: { main: "Main", sub: "Sub" },
       dutyWord: "Duty ",
+      duty: (d: string) => `Duty ${d}`,
       novice: "Less experienced",
       meeting: "Meeting",
       absent: "Absent",
       overnight: "Overnight",
       load: "Weekly hours",
-      menuTitle: "Staff B · Duty Y",
-      menuSub: "Days 3–5 · Main",
       markAbsent: "Mark as absent",
       allSet: "Every duty has a main and a sub",
-      gap: "Duty Y on days 3–5 has no main",
+      gap: (days: string, d: string, role: string) => `Duty ${d} on ${days.toLowerCase()} has no ${role.toLowerCase()}`,
       solve: "Rework shifts",
       solving: "Reworking shifts",
       trying: (w: string) => `Checking Staff ${w}`,
-      plan: "Plan: Staff A takes duty Y as main",
-      planMeta: "1 change · 0 standby staff",
+      swapping: "Looking for a swap",
+      plan: (who: string, d: string, role: string) => `Plan: ${who} takes duty ${d} as ${role.toLowerCase()}`,
+      planMeta: (n: number, s: number) => `${n} ${n === 1 ? "change" : "changes"} · ${s} standby staff`,
       discard: "Discard",
       apply: "Apply plan",
       applied: "Shifts updated",
@@ -93,36 +120,30 @@ const text = byLanguage(
         "Pair a main with a sub",
         "Equipment each person can handle",
         "Weekly hours cap",
-        "No overlap with meetings",
+        "No overlap with other duties or meetings",
         "Avoid using standby staff",
         "Pair less experienced staff with experienced staff",
       ],
       allMet: "All met",
       notMet: (n: number) => `${n} not met`,
       checking: "Checking",
-      reasons: [
-        "Can't handle equipment ①",
-        "A sub can't cover for a main",
-        "Would exceed the weekly hours cap",
-        "Meets every constraint",
-      ],
+      reason: (r: Reason, gear: string) =>
+        ({
+          role: "A sub can't cover for a main",
+          gear: `Can't handle equipment ${gear}`,
+          hours: "Would exceed the weekly hours cap",
+          duty: "Overlaps another duty",
+          meeting: "Overlaps a meeting",
+          absent: "Absent on those days",
+          ok: "Meets every constraint",
+        })[r],
     },
   },
 );
 
-type Who = "A" | "B" | "C" | "D" | "E" | "F";
-type Role = "main" | "sub";
-type DutyId = "W" | "X" | "Y" | "Z";
-type Phase = "idle" | "absent" | "solving" | "plan" | "done";
-type Person = {
-  who: Who;
-  role: Role;
-  gear: string;
-  novice?: boolean;
-  shifts: [DutyId, Role][];
-  meetings: number[];
-  load: number;
-};
+const dutyIds: DutyId[] = ["W", "X", "Y", "Z"];
+const roles: Role[] = ["main", "sub"];
+const crew: Who[] = ["A", "B", "C", "D", "E", "F"];
 
 const duties: Record<DutyId, { start: number; len: number; gear: string }> = {
   W: { start: 1, len: 2, gear: "①" },
@@ -131,25 +152,117 @@ const duties: Record<DutyId, { start: number; len: number; gear: string }> = {
   Z: { start: 6, len: 2, gear: "①" },
 };
 
-const people: Person[] = [
-  { who: "A", role: "main", gear: "①②", shifts: [], meetings: [1], load: 0.5 },
-  { who: "B", role: "main", gear: "①", shifts: [["Y", "main"]], meetings: [], load: 3 },
-  { who: "C", role: "main", gear: "②", shifts: [["X", "main"]], meetings: [6], load: 2.5 },
-  { who: "D", role: "sub", gear: "①②", shifts: [["X", "sub"], ["Z", "sub"]], meetings: [], load: 4 },
-  { who: "E", role: "sub", gear: "①", novice: true, shifts: [["W", "sub"], ["Y", "sub"]], meetings: [], load: 5 },
-  { who: "F", role: "main", gear: "①②", shifts: [["W", "main"], ["Z", "main"]], meetings: [], load: 4 },
-];
+const staff: Record<Who, { role: Role; gear: string; novice?: boolean; meetings: number[] }> = {
+  A: { role: "main", gear: "①②", meetings: [1] },
+  B: { role: "main", gear: "①", meetings: [] },
+  C: { role: "main", gear: "②", meetings: [6] },
+  D: { role: "sub", gear: "①②", meetings: [] },
+  E: { role: "sub", gear: "①", novice: true, meetings: [] },
+  F: { role: "main", gear: "①②", meetings: [] },
+};
 
+const start: World = {
+  assign: {
+    W: { main: "F", sub: "E" },
+    X: { main: "C", sub: "D" },
+    Y: { main: "B", sub: "E" },
+    Z: { main: "F", sub: "D" },
+  },
+  absences: [],
+};
+
+const cap = 6;
+const meetingLoad = 0.5;
+const autoPace = { start: 380, step: 1000, judge: 470, hunt: 600, huntLen: 1700, tickStart: 180, tick: 150, settle: 1500 };
+const handPace = { start: 150, step: 320, judge: 150, hunt: 200, huntLen: 600, tickStart: 80, tick: 60, settle: 600 };
 const ringScale = 8;
-const ringCap = 6;
-const span = (start: number, len: number): CSSProperties => ({ gridColumn: `${start + 1} / span ${len}` });
 
-const trials = [
-  { row: 2, ok: false, rule: 1 },
-  { row: 3, ok: false, rule: 0 },
-  { row: 5, ok: false, rule: 2 },
-  { row: 0, ok: true, rule: -1 },
-] as const;
+const lastDay = (d: DutyId) => duties[d].start + duties[d].len - 1;
+const overlaps = (a: DutyId, b: DutyId) => duties[a].start <= lastDay(b) && duties[b].start <= lastDay(a);
+const rowOf = (seat: Seat) => (seat === "S" ? crew.length : crew.indexOf(seat));
+const other = (role: Role): Role => (role === "main" ? "sub" : "main");
+
+const postsOf = (w: World, seat: Seat): Post[] =>
+  dutyIds.flatMap((duty) => roles.filter((role) => w.assign[duty][role] === seat).map((role) => ({ seat, duty, role })));
+
+const loadOf = (w: World, who: Who) =>
+  postsOf(w, who).reduce((n, p) => n + duties[p.duty].len, 0) + staff[who].meetings.length * meetingLoad;
+
+const absentOn = (w: World, who: Who, duty: DutyId) => w.absences.some((a) => a.who === who && overlaps(a.duty, duty));
+
+function judge(w: World, who: Who, duty: DutyId, role: Role): { rule: number; reason: Reason } {
+  const p = staff[who];
+  const d = duties[duty];
+  if (role === "main" && p.role === "sub") return { rule: 0, reason: "role" };
+  if (!p.gear.includes(d.gear)) return { rule: 1, reason: "gear" };
+  if (loadOf(w, who) + d.len > cap) return { rule: 2, reason: "hours" };
+  if (absentOn(w, who, duty)) return { rule: 3, reason: "absent" };
+  if (postsOf(w, who).some((s) => overlaps(s.duty, duty))) return { rule: 3, reason: "duty" };
+  if (p.meetings.some((m) => m >= d.start && m <= lastDay(duty))) return { rule: 3, reason: "meeting" };
+  return { rule: -1, reason: "ok" };
+}
+
+function unmetOf(w: World) {
+  const out: number[] = [];
+  if (dutyIds.some((d) => roles.some((r) => w.assign[d][r] === "S"))) out.push(4);
+  const green = (s: Seat | null) => s !== null && s !== "S" && Boolean(staff[s].novice);
+  if (dutyIds.some((d) => green(w.assign[d].main) && green(w.assign[d].sub))) out.push(5);
+  return out;
+}
+
+function settle(w: World, moves: Post[], leaving: Post[]): World {
+  const assign = Object.fromEntries(dutyIds.map((d) => [d, { ...w.assign[d] }])) as Assign;
+  leaving.forEach((p) => {
+    assign[p.duty][p.role] = null;
+  });
+  moves.forEach((p) => {
+    assign[p.duty][p.role] = p.seat;
+  });
+  return { assign, absences: w.absences };
+}
+
+function vacate(w: World, gap: Gap): World {
+  const next = settle(w, [], [{ seat: gap.who, duty: gap.duty, role: gap.role }]);
+  return { ...next, absences: [...w.absences, { who: gap.who, duty: gap.duty }] };
+}
+
+function solve(w: World, gap: Gap) {
+  const partner = w.assign[gap.duty][other(gap.role)];
+  const at = crew.indexOf(gap.who);
+  const order = crew.map((_, k) => crew[(at + 1 + k) % crew.length]);
+  const pool = order.filter((who) => who !== gap.who && who !== partner && !absentOn(w, who, gap.duty));
+  const trials: Trial[] = pool.map((who) => ({ who, ...judge(w, who, gap.duty, gap.role) }));
+
+  const make = (moves: Move[], leaving: Post[]): Plan => ({
+    moves,
+    leaving,
+    standby: moves.filter((m) => m.seat === "S").length,
+    unmet: unmetOf(settle(w, moves, leaving)),
+  });
+  const fill = (seat: Seat): Move => ({ seat, duty: gap.duty, role: gap.role, from: gap.who });
+
+  const plans = trials.filter((x) => x.rule < 0).map((x) => make([fill(x.who)], []));
+  pool.forEach((p) =>
+    postsOf(w, p).forEach((post) => {
+      const freed = settle(w, [], [post]);
+      if (judge(freed, p, gap.duty, gap.role).rule >= 0) return;
+      const placed = settle(freed, [fill(p)], []);
+      order
+        .filter((q) => q !== p && judge(placed, q, post.duty, post.role).rule < 0)
+        .forEach((q) => plans.push(make([fill(p), { ...post, seat: q, from: p }], [post])));
+    }),
+  );
+  plans.push(make([fill("S")], []));
+
+  const cost = (p: Plan) => p.unmet.length * 10 + p.moves.length;
+  const plan = plans.reduce((best, p) => (cost(p) < cost(best) ? p : best));
+  return { trials, plan };
+}
+
+const drift = (plan: Plan): Record<string, number> =>
+  Object.fromEntries(plan.moves.map((m) => [`${m.seat}${m.duty}`, rowOf(m.from) - rowOf(m.seat)]));
+
+const span = (start: number, len: number): CSSProperties => ({ gridColumn: `${start + 1} / span ${len}` });
 
 const hue: Record<DutyId, string> = { W: styles.hueW, X: styles.hueX, Y: styles.hueY, Z: styles.hueZ };
 const roleClass: Record<Role, string> = { main: styles.main, sub: styles.sub };
@@ -225,7 +338,7 @@ function Ring({
 }) {
   const a = (base / ringScale) * 100;
   const b = (add / ringScale) * 100;
-  const beyond = base + add > ringCap;
+  const beyond = base + add > cap;
   return (
     <span className={styles.ring} role="img" aria-label={label}>
       <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -269,11 +382,16 @@ function Spinner() {
 
 export function ShiftDemo({ lang }: { lang: Language }) {
   const t = text[lang];
+  const [world, setWorld] = useState<World>(start);
   const [phase, setPhase] = useState<Phase>("idle");
-  const [menu, setMenu] = useState(false);
+  const [gap, setGap] = useState<Gap | null>(null);
+  const [area, setArea] = useState<DutyId>("Y");
+  const [menu, setMenu] = useState<string | null>(null);
   const [trial, setTrial] = useState(-1);
   const [judged, setJudged] = useState(false);
+  const [hunting, setHunting] = useState(false);
   const [checked, setChecked] = useState(0);
+  const [fresh, setFresh] = useState<Record<string, number>>({});
   const slot = useRef<HTMLSpanElement>(null);
   const timers = useRef<number[]>([]);
 
@@ -287,12 +405,12 @@ export function ShiftDemo({ lang }: { lang: Language }) {
   useEffect(() => clear, [clear]);
 
   useEffect(() => {
-    if (!menu) return;
+    if (menu === null) return;
     const away = (e: PointerEvent) => {
-      if (!slot.current?.contains(e.target as Node)) setMenu(false);
+      if (!slot.current?.contains(e.target as Node)) setMenu(null);
     };
     const esc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenu(false);
+      if (e.key === "Escape") setMenu(null);
     };
     document.addEventListener("pointerdown", away);
     document.addEventListener("keydown", esc);
@@ -302,44 +420,92 @@ export function ShiftDemo({ lang }: { lang: Language }) {
     };
   }, [menu]);
 
-  const markAbsent = () => {
-    setMenu(false);
+  const solution = useMemo(() => (gap ? solve(world, gap) : null), [world, gap]);
+  const unmet = useMemo(() => unmetOf(world), [world]);
+  const plan = solution?.plan ?? null;
+  const trials = solution?.trials ?? [];
+  const now = trial >= 0 ? (trials[trial] ?? null) : null;
+
+  const markAbsent = (who: Who, duty: DutyId, role: Role) => {
+    clear();
+    const next = { who, duty, role };
+    setMenu(null);
+    setWorld((w) => vacate(w, next));
+    setGap(next);
+    setArea(duty);
+    setTrial(-1);
+    setJudged(false);
+    setHunting(false);
+    setChecked(0);
+    setFresh({});
     setPhase("absent");
   };
 
-  const solve = useCallback(() => {
+  const run = (e: MouseEvent) => {
+    if (!solution) return;
     clear();
-    setPhase("solving");
     setTrial(-1);
     setJudged(false);
+    setHunting(false);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setChecked(6);
+      setPhase("plan");
+      return;
+    }
+    const pace = e.nativeEvent.isTrusted ? handPace : autoPace;
+    setPhase("solving");
     setChecked(0);
-    trials.forEach((_, k) => {
-      later(380 + k * 1000, () => {
+    const steps = solution.trials.length;
+    solution.trials.forEach((_, k) => {
+      later(pace.start + k * pace.step, () => {
         setTrial(k);
         setJudged(false);
       });
-      later(380 + k * 1000 + 470, () => setJudged(true));
+      later(pace.start + k * pace.step + pace.judge, () => setJudged(true));
     });
-    const found = 380 + (trials.length - 1) * 1000 + 470;
-    [1, 2, 3, 4, 5, 6].forEach((n) => later(found + 180 + n * 150, () => setChecked(n)));
-    later(found + 1500, () => {
+    let found = steps ? pace.start + (steps - 1) * pace.step + pace.judge : 0;
+    const { moves, leaving } = solution.plan;
+    if (leaving.length > 0 || moves[0].seat === "S") {
+      later(found + pace.hunt, () => {
+        setTrial(-1);
+        setHunting(true);
+      });
+      found += pace.huntLen;
+    }
+    [1, 2, 3, 4, 5, 6].forEach((n) => later(found + pace.tickStart + n * pace.tick, () => setChecked(n)));
+    later(found + pace.settle, () => {
       setPhase("plan");
       setTrial(-1);
+      setHunting(false);
     });
-  }, [clear, later]);
+  };
+
+  const apply = () => {
+    if (!plan) return;
+    clear();
+    setWorld((w) => settle(w, plan.moves, plan.leaving));
+    setFresh(drift(plan));
+    setGap(null);
+    setPhase("done");
+  };
 
   const reset = useCallback(() => {
     clear();
+    setWorld(start);
     setPhase("idle");
-    setMenu(false);
+    setGap(null);
+    setArea("Y");
+    setMenu(null);
     setTrial(-1);
     setJudged(false);
+    setHunting(false);
     setChecked(0);
+    setFresh({});
   }, [clear]);
 
   const script = useCallback(async (s: Script) => {
     await s.wait(1000);
-    await s.tap("bar-b");
+    await s.tap("bar-by");
     await s.wait(650);
     await s.tap("absent");
     await s.wait(1300);
@@ -349,26 +515,33 @@ export function ShiftDemo({ lang }: { lang: Language }) {
     await s.wait(2600);
   }, []);
 
-  const now = trial >= 0 ? trials[trial] : null;
+  const canMark = phase === "idle" || phase === "done";
+  const moving = phase === "plan" && plan ? drift(plan) : fresh;
 
   const ruleState = (i: number): RuleState => {
-    if (phase === "absent") return i === 0 ? "ng" : "ok";
+    if (phase === "absent") return i === 0 || unmet.includes(i) ? "ng" : "ok";
     if (phase === "solving") {
-      if (i < checked) return "ok";
-      if (now && judged && !now.ok && now.rule === i) return "ng";
+      if (i < checked) return plan?.unmet.includes(i) ? "ng" : "ok";
+      if (now && judged && now.rule === i) return "ng";
       return "busy";
     }
-    return "ok";
+    if (phase === "plan") return plan?.unmet.includes(i) ? "ng" : "ok";
+    return unmet.includes(i) ? "ng" : "ok";
   };
+  const misses = phase === "absent" ? 1 + unmet.length : phase === "plan" ? (plan?.unmet.length ?? 0) : unmet.length;
+  const summary = phase === "solving" ? "busy" : misses ? "ng" : "ok";
 
-  const ringOf = (r: number) => {
-    const p = people[r];
-    let base = p.load;
-    if (p.who === "B" && phase !== "idle") base = 0;
-    if (p.who === "A" && phase === "done") base = p.load + 3;
-    const trying = phase === "solving" && now?.row === r && (r === 0 || r === 5);
-    const add = trying || (phase === "plan" && r === 0) ? 3 : 0;
-    return { base, add, over: r === 5 };
+  const ringOf = (who: Who) => {
+    let base = loadOf(world, who);
+    let add = 0;
+    if (phase === "solving" && gap && now?.who === who && (now.reason === "hours" || now.reason === "ok")) {
+      add = duties[gap.duty].len;
+    }
+    if (phase === "plan" && plan) {
+      plan.leaving.filter((p) => p.seat === who).forEach((p) => (base -= duties[p.duty].len));
+      plan.moves.filter((m) => m.seat === who).forEach((m) => (add += duties[m.duty].len));
+    }
+    return { base, add, over: base + add > cap };
   };
 
   const dutyLabel = (id: DutyId, role: Role) => (
@@ -381,61 +554,109 @@ export function ShiftDemo({ lang }: { lang: Language }) {
     </span>
   );
 
-  const bar = (p: Person, [id, role]: [DutyId, Role]) => {
-    const d = duties[id];
-    const isGap = p.who === "B" && id === "Y";
-    if (isGap && phase !== "idle") {
-      return (
-        <span key={id} className={styles.gapBar} style={span(d.start, d.len)}>
-          <Icon name="userX" className={styles.gapIcon} />
-          <span className={styles.gapWord}>{t.absent}</span>
-        </span>
-      );
-    }
-    const body = (
-      <>
-        {dutyLabel(id, role)}
-        <span className={styles.gear}>{d.gear}</span>
-        <Moons len={d.len} />
-      </>
-    );
-    if (isGap) {
-      return (
-        <span key={id} ref={slot} className={styles.slot} style={span(d.start, d.len)}>
-          <button
-            type="button"
-            className={cx(styles.bar, hue[id], roleClass[role], menu && styles.barOpen)}
-            onClick={() => setMenu((m) => !m)}
-            aria-expanded={menu}
-            aria-haspopup="menu"
-            data-demo="bar-b"
-          >
-            {body}
-          </button>
-          {menu ? (
-            <span className={styles.menu} role="menu">
-              <span className={styles.menuHead}>
-                <b>{t.menuTitle}</b>
-                <small>{t.menuSub}</small>
-              </span>
-              <button type="button" role="menuitem" className={styles.menuItem} onClick={markAbsent} data-demo="absent">
-                <Icon name="userX" />
-                {t.markAbsent}
-              </button>
-            </span>
-          ) : null}
-        </span>
-      );
-    }
-    const paired = id === "Y" && role === "sub" && phase === "plan";
+  const bar = (seat: Seat, { duty, role }: Post, mode: "set" | "suggest" | "leaving") => {
+    const d = duties[duty];
+    const key = `${seat}${duty}`;
+    const open = menu === key;
+    const dy = moving[key];
+    const paired = phase === "plan" && gap?.duty === duty && mode === "set";
+    const style = dy === undefined ? span(d.start, d.len) : ({ ...span(d.start, d.len), "--dy": dy } as CSSProperties);
     return (
-      <span key={id} className={cx(styles.bar, hue[id], roleClass[role], paired && styles.paired)} style={span(d.start, d.len)}>
-        {body}
+      <span
+        key={`b${duty}`}
+        ref={open ? slot : undefined}
+        className={cx(styles.slot, open && styles.slotOpen, dy !== undefined && styles.moved)}
+        style={style}
+      >
+        <button
+          type="button"
+          className={cx(
+            styles.bar,
+            hue[duty],
+            mode === "suggest" ? styles.suggest : roleClass[role],
+            mode === "leaving" && styles.leaving,
+            open && styles.barOpen,
+            paired && styles.paired,
+          )}
+          disabled={!canMark || seat === "S"}
+          onClick={() => setMenu((m) => (m === key ? null : key))}
+          aria-expanded={seat === "S" ? undefined : open}
+          aria-haspopup={seat === "S" ? undefined : "menu"}
+          data-demo={`bar-${key.toLowerCase()}`}
+        >
+          <span className="visually-hidden">
+            {seat === "S" ? t.standby : t.staff(seat)}
+            {t.dot}
+          </span>
+          {dutyLabel(duty, role)}
+          <span className={styles.gear}>{d.gear}</span>
+          <Moons len={d.len} />
+        </button>
+        {open && seat !== "S" ? (
+          <span className={styles.menu} role="menu">
+            <span className={styles.menuHead}>
+              <b>
+                {t.staff(seat)}
+                {t.dot}
+                {t.duty(duty)}
+              </b>
+              <small>
+                {t.days(d.start, lastDay(duty))}
+                {t.dot}
+                {t.role[role]}
+              </small>
+            </span>
+            <button
+              type="button"
+              role="menuitem"
+              className={styles.menuItem}
+              onClick={() => markAbsent(seat, duty, role)}
+              data-demo="absent"
+            >
+              <Icon name="userX" />
+              {t.markAbsent}
+            </button>
+          </span>
+        ) : null}
       </span>
     );
   };
 
+  const barsOf = (seat: Seat) => {
+    const leaving = phase === "plan" && plan ? plan.leaving.filter((p) => p.seat === seat) : [];
+    const coming = phase === "plan" && plan ? plan.moves.filter((m) => m.seat === seat) : [];
+    return [
+      ...postsOf(world, seat).map((p) => ({ post: p, mode: leaving.some((l) => l.duty === p.duty) ? "leaving" : "set" }) as const),
+      ...coming.map((m) => ({ post: m as Post, mode: "suggest" }) as const),
+    ]
+      .sort((a, b) => dutyIds.indexOf(a.post.duty) - dutyIds.indexOf(b.post.duty))
+      .map(({ post, mode }) => bar(seat, post, mode));
+  };
+
+  const lead = plan?.moves[0] ?? null;
+  const partner = gap ? world.assign[gap.duty][other(gap.role)] : null;
+  const pair =
+    phase === "plan" && gap && lead && partner
+      ? ({
+          "--top": Math.min(rowOf(lead.seat), rowOf(partner)),
+          "--rows": Math.abs(rowOf(lead.seat) - rowOf(partner)),
+          "--from": duties[gap.duty].start - 1,
+        } as CSSProperties)
+      : null;
   const banding = phase === "absent" || phase === "solving" || phase === "plan";
+  const inArea = (day: number) => day >= duties[area].start && day <= lastDay(area);
+  const gd = gap ? duties[gap.duty] : null;
+
+  const statusLine =
+    phase === "idle"
+      ? t.allSet
+      : phase === "absent" && gap
+        ? t.gap(t.days(duties[gap.duty].start, lastDay(gap.duty)), gap.duty, t.role[gap.role])
+        : phase === "solving"
+          ? t.solving
+          : phase === "plan" && lead
+            ? t.plan(lead.seat === "S" ? t.standby : t.staff(lead.seat), lead.duty, t.role[lead.role])
+            : t.applied;
 
   return (
     <Stage lang={lang} caption={t.caption} script={script} reset={reset}>
@@ -472,7 +693,7 @@ export function ShiftDemo({ lang }: { lang: Language }) {
           </div>
 
           <div className={cx(styles.status, statusTone[phase])} role="status">
-            <span key={phase} className={styles.statusIn}>
+            <span key={phase} className={cx(styles.statusIn, phase !== "idle" && styles.enter)}>
               <span className={styles.statusIcon}>
                 {phase === "absent" ? (
                   <Icon name="alert" />
@@ -485,28 +706,18 @@ export function ShiftDemo({ lang }: { lang: Language }) {
                 )}
               </span>
               <span className={styles.statusText}>
-                <b>
-                  {phase === "idle"
-                    ? t.allSet
-                    : phase === "absent"
-                      ? t.gap
-                      : phase === "solving"
-                        ? t.solving
-                        : phase === "plan"
-                          ? t.plan
-                          : t.applied}
-                </b>
-                {phase === "solving" && now ? (
-                  <small key={trial} className={styles.statusSub}>
-                    {t.trying(people[now.row].who)}
+                <b>{statusLine}</b>
+                {phase === "solving" && (hunting || now) ? (
+                  <small key={hunting ? "swap" : trial} className={styles.statusSub}>
+                    {hunting || !now ? t.swapping : t.trying(now.who)}
                   </small>
-                ) : phase === "plan" ? (
-                  <small className={styles.statusSub}>{t.planMeta}</small>
+                ) : phase === "plan" && plan ? (
+                  <small className={styles.statusSub}>{t.planMeta(plan.moves.length, plan.standby)}</small>
                 ) : null}
               </span>
               {phase === "absent" ? (
                 <span className={styles.actions}>
-                  <button type="button" className={styles.primary} onClick={solve} data-demo="solve">
+                  <button type="button" className={styles.primary} onClick={run} data-demo="solve">
                     <Glyph name="wand" stroke={2} />
                     {t.solve}
                   </button>
@@ -516,7 +727,7 @@ export function ShiftDemo({ lang }: { lang: Language }) {
                   <button type="button" className={styles.ghostButton} onClick={() => setPhase("absent")}>
                     {t.discard}
                   </button>
-                  <button type="button" className={styles.primary} onClick={() => setPhase("done")} data-demo="apply">
+                  <button type="button" className={styles.primary} onClick={apply} data-demo="apply">
                     {t.apply}
                   </button>
                 </span>
@@ -529,7 +740,7 @@ export function ShiftDemo({ lang }: { lang: Language }) {
               <div className={cx(styles.line, styles.head)} aria-hidden="true">
                 <span />
                 {[1, 2, 3, 4, 5, 6, 7].map((d) => (
-                  <span key={d} className={cx(styles.day, banding && d >= 3 && d <= 5 && dayTone[phase])}>
+                  <span key={d} className={cx(styles.day, banding && inArea(d) && dayTone[phase])}>
                     <span className={styles.long}>{t.dayBefore}</span>
                     {d}
                     <span className={styles.long}>{t.dayAfter}</span>
@@ -538,26 +749,29 @@ export function ShiftDemo({ lang }: { lang: Language }) {
               </div>
               <div className={styles.rows}>
                 <span className={styles.cols} aria-hidden="true" />
-                <span className={cx(styles.band, bandTone[phase])} aria-hidden="true" />
-                {phase === "plan" ? <span className={styles.pairLine} aria-hidden="true" /> : null}
-                {people.map((p, r) => {
-                  const ring = ringOf(r);
-                  const here = now?.row === r ? now : null;
+                <span
+                  className={cx(styles.band, bandTone[phase])}
+                  style={{ "--from": duties[area].start - 1, "--len": duties[area].len } as CSSProperties}
+                  aria-hidden="true"
+                />
+                {pair ? <span className={styles.pairLine} style={pair} aria-hidden="true" /> : null}
+                {crew.map((p, r) => {
+                  const here = now?.who === p ? now : null;
                   return (
-                    <div key={p.who} className={styles.line}>
+                    <div key={p} className={styles.line}>
                       <span className={styles.person}>
-                        <Ring who={p.who} {...ring} novice={p.novice} label={t.load} />
+                        <Ring who={p} {...ringOf(p)} novice={staff[p].novice} label={t.load} />
                         <span className={styles.personText}>
-                          <b className={styles.personName}>{t.staff(p.who)}</b>
+                          <b className={styles.personName}>{t.staff(p)}</b>
                           <span className={styles.tags}>
-                            <span className={cx(styles.tag, p.role === "main" ? styles.tagMain : styles.tagSub)}>
-                              {t.role[p.role]}
+                            <span className={cx(styles.tag, staff[p].role === "main" ? styles.tagMain : styles.tagSub)}>
+                              {t.role[staff[p].role]}
                             </span>
-                            <span className={cx(styles.tag, styles.tagGear)}>{p.gear}</span>
+                            <span className={cx(styles.tag, styles.tagGear)}>{staff[p].gear}</span>
                           </span>
                         </span>
                       </span>
-                      {p.meetings.map((d) => (
+                      {staff[p].meetings.map((d) => (
                         <span key={`m${d}`} className={styles.meetingCell} style={span(d, 1)}>
                           <span className={styles.meeting}>
                             <Glyph name="people" stroke={2} />
@@ -565,15 +779,27 @@ export function ShiftDemo({ lang }: { lang: Language }) {
                           </span>
                         </span>
                       ))}
-                      {p.shifts.map((s) => bar(p, s))}
-                      {here ? (
+                      {world.absences
+                        .filter((a) => a.who === p)
+                        .map((a) => (
+                          <span
+                            key={`g${a.duty}`}
+                            className={styles.gapBar}
+                            style={span(duties[a.duty].start, duties[a.duty].len)}
+                          >
+                            <Icon name="userX" className={styles.gapIcon} />
+                            <span className={styles.gapWord}>{t.absent}</span>
+                          </span>
+                        ))}
+                      {barsOf(p)}
+                      {here && gd ? (
                         <span
-                          key={`g${trial}`}
-                          className={cx(styles.ghost, judged && (here.ok ? styles.ghostOk : styles.ghostNg))}
-                          style={span(3, 3)}
+                          key={`t${trial}`}
+                          className={cx(styles.ghost, judged && (here.rule < 0 ? styles.ghostOk : styles.ghostNg))}
+                          style={span(gd.start, gd.len)}
                         >
                           {judged ? (
-                            here.ok ? (
+                            here.rule < 0 ? (
                               <Glyph name="check" stroke={3} className={styles.ghostIcon} />
                             ) : (
                               <Icon name="xmark" className={styles.ghostIcon} />
@@ -583,19 +809,9 @@ export function ShiftDemo({ lang }: { lang: Language }) {
                           )}
                           {judged ? (
                             <span className={cx(styles.tip, r === 0 && styles.tipBelow)}>
-                              {t.reasons[trial]}
+                              {t.reason(here.reason, gd.gear)}
                             </span>
                           ) : null}
-                        </span>
-                      ) : null}
-                      {p.who === "A" && (phase === "plan" || phase === "done") ? (
-                        <span
-                          className={cx(styles.bar, styles.moved, hue.Y, phase === "plan" ? styles.suggest : styles.main)}
-                          style={span(3, 3)}
-                        >
-                          {dutyLabel("Y", "main")}
-                          <span className={styles.gear}>{duties.Y.gear}</span>
-                          <Moons len={3} />
                         </span>
                       ) : null}
                     </div>
@@ -613,6 +829,7 @@ export function ShiftDemo({ lang }: { lang: Language }) {
                     </span>
                   </span>
                   <span className={styles.standbyLane} style={span(1, 7)} />
+                  {barsOf("S")}
                 </div>
               </div>
               <span className={cx(styles.legend, styles.legendFoot)} aria-hidden="true">
@@ -643,13 +860,14 @@ export function ShiftDemo({ lang }: { lang: Language }) {
               <div className={styles.panelHead}>
                 <b>{t.rules}</b>
                 <span
-                  key={phase === "absent" ? "ng" : phase === "solving" ? "busy" : "ok"}
+                  key={`${summary}${misses}`}
                   className={cx(
                     styles.summary,
-                    phase === "absent" ? styles.summaryNg : phase === "solving" ? styles.summaryBusy : styles.summaryOk,
+                    phase !== "idle" && styles.rollIn,
+                    summary === "ng" ? styles.summaryNg : summary === "busy" ? styles.summaryBusy : styles.summaryOk,
                   )}
                 >
-                  {phase === "absent" ? t.notMet(1) : phase === "solving" ? t.checking : t.allMet}
+                  {summary === "busy" ? t.checking : misses ? t.notMet(misses) : t.allMet}
                 </span>
               </div>
               <div className={styles.groups}>

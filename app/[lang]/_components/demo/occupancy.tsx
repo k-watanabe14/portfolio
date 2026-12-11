@@ -33,8 +33,9 @@ const text = byLanguage(
     stopAc: "空調を止める",
     now: "今",
     trend: (room: string) => `${room}の在室人数と空調の推移`,
-    room: (name: string, people: number, ac: boolean) =>
-      `${name}、${people ? `${people}人` : "空き"}、空調${ac ? "オン" : "オフ"}`,
+    sep: "、",
+    people: (n: number): string => (n > 0 ? "人" : ""),
+    acState: (ac: boolean) => `、空調${ac ? "オン" : "オフ"}`,
     alt: "カメラの映像のイメージ。部屋の中の5人を、人として検出している",
     rooms: { a: "執務室A", b: "執務室B", m1: "会議室1", m2: "会議室2", m3: "会議室3" },
   },
@@ -61,21 +62,26 @@ const text = byLanguage(
       stopAc: "Turn off AC",
       now: "Now",
       trend: (room: string) => `Occupancy and AC of ${room}`,
-      room: (name: string, people: number, ac: boolean) =>
-        `${name}, ${people ? `${people} people` : "free"}, AC ${ac ? "on" : "off"}`,
+      sep: ", ",
+      people: (n: number) => (n === 1 ? " person" : " people"),
+      acState: (ac: boolean) => `, AC ${ac ? "on" : "off"}`,
       alt: "Illustrative camera view, with the five people in the room detected as people",
       rooms: { a: "Work area A", b: "Work area B", m1: "Room 1", m2: "Room 2", m3: "Room 3" },
     },
   },
 );
 
-const people = [
-  [9.7, 47.3, 11.9, 20.8, 0.95],
-  [28.4, 47.9, 19.6, 42.0, 0.98],
-  [54.8, 42.0, 6.0, 19.0, 0.91],
-  [70.2, 44.0, 5.4, 14.0, 0.88],
-  [74.0, 44.6, 3.6, 6.8, 0.62],
-] as const;
+const threshold = 0.5;
+const detections: { box: [number, number, number, number]; score: number; side?: true }[] = [
+  { box: [9.7, 47.3, 11.9, 20.8], score: 0.95 },
+  { box: [28.4, 47.9, 19.6, 42.0], score: 0.98 },
+  { box: [1.9, 22.4, 4.0, 20.9], score: 0.27, side: true },
+  { box: [54.8, 42.0, 6.0, 19.0], score: 0.91 },
+  { box: [70.2, 44.0, 5.4, 14.0], score: 0.88 },
+  { box: [74.0, 44.6, 3.6, 6.8], score: 0.62, side: true },
+];
+const counts = (shown: number) => detections.slice(0, shown).filter((d) => d.score >= threshold).length;
+const headcount = counts(detections.length);
 
 type RoomId = "a" | "b" | "m1" | "m2" | "m3";
 const roomIds: RoomId[] = ["a", "m1", "m2", "b", "m3"];
@@ -84,26 +90,62 @@ const past = 31;
 const ticks = 14;
 const total = past + ticks;
 const startMinute = 10;
+const idleLimit = 3;
 
-const fill = (n: number, v: number) => Array.from({ length: n }, () => v);
-const series: Record<RoomId, number[]> = {
-  a: [6, 6, 6, 5, 5, 5, 5, 5, 4, 4, 4, 5, 5, 5, 5, 5, 4, 4, 4, 4, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, ...fill(ticks, 5)],
-  b: [3, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, ...fill(ticks, 4)],
-  m1: [...fill(4, 0), 2, 2, ...fill(25, 3), 3, 3, 3, 2, 2, 1, ...fill(ticks - 6, 0)],
-  m2: [...fill(9, 2), 1, ...fill(21, 0), ...fill(ticks, 0)],
-  m3: [...fill(14, 0), 1, 2, ...fill(15, 2), ...fill(ticks, 2)],
+const random = (seed: number) => () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 
-const valueAt = (id: RoomId, i: number, detected: boolean) => (id === "a" && i === past - 1 && detected ? 5 : series[id][i]);
-const acRange: Record<RoomId, [number, number]> = {
-  a: [0, Infinity],
-  b: [0, Infinity],
-  m1: [4, Infinity],
-  m2: [0, 12],
-  m3: [14, Infinity],
-};
+const series = ((): Record<RoomId, number[]> => {
+  const r = random(23);
+  const walk = (start: number, lo: number, hi: number, n: number) => {
+    let v = start;
+    return Array.from({ length: n }, (_, i) => {
+      if (i) {
+        const x = r();
+        if (x < 0.16 && v > lo) v -= 1;
+        else if (x > 0.84 && v < hi) v += 1;
+      }
+      return v;
+    });
+  };
+  const meeting = (from: number, to: number, size: number) => {
+    const stays = Array.from({ length: size }, () => [from + Math.floor(r() * 3), to - Math.floor(r() * 4)]);
+    return Array.from({ length: total }, (_, i) => stays.filter(([a, b]) => a <= i && i < b).length);
+  };
+  const before = walk(6, 3, 7, past - 1);
+  return {
+    a: [...before, ...Array.from({ length: ticks + 1 }, () => headcount)],
+    b: walk(3, 2, 6, total),
+    m1: meeting(4, 36, 3),
+    m2: meeting(-20, 10, 2),
+    m3: meeting(14, 90, 2),
+  };
+})();
+
+const valueAt = (id: RoomId, i: number, detected: boolean) => (id === "a" && i === past - 1 && !detected ? series.a[i - 1] : series[id][i]);
+
 type Off = Partial<Record<RoomId, number>>;
-const acAt = (id: RoomId, i: number, off: Off) => i >= acRange[id][0] && i < Math.min(acRange[id][1], off[id] ?? Infinity);
+const simulate = (id: RoomId, stop?: number) => {
+  const ac: boolean[] = [];
+  const idle: number[] = [];
+  let on = false;
+  let zero = 0;
+  series[id].forEach((n, i) => {
+    if (n > 0) {
+      on = true;
+      zero = 0;
+    } else zero += 1;
+    if (i < past - 1 && i > 0 && ac[i - 1] && idle[i - 1] >= idleLimit) on = false;
+    if (i === stop) on = false;
+    ac.push(on);
+    idle.push(zero);
+  });
+  return { ac, idle };
+};
 
 type Seat = [number, number];
 const furniture: Record<RoomId, { view: string; tables: [number, number, number, number][]; seats: Seat[] }> = {
@@ -194,14 +236,14 @@ function Trend({
   id,
   now,
   detected,
-  off,
+  ac,
   label,
   t,
 }: {
   id: RoomId;
   now: number;
   detected: boolean;
-  off: Off;
+  ac: boolean[];
   label: string;
   t: (typeof text)["ja"];
 }) {
@@ -215,7 +257,7 @@ function Trend({
   const area = `${line}V10H0Z`;
   const runs: { from: number; to: number; on: boolean }[] = [];
   for (let i = 0; i < now; i++) {
-    const on = acAt(id, i, off);
+    const on = ac[i];
     const last = runs.at(-1);
     if (last && last.on === on) last.to = i + 1;
     else runs.push({ from: i, to: i + 1, on });
@@ -261,13 +303,13 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
   const [sel, setSel] = useState<RoomId>("a");
   const [filter, setFilter] = useState<"all" | "free">("all");
   const [stopping, setStopping] = useState<RoomId | null>(null);
-  const [notice, setNotice] = useState<RoomId | null>(null);
   const [off, setOff] = useState<Off>({});
   const app = useRef<HTMLDivElement>(null);
   const count = useRef<HTMLElement>(null);
   const roomA = useRef<HTMLButtonElement>(null);
   const timers = useRef<number[]>([]);
   const clockOn = useRef(false);
+  const noticeRef = useRef<RoomId | undefined>(undefined);
 
   const later = useCallback((ms: number, fn: () => void) => {
     timers.current.push(window.setTimeout(fn, ms));
@@ -297,28 +339,21 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
     });
   }, [later]);
 
-  const tick = useCallback((k: number) => {
-    setMinute(k);
-    const i = past - 1 + k;
-    const empty = roomIds.find((id) => series[id][i - 1] > 0 && series[id][i] === 0);
-    if (empty) setNotice(empty);
-  }, []);
-
   const detect = useCallback(() => {
     setRun((n) => n + 1);
     setPhase("scan");
     setBoxes(0);
     const scan = 1300;
-    people.forEach((_, i) => later(scan + 120 + i * 230, () => setBoxes(i + 1)));
+    detections.forEach((_, i) => later(scan + 120 + i * 230, () => setBoxes(i + 1)));
     later(scan, () => setPhase("boxes"));
-    const doneAt = scan + 120 + people.length * 230;
+    const doneAt = scan + 120 + detections.length * 230;
     later(doneAt, () => setPhase("done"));
     later(doneAt + 260, send);
     if (!clockOn.current) {
       clockOn.current = true;
-      for (let k = 1; k <= ticks; k++) later(doneAt + 4700 + (k - 1) * 330, () => tick(k));
+      for (let k = 1; k <= ticks; k++) later(doneAt + 4700 + (k - 1) * 330, () => setMinute(k));
     }
-  }, [later, send, tick]);
+  }, [later, send]);
 
   const reset = useCallback(() => {
     clear();
@@ -332,7 +367,6 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
     setSel("a");
     setFilter("all");
     setStopping(null);
-    setNotice(null);
     setOff({});
   }, [clear]);
 
@@ -343,7 +377,8 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
     await s.tap("private");
     await s.wait(1200);
     await s.tap("room-m1");
-    await s.wait(2400);
+    for (let n = 0; n < 80 && !noticeRef.current; n++) await s.wait(120);
+    await s.wait(1800);
     await s.tap("ac-off");
     await s.wait(2400);
     await s.tap("filter-free");
@@ -353,15 +388,20 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
   const now = past - 1 + minute;
   const busy = phase === "scan" || phase === "boxes";
   const counted = phase === "boxes" || phase === "done";
+  const shown = counts(boxes);
   const value = (id: RoomId) => valueAt(id, now, detected);
   const freeCount = roomIds.filter((id) => value(id) === 0).length;
   const time = `${startMinute}:${String(40 + minute).padStart(2, "0")}`;
-  const acNow = (id: RoomId) => acAt(id, now, off);
+  const rooms = Object.fromEntries(roomIds.map((id) => [id, simulate(id, off[id])])) as Record<RoomId, ReturnType<typeof simulate>>;
+  const acNow = (id: RoomId) => rooms[id].ac[now];
+  const notice = roomIds.find((id) => acNow(id) && rooms[id].idle[now] >= idleLimit);
   const stopAc = (id: RoomId) => {
     setOff((o) => ({ ...o, [id]: now }));
     setStopping(id);
-    setNotice(null);
   };
+  useEffect(() => {
+    noticeRef.current = notice;
+  }, [notice]);
 
   return (
     <Stage lang={lang} caption={t.caption} script={script} reset={reset}>
@@ -390,17 +430,17 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
                     <i />
                   </span>
                 ) : null}
-                {people.slice(0, boxes).map(([x, y, w, h, p], i) => (
+                {detections.slice(0, boxes).map(({ box: [x, y, w, h], score, side }, i) => (
                   <span
                     key={`${run}-${i}`}
-                    className={cx(styles.box, p < 0.8 && styles.boxLow)}
+                    className={cx(styles.box, score < threshold ? styles.boxOut : score < 0.8 && styles.boxLow)}
                     style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }}
                     aria-hidden="true"
                   >
-                    <Glyph name="person" stroke={2.2} className={styles.silhouette} />
-                    <span className={cx(styles.tag, p < 0.8 && styles.tagSide)}>
+                    {score < threshold ? null : <Glyph name="person" stroke={2.2} className={styles.silhouette} />}
+                    <span className={cx(styles.tag, side && styles.tagSide)}>
                       <span className={styles.tagWord}>person </span>
-                      {p.toFixed(2)}
+                      {score.toFixed(2)}
                     </span>
                   </span>
                 ))}
@@ -430,8 +470,8 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
                 <span className={styles.stat}>
                   <small>{t.detected}</small>
                   <span className={styles.big} ref={count}>
-                    <b key={counted ? boxes : "none"} className={styles.pop}>
-                      {counted ? boxes : "—"}
+                    <b key={counted ? shown : "none"} className={styles.pop}>
+                      {counted ? shown : "—"}
                     </b>
                     {t.unit}
                   </span>
@@ -487,11 +527,11 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
                       )}
                       onClick={() => setSel(id)}
                       aria-pressed={sel === id}
-                      aria-label={t.room(t.rooms[id], n, ac)}
                       data-demo={`room-${id}`}
                     >
                       <span className={styles.roomHead}>
                         <span className={styles.roomName}>{t.rooms[id]}</span>
+                        <span className="visually-hidden">{t.sep}</span>
                         <Fan state={ac ? "on" : stopping === id ? "stop" : "off"} />
                       </span>
                       <svg viewBox={f.view} className={styles.furniture} aria-hidden="true">
@@ -509,10 +549,12 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
                             <span key={n} className={styles.pop}>
                               {n}
                             </span>
+                            <span className="visually-hidden">{t.people(n)}</span>
                           </span>
                         ) : (
                           <span className={styles.freePill}>{t.free}</span>
                         )}
+                        <span className="visually-hidden">{t.acState(ac)}</span>
                       </span>
                       {id === "a" ? (
                         <>
@@ -549,7 +591,7 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
                     {t.ac} {acNow(sel) ? t.on : t.off}
                   </span>
                 </span>
-                <Trend key={sel} id={sel} now={now} detected={detected} off={off} label={t.trend(t.rooms[sel])} t={t} />
+                <Trend key={sel} id={sel} now={now} detected={detected} ac={rooms[sel].ac} label={t.trend(t.rooms[sel])} t={t} />
               </div>
             </section>
           </div>
@@ -561,7 +603,8 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
               style={{ "--x0": `${fly.x0}px`, "--y0": `${fly.y0}px`, "--x1": `${fly.x1}px`, "--y1": `${fly.y1}px` } as CSSProperties}
               aria-hidden="true"
             >
-              <Glyph name="person" stroke={2.4} />5
+              <Glyph name="person" stroke={2.4} />
+              {headcount}
             </span>
           ) : null}
         </div>

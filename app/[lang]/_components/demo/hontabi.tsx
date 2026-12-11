@@ -227,6 +227,7 @@ export function HontabiDemo({ lang }: { lang: Language }) {
 
   const checkin = (id: string) => {
     const table = pick;
+    const at = clock;
     const you = roster.find((p) => p.id === id)?.you;
     setOpen(null);
     setRoster((r) => r.map((p) => (p.id === id ? { ...p, leaving: true } : p)));
@@ -235,7 +236,7 @@ export function HontabiDemo({ lang }: { lang: Language }) {
         const me = r.find((p) => p.id === id);
         if (!me) return r;
         const rest = r.filter((p) => p.id !== id).map((p) => ({ ...p, fresh: false }));
-        return [{ ...me, done: true, leaving: false, fresh: true, table, at: morning }, ...rest];
+        return [{ ...me, done: true, leaving: false, fresh: true, table, at }, ...rest];
       }),
     );
     if (you) {
@@ -565,7 +566,7 @@ export function HontabiDemo({ lang }: { lang: Language }) {
                         <b>{p.name}</b>
                         {p.table ? <span className={styles.tableTag}>{t.tableN(p.table)}</span> : null}
                       </span>
-                      <small className={styles.when}>{t.at(p.at ?? morning)}</small>
+                      <small className={styles.when}>{p.at ? t.at(p.at) : null}</small>
                     </div>
                   </li>
                 ))}

@@ -103,7 +103,7 @@ const tallHeight = 66;
 
 type Screen = "home" | "search" | "seat" | "wait" | "called";
 type Mode = "comfort" | "efficiency";
-type Visit = { id: number; table: number; party: number; start: number; end: number; seed?: true };
+type Visit = { id: number; table: number; party: number; start: number; due: number; end: number; seed?: true };
 type Hold = { id: number; table: number; party: number; wait: number };
 type Entry = { id: number; minute: number; party: number; table: number; kind: Mode | "wait" | "called"; wait: number };
 type Kiosk = { id: number; screen: Screen; party: number; table: number; fast: boolean; wait: number };
@@ -116,26 +116,54 @@ type Action =
   | { type: "call"; id: number }
   | { type: "reset" };
 
+const random = (seed: number) => () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
+const history = (() => {
+  const r = random(41);
+  const mix = [1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 5, 6];
+  return Array.from({ length: 180 }, () => {
+    const party = mix[Math.floor(r() * mix.length)];
+    return { party, stay: Math.round(24 + 6.2 * party + (r() + r() + r() - 1.5) * 9) };
+  });
+})();
+
+const model = (() => {
+  const n = history.length;
+  const mx = history.reduce((sum, v) => sum + v.party, 0) / n;
+  const my = history.reduce((sum, v) => sum + v.stay, 0) / n;
+  const slope =
+    history.reduce((sum, v) => sum + (v.party - mx) * (v.stay - my), 0) /
+    history.reduce((sum, v) => sum + (v.party - mx) ** 2, 0);
+  return { base: my - slope * mx, slope };
+})();
+
+const predict = (party: number) => Math.round(model.base + model.slope * party);
+const drift = (id: number) => ((id * 37) % 6) - 3;
+
+const visit = (id: number, table: number, party: number, start: number, seed?: true): Visit => {
+  const due = start + predict(party);
+  return { id, table, party, start, due, end: seed ? due : due + drift(id), ...(seed ? { seed } : {}) };
+};
+
 const initial: State = {
   minute: 0,
   seq: 100,
   req: 0,
-  visits: [
-    { id: 1, table: 1, party: 2, start: -15, end: 31, seed: true },
-    { id: 2, table: 5, party: 5, start: -20, end: 42, seed: true },
-    { id: 3, table: 6, party: 3, start: -36, end: 9, seed: true },
-    { id: 4, table: 7, party: 4, start: -22, end: 24, seed: true },
-  ],
+  visits: [visit(1, 1, 2, -6, true), visit(2, 5, 5, -13, true), visit(3, 6, 3, -34, true), visit(4, 7, 4, -25, true)],
   holds: [],
   log: [
-    { id: 5, minute: -15, party: 2, table: 1, kind: "efficiency", wait: 0 },
-    { id: 6, minute: -20, party: 5, table: 5, kind: "comfort", wait: 0 },
-    { id: 7, minute: -22, party: 4, table: 7, kind: "efficiency", wait: 0 },
+    { id: 5, minute: -6, party: 2, table: 1, kind: "efficiency", wait: 0 },
+    { id: 6, minute: -13, party: 5, table: 5, kind: "comfort", wait: 0 },
+    { id: 7, minute: -25, party: 4, table: 7, kind: "efficiency", wait: 0 },
   ],
   kiosk: { id: 0, screen: "home", party: 0, table: 0, fast: false, wait: 0 },
 };
 
-const stay = (party: number) => 35 + party * 5;
 const activeAt = (s: State, table: number) =>
   s.visits.find((v) => v.table === table && v.start <= s.minute && s.minute < v.end);
 const freeTables = (s: State) =>
@@ -173,17 +201,17 @@ function reducer(s: State, a: Action): State {
         return {
           ...s,
           seq: id,
-          visits: [...s.visits, { id, table: pick.id, party: k.party, start: s.minute, end: s.minute + stay(k.party) }],
+          visits: [...s.visits, visit(id, pick.id, k.party, s.minute)],
           log: [{ id, minute: s.minute, party: k.party, table: pick.id, kind: mode, wait: 0 }, ...s.log].slice(0, 6),
           kiosk: { ...k, screen: "seat", table: pick.id },
         };
       }
       const soon = tables
         .filter((tb) => tb.seats >= k.party && !s.holds.some((h) => h.table === tb.id))
-        .map((tb) => ({ tb, end: activeAt(s, tb.id)?.end ?? Infinity }))
-        .sort((x, y) => x.end - y.end)[0];
-      if (!soon || soon.end === Infinity) return { ...s, kiosk: { ...k, screen: "home" } };
-      const wait = Math.max(1, soon.end - s.minute);
+        .map((tb) => ({ tb, due: activeAt(s, tb.id)?.due ?? Infinity }))
+        .sort((x, y) => x.due - y.due || x.tb.id - y.tb.id)[0];
+      if (!soon || soon.due === Infinity) return { ...s, kiosk: { ...k, screen: "home" } };
+      const wait = Math.max(1, soon.due - s.minute);
       return {
         ...s,
         seq: id,
@@ -204,7 +232,7 @@ function reducer(s: State, a: Action): State {
         ...s,
         seq: id,
         holds: s.holds.filter((x) => x !== h),
-        visits: [...s.visits, { id, table: h.table, party: h.party, start: s.minute, end: s.minute + stay(h.party) }],
+        visits: [...s.visits, visit(id, h.table, h.party, s.minute)],
         log: [{ id, minute: s.minute, party: h.party, table: h.table, kind: "called" as const, wait: 0 }, ...s.log].slice(0, 6),
         kiosk,
       };
@@ -309,7 +337,7 @@ export function SeatingDemo({ lang }: { lang: Language }) {
   const busy = kiosk.screen === "search";
   const answered = kiosk.screen === "seat" || kiosk.screen === "wait" || kiosk.screen === "called";
   const waitVisit = kiosk.screen === "wait" ? activeAt(state, kiosk.table) : undefined;
-  const waitLeft = waitVisit ? Math.max(0, waitVisit.end - minute) : 0;
+  const waitLeft = waitVisit ? Math.max(0, waitVisit.due - minute) : 0;
   const chip: Record<Entry["kind"], string> = {
     comfort: styles.chipComfort,
     efficiency: styles.chipEfficiency,
@@ -336,7 +364,7 @@ export function SeatingDemo({ lang }: { lang: Language }) {
                 <span className={styles.kClock}>{clock}</span>
               </div>
               <div className={styles.kBody}>
-                <div className={cx(styles.home, kiosk.screen !== "home" && styles.homeAway)}>
+                <div className={cx(styles.home, kiosk.screen !== "home" && styles.homeAway)} inert={kiosk.screen !== "home"}>
                   <p className={styles.welcome}>{t.welcome}</p>
                   <p className={styles.howMany}>{t.howMany}</p>
                   <div className={styles.pad}>
@@ -454,8 +482,8 @@ export function SeatingDemo({ lang }: { lang: Language }) {
                 {tables.map((tb) => {
                   const v = activeAt(state, tb.id);
                   const hold = state.holds.find((h) => h.table === tb.id);
-                  const left = v ? v.end - minute : 0;
-                  const frac = v ? left / (v.end - v.start) : 0;
+                  const left = v ? Math.max(1, v.due - minute) : 0;
+                  const frac = v ? Math.min(1, left / (v.due - v.start)) : 0;
                   const soon = Boolean(v) && left <= 5;
                   const [w, h, r] = dims[tb.seats];
                   return (

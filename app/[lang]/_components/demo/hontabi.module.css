@@ -454,6 +454,15 @@
   box-sizing: border-box;
   width: 50%;
   height: 100%;
+  transition: visibility 0s linear 0.6s;
+}
+.atHome .event,
+.screens:not(.atHome) .home {
+  visibility: hidden;
+}
+.atHome .home,
+.screens:not(.atHome) .event {
+  transition-delay: 0s;
 }
 .event {
   background: #fff;
@@ -662,7 +671,6 @@
 .card {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   border-radius: 3.8cqi;
   background: #fff;
   box-shadow:
@@ -749,6 +757,9 @@
   font-size: 4.5cqi;
   font-weight: 600;
 }
+.linkRow:last-child {
+  border-radius: 0 0 3.8cqi 3.8cqi;
+}
 .linkRow i {
   display: grid;
   flex: none;
@@ -770,6 +781,7 @@
   color: var(--ink600);
 }
 .fresh {
+  overflow: hidden;
   animation:
     open 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
     glow 2.2s ease-out;
@@ -910,7 +922,7 @@
 .rows {
   display: flex;
   flex-direction: column;
-  gap: 1.6cqi;
+  gap: 1.8cqi;
   margin: 0;
   padding: 0 3.6cqi;
   list-style: none;
@@ -929,7 +941,7 @@
 }
 .leaving {
   grid-template-rows: 0fr;
-  margin-bottom: -1.6cqi;
+  margin-bottom: -1.8cqi;
   opacity: 0;
 }
 .enter {
@@ -973,7 +985,7 @@
   gap: 2cqi;
   box-sizing: border-box;
   width: 100%;
-  min-height: 11cqi;
+  min-height: 12.4cqi;
   padding: 0 3.6cqi;
   border: 0;
   background: none;
@@ -1024,7 +1036,7 @@
   gap: 1.4cqi;
 }
 .tables button {
-  height: 8.6cqi;
+  height: 11.6cqi;
   border: 0;
   border-radius: 2cqi;
   background: var(--ink100);

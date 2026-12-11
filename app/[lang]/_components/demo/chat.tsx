@@ -1,16 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import { byLanguage, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
 import { Glyph } from "./glyph";
+import { search, type Part, type Result } from "./chat-search";
 import { Stage, type Script } from "./stage";
 import styles from "./chat.module.css";
 
-type Part = string | number;
-type Source = { file: string; where: string; quote: string; mark: string };
-type Qa = { q: string; a: Part[]; sources: Source[] };
+type Turn = { q: string; r: Result; phase: "search" | "write" | "done"; found: number; shown: number };
 
 const text = byLanguage(
   {
@@ -22,69 +21,10 @@ const text = byLanguage(
     hello: "社内の規程やマニュアルから探して答えます",
     placeholder: "質問を入力",
     send: "送信",
-    searching: "Azure AI Search で社内文書を検索",
-    writing: "Azure OpenAI で回答を作成",
-    found: (n: number) => `${n}件の文書`,
+    searching: "社内文書を検索",
+    writing: "回答を作成",
     sources: "出典",
-    qa: [
-      {
-        q: "出張の日当はいくらですか？",
-        a: ["国内出張の日当は、1日につき○○円です。", 1, "宿泊を伴う場合は、宿泊料が1泊につき○○円、別に支給されます。", 2],
-        sources: [
-          {
-            file: "旅費規程.pdf",
-            where: "第12条・4ページ",
-            quote: "第12条（日当）国内出張の日当は、1日につき○○円とする。",
-            mark: "1日につき○○円",
-          },
-          {
-            file: "旅費規程.pdf",
-            where: "第13条・4ページ",
-            quote: "第13条（宿泊料）宿泊を伴う出張には、1泊につき○○円を支給する。",
-            mark: "1泊につき○○円",
-          },
-          { file: "出張の手引き.pdf", where: "2ページ", quote: "", mark: "" },
-        ],
-      },
-      {
-        q: "有給休暇は何日前までに申請しますか？",
-        a: ["原則として、取得する日の○日前までに、勤怠システムから申請します。", 1, "急な体調不良のときは、当日に上長へ連絡すれば、あとから申請できます。", 2],
-        sources: [
-          {
-            file: "就業規則.pdf",
-            where: "第○条・12ページ",
-            quote: "年次有給休暇を取得するときは、原則として○日前までに申請しなければならない。",
-            mark: "○日前までに申請",
-          },
-          {
-            file: "勤怠システムの使い方.pdf",
-            where: "3ページ",
-            quote: "急な休みは、当日に上長へ連絡し、事後に申請してください。",
-            mark: "事後に申請",
-          },
-          { file: "休暇の手引き.pdf", where: "1ページ", quote: "", mark: "" },
-        ],
-      },
-      {
-        q: "PC を社外に持ち出すときの手続きは？",
-        a: ["持ち出す前に持出し申請を出し、上長の承認を得ます。", 1, "持ち出し中は、のぞき見防止のフィルターを付けて使います。", 2],
-        sources: [
-          {
-            file: "情報セキュリティ規程.pdf",
-            where: "第○条・8ページ",
-            quote: "情報機器を社外に持ち出すときは、持出し申請を行い、上長の承認を得ること。",
-            mark: "上長の承認を得る",
-          },
-          {
-            file: "PC 利用ガイド.pdf",
-            where: "5ページ",
-            quote: "社外では、のぞき見防止フィルターを装着して利用する。",
-            mark: "のぞき見防止フィルター",
-          },
-          { file: "持出し申請の手順.pdf", where: "1ページ", quote: "", mark: "" },
-        ],
-      },
-    ] as Qa[],
+    suggest: ["出張の日当はいくらですか？", "有給休暇は何日前までに申請しますか？", "PC を社外に持ち出すときの手続きは？"],
   },
   {
     en: {
@@ -96,126 +36,70 @@ const text = byLanguage(
       hello: "Answers from company rules and manuals",
       placeholder: "Ask a question",
       send: "Send",
-      searching: "Searching company documents with Azure AI Search",
-      writing: "Writing the answer with Azure OpenAI",
-      found: (n: number) => `${n} documents`,
+      searching: "Searching company documents",
+      writing: "Writing the answer",
       sources: "Sources",
-      qa: [
-        {
-          q: "What is the daily allowance for business trips?",
-          a: [
-            "For domestic trips, the daily allowance is ○○ yen per day.",
-            1,
-            " Overnight trips also get a separate lodging allowance of ○○ yen per night.",
-            2,
-          ],
-          sources: [
-            {
-              file: "Travel rules.pdf",
-              where: "Art. 12, p. 4",
-              quote: "Article 12 (Daily allowance) The daily allowance for domestic trips is ○○ yen per day.",
-              mark: "○○ yen per day",
-            },
-            {
-              file: "Travel rules.pdf",
-              where: "Art. 13, p. 4",
-              quote: "Article 13 (Lodging) Trips with an overnight stay receive ○○ yen per night.",
-              mark: "○○ yen per night",
-            },
-            { file: "Travel guide.pdf", where: "p. 2", quote: "", mark: "" },
-          ],
-        },
-        {
-          q: "How far ahead do I request paid leave?",
-          a: [
-            "As a rule, request it in the attendance system ○ days before the day off.",
-            1,
-            " If you suddenly fall ill, tell your manager that day and request it afterwards.",
-            2,
-          ],
-          sources: [
-            {
-              file: "Work rules.pdf",
-              where: "Art. ○, p. 12",
-              quote: "Paid leave must, as a rule, be requested ○ days in advance.",
-              mark: "○ days in advance",
-            },
-            {
-              file: "Attendance system guide.pdf",
-              where: "p. 3",
-              quote: "For sudden leave, contact your manager that day and request it afterwards.",
-              mark: "request it afterwards",
-            },
-            { file: "Leave guide.pdf", where: "p. 1", quote: "", mark: "" },
-          ],
-        },
-        {
-          q: "How do I take a PC outside the office?",
-          a: [
-            "Before taking it out, file a request and get your manager's approval.",
-            1,
-            " While outside, use it with a privacy filter attached.",
-            2,
-          ],
-          sources: [
-            {
-              file: "Security rules.pdf",
-              where: "Art. ○, p. 8",
-              quote: "Before taking devices outside, file a request and obtain your manager's approval.",
-              mark: "obtain your manager's approval",
-            },
-            {
-              file: "PC guide.pdf",
-              where: "p. 5",
-              quote: "Outside the office, use a privacy filter.",
-              mark: "privacy filter",
-            },
-            { file: "Request steps.pdf", where: "p. 1", quote: "", mark: "" },
-          ],
-        },
-      ] as Qa[],
+      suggest: [
+        "What is the daily allowance for business trips?",
+        "How far ahead do I request paid leave?",
+        "How do I take a PC outside the office?",
+      ],
     },
   },
 );
 
-type Turn = { qa: number; phase: "search" | "write" | "done"; found: number; shown: number };
-
 const length = (parts: Part[]) => parts.reduce<number>((n, p) => n + (typeof p === "string" ? p.length : 0), 0);
 
+const timing = (r: Result, lang: Language) => {
+  const step = lang === "ja" ? 2 : 4;
+  const total = length(r.answer);
+  const write = r.docs.length ? 820 + r.docs.length * 260 : 900;
+  const ticks = Math.ceil(total / step);
+  return { step, total, write, done: write + 150 + ticks * 42 + 250 };
+};
+
 function Answer({
-  qa,
+  parts,
   shown,
   open,
   onCite,
   idx,
 }: {
-  qa: Qa;
+  parts: Part[];
   shown: number;
   open: number | null;
   onCite: (n: number) => void;
   idx: number;
 }) {
-  let left = shown;
   const out: ReactNode[] = [];
-  for (const [i, p] of qa.a.entries()) {
-    if (typeof p === "string") {
-      if (left <= 0) break;
-      out.push(<span key={i}>{p.slice(0, left)}</span>);
-      left -= p.length;
-    } else if (left >= 0) {
-      out.push(
-        <button
-          key={i}
-          type="button"
-          className={cx(styles.cite, open === p && styles.citeOn)}
-          onClick={() => onCite(p)}
-          aria-expanded={open === p}
-          data-demo={`cite-${idx}-${p}`}
-        >
-          {p}
-        </button>,
-      );
+  let left = shown;
+  for (const [i, p] of parts.entries()) {
+    if (typeof p !== "string") continue;
+    if (left <= 0) break;
+    const seen = p.slice(0, left);
+    left -= p.length;
+    const n = parts[i + 1];
+    if (left < 0 || typeof n !== "number") {
+      out.push(<span key={i}>{seen}</span>);
+      continue;
     }
+    out.push(
+      <span key={i}>
+        {seen.slice(0, -1)}
+        <span className={styles.tail}>
+          {seen.slice(-1)}
+          <button
+            type="button"
+            className={cx(styles.cite, open === n && styles.citeOn)}
+            onClick={() => onCite(n)}
+            aria-expanded={open === n}
+            data-demo={`cite-${idx}-${n}`}
+          >
+            {n}
+          </button>
+        </span>
+      </span>,
+    );
   }
   return <>{out}</>;
 }
@@ -245,28 +129,28 @@ export function ChatDemo({ lang }: { lang: Language }) {
   const busy = turns.some((x) => x.phase !== "done");
 
   const ask = useCallback(
-    (qa: number) => {
+    (q: string) => {
+      const r = search(lang, q);
+      const { step, total, write, done } = timing(r, lang);
       const index = turns.length;
       const patch = (p: Partial<Turn>) => setTurns((ts) => ts.map((x, i) => (i === index ? { ...x, ...p } : x)));
       setInput("");
       setCite(null);
-      setTurns((ts) => [...ts, { qa, phase: "search", found: 0, shown: 0 }]);
-      [1, 2, 3].forEach((n) => later(350 + n * 260, () => patch({ found: n })));
-      later(1600, () => patch({ phase: "write" }));
-      const total = length(t.qa[qa].a);
-      const step = lang === "ja" ? 2 : 4;
+      setTurns((ts) => [...ts, { q, r, phase: "search", found: 0, shown: 0 }]);
+      r.docs.forEach((_, k) => later(350 + (k + 1) * 260, () => patch({ found: k + 1 })));
+      later(write, () => patch({ phase: "write" }));
       for (let n = step, k = 0; n < total + step; n += step, k++) {
-        later(1750 + k * 42, () => patch({ shown: Math.min(n, total) }));
+        later(write + 150 + k * 42, () => patch({ shown: Math.min(n, total) }));
       }
-      later(1750 + Math.ceil(total / step) * 42 + 250, () => patch({ phase: "done" }));
+      later(done, () => patch({ phase: "done" }));
     },
-    [lang, later, t, turns.length],
+    [lang, later, turns.length],
   );
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    const match = t.qa.findIndex((x) => x.q === input);
-    if (!busy && match >= 0) ask(match);
+    const q = input.trim();
+    if (!busy && q) ask(q);
   };
 
   const reset = useCallback(() => {
@@ -278,24 +162,25 @@ export function ChatDemo({ lang }: { lang: Language }) {
 
   const script = useCallback(
     async (s: Script) => {
+      const [first, second] = t.suggest;
       await s.wait(500);
       await s.tap("input");
-      await s.type(t.qa[0].q, setInput, lang === "ja" ? 70 : 34);
+      await s.type(first, setInput, lang === "ja" ? 70 : 34);
       await s.wait(250);
       await s.tap("send");
-      await s.wait(4600);
+      await s.wait(timing(search(lang, first), lang).done + 900);
       await s.tap("cite-0-1");
       await s.wait(2400);
       await s.tap("follow-1");
-      await s.wait(4400);
+      await s.wait(timing(search(lang, second), lang).done + 900);
       await s.tap("cite-1-1");
       await s.wait(2200);
     },
     [lang, t],
   );
 
-  const used = new Set(turns.map((x) => x.qa));
-  const follow = t.qa.map((qa, i) => ({ qa, i })).filter(({ i }) => !used.has(i));
+  const asked = new Set(turns.map((x) => x.q));
+  const follow = t.suggest.map((q, i) => ({ q, i })).filter(({ q }) => !asked.has(q));
 
   return (
     <Stage lang={lang} caption={t.caption} script={script} reset={reset}>
@@ -313,7 +198,7 @@ export function ChatDemo({ lang }: { lang: Language }) {
               {t.newChat}
             </span>
             <ul className={styles.history}>
-              {turns.length ? <li className={styles.historyOn}>{t.qa[turns[0].qa].q}</li> : null}
+              {turns.length ? <li className={styles.historyOn}>{turns[0].q}</li> : null}
               {t.history.map((h) => (
                 <li key={h}>{h}</li>
               ))}
@@ -328,20 +213,20 @@ export function ChatDemo({ lang }: { lang: Language }) {
                   </span>
                   <span className={styles.hello}>{t.hello}</span>
                   <span className={styles.suggest}>
-                    {t.qa.map((qa, i) => (
-                      <button key={qa.q} type="button" onClick={() => ask(i)} data-demo={`suggest-${i}`}>
-                        {qa.q}
+                    {t.suggest.map((q, i) => (
+                      <button key={q} type="button" onClick={() => ask(q)} data-demo={`suggest-${i}`}>
+                        {q}
                       </button>
                     ))}
                   </span>
                 </div>
               ) : (
                 turns.map((turn, ti) => {
-                  const qa = t.qa[turn.qa];
+                  const { r } = turn;
                   const last = ti === turns.length - 1;
                   return (
                     <div key={ti} className={styles.turn}>
-                      <span className={styles.me}>{qa.q}</span>
+                      <span className={styles.me}>{turn.q}</span>
                       <div className={styles.bot}>
                         <span className={styles.avatar}>
                           <Glyph name="sparkle" />
@@ -355,14 +240,10 @@ export function ChatDemo({ lang }: { lang: Language }) {
                           ) : null}
                           {turn.phase === "search" || turn.shown === 0 ? (
                             <span className={styles.docs}>
-                              {qa.sources.slice(0, turn.found).map((src, i) => (
-                                <span
-                                  key={src.file + src.where}
-                                  className={styles.doc}
-                                  style={{ "--hit": `${[94, 88, 61][i]}%` } as CSSProperties}
-                                >
+                              {r.docs.slice(0, turn.found).map((d) => (
+                                <span key={d.file} className={styles.doc} style={{ "--hit": `${d.hit}%` } as CSSProperties}>
                                   <Glyph name="doc" />
-                                  <b>{src.file}</b>
+                                  <b>{d.file}</b>
                                   <i />
                                 </span>
                               ))}
@@ -370,7 +251,7 @@ export function ChatDemo({ lang }: { lang: Language }) {
                           ) : (
                             <div className={styles.answer}>
                               <Answer
-                                qa={qa}
+                                parts={r.answer}
                                 shown={turn.shown}
                                 idx={ti}
                                 open={cite?.turn === ti ? cite.n : null}
@@ -379,25 +260,30 @@ export function ChatDemo({ lang }: { lang: Language }) {
                               {turn.phase === "write" ? <span className={styles.caret} /> : null}
                             </div>
                           )}
-                          {turn.phase === "done" ? (
+                          {turn.phase === "done" && r.cites.length ? (
                             <span className={styles.refs}>
                               <span className={styles.refsLabel}>{t.sources}</span>
-                              {qa.sources.slice(0, 2).map((src, i) => {
+                              {r.cites.map((c, i) => {
                                 const on = cite?.turn === ti && cite.n === i + 1;
-                                const [before, after] = src.quote.split(src.mark);
                                 return (
-                                  <span key={src.file + src.where} className={cx(styles.ref, on && styles.refOn)}>
+                                  <span key={c.file + c.where} className={cx(styles.ref, on && styles.refOn)}>
                                     <span className={styles.refHead}>
                                       <i>{i + 1}</i>
                                       <Glyph name="doc" />
-                                      {src.file}
-                                      <small>{src.where}</small>
+                                      <span className={styles.refName}>
+                                        {c.file}
+                                        <small>{c.where}</small>
+                                      </span>
                                     </span>
                                     {on ? (
                                       <span className={styles.quote}>
-                                        {before}
-                                        <mark>{src.mark}</mark>
-                                        {after}
+                                        <span className={styles.quoteHead}>{c.heading}</span>
+                                        {c.body.map((line, k) => (
+                                          <Fragment key={k}>
+                                            {lang === "ja" ? null : " "}
+                                            {k === c.mark ? <mark>{line}</mark> : line}
+                                          </Fragment>
+                                        ))}
                                       </span>
                                     ) : null}
                                   </span>
@@ -407,10 +293,10 @@ export function ChatDemo({ lang }: { lang: Language }) {
                           ) : null}
                           {turn.phase === "done" && last && follow.length ? (
                             <span className={styles.follow}>
-                              {follow.slice(0, 2).map(({ qa: f, i }) => (
-                                <button key={f.q} type="button" onClick={() => ask(i)} data-demo={`follow-${i}`}>
+                              {follow.slice(0, 2).map(({ q, i }) => (
+                                <button key={q} type="button" onClick={() => ask(q)} data-demo={`follow-${i}`}>
                                   <Glyph name="next" />
-                                  {f.q}
+                                  {q}
                                 </button>
                               ))}
                             </span>
@@ -423,8 +309,17 @@ export function ChatDemo({ lang }: { lang: Language }) {
               )}
             </div>
             <form className={styles.compose} onSubmit={submit}>
-              <input value={input} readOnly placeholder={t.placeholder} aria-label={t.placeholder} data-demo="input" />
-              <button type="submit" className={styles.send} disabled={busy || !input} aria-label={t.send} data-demo="send">
+              <input
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder={t.placeholder}
+                aria-label={t.placeholder}
+                maxLength={80}
+                autoComplete="off"
+                enterKeyHint="send"
+                data-demo="input"
+              />
+              <button type="submit" className={styles.send} disabled={busy || !input.trim()} aria-label={t.send} data-demo="send">
                 <Glyph name="send" stroke={2.2} />
               </button>
             </form>

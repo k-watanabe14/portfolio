@@ -2,21 +2,21 @@
   width: 100%;
 }
 .app {
-  --name: 168px;
-  --row: 50px;
+  --name: 10.5rem;
+  --row: 3.125rem;
   position: relative;
   color: #111827;
   font-size: 0.8125rem;
 }
 
 .hueW {
-  --hue: #b5730f;
+  --hue: #9a5f0a;
   --tint: #fcf1de;
   --deep: #7a4805;
   --edge: #efd29e;
 }
 .hueX {
-  --hue: #13897a;
+  --hue: #0f766e;
   --tint: #dcf3ee;
   --deep: #0d5f55;
   --edge: #a9dfd5;
@@ -109,7 +109,8 @@
 }
 
 .status {
-  height: 52px;
+  display: grid;
+  min-height: 3.25rem;
   overflow: hidden;
   border-bottom: 1px solid #eceef1;
   background: var(--st-bg);
@@ -137,8 +138,9 @@
   align-content: center;
   align-items: center;
   gap: 6px 10px;
-  height: 100%;
-  padding: 0 12px 0 16px;
+  padding: 6px 12px 6px 16px;
+}
+.enter {
   animation: slideIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .statusIcon {
@@ -166,7 +168,7 @@
   font-size: 0.8125rem;
 }
 .statusSub {
-  color: #6b7280;
+  color: #4b5563;
   font-size: 0.6875rem;
   animation: roll 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -181,7 +183,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 30px;
+  height: 1.875rem;
   padding: 0 12px;
   border: 0;
   border-radius: 8px;
@@ -235,7 +237,7 @@
   grid-row: 1;
 }
 .head {
-  height: 30px;
+  height: 1.875rem;
   color: #6b7280;
   font-size: 0.6875rem;
   font-weight: 600;
@@ -274,8 +276,8 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(var(--name) + (100% - var(--name)) * 2 / 7);
-  width: calc((100% - var(--name)) * 3 / 7);
+  left: calc(var(--name) + (100% - var(--name)) * var(--from) / 7);
+  width: calc((100% - var(--name)) * var(--len) / 7);
   border-radius: 8px;
   pointer-events: none;
   transition:
@@ -434,7 +436,7 @@
   flex: none;
   align-items: center;
   gap: 2px;
-  height: 16px;
+  height: 1rem;
   padding: 0 5px;
   border-radius: 4px;
   background: #f1f3f6;
@@ -460,7 +462,7 @@
   font-weight: 600;
 }
 .standbyLane {
-  height: calc(var(--row) - 20px);
+  height: calc(var(--row) - 1.25rem);
   margin: 0 3px;
   border-radius: 7px;
   background: repeating-linear-gradient(135deg, #f3f4f6 0 6px, #fbfbfc 6px 12px);
@@ -473,7 +475,7 @@
   position: relative;
   z-index: 1;
   box-sizing: border-box;
-  height: calc(var(--row) - 18px);
+  height: calc(var(--row) - 1.125rem);
   margin: 0 3px;
   border-radius: 7px;
 }
@@ -516,7 +518,7 @@
   flex: none;
   padding: 2px 4px;
   border-radius: 4px;
-  background: rgb(255 255 255 / 0.22);
+  background: rgb(15 23 42 / 0.2);
   font-weight: 700;
 }
 .sub .roleWord {
@@ -531,7 +533,6 @@
   flex: none;
   margin-left: auto;
   font-size: 0.6875rem;
-  opacity: 0.85;
 }
 .moon {
   position: absolute;
@@ -552,16 +553,33 @@
 }
 .slot {
   position: relative;
-  z-index: 4;
+  z-index: 1;
   display: flex;
   min-width: 0;
+  margin: 0 3px;
+  border-radius: 7px;
+}
+.slotOpen {
+  z-index: 5;
 }
 .slot > .bar {
   flex: 1;
+  margin: 0;
+}
+.slot > .bar:enabled {
   cursor: pointer;
 }
-.slot > .bar:hover {
+.slot > .bar:enabled:hover {
   filter: brightness(1.06);
+}
+.leaving {
+  background-color: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--hue);
+  color: var(--deep);
+  background-image: repeating-linear-gradient(135deg, var(--tint) 0 5px, transparent 5px 10px);
+}
+.leaving .roleWord {
+  background: var(--tint);
 }
 .barOpen {
   box-shadow:
@@ -571,7 +589,7 @@
 .menu {
   position: absolute;
   top: calc(100% + 4px);
-  left: 3px;
+  left: 0;
   z-index: 8;
   display: flex;
   flex-direction: column;
@@ -631,7 +649,7 @@
   padding: 0 8px;
   background: repeating-linear-gradient(135deg, #fde2e3 0 5px, #fff5f5 5px 10px);
   box-shadow: inset 0 0 0 1px #f3b3b6;
-  color: #c8282e;
+  color: #b91c1c;
   font-size: 0.6875rem;
   font-weight: 700;
   white-space: nowrap;
@@ -656,7 +674,7 @@
   justify-content: center;
   gap: 4px;
   min-width: 0;
-  height: 22px;
+  height: 1.375rem;
   margin: 0 4px;
   overflow: hidden;
   border-radius: 6px;
@@ -678,11 +696,12 @@
   justify-content: center;
   min-width: 0;
 }
-@container meet (max-width: 66px) {
+@container meet (max-width: 4.125rem) {
   .meetingWord {
     display: none;
   }
 }
+
 
 .ghost {
   z-index: 3;
@@ -722,10 +741,12 @@
   background: #111827;
   box-shadow: 0 8px 18px -8px rgb(15 23 42 / 0.55);
   color: #fff;
+  width: max-content;
+  max-width: min(16em, 60cqi);
   font-size: 0.6875rem;
   font-weight: 600;
   line-height: 1.3;
-  white-space: nowrap;
+  text-align: center;
   translate: -50% 0;
   animation: tipIn 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -763,22 +784,27 @@
   background-color: #ecfaf1;
   background-image: repeating-linear-gradient(135deg, rgb(22 163 74 / 0.08) 0 5px, transparent 5px 10px);
   box-shadow: inset 0 0 0 1.5px #22a559;
-  color: #15803d;
+  color: #166534;
 }
 .suggest .roleWord {
   background: #fff;
 }
 .pairLine {
   position: absolute;
-  top: calc(var(--row) / 2);
-  left: calc(var(--name) + (100% - var(--name)) * 2 / 7 + 18px);
-  height: calc(var(--row) * 4);
+  top: calc(var(--row) * (var(--top) + 0.5));
+  left: calc(var(--name) + (100% - var(--name)) * var(--from) / 7 + 18px);
+  height: calc(var(--row) * var(--rows));
   border-left: 2px dotted #22a559;
   transform-origin: top;
   pointer-events: none;
   animation: draw 0.5s 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-.paired {
+.paired::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
   animation: pulse 1.3s 0.95s ease-out both;
 }
 
@@ -804,11 +830,13 @@
   font-size: 0.625rem;
   font-weight: 700;
   white-space: nowrap;
+}
+.rollIn {
   animation: roll 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .summaryOk {
   background: #e3f5e9;
-  color: #15803d;
+  color: #166534;
 }
 .summaryNg {
   background: #fde7e8;
@@ -902,7 +930,7 @@
   display: inline;
 }
 
-@container (max-width: 820px) {
+@container (max-width: 51.25rem) {
   .body {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -925,19 +953,19 @@
   }
 }
 
-@container (max-width: 680px) {
+@container (max-width: 42.5rem) {
   .app {
-    --name: 140px;
+    --name: 8.75rem;
   }
 }
 
-@container (max-width: 560px) {
+@container (max-width: 35rem) {
   .app {
-    --name: 62px;
-    --row: 44px;
+    --name: 3.875rem;
+    --row: 2.75rem;
   }
   .en {
-    --name: 72px;
+    --name: 4.5rem;
   }
   .top {
     padding: 9px 12px;
@@ -946,10 +974,10 @@
     font-size: 0.8125rem;
   }
   .status {
-    height: 76px;
+    min-height: 4.75rem;
   }
   .statusIn {
-    padding: 0 10px 0 12px;
+    padding: 6px 10px 6px 12px;
   }
   .statusText {
     flex-basis: calc(100% - 34px);
@@ -962,7 +990,7 @@
   }
   .primary,
   .ghostButton {
-    height: 28px;
+    height: 1.75rem;
     padding: 0 10px;
     font-size: 0.6875rem;
   }
@@ -994,7 +1022,7 @@
     gap: 2px;
   }
   .tag {
-    height: 14px;
+    height: 0.875rem;
     padding: 0 3px;
   }
   .novice {
@@ -1036,7 +1064,7 @@
     height: 12px;
   }
   .meeting {
-    height: 20px;
+    height: 1.25rem;
     margin: 0 2px;
   }
   .menu {
@@ -1050,7 +1078,7 @@
     font-size: 0.625rem;
   }
   .pairLine {
-    left: calc(var(--name) + (100% - var(--name)) * 2 / 7 + 10px);
+    left: calc(var(--name) + (100% - var(--name)) * var(--from) / 7 + 10px);
   }
   .panel {
     padding: 12px 10px 14px;
@@ -1062,6 +1090,13 @@
   .rule {
     padding: 4px 6px;
     font-size: 0.6875rem;
+  }
+}
+
+@container (max-width: 16rem) {
+  .roleWord,
+  .gapWord {
+    display: none;
   }
 }
 
@@ -1086,7 +1121,7 @@
 }
 @keyframes roll {
   from {
-    opacity: 0;
+    clip-path: inset(0 0 100% 0);
     translate: 0 40%;
   }
 }
@@ -1135,7 +1170,7 @@
 }
 @keyframes moveIn {
   0% {
-    translate: 0 var(--row);
+    translate: 0 calc(var(--row) * var(--dy, 1));
     scale: 1.04;
     box-shadow: 0 16px 30px -12px rgb(15 23 42 / 0.45);
   }
@@ -1159,21 +1194,17 @@
 }
 @keyframes pulse {
   0% {
-    box-shadow:
-      inset 0 0 0 1px var(--edge),
-      0 0 0 0 rgb(22 163 74 / 0.55);
+    box-shadow: 0 0 0 0 rgb(22 163 74 / 0.55);
   }
   100% {
-    box-shadow:
-      inset 0 0 0 1px var(--edge),
-      0 0 0 9px rgb(22 163 74 / 0);
+    box-shadow: 0 0 0 9px rgb(22 163 74 / 0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .statusIn,
+  .enter,
   .statusSub,
-  .summary,
+  .rollIn,
   .menu,
   .gapBar,
   .ghost,
@@ -1182,7 +1213,7 @@
   .tip,
   .moved,
   .pairLine,
-  .paired,
+  .paired::after,
   .ruleIcon,
   .bandBusy {
     animation: none;

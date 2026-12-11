@@ -4,6 +4,18 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { cx } from "@/lib/cx";
 import { byLanguage, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
+import {
+  AHEAD,
+  HISTORY,
+  NEW,
+  TODAY,
+  dateOf,
+  productIds,
+  stateAt,
+  storeIds,
+  type CauseId,
+  type Series,
+} from "./forecast-data";
 import { Glyph } from "./glyph";
 import { Stage, type Script } from "./stage";
 import styles from "./forecast.module.css";
@@ -93,115 +105,14 @@ const text = byLanguage(
 
 type Text = (typeof text)["ja"];
 
-const storeIds = ["A", "B", "C", "D", "E", "F"];
-const productIds = ["A", "B", "C", "D", "E", "F", "G", "H"];
-const productBase = [55, 24, 83, 12, 35, 47, 16, 30];
-const storeScale = [1, 0.82, 1.22, 0.64, 1.08, 0.9];
-const week = [0.9, 0.86, 0.94, 1, 1.12, 1.34, 1.24];
-const HISTORY = 28;
-const AHEAD = 7;
-const NEW = 7;
-const LAUNCH = 14;
-const DATE = "2026-11-12";
-
-function noise(...n: number[]) {
-  let h = 2166136261;
-  for (const v of n) {
-    h = Math.imul(h ^ (v + 40503), 16777619);
-    h ^= h >>> 13;
-  }
-  h = Math.imul(h ^ (h >>> 15), 2246822507);
-  h ^= h >>> 16;
-  return ((h >>> 0) % 2001) / 1000 - 1;
-}
-
-const weekday = (i: number) => week[(i + 3) % 7];
-
-type Cell = readonly [number, number];
-type CauseId = 0 | 1 | 2;
-
-const causes: { cell: Cell; marks: number[]; impact: number[] }[] = [
-  { cell: [2, NEW], marks: [14, 15, 16, 17, 18, 19, 20], impact: [14, 15, 16, 17, 18, 19, 20] },
-  { cell: [2, 1], marks: [9, 23], impact: [9, 23] },
-  { cell: [4, 3], marks: [15, 16], impact: [17, 18, 19] },
-];
-const shares = [0.24, 0.31, 0.17, 0.28];
-
-const causeAt = (r: number, c: number): CauseId | null => {
-  const k = causes.findIndex((x) => x.cell[0] === r && x.cell[1] === c);
-  return k < 0 ? null : (k as CauseId);
-};
-
-type Series = {
-  actual: (number | null)[];
-  before: (number | null)[];
-  after: (number | null)[];
-  p10: number[];
-  p50: number[];
-  p90: number[];
-  prev: number;
-};
-
-function build(r: number, c: number): Series {
-  const b = productBase[c] * storeScale[r];
-  const cause = causeAt(r, c);
-  const actual: (number | null)[] = [];
-  const before: (number | null)[] = [];
-  const after: (number | null)[] = [];
-  for (let i = 0; i < HISTORY; i++) {
-    const norm = b * weekday(i);
-    if (c === NEW && i < LAUNCH) {
-      actual.push(null);
-      before.push(null);
-      after.push(null);
-      continue;
-    }
-    let a = norm * (1 + 0.09 * noise(r, c, i));
-    let f = norm * (1 + 0.05 * noise(r, c, i, 1));
-    let g = f;
-    const toward = (from: number, to: number) => from + (to - from) * (0.5 + 0.08 * noise(r, c, i, 4));
-    if (c === NEW) {
-      a = norm * (1.5 - 0.035 * (i - LAUNCH)) * (1 + 0.07 * noise(r, c, i));
-      f = norm * (0.6 + 0.04 * noise(r, c, i, 1));
-      g = toward(f, a);
-    }
-    if (cause === 1 && causes[1].marks.includes(i)) {
-      a = norm * 1.8;
-      g = toward(f, a);
-    }
-    if (cause === 2) {
-      if (causes[2].marks.includes(i)) a = norm * (0.16 + 0.05 * noise(r, c, i, 3));
-      if (causes[2].impact.includes(i)) {
-        f = norm * 0.6;
-        g = toward(f, a);
-      }
-    }
-    actual.push(Math.round(a));
-    before.push(Math.round(f));
-    after.push(Math.round(g));
-  }
-  const p10: number[] = [];
-  const p50: number[] = [];
-  const p90: number[] = [];
-  for (let k = 0; k < AHEAD; k++) {
-    const i = HISTORY + k;
-    const m = b * weekday(i) * (c === NEW ? 1.04 : 1) * (1 + 0.03 * noise(r, c, i));
-    const spread = 0.1 + 0.016 * k + (c === NEW ? 0.07 : 0);
-    p50.push(Math.round(m));
-    p10.push(Math.round(m * (1 - spread)));
-    p90.push(Math.round(m * (1 + spread)));
-  }
-  const prev = Math.round(b * weekday(HISTORY) * (1 + 0.07 * noise(r, c, 99)));
-  return { actual, before, after, p10, p50, p90, prev };
-}
-
-const series = storeIds.map((_, r) => productIds.map((_, c) => build(r, c)));
-const heatPool = series.flat().flatMap((s) => [s.p50[0], s.prev]);
+const heatPool = [stateAt(TODAY - 1), stateAt(TODAY)].flatMap((st) => st.cells.flat().map((x) => x.p50[0]));
 const heatLo = Math.min(...heatPool);
 const heatHi = Math.max(...heatPool);
-const mixOf = (v: number) => Math.sqrt((v - heatLo) / (heatHi - heatLo));
+const mixOf = (v: number) => Math.sqrt(Math.min(1, Math.max(0, (v - heatLo) / (heatHi - heatLo))));
 const heat = ["#eef3fa", "#dbe6f4", "#c2d4ec", "#9fbbe0", "#6f95cc", "#3f6db0", "#2a5596", "#1b3f75"];
 const stepOf = (v: number) => Math.min(heat.length - 1, Math.floor(mixOf(v) * heat.length));
+
+type Cell = readonly [number, number];
 
 const toneOf = [styles.toneNew, styles.toneEvent, styles.toneStock, styles.toneOther];
 
@@ -220,9 +131,15 @@ function niceMax(v: number) {
   return Math.ceil(v / unit) * unit;
 }
 
+const textWidth = (label: string, px: number) => {
+  let units = 0;
+  for (const ch of label) units += ch.charCodeAt(0) > 255 ? 1 : 0.56;
+  return units * px;
+};
+
 function useSize() {
   const ref = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState({ w: 440, h: 170 });
+  const [size, setSize] = useState({ w: 440, h: 170, rem: 16 });
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -230,6 +147,7 @@ function useSize() {
       setSize({
         w: Math.max(220, Math.round(entry.contentRect.width)),
         h: Math.max(120, Math.round(entry.contentRect.height)),
+        rem: parseFloat(getComputedStyle(document.documentElement).fontSize) || 16,
       }),
     );
     ro.observe(el);
@@ -332,10 +250,17 @@ function Chart({
   t: Text;
   id: string;
 }) {
-  const [box, { w, h }] = useSize();
+  const [box, { w, h, rem }] = useSize();
   const forecast = mode === "forecast";
   const n = forecast ? HISTORY + AHEAD : HISTORY;
-  const pad = { l: 28, r: forecast ? 30 : 8, t: forecast ? 14 : 24, b: 22 };
+  const small = 0.625 * rem;
+  const tw = (label: string) => textWidth(label, small);
+  const pad = {
+    l: Math.max(28, Math.ceil(tw("000")) + 10),
+    r: forecast ? Math.max(30, Math.ceil(tw("P90")) + 8) : 8,
+    t: forecast ? 14 : Math.max(24, Math.ceil(small * 1.6) + 6),
+    b: Math.max(22, Math.ceil(small * 1.2) + 10),
+  };
   const pool = (forecast ? [...s.actual, ...s.p90] : [...s.actual, ...s.before, ...s.after]).filter(
     (v): v is number => v !== null,
   );
@@ -347,6 +272,7 @@ function Chart({
   const top = pad.t - 6;
   const bottom = h - pad.b;
   const ticks = [0, max / 2, max];
+  const fits = (left: number, right: number) => left + 4 < right;
 
   const grid = ticks.map((v) => (
     <g key={v}>
@@ -373,7 +299,19 @@ function Chart({
     const mid = `M${x(last)} ${y(a)}` + s.p50.map((v, k) => `L${ahead(k)} ${y(v)}`).join("");
     const cx0 = ahead(0);
     const cy0 = y(s.p50[0]);
-    const calloutY = Math.max(2, y(s.p90[0]) - 24);
+    const big = 0.6875 * rem;
+    const cw = Math.max(34, Math.ceil(textWidth(String(s.p50[0]), big)) + 14);
+    const ch = Math.max(18, Math.ceil(big * 1.5));
+    const calloutY = Math.max(2, y(s.p90[0]) - ch - 6);
+    const showToday = fits(x(last), ahead(AHEAD - 1) - tw(t.end));
+    const showStart = fits(x(0) + tw(t.start), showToday ? x(last) - tw(t.today) : ahead(AHEAD - 1) - tw(t.end));
+    let hiY = y(s.p90[AHEAD - 1]) + 3;
+    let loY = y(s.p10[AHEAD - 1]) + 3;
+    if (loY - hiY < small + 1) {
+      const mid = (loY + hiY) / 2;
+      hiY = mid - (small + 1) / 2;
+      loY = mid + (small + 1) / 2;
+    }
     body = (
       <>
         <rect x={x(last) + step / 2} y={top} width={w - pad.r + 6 - x(last) - step / 2} height={bottom - top} className={styles.future} />
@@ -384,30 +322,34 @@ function Chart({
         <path d={mid} className={styles.mid} />
         <circle cx={cx0} cy={cy0} r="4.5" className={styles.dot} />
         <g className={styles.callout}>
-          <rect x={cx0 - 17} y={calloutY} width="34" height="18" rx="5" />
-          <text x={cx0} y={calloutY + 12.5} textAnchor="middle">
+          <rect x={cx0 - cw / 2} y={calloutY} width={cw} height={ch} rx="5" />
+          <text x={cx0} y={calloutY + ch / 2 + big * 0.36} textAnchor="middle">
             {s.p50[0]}
           </text>
         </g>
-        <text x={ahead(AHEAD - 1) + 5} y={y(s.p90[AHEAD - 1]) + 3} className={styles.edge}>
+        <text x={ahead(AHEAD - 1) + 5} y={hiY} className={styles.edge}>
           P90
         </text>
-        <text x={ahead(AHEAD - 1) + 5} y={y(s.p10[AHEAD - 1]) + 3} className={styles.edge}>
+        <text x={ahead(AHEAD - 1) + 5} y={loY} className={styles.edge}>
           P10
         </text>
-        <text x={x(0)} y={h - 5} className={styles.tick}>
-          {t.start}
-        </text>
-        <text x={x(last)} y={h - 5} className={styles.tick} textAnchor="end">
-          {t.today}
-        </text>
+        {showStart ? (
+          <text x={x(0)} y={h - 5} className={styles.tick}>
+            {t.start}
+          </text>
+        ) : null}
+        {showToday ? (
+          <text x={x(last)} y={h - 5} className={styles.tick} textAnchor="end">
+            {t.today}
+          </text>
+        ) : null}
         <text x={ahead(AHEAD - 1)} y={h - 5} className={cx(styles.tick, styles.tickAccent)} textAnchor="end">
           {t.end}
         </text>
       </>
     );
   } else {
-    const c = cause === null ? null : causes[cause];
+    const c = cause === null ? null : { marks: s.marks[cause], impact: s.impact[cause] };
     const used = after && c ? s.after : s.before;
     body = (
       <>
@@ -416,8 +358,14 @@ function Chart({
               <g key={from} className={cx(styles.mark, toneOf[cause!])}>
                 <rect x={x(from) - step / 2} y={top} width={x(to) - x(from) + step} height={bottom - top} />
                 <g className={styles.flag} style={{ "--k": k } as CSSProperties}>
-                  <rect x={x(from) - step / 2} y={3} width={flagWidth(t.flags[cause!])} height="16" rx="4" />
-                  <text x={x(from) - step / 2 + 6} y={14.5}>
+                  <rect
+                    x={x(from) - step / 2}
+                    y={3}
+                    width={Math.ceil(textWidth(t.flags[cause!], small)) + 12}
+                    height={Math.max(16, Math.ceil(small * 1.6))}
+                    rx="4"
+                  />
+                  <text x={x(from) - step / 2 + 6} y={3 + Math.max(16, Math.ceil(small * 1.6)) / 2 + small * 0.36}>
                     {t.flags[cause!]}
                   </text>
                 </g>
@@ -449,9 +397,11 @@ function Chart({
               );
             })
           : null}
-        <text x={x(0)} y={h - 5} className={styles.tick}>
-          {t.start}
-        </text>
+        {fits(x(0) + tw(t.start), x(last) - tw(t.today)) ? (
+          <text x={x(0)} y={h - 5} className={styles.tick}>
+            {t.start}
+          </text>
+        ) : null}
         <text x={x(last)} y={h - 5} className={styles.tick} textAnchor="end">
           {t.today}
         </text>
@@ -468,15 +418,9 @@ function Chart({
   );
 }
 
-function flagWidth(label: string) {
-  let units = 0;
-  for (const ch of label) units += ch.charCodeAt(0) > 255 ? 10 : 6.1;
-  return Math.round(units + 12);
-}
-
 type Tok = [string, "p" | "k" | "s" | "n"];
 
-function json(store: string, item: string, s: Series): Tok[][] {
+function json(store: string, item: string, date: string, s: Series): Tok[][] {
   const field = (key: string, value: Tok): Tok[] => [
     [`  "${key}"`, "k"],
     [": ", "p"],
@@ -487,7 +431,7 @@ function json(store: string, item: string, s: Series): Tok[][] {
     [["{", "p"]],
     field("store", [`"${store}"`, "s"]),
     field("item", [`"${item}"`, "s"]),
-    field("date", [`"${DATE}"`, "s"]),
+    field("date", [`"${date}"`, "s"]),
     [
       ['  "forecast"', "k"],
       [": { ", "p"],
@@ -516,6 +460,7 @@ export function ForecastDemo({ lang }: { lang: Language }) {
   const t = text[lang];
   const [phase, setPhase] = useState<"idle" | "busy" | "done">("idle");
   const [runs, setRuns] = useState(0);
+  const [day, setDay] = useState(TODAY - 1);
   const [wave, setWave] = useState(-1);
   const [cell, setCell] = useState<Cell>([0, 0]);
   const [tab, setTab] = useState(0);
@@ -536,6 +481,7 @@ export function ForecastDemo({ lang }: { lang: Language }) {
   const run = useCallback(() => {
     clear();
     setRuns((n) => n + 1);
+    setDay((d) => d + 1);
     setPhase("busy");
     setWave(-1);
     setCall("idle");
@@ -559,6 +505,7 @@ export function ForecastDemo({ lang }: { lang: Language }) {
     clear();
     setPhase("idle");
     setRuns(0);
+    setDay(TODAY - 1);
     setWave(-1);
     setCell([0, 0]);
     setTab(0);
@@ -583,8 +530,10 @@ export function ForecastDemo({ lang }: { lang: Language }) {
   }, []);
 
   const [r, c] = cell;
-  const s = series[r][c];
-  const cause = causeAt(r, c);
+  const busy = phase === "busy";
+  const view = stateAt(busy ? day - 1 : day);
+  const s = view.cells[r][c];
+  const cause = s.cause;
   const pair = t.pair(storeIds[r], productIds[c]);
   const reached = (i: number, j: number) => runs > 0 && wave >= i + j;
   const sum = s.p50.reduce((a, b) => a + b, 0);
@@ -640,7 +589,7 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                 <div className={styles.cardHead}>
                   <b>{t.heat}</b>
                   <span className={styles.keys} aria-hidden="true">
-                    <span className={styles.newKey}>
+                    <span className={cx(styles.newKey, !view.fresh && styles.keyOff)}>
                       <i />
                       {t.causes[0]}
                     </span>
@@ -654,7 +603,7 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                 <div className={styles.heat}>
                   <span />
                   {productIds.map((p, j) => (
-                    <span key={p} className={cx(styles.colHead, j === c && styles.headOn, j === NEW && styles.colNew)}>
+                    <span key={p} className={cx(styles.colHead, j === c && styles.headOn, j === NEW && view.fresh && styles.colNew)}>
                       {p}
                     </span>
                   ))}
@@ -663,11 +612,11 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                       {t.store(sid)}
                     </span>,
                     ...productIds.map((pid, j) => {
-                      const x = series[i][j];
                       const now = reached(i, j);
-                      const v = now || runs > 1 ? x.p50[0] : x.prev;
+                      const x = stateAt(busy && !now ? day - 1 : day).cells[i][j];
+                      const v = x.p50[0];
                       const step = stepOf(v);
-                      const k = causeAt(i, j);
+                      const k = x.cause;
                       return (
                         <button
                           key={`${sid}${pid}-${runs}-${now ? 1 : 0}`}
@@ -772,7 +721,7 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                       <span className={styles.causeTop}>
                         <small>{t.breakdown}</small>
                         <span className={styles.stack} aria-hidden="true">
-                          {shares.map((v, k) => (
+                          {view.shares.map((v, k) => (
                             <i
                               key={k}
                               className={cx(toneOf[k], cause !== null && cause !== k && styles.stackDim)}
@@ -788,7 +737,7 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                               key={name}
                               type="button"
                               className={cx(styles.cause, toneOf[k], cause === k && styles.causeOn)}
-                              onClick={() => pick(...causes[k].cell)}
+                              onClick={() => pick(...view.worst[k])}
                               aria-pressed={cause === k}
                               data-demo={`cause-${k}`}
                             >
@@ -861,7 +810,7 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                       </span>
                       {call === "done" ? (
                         <pre className={styles.code} key={callId}>
-                          {json(storeIds[r], productIds[c], s).map((toks, i) => (
+                          {json(storeIds[r], productIds[c], dateOf(view.day + 1), s).map((toks, i) => (
                             <span key={i} className={styles.line} style={{ "--i": i } as CSSProperties}>
                               {toks.map(([v, kind], j) => (
                                 <span key={j} className={tokClass[kind]}>

@@ -95,6 +95,7 @@
   gap: 14px;
   min-height: 0;
   padding: 14px 16px 24px;
+  overflow-y: auto;
 }
 .list {
   display: flex;
@@ -107,7 +108,7 @@
 .listHead,
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 72px 40px 40px;
+  grid-template-columns: minmax(5.5rem, 1fr) 72px 2.5rem 2.5rem;
   align-items: center;
   gap: 10px;
 }
@@ -117,7 +118,7 @@
   z-index: 1;
   padding: 0 12px 2px;
   background: #f5f6f8;
-  color: #6b7280;
+  color: #5b6676;
   font-size: 0.6875rem;
   font-weight: 600;
 }
@@ -200,7 +201,7 @@
   text-align: right;
 }
 .blank {
-  color: #9ca3af;
+  color: #6b7280;
   font-weight: 400;
 }
 .strong {
@@ -221,8 +222,10 @@
 }
 .detailHead {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 4px 10px;
   font-size: var(--text-sm);
   font-weight: 700;
 }
@@ -250,12 +253,13 @@
   display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
 }
 .grid {
   stroke: #eef0f3;
 }
 .tick {
-  fill: #8a93a0;
+  fill: #6b7280;
   font-size: 0.625rem;
 }
 .tickAccent {
@@ -311,7 +315,7 @@
 }
 .calc {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) auto;
+  grid-template-columns: minmax(min-content, max-content) minmax(0, 1fr) auto;
   gap: 5px 14px;
 }
 .calcRow {
@@ -322,7 +326,6 @@
   min-height: 28px;
   color: #4b5563;
   font-size: 0.75rem;
-  white-space: nowrap;
   opacity: 0;
   animation: rowIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
   animation-delay: calc(0.2s + var(--i) * 0.09s);
@@ -418,6 +421,7 @@
 }
 .decide {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin-top: auto;
@@ -585,7 +589,7 @@
   }
   .listHead,
   .row {
-    grid-template-columns: minmax(0, 1fr) 56px 32px 32px;
+    grid-template-columns: minmax(5.5rem, 1fr) 56px 2rem 2rem;
     gap: 8px;
   }
   .list {
@@ -606,9 +610,6 @@
   }
   .calcRow {
     font-size: 0.6875rem;
-  }
-  .decide {
-    flex-wrap: wrap;
   }
   .confirm {
     height: 32px;
