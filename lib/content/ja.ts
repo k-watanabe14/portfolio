@@ -73,7 +73,7 @@ export const ja: Content = {
       { year: 2019, name: "プロジェクトマネージャ試験 合格" },
       { year: 2020, name: "TOEIC Listening & Reading Test 795点" },
     ],
-    hometown: "兵庫で生まれ育ち、いまは東京に住んでいます",
+    hometown: "兵庫で生まれ育ち、いまは千葉に住んでいます",
     bookclub: {
       alt: "本と旅人の読書会で、卓を囲んで本の話をする参加者",
       lead: "読書会「本と旅人」の代表",

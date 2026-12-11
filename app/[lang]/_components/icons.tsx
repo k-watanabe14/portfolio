@@ -208,20 +208,3 @@ export function SkillIcon({ group, size }: IconProps & { group: SkillGroup }) {
   return <Svg size={size}>{skillIcons[group]}</Svg>;
 }
 
-export function SchoolIcon({ size }: IconProps) {
-  return (
-    <Svg size={size}>
-      <path d="M22 9.5 12 4.5 2 9.5l10 5 10-5z" />
-      <path d="M6 11.5v5c3 2.5 9 2.5 12 0v-5M22 9.5v5" />
-    </Svg>
-  );
-}
-
-export function ExamIcon({ size }: IconProps) {
-  return (
-    <Svg size={size}>
-      <circle cx="12" cy="9" r="5.5" />
-      <path d="m9 14-1.5 7 4.5-2.5 4.5 2.5L15 14" />
-    </Svg>
-  );
-}

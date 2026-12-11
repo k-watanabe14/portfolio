@@ -26,12 +26,6 @@
 .aboutSection {
   margin-top: var(--space-12);
 }
-.career {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
-  align-items: start;
-  gap: var(--space-10);
-}
 .tl {
   max-width: 760px;
   list-style: none;
@@ -301,9 +295,6 @@
   }
   .skillTiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .career {
-    display: block;
   }
   .personTiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));

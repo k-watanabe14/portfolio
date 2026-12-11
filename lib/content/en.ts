@@ -73,7 +73,7 @@ export const en: Content = {
       { year: 2019, name: "Passed the Project Manager Examination" },
       { year: 2020, name: "TOEIC Listening & Reading Test: 795" },
     ],
-    hometown: "Born and raised in Hyogo, now living in Tokyo",
+    hometown: "Born and raised in Hyogo, now living in Chiba",
     bookclub: {
       alt: "Members of the Hon to Tabibito book club talking about books around a table",
       lead: "Head of the book club Hon to Tabibito",

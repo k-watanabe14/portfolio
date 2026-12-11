@@ -5,7 +5,7 @@ import { career, careerSteps, clientKeys, clients, content, site, skillGroups, s
 import { isLanguage, languages, origin, type Language } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
-import { ExamIcon, HomeIcon, SchoolIcon, SkillIcon } from "../_components/icons";
+import { HomeIcon, SkillIcon } from "../_components/icons";
 import { Phrases } from "../_components/phrases";
 import { More, Page, PageTitle, Text } from "../_components/site";
 import portrait from "@/public/images/portrait.jpg";
@@ -75,80 +75,39 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           </div>
         </section>
 
-        <div className={styles.career}>
-          <section className={styles.aboutSection} aria-labelledby="timeline">
-            <h2 id="timeline" className={ui.sectionH2}>
-              <Phrases>{w.timeline}</Phrases>
-            </h2>
-            <ol className={styles.tl}>
-              {periods.map((p) => (
-                <li key={p.key} className={p.current ? styles.tlNow : undefined}>
-                  <p className={styles.tlYears}>{p.years}</p>
-                  <h3 className={styles.tlName}>
-                    <Phrases>{p.name}</Phrases>
-                  </h3>
-                  <ul className={styles.tlPoints}>
-                    {p.points.map((point) => (
-                      <li key={point}>
-                        <Text>{point}</Text>
+        <section className={styles.aboutSection} aria-labelledby="timeline">
+          <h2 id="timeline" className={ui.sectionH2}>
+            <Phrases>{w.timeline}</Phrases>
+          </h2>
+          <ol className={styles.tl}>
+            {periods.map((p) => (
+              <li key={p.key} className={p.current ? styles.tlNow : undefined}>
+                <p className={styles.tlYears}>{p.years}</p>
+                <h3 className={styles.tlName}>
+                  <Phrases>{p.name}</Phrases>
+                </h3>
+                <ul className={styles.tlPoints}>
+                  {p.points.map((point) => (
+                    <li key={point}>
+                      <Text>{point}</Text>
+                    </li>
+                  ))}
+                </ul>
+                {p.current ? (
+                  <ul className={styles.clients}>
+                    {clientKeys.map((key) => (
+                      <li key={key}>
+                        <span className={styles.clientName}>{t.clients[key].name}</span>
+                        <span className={styles.clientYears}>{`${clients[key].from}–${clients[key].to ?? ""}`}</span>
+                        <span className={styles.clientRole}>{t.clients[key].role}</span>
                       </li>
                     ))}
                   </ul>
-                  {p.current ? (
-                    <ul className={styles.clients}>
-                      {clientKeys.map((key) => (
-                        <li key={key}>
-                          <span className={styles.clientName}>{t.clients[key].name}</span>
-                          <span className={styles.clientYears}>{`${clients[key].from}–${clients[key].to ?? ""}`}</span>
-                          <span className={styles.clientRole}>{t.clients[key].role}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section className={styles.aboutSection} aria-labelledby="education">
-            <h2 id="education" className={ui.sectionH2}>
-              <Phrases>{w.education}</Phrases>
-            </h2>
-            <div className={styles.tiles}>
-              <div className={styles.tile}>
-                <h3 className={styles.tileHead}>
-                  <SchoolIcon size={20} />
-                  <Phrases>{w.school}</Phrases>
-                </h3>
-                <dl className={styles.years}>
-                  {t.school.map((item) => (
-                    <div key={item.name}>
-                      <dt>{item.year}</dt>
-                      <dd>
-                        {item.name}
-                        {item.note ? <span className={styles.yearNote}>{item.note}</span> : null}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-              <div className={styles.tile}>
-                <h3 className={styles.tileHead}>
-                  <ExamIcon size={20} />
-                  <Phrases>{w.exams}</Phrases>
-                </h3>
-                <dl className={styles.years}>
-                  {t.exams.map((item) => (
-                    <div key={item.name}>
-                      <dt>{item.year}</dt>
-                      <dd>{item.name}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </div>
-          </section>
-        </div>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        </section>
 
         <section className={styles.aboutSection} aria-labelledby="technologies">
           <h2 id="technologies" className={ui.sectionH2}>
@@ -170,6 +129,37 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
               </div>
             ))}
           </div>
+        </section>
+
+        <section className={styles.aboutSection} aria-labelledby="exams">
+          <h2 id="exams" className={ui.sectionH2}>
+            <Phrases>{w.exams}</Phrases>
+          </h2>
+          <dl className={styles.years}>
+            {t.exams.map((item) => (
+              <div key={item.name}>
+                <dt>{item.year}</dt>
+                <dd>{item.name}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className={styles.aboutSection} aria-labelledby="school">
+          <h2 id="school" className={ui.sectionH2}>
+            <Phrases>{w.school}</Phrases>
+          </h2>
+          <dl className={styles.years}>
+            {t.school.map((item) => (
+              <div key={item.name}>
+                <dt>{item.year}</dt>
+                <dd>
+                  {item.name}
+                  {item.note ? <span className={styles.yearNote}>{item.note}</span> : null}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <section className={styles.aboutSection} aria-labelledby="person">
