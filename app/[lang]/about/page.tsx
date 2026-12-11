@@ -34,36 +34,38 @@ export async function generateMetadata({
   };
 }
 
-// 年表の目盛り。2016年の初めから、2027年の初めまで
+// 年表の目盛り。2016年から2026年まで
 const from = 2016;
 const to = 2027;
-// 続いているものの右の端（2026年12月）
-const now = 2026 + 11 / 12;
-const span = (start: number, end: number) => ({
-  left: `${((start - from) / (to - from)) * 100}%`,
-  width: `${((end - start) / (to - from)) * 100}%`,
-});
 
-// 期間は年まで。出向は出向元の期間の中に書く（docs/rules/content.md 3章）
-// 帯と、その下の3つの段は、同じ年の幅で並ぶ（2016–2020 が4年、2020–2023 が3年、2023– が4年）
+// 期間は年まで。出向先には「出向」と書く（docs/rules/content.md 3章）
+// 4つの矢羽を年の幅で並べる（2016–2018 が2年、2018–2020 が2年、2020–2023 が3年、2023– が4年。docs/decisions/0055）
 const periods: {
   years: string;
   name: string;
+  span: number;
   points: string[];
   current?: boolean;
 }[] = [
   {
-    years: "2016–2020",
+    years: "2016–2018",
     name: "日本郵政",
+    span: 2,
+    points: ["社内のファイル共有などのシステム構築で、プロジェクトリーダー（ベンダーを含め約150人）"],
+  },
+  {
+    years: "2018–2020",
+    name: "日本 IBM（出向）",
+    span: 2,
     points: [
-      "社内のファイル共有などのシステム構築で、プロジェクトリーダー（ベンダーを含め約150人）",
-      "2018–2020 は日本 IBM に出向。大量の文書を検索・分析する、機械学習を使った製品の開発と、そのプリセールス",
-      "出向から戻ったあとは、中期 IT 戦略とリモートワークの環境の展開",
+      "大量の文書を検索・分析する、機械学習を使った製品の開発と、そのプリセールス",
+      "出向から戻ったあとは、日本郵政で中期 IT 戦略とリモートワークの環境の展開",
     ],
   },
   {
     years: "2020–2023",
     name: "アクセンチュア",
+    span: 3,
     points: [
       "コンサルタントから、2022年にマネージャー",
       "小売業の需要予測の AI の開発と精度の改善",
@@ -74,6 +76,7 @@ const periods: {
   {
     years: "2023–",
     name: "個人事業",
+    span: 4,
     current: true,
     points: [
       "AI プロジェクトの PM とコンサルタント、開発",
@@ -112,7 +115,7 @@ const technologies = [
   "GitLab",
 ];
 
-// 経歴書のスライドのように、年表と写真で見せる（docs/decisions/0049）。並びは 0035
+// 自己紹介のページ（docs/decisions/0055）。経歴書のスライドのように、年表と写真で見せる（0049）。並びは 0035
 export default async function About({ params }: PageProps<"/[lang]/about">) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
@@ -170,50 +173,20 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
             {w.timeline}
           </h2>
           <div className="tl">
-            {/* スマホでは、帯の文字が読める幅を保って横に送る */}
-            <div className="tl-chart">
-              <div className="tl-axis" aria-hidden="true">
-                {Array.from({ length: to - from }, (_, i) => from + i).map(
-                  (y) => (
-                    <span
-                      key={y}
-                      style={span(y, y + 1)}
-                      className={y % 2 === 0 ? "even" : undefined}
-                    >
-                      {y}
-                    </span>
-                  ),
-                )}
-              </div>
-              <div className="tl-lane" aria-hidden="true">
-                <span className="tl-bar" style={span(2016, 2020)}>
-                  日本郵政
-                </span>
-                <span className="tl-bar" style={span(2020, 2023)}>
-                  アクセンチュア
-                </span>
-                <span className="tl-bar tl-now" style={span(2023, now)}>
-                  個人事業
-                </span>
-              </div>
-              <div className="tl-lane tl-sub" aria-hidden="true">
-                <span className="tl-bar" style={span(2018, 2020)}>
-                  日本 IBM に出向
-                </span>
-                <span className="tl-bar" style={span(2022, 2023)}>
-                  マネージャー
-                </span>
-                <span className="tl-bar tl-book" style={span(2023.5, now)}>
-                  <BookIcon size={14} />
-                  読書会「本と旅人」の代表
-                </span>
-              </div>
+            <div className="tl-axis" aria-hidden="true">
+              {Array.from({ length: to - from }, (_, i) => from + i).map((y) => (
+                <span key={y}>{y}</span>
+              ))}
             </div>
             <ol className="tl-periods">
               {periods.map((p) => (
-                <li key={p.name} className={p.current ? "tl-now" : undefined}>
+                <li
+                  key={p.name}
+                  className={p.current ? "tl-now" : undefined}
+                  style={{ gridColumn: `span ${p.span}` }}
+                >
+                  <h3 className="tl-arrow">{p.name}</h3>
                   <p className="tl-years">{p.years}</p>
-                  <h3>{p.name}</h3>
                   <ul>
                     {p.points.map((point) => (
                       <li key={point}>

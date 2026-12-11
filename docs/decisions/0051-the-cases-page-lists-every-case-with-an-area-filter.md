@@ -1,7 +1,7 @@
 # 0051. 事例のページは全件の一覧にし、領域で絞り込めるようにする。経験の領域の図はトップだけに置く
 
-- **状態**：採用（2026-12-11）
-- **置き換え先**：—
+- **状態**：採用（2026-12-11）。一覧の形は 0056 が置き換え（2026-12-11）
+- **置き換え先**：[0056](./0056-the-cases-page-shows-each-case-as-a-card-with-its-figure.md)（一覧の形）
 
 この決定は、[0043](./0043-show-areas-and-selected-cases-and-give-each-case-a-graphical-page.md) の「事例のページに経験の領域と代表的な事例を置く」と、
 [0048](./0048-show-what-i-can-do-at-a-glance-on-the-top-page.md) の「事例のページの経験の領域も同じ図にする」を置き換える。

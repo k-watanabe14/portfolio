@@ -224,15 +224,19 @@ a:focus-visible {
 }
 .lead {
   max-width: 30em;
-  margin: 32px 0 0;
+  margin: 20px 0 0;
   font-size: 17px;
   line-height: 2.1;
 }
-.facts {
-  max-width: 34em;
-  margin: 16px 0 0;
-  font-size: 14px;
-  color: var(--muted);
+/* 何をする人かを1行で（docs/decisions/0054） */
+.hero-message {
+  margin: 40px 0 0;
+  word-break: auto-phrase;
+  text-wrap: balance;
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
 }
 .actions {
   display: flex;
@@ -283,35 +287,55 @@ a:focus-visible {
   justify-self: end;
 }
 
-.numbered {
-  list-style: none;
+/* 頼めること。流れを矢羽で示し、その下に2つの仕事を、受け持つ範囲の幅の帯で重ねる（docs/decisions/0054） */
+.service {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 0;
+  max-width: 860px;
+}
+.service .service-steps {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  flex-wrap: nowrap;
+}
+.service .service-steps li {
+  margin: 0 -6px 0 0;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  text-align: center;
+}
+.service-main {
+  grid-column: 1 / -1;
+}
+.service-sub {
+  grid-column: 2 / -1;
+}
+.service .service-bar {
   margin: 0;
-  padding: 0 0 0 40px;
-  border-left: 1px solid var(--rule);
-  display: grid;
-  gap: 48px;
-  max-width: 720px;
-}
-.numbered li {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
-  gap: 24px;
-}
-.num {
-  font-family: var(--num);
-  font-weight: 300;
-  font-size: 72px;
-  line-height: 1;
-}
-.numbered h3 {
-  margin: 4px 0 12px;
-  font-size: 18px;
-  font-weight: 400;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
   letter-spacing: 0.1em;
 }
-.numbered p {
-  margin: 0;
+.service-sub .service-bar {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.service-lane p {
+  margin: 10px 0 0;
   font-size: 14px;
+}
+@media (max-width: 600px) {
+  .service .service-steps li {
+    padding-left: 16px;
+    padding-right: 8px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
 }
 
 .case-meta {
@@ -410,17 +434,20 @@ a:focus-visible {
 }
 
 
+/* ページの終わりの、お問い合わせへの1行（docs/decisions/0053） */
 .contact-end {
-  margin-top: 112px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 40px;
+  max-width: 1120px;
+  margin: 112px auto 0;
+  padding: 40px var(--gutter);
+  background: var(--panel);
 }
-.contact-body {
-  display: grid;
-  gap: 16px;
-  justify-items: start;
-}
-.contact-body p {
+.contact-end p {
   margin: 0;
-  max-width: var(--measure);
 }
 
 .site-footer {
@@ -1627,7 +1654,12 @@ mark.ask {
 
 /* お問い合わせのページ（docs/decisions/0046）。上に送る前に知っておいてほしいこと、下にフォーム */
 .contact-terms {
-  max-width: 46em;
+  max-width: 60em;
+}
+/* 日本語は文節で折り返し、1〜2字だけが次の行に落ちないようにする */
+.contact-terms :where(dd, li) {
+  word-break: auto-phrase;
+  text-wrap: pretty;
 }
 .contact-flow {
   margin-bottom: 40px;
@@ -1649,32 +1681,34 @@ mark.ask {
 .terms-list dd {
   margin: 0;
 }
+/* フォーム。入力欄は IBM Carbon Design System の Text input に沿う：薄い地に下の線、角を丸めない（docs/decisions/0056） */
 .contact-form-section {
   max-width: 46em;
   margin-top: 96px;
-  padding: 48px;
+  padding: 56px;
   background: var(--panel);
   color: var(--ink);
 }
 .contact-form {
   display: grid;
-  gap: 28px;
+  gap: 32px;
+}
+.form-field {
+  display: grid;
+  gap: 8px;
 }
 .form-field label {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 12px;
+  gap: 4px 12px;
   font-size: 14px;
   font-weight: 500;
+  line-height: 1.6;
 }
 .form-mark {
-  font-size: 11px;
-  font-weight: 400;
-  color: var(--muted);
-}
-.contact-form .form-hint {
-  margin: 2px 0 0;
   font-size: 12px;
+  font-weight: 400;
   color: var(--muted);
 }
 .form-field input,
@@ -1682,20 +1716,47 @@ mark.ask {
   display: block;
   box-sizing: border-box;
   width: 100%;
-  margin-top: 8px;
-  padding: 12px 14px;
-  border: 1px solid #8a8a8a;
+  padding: 14px 16px;
+  border: 0;
+  /* 欄の境目は、白い地に対して 3:1 以上（WCAG 2.2 の 1.4.11） */
+  border-bottom: 1px solid #8a8a8a;
   border-radius: 0;
-  background: #fff;
+  background: #f4f4f4;
   color: var(--ink);
   font: inherit;
+  /* 16px 未満だと、iPhone の Safari は欄に触れたとき画面を拡大する */
+  font-size: 16px;
   line-height: 1.7;
+  letter-spacing: 0.02em;
+  transition: background-color 0.15s, border-color 0.15s;
 }
-.form-field input:focus,
-.form-field textarea:focus {
+.form-field textarea {
+  min-height: 12em;
+  resize: vertical;
+  /* 書いた分だけ欄が伸びる。対応しないブラウザでは rows の高さのまま */
+  field-sizing: content;
+}
+.form-field input:hover,
+.form-field textarea:hover {
+  background: #e8e8e8;
+}
+.form-field input:focus-visible,
+.form-field textarea:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 0;
-  border-color: var(--accent);
+  outline-offset: -2px;
+  background: #f4f4f4;
+}
+/* 触ったあとで中身が合わないときだけ、赤くする。開いたばかりの空の欄は赤くしない */
+.form-field input:user-invalid,
+.form-field textarea:user-invalid {
+  border-bottom: 2px solid #a3261c;
+}
+.form-count {
+  margin: 0;
+  justify-self: end;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .form-trap {
   position: absolute;
@@ -1714,22 +1775,50 @@ mark.ask {
   color: #a3261c;
 }
 .form-send {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 48px;
   justify-self: start;
-  padding: 16px 56px;
+  min-width: 16em;
+  padding: 16px 20px 16px 24px;
   border: 0;
   border-radius: 0;
   background: var(--ink);
   color: #fff;
   font: inherit;
-  letter-spacing: 0.2em;
+  font-size: 15px;
+  letter-spacing: 0.12em;
   cursor: pointer;
+  transition: background-color 0.15s;
+}
+.form-send-arrow {
+  transition: transform 0.2s;
 }
 .form-send:hover {
   background: var(--accent);
 }
+.form-send:hover .form-send-arrow {
+  transform: translateX(4px);
+}
+.form-send:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 .form-send:disabled {
   opacity: 0.6;
   cursor: default;
+}
+.form-send:disabled .form-send-arrow {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .form-field input,
+  .form-field textarea,
+  .form-send,
+  .form-send-arrow {
+    transition: none;
+  }
 }
 .form-done {
   margin: 0;
@@ -1765,7 +1854,10 @@ mark.ask {
   }
   .contact-form-section {
     margin-top: 64px;
-    padding: 24px;
+    padding: 32px 20px;
+  }
+  .form-send {
+    justify-self: stretch;
   }
 }
 
@@ -1814,88 +1906,64 @@ mark.ask {
 }
 
 .tl {
+  display: grid;
+  gap: 8px;
   color: var(--ink);
 }
+/* 目盛りと矢羽は、同じ11年の幅で並ぶ */
 .tl-axis,
-.tl-lane {
-  position: relative;
+.tl-periods {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
 }
 .tl-axis {
-  height: 26px;
   font-family: var(--en);
   font-size: 12px;
+  line-height: 26px;
   color: var(--muted);
 }
 .tl-axis span {
-  position: absolute;
-  top: 0;
   padding-left: 6px;
   border-left: 1px solid var(--rule);
-  line-height: 26px;
-}
-.tl-lane {
-  height: 44px;
-  margin-top: 4px;
-  background: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px calc(100% / 11));
-}
-.tl-sub {
-  height: 32px;
-}
-.tl-bar {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 12px;
-  box-shadow: inset 2px 0 0 var(--bg);
-  background: var(--step);
-  color: #fff;
-  font-size: 13px;
-  white-space: nowrap;
-  overflow: hidden;
-}
-.tl-bar.tl-now {
-  background: var(--accent);
-}
-.tl-sub .tl-bar {
-  background: var(--accent-soft);
-  color: var(--ink);
-  font-size: 12px;
 }
 .tl-periods {
-  display: grid;
-  grid-template-columns: 4fr 3fr 4fr;
   list-style: none;
-  margin: 32px 0 0;
+  margin: 0;
   padding: 0;
 }
 .tl-periods > li {
-  margin-right: 2px;
-  padding: 16px 24px 0 0;
-  border-top: 3px solid var(--step);
+  padding-right: 20px;
 }
-.tl-periods > li.tl-now {
-  border-top-color: var(--accent);
+/* 矢羽。左を切り欠き、右を尖らせる。最初の1つだけ左をまっすぐにする */
+.tl-periods .tl-arrow {
+  margin: 0 -10px 0 0;
+  padding: 12px 24px 12px 26px;
+  background: var(--step);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%);
+}
+.tl-periods > li:first-child .tl-arrow {
+  padding-left: 14px;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
+}
+.tl-periods > li.tl-now .tl-arrow {
+  background: var(--accent);
 }
 .page .tl-years {
-  margin: 0;
+  margin: 10px 0 0;
   font-family: var(--en);
   font-size: 13px;
   color: var(--muted);
 }
-.tl-periods h3 {
-  margin: 2px 0 12px;
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-}
 .tl-periods ul {
-  margin: 0;
+  margin: 8px 0 0;
   padding-left: 1.2em;
   list-style: disc;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.85;
 }
 .tl-periods ul li + li {
@@ -1971,28 +2039,27 @@ mark.ask {
   .about-section {
     margin-top: 80px;
   }
-  .tl-chart {
-    overflow-x: auto;
-    margin-right: calc(-1 * var(--gutter));
-    padding-right: var(--gutter);
-  }
-  .tl-axis,
-  .tl-lane {
-    min-width: 640px;
+  /* スマホでは目盛りを外し、矢羽を縦に積む */
+  .tl-axis {
+    display: none;
   }
   .tl-periods {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
   .tl-periods > li {
+    grid-column: auto !important;
     padding-right: 0;
+  }
+  .tl-periods .tl-arrow {
+    margin-right: 0;
   }
   .years-list > div {
     grid-template-columns: 3.5em minmax(0, 1fr);
   }
 }
 
-/* 事例のページ：全件の一覧と、領域での絞り込み（docs/decisions/0051）。箱にせず、1件を1行で並べる */
+/* 事例のページ：全件のカードと、領域での絞り込み（docs/decisions/0051・0056） */
 .case-filter {
   display: flex;
   flex-wrap: wrap;
@@ -2029,44 +2096,72 @@ mark.ask {
   font-size: 12px;
   opacity: 0.7;
 }
-.case-index {
+/* 1件を1枚のカードにする（docs/decisions/0056）。上にその事例の概念図を縮めて置き、下に領域・題・1文・事実。
+   角は丸めず、影も付けない */
+.case-cards {
   display: grid;
-  gap: 48px;
-  max-width: 46em;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px 48px;
   list-style: none;
   margin: 0;
   padding: 0;
-  color: var(--ink);
 }
-.page .case-index-area {
+.case-card-link {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+.case-card-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--panel);
+  transition: background 0.2s;
+}
+/* 図は 960px の幅で組み、縮めて見せる */
+.case-card-figure {
+  flex: none;
+  width: 960px;
+  zoom: 0.5;
+}
+.case-card-figure .fig figcaption {
+  display: none;
+}
+.case-card-link:hover .case-card-thumb {
+  background: #fff;
+}
+.page .case-card-area {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 6px;
-  font-size: 13px;
+  margin: 20px 0 4px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.1em;
   color: var(--accent);
 }
-.case-index-title {
-  font-size: 20px;
+.case-card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
   line-height: 1.7;
-  letter-spacing: 0.08em;
-  text-decoration: none;
+  letter-spacing: 0.06em;
 }
-.case-index-title:hover {
+.case-card-link:hover .case-card-title {
   text-decoration: underline;
   text-underline-offset: 6px;
 }
-.page .case-index-summary {
+.page .case-card-summary {
   margin: 8px 0 0;
   font-size: 14px;
 }
-.page .case-index-meta {
+.page .case-card-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 24px;
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   font-size: 12px;
   color: var(--muted);
 }
@@ -2074,10 +2169,18 @@ mark.ask {
   .case-filter {
     margin-bottom: 40px;
   }
-  .case-index {
-    gap: 40px;
+  .case-cards {
+    gap: 48px 24px;
   }
-  .case-index-title {
-    font-size: 18px;
+  .case-card-figure {
+    zoom: 0.36;
+  }
+  .case-card-title {
+    font-size: 16px;
+  }
+}
+@media (max-width: 600px) {
+  .case-cards {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

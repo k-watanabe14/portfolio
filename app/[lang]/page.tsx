@@ -40,11 +40,10 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                 Kazuma Watanabe
               </span>
             </h1>
+            {/* 何をする人かを1行で言い、範囲を1文で足す。経歴の事実は自己紹介のページに置く（docs/decisions/0054） */}
+            <p className="hero-message">AI の構想から、動くシステムまで。</p>
             <p className="lead">
-              AI の取り組みを、要件やスコープが決まる前から受け持ちます。論点の整理、PoC、提案、推進まで。必要なら、自分で作って確かめます。
-            </p>
-            <p className="facts">
-              アクセンチュアでマネージャーを務め、2023年に独立。コーピー、SIGNATE、JPデジタルから依頼を受け、うち2社とは2年以上続いています。
+              要件やスコープが決まる前の論点の整理から、PoC、提案、推進まで受け持ちます。必要なら、自分で作って確かめます。
             </p>
             <div className="actions">
               <More href={href(lang, "/contact")}>{w.contact}</More>
@@ -56,34 +55,30 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
           </div>
         </section>
 
+        {/* 2つの仕事を、同じ流れの上に帯で重ねて見せる（docs/decisions/0054） */}
         <section className="band">
           <Heading en="Service">頼めること</Heading>
-          <ol className="numbered">
-            <li>
-              <span className="num" aria-hidden="true">
-                1
-              </span>
-              <div>
-                <h3>コンサルティング</h3>
-                <p>
-                  要件やスコープが決まっていない段階から、論点の整理、PoC、提案、推進まで受け持ちます。プロジェクトの管理も含みます。
-                </p>
-              </div>
-            </li>
-            <li>
-              <span className="num" aria-hidden="true">
-                2
-              </span>
-              <div>
-                <h3>開発</h3>
-                <p>AI と Web アプリの検証と実装。PoC では、技術の選定から実装と検証まで自分で行います。</p>
-              </div>
-            </li>
-          </ol>
+          <div className="service">
+            <ol className="service-steps phases">
+              {["論点の整理", "PoC", "提案", "推進"].map((step) => (
+                <li key={step} className="on">
+                  {step}
+                </li>
+              ))}
+            </ol>
+            <div className="service-lane service-main">
+              <h3 className="service-bar">コンサルティング</h3>
+              <p>要件やスコープが決まっていない段階から、最後まで受け持ちます。プロジェクトの管理も含みます。</p>
+            </div>
+            <div className="service-lane service-sub">
+              <h3 className="service-bar">開発</h3>
+              <p>AI と Web アプリの検証と実装。PoC では、技術の選定から実装と検証まで自分で行います。</p>
+            </div>
+          </div>
         </section>
 
         <section className="panel">
-          <Heading en="Case studies">事例</Heading>
+          <Heading en="Areas of experience">{w.areas}</Heading>
           <div className="top-cases">
             <p className="top-cases-lead">需要予測から生成 AI まで。提案から運用まで。</p>
             <Coverage lang={lang} />

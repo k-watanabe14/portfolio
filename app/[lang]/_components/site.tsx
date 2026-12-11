@@ -123,18 +123,13 @@ export function PageTitle({ en, children }: { en: string; children: ReactNode })
   );
 }
 
-// どのページも、同じお問い合わせの入口で終える（docs/decisions/0035・0046）
+// どのページも、お問い合わせへの1行で終える（docs/decisions/0035・0053）
 export function ContactEnd({ lang }: { lang: Language }) {
   const w = words[lang];
   return (
-    <section className="contact-end">
-      <div className="panel">
-        <Heading en="Contact">{w.contact}</Heading>
-        <div className="contact-body">
-          <p>1営業日以内にお返事します。要件が決まっていなくてもかまいません。</p>
-          <More href={href(lang, "/contact")}>{w.toForm}</More>
-        </div>
-      </div>
+    <section className="contact-end" aria-label={w.contact}>
+      <p>1営業日以内にお返事します。要件が決まっていなくてもかまいません。</p>
+      <More href={href(lang, "/contact")}>{w.contact}</More>
     </section>
   );
 }
