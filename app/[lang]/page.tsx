@@ -39,7 +39,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                 Kazuma Watanabe
               </span>
             </h1>
-            <p className="hero-message">AI の構想から、動くシステムまで。</p>
+            <p className="hero-message">AI の構想から、システム開発まで。</p>
             <p className="lead">
               要件やスコープが決まる前の論点の整理から、PoC、提案、推進まで受け持ちます。必要なら、自分で作って確かめます。
             </p>
