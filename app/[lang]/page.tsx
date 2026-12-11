@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { photoFor } from "./_components/case-photo";
 import { AreaIcon, ArrowIcon, CodeIcon, CompassIcon } from "./_components/icons";
+import { Phrases } from "./_components/phrases";
 import { Heading, More, Page, href } from "./_components/site";
 import portrait from "@/public/images/portrait.jpg";
 import appScreens from "@/public/images/hontabi/screens.jpg";
@@ -66,7 +67,9 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
               <span className={styles.serviceIcon}>
                 <CompassIcon size={26} />
               </span>
-              <h3 className={styles.serviceName}>{t.consulting.name}</h3>
+              <h3 className={styles.serviceName}>
+                <Phrases>{t.consulting.name}</Phrases>
+              </h3>
               <p className={styles.serviceBody}>{t.consulting.body}</p>
               <ul className={styles.serviceCases}>
                 {consultingCases.map((slug) => (
@@ -78,7 +81,9 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
               <span className={styles.serviceIcon}>
                 <CodeIcon size={26} />
               </span>
-              <h3 className={styles.serviceName}>{t.development.name}</h3>
+              <h3 className={styles.serviceName}>
+                <Phrases>{t.development.name}</Phrases>
+              </h3>
               <p className={styles.serviceBody}>{t.development.body}</p>
               <ul className={`${styles.serviceCases} ${styles.serviceCasesOne}`}>
                 <ServiceCase lang={lang} slug="hontabi" photo={appScreens} />

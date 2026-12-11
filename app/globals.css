@@ -91,7 +91,7 @@ dd {
   text-wrap: pretty;
 }
 :lang(ja) :is(h1, h2, h3) {
-  word-break: auto-phrase;
+  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 :is(h1, h2, h3) {

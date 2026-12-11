@@ -4,6 +4,7 @@ import { content } from "@/lib/content";
 import { isLanguage } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
+import { Phrases } from "../_components/phrases";
 import { Page, PageTitle } from "../_components/site";
 import { ContactForm } from "./contact-form";
 import ui from "../_components/site.module.css";
@@ -31,7 +32,7 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
         <div className={styles.contactLayout}>
           <section className={styles.contactTerms} aria-labelledby="before-contact">
             <h2 id="before-contact" className={`${styles.sectionH2} ${ui.sectionH2}`}>
-              {w.beforeContact}
+              <Phrases>{w.beforeContact}</Phrases>
             </h2>
             <dl className={styles.termsList}>
               {content(lang).contact.terms.map((t) => (

@@ -6,6 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { Page, PageTitle } from "../_components/site";
 import { CasePhoto } from "../_components/case-photo";
+import { Phrases } from "../_components/phrases";
 import { CaseIndex } from "./case-index";
 import ui from "../_components/site.module.css";
 import styles from "./cases.module.css";
@@ -26,7 +27,7 @@ export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
     slug: c.slug,
     number: String(i + 1).padStart(2, "0"),
     area: c.area,
-    title: c.title,
+    title: <Phrases>{c.title}</Phrases>,
     summary: c.summary,
     period: w.dates(c.from, c.to),
     role: c.role,

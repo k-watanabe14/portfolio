@@ -6,6 +6,7 @@ import { isLanguage, languages, origin, type Language } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { ExamIcon, HomeIcon, SchoolIcon, SkillIcon } from "../_components/icons";
+import { Phrases } from "../_components/phrases";
 import { More, Page, PageTitle, Text } from "../_components/site";
 import portrait from "@/public/images/portrait.jpg";
 import triathlon from "@/public/images/triathlon.jpg";
@@ -74,13 +75,15 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
 
         <section className={styles.aboutSection} aria-labelledby="timeline">
           <h2 id="timeline" className={ui.sectionH2}>
-            {w.timeline}
+            <Phrases>{w.timeline}</Phrases>
           </h2>
           <ol className={styles.tl}>
             {periods.map((p) => (
               <li key={p.key} className={p.current ? styles.tlNow : undefined}>
                 <p className={styles.tlYears}>{p.years}</p>
-                <h3 className={styles.tlName}>{p.name}</h3>
+                <h3 className={styles.tlName}>
+                  <Phrases>{p.name}</Phrases>
+                </h3>
                 <ul className={styles.tlPoints}>
                   {p.points.map((point) => (
                     <li key={point}>
@@ -106,7 +109,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
 
         <section className={styles.aboutSection} aria-labelledby="technologies">
           <h2 id="technologies" className={ui.sectionH2}>
-            {w.skills}
+            <Phrases>{w.skills}</Phrases>
           </h2>
           <p className={styles.sectionSub}>{t.skillsLead}</p>
           <div className={`${styles.tiles} ${styles.skillTiles}`}>
@@ -114,7 +117,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
               <div key={group} className={styles.tile}>
                 <h3 className={styles.tileHead}>
                   <SkillIcon group={group} size={20} />
-                  {w.skillGroups[group]}
+                  <Phrases>{w.skillGroups[group]}</Phrases>
                 </h3>
                 <ul className={styles.chips}>
                   {skills[group].map((name) => (
@@ -128,13 +131,13 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
 
         <section className={styles.aboutSection} aria-labelledby="education">
           <h2 id="education" className={ui.sectionH2}>
-            {w.education}
+            <Phrases>{w.education}</Phrases>
           </h2>
           <div className={`${styles.tiles} ${styles.educationTiles}`}>
             <div className={styles.tile}>
               <h3 className={styles.tileHead}>
                 <SchoolIcon size={20} />
-                {w.school}
+                <Phrases>{w.school}</Phrases>
               </h3>
               <dl className={styles.years}>
                 {t.school.map((item) => (
@@ -151,7 +154,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
             <div className={styles.tile}>
               <h3 className={styles.tileHead}>
                 <ExamIcon size={20} />
-                {w.exams}
+                <Phrases>{w.exams}</Phrases>
               </h3>
               <dl className={styles.years}>
                 {t.exams.map((item) => (
@@ -167,7 +170,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
 
         <section className={styles.aboutSection} aria-labelledby="person">
           <h2 id="person" className={ui.sectionH2}>
-            {w.person}
+            <Phrases>{w.person}</Phrases>
           </h2>
           <p className={`${styles.sectionSub} ${styles.hometown}`}>
             <HomeIcon size={18} />

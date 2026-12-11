@@ -13,7 +13,7 @@ export type CaseIndexItem = {
   slug: Slug;
   number: string;
   area: Area;
-  title: string;
+  title: ReactNode;
   summary: string;
   period: string;
   role: string;

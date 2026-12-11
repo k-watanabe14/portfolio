@@ -22,6 +22,7 @@
     "@vercel/analytics": "^2.0.1",
     "@vercel/firewall": "^2.0.0",
     "botid": "^1.5.15",
+    "budoux": "^0.10.5",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"

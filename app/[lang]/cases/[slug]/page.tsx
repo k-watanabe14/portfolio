@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { CaseFigure } from "../../_components/case-figures";
 import { photoFor } from "../../_components/case-photo";
+import { Phrases } from "../../_components/phrases";
 import { CalendarIcon, IndustryIcon, PersonIcon, WorkIcon } from "../../_components/icons";
 import { More, Page, Text, href } from "../../_components/site";
 import ui from "../../_components/site.module.css";
@@ -57,7 +58,9 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
 
         <header className={styles.cpHead}>
           <p className={styles.cpLabel}>{c.field}</p>
-          <h1 className={styles.cpTitle}>{c.title}</h1>
+          <h1 className={styles.cpTitle}>
+            <Phrases>{c.title}</Phrases>
+          </h1>
           <ul className={styles.cpFacts}>
             <li>
               <PersonIcon size={18} />
@@ -87,7 +90,9 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
         ) : null}
 
         <section className={styles.cpResult}>
-          <h2 className={styles.cpLabel}>{w.result}</h2>
+          <h2 className={styles.cpLabel}>
+            <Phrases>{w.result}</Phrases>
+          </h2>
           <p>
             <Text>{c.result}</Text>
           </p>
@@ -97,7 +102,7 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
           <section className={styles.cpCard}>
             <h2 className={styles.cpCardH}>
               <span className={styles.cpNum}>1</span>
-              {w.challenge}
+              <Phrases>{w.challenge}</Phrases>
             </h2>
             <p>
               <Text>{c.challenge}</Text>
@@ -106,7 +111,7 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
           <section className={styles.cpCard}>
             <h2 className={styles.cpCardH}>
               <span className={styles.cpNum}>2</span>
-              {w.actions}
+              <Phrases>{w.actions}</Phrases>
             </h2>
             <ol className={styles.cpActions}>
               {c.actions.map((a) => (
@@ -121,7 +126,7 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
         <section className={`${styles.cpCard} ${styles.cpFigure}`}>
           <h2 className={styles.cpCardH}>
             <span className={styles.cpNum}>3</span>
-            {w.mechanism}
+            <Phrases>{w.mechanism}</Phrases>
           </h2>
           <CaseFigure slug={c.slug} lang={lang} />
         </section>
@@ -132,7 +137,7 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
               <section key={n.heading} className={styles.cpCard}>
                 <h2 className={styles.cpCardH}>
                   <span className={styles.cpNum}>{4 + i}</span>
-                  {n.heading}
+                  <Phrases>{n.heading}</Phrases>
                 </h2>
                 <p>
                   <Text>{n.body}</Text>
@@ -152,7 +157,7 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
         <section className={`${styles.cpCard} ${styles.cpRole}`}>
           <h2 className={styles.cpCardH}>
             <span className={styles.cpNum}>{4 + notes.length}</span>
-            {w.role}
+            <Phrases>{w.role}</Phrases>
           </h2>
           <p>
             <strong className={styles.cpRoleName}>{c.role}</strong>

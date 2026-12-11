@@ -4,6 +4,7 @@ import { Fragment, type ReactNode } from "react";
 import { ask, type Slug } from "@/lib/content";
 import { languages, type Language } from "@/lib/languages";
 import { words } from "@/lib/words";
+import { Phrases } from "./phrases";
 import styles from "./site.module.css";
 
 export type Path = "" | "/cases" | `/cases/${Slug}` | "/about" | "/contact";
@@ -25,7 +26,11 @@ export function Text({ children }: { children: string }) {
 
 export function Heading({ children, level = 2 }: { children: ReactNode; level?: 1 | 2 }) {
   const Tag = level === 1 ? "h1" : "h2";
-  return <Tag className={styles.heading}>{children}</Tag>;
+  return (
+    <Tag className={styles.heading}>
+      {typeof children === "string" ? <Phrases>{children}</Phrases> : children}
+    </Tag>
+  );
 }
 
 export function More<T extends string>({
