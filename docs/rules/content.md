@@ -75,7 +75,7 @@
 | | 名前 |
 |---|---|
 | 前職（アクセンチュア・日本郵政）と出向先（日本 IBM） | **出す**。在籍中のお客様の名前は出さない |
-| 個人事業の委託元のうち、LinkedIn に出している3社 | **出す**（2026-10-30、[0027](../decisions/0027-name-the-three-clients-already-on-linkedin.md)）。社名・期間・役割まで。案件の中身は [0014](../decisions/0014-three-client-cases-without-identifying-details.md) の範囲 |
+| 個人事業の委託元のうち、LinkedIn に出している3社 | **出す**（2026-10-30、[0027](../decisions/0027-name-the-three-clients-already-on-linkedin.md)）。社名・期間・役割まで。案件の中身は [0042](../decisions/0042-write-each-case-from-my-career-deck-without-naming-its-client.md) の範囲。事例では、どの委託元の案件かを書かない |
 | そのほかの委託元 | **名前を出す前に本人に聞く。** 伏せる約束があるかは、案件ごとに違う |
 | 本人の一人の会社 | **あることは出してよい**（2026-10-30）。社名を出すかは、出す前に本人に聞く |
 

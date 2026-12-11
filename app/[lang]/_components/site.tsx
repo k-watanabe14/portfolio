@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { ask, caseStudies, site, type CaseStudy } from "@/lib/content";
+import { ask, caseMeta, caseStudies, site, type CaseStudy } from "@/lib/content";
 import { languages, original, type Language } from "@/lib/languages";
 import { words } from "@/lib/words";
 
@@ -171,21 +171,17 @@ export function ComingSoon({ lang, path }: { lang: Language; path: Path }) {
 
 export const hasBody = (lang: Language) => lang === original;
 
+// トップでは題だけを並べる。件数が多いので、要約は事例のページに任せる（docs/decisions/0042）
 function CaseList({ lang, items }: { lang: Language; items: CaseStudy[] }) {
   return (
     <ol className="case-list">
       {items.map((c) => (
         <li key={c.slug}>
-          <p className="case-meta">
-            {c.kind}　{c.period}
-          </p>
+          <p className="case-meta">{caseMeta(c)}</p>
           {/* 1件ずつのページは作らない。事例のページの、その件の位置へ飛ぶ（docs/decisions/0040） */}
           <Link className="case-title" href={`${href(lang, "/cases")}#${c.slug}`}>
             {c.title}
           </Link>
-          <p>
-            <Text>{c.summary}</Text>
-          </p>
         </li>
       ))}
     </ol>

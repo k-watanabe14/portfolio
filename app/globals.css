@@ -301,7 +301,7 @@ a:focus-visible {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 44px;
+  gap: 28px;
   max-width: var(--measure);
 }
 .case-list p {
@@ -411,6 +411,14 @@ a:focus-visible {
 }
 .case-section p {
   margin: 0 0 12px;
+}
+.case-points {
+  list-style: disc;
+  margin: 0;
+  padding-left: 1.2em;
+}
+.case-points li + li {
+  margin-top: 6px;
 }
 .case-section a:not(.text-link):not(.more),
 .contact-end a.mail {

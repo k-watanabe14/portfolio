@@ -1,7 +1,7 @@
 # 0014. 仕事の実績から3つを事例にし、相手が分かる細部は書かない
 
-- **状態**：採用（2026-10-29）。取引先の許可の扱いだけ [0015](./0015-trust-comes-from-verifiable-facts.md) が置き換え（2026-10-29）。委託元の名前の扱いだけ 0027 が置き換え（2026-10-30）
-- **置き換え先**：[0027](./0027-name-the-three-clients-already-on-linkedin.md)（委託元の名前の扱いだけ）
+- **状態**：採用（2026-10-29）。取引先の許可の扱いだけ [0015](./0015-trust-comes-from-verifiable-facts.md) が置き換え（2026-10-29）。委託元の名前の扱いだけ 0027 が置き換え（2026-10-30）。事例の選び方と、書かないものは 0042 が置き換え（2026-12-11）
+- **置き換え先**：[0027](./0027-name-the-three-clients-already-on-linkedin.md)（委託元の名前の扱いだけ）、[0042](./0042-write-each-case-from-my-career-deck-without-naming-its-client.md)（事例の選び方と、書かないもの）
 
 ## 背景
 

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import library from "@/public/images/hontabi/library.png";
 import map from "@/public/images/hontabi/map.png";
 import gathering from "@/public/images/hontabi/gathering.jpg";
-import { caseStudies, site, type CaseStudy } from "@/lib/content";
+import { caseMeta, caseStudies, site, type CaseStudy } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
 import { ComingSoon, Page, PageTitle, Text, hasBody } from "../_components/site";
@@ -17,7 +17,7 @@ export async function generateMetadata({
   return { title: `${words[lang].cases} | ${words[lang].name}`, alternates: alternates(lang, "/cases") };
 }
 
-// 4件の全文を1ページに並べる。1件ずつのページは作らない（docs/decisions/0040）
+// 全件の全文を1ページに並べる。1件ずつのページは作らない（docs/decisions/0040、0042）
 // 仕事を主に、開発を副に置く（docs/decisions/0039）
 export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
   const { lang } = await params;
@@ -51,9 +51,7 @@ export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
 function CaseArticle({ c }: { c: CaseStudy }) {
   return (
     <article id={c.slug} className="case">
-      <p className="case-meta">
-        {c.kind}　{c.period}
-      </p>
+      <p className="case-meta">{caseMeta(c)}</p>
       <h2 className="case-h2">{c.title}</h2>
       <p className="lead">
         <Text>{c.summary}</Text>
@@ -81,11 +79,21 @@ function CaseArticle({ c }: { c: CaseStudy }) {
       {c.sections.map((s) => (
         <section key={s.heading} className="case-section">
           <h3>{s.heading}</h3>
-          {s.body.map((p, i) => (
-            <p key={i}>
-              <Text>{p}</Text>
-            </p>
-          ))}
+          {s.list ? (
+            <ul className="case-points">
+              {s.body.map((p, i) => (
+                <li key={i}>
+                  <Text>{p}</Text>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            s.body.map((p, i) => (
+              <p key={i}>
+                <Text>{p}</Text>
+              </p>
+            ))
+          )}
         </section>
       ))}
 
