@@ -41,7 +41,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
             </h1>
             <p className="hero-message">AI の構想から、システム開発まで。</p>
             <p className="lead">
-              要件やスコープが決まる前の論点の整理から、PoC、設計、開発まで受け持ちます。
+              要件やスコープが決まる前の論点の整理から、提案、PoC、設計、開発まで受け持ちます。
             </p>
             <div className="actions">
               <More href={href(lang, "/contact")} primary>
