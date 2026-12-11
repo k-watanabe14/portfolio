@@ -3,15 +3,20 @@ import { content } from "./content";
 import { alternates, origin, type Language } from "./languages";
 import { words } from "./words";
 
+export function siteMetadata(lang: Language): Metadata {
+  const title = { template: `%s | ${words[lang].name}`, default: `${words[lang].name} | ${content(lang).home.kicker}` };
+  return { title, openGraph: { title } };
+}
+
 export function pageMetadata(lang: Language, path: string, title: string[], description: string): Metadata {
   const w = words[lang];
-  const full = title.length > 0 ? [...title, w.name].join(" | ") : `${w.name} | ${content(lang).home.kicker}`;
+  const own = title.length > 0 ? { title: title.join(" | ") } : {};
   return {
-    title: { absolute: full },
+    ...own,
     description,
     alternates: alternates(lang, path),
     openGraph: {
-      title: full,
+      ...own,
       description,
       url: `${origin}/${lang}${path}`,
       siteName: w.name,

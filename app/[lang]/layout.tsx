@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { isLanguage, languages, origin, original } from "@/lib/languages";
+import { siteMetadata } from "@/lib/metadata";
 import { Track } from "./_components/track";
 import "../globals.css";
 
@@ -11,11 +12,15 @@ export async function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export const metadata: Metadata = {
-  metadataBase: new URL(origin),
-  twitter: { card: "summary_large_image" },
-  robots: { index: false },
-};
+export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  return {
+    ...siteMetadata(isLanguage(lang) ? lang : original),
+    metadataBase: new URL(origin),
+    twitter: { card: "summary_large_image" },
+    robots: { index: false },
+  };
+}
 
 export default async function Layout({
   children,

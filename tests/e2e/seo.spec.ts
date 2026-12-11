@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { slugs } from "@/lib/content";
+import { caseStudy, content, slugs } from "@/lib/content";
 import { languages } from "@/lib/languages";
+import { words } from "@/lib/words";
 import { pages } from "./pages";
 
 for (const { url, path } of pages) {
@@ -16,6 +17,22 @@ for (const { url, path } of pages) {
     }
     await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute("content", /opengraph-image/);
   });
+}
+
+for (const lang of languages) {
+  const w = words[lang];
+  const titles = [
+    ["", `${w.name} | ${content(lang).home.kicker}`],
+    ["/about", `${w.about} | ${w.name}`],
+    [`/cases/${slugs[0]}`, `${caseStudy(lang, slugs[0]).title} | ${w.cases} | ${w.name}`],
+  ];
+  for (const [path, title] of titles) {
+    test(`/${lang}${path} の題は「${title}」で、共有のときも同じ題を示す`, async ({ page }) => {
+      await page.goto(`/${lang}${path}`);
+      await expect(page).toHaveTitle(title);
+      await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", title);
+    });
+  }
 }
 
 test("サイトマップに、全言語の全ページが載っている", async ({ request }) => {
