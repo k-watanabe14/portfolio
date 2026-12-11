@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { caseBySlug, caseMeta, caseStudies, phases, site } from "@/lib/content";
 import { alternates, isLanguage } from "@/lib/languages";
 import { words } from "@/lib/words";
-import { CaseFigure, hasFigure } from "../../_components/case-figures";
+import { CaseFigure } from "../../_components/case-figures";
 import { ActionIcon, AreaIcon, ChallengeIcon, ResultIcon } from "../../_components/icons";
 import { ComingSoon, More, Page, Text, hasBody, href } from "../../_components/site";
 
@@ -28,7 +28,7 @@ export async function generateMetadata({
   };
 }
 
-// 経歴書のスライドと同じ中身。上に題と事実、幅いっぱいに図、その下の左に「背景と課題 → 取り組み → 結果」、右に役割・工程・技術
+// 経歴書のスライドと同じ中身で、縦1列に並べる（docs/decisions/0044）。上に題と事実、幅いっぱいに概念図、その下に「背景と課題 → 役割と取り組み → 結果」、工程と技術を縦に積む
 export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[slug]">) {
   const { lang, slug } = await params;
   const c = caseBySlug(slug);
@@ -59,55 +59,50 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
           </p>
         </header>
 
-        {hasFigure(c.slug) ? (
-          <div className="cp-figure">
-            <CaseFigure slug={c.slug} />
-          </div>
-        ) : null}
+        <div className="cp-figure">
+          <CaseFigure slug={c.slug} />
+        </div>
 
-        <div className="cp-body">
-          <ol className="cp-flow">
-            <li>
-              <h2 className="cp-step">
-                <ChallengeIcon size={22} />
-                {w.challenge}
-              </h2>
-              <p>
-                <Text>{c.challenge}</Text>
-              </p>
-            </li>
-            <li>
-              <h2 className="cp-step">
-                <ActionIcon size={22} />
-                {w.actions}
-              </h2>
-              <ul className="case-points">
-                {c.actions.map((a) => (
-                  <li key={a}>
-                    <Text>{a}</Text>
-                  </li>
-                ))}
-              </ul>
-            </li>
-            <li className="cp-result">
-              <h2 className="cp-step">
-                <ResultIcon size={22} />
-                {w.result}
-              </h2>
-              <p>
-                <Text>{c.result}</Text>
-              </p>
-            </li>
-          </ol>
-
-          <aside className="cp-side">
-          <div>
-            <h2 className="cp-label">{w.role}</h2>
+        {/* 1列に縦に積む。自分がやったことは、役割と組にして書く */}
+        <ol className="cp-flow">
+          <li>
+            <h2 className="cp-step">
+              <ChallengeIcon size={22} />
+              {w.challenge}
+            </h2>
             <p>
+              <Text>{c.challenge}</Text>
+            </p>
+          </li>
+          <li>
+            <h2 className="cp-step">
+              <ActionIcon size={22} />
+              {w.actions}
+            </h2>
+            <p className="cp-role-line">
               <span className="cp-role">{c.role}</span>
               <Text>{c.roleDetail}</Text>
             </p>
-          </div>
+            <ul className="case-points">
+              {c.actions.map((a) => (
+                <li key={a}>
+                  <Text>{a}</Text>
+                </li>
+              ))}
+            </ul>
+          </li>
+          <li className="cp-result">
+            <h2 className="cp-step">
+              <ResultIcon size={22} />
+              {w.result}
+            </h2>
+            <p>
+              <Text>{c.result}</Text>
+            </p>
+          </li>
+        </ol>
+
+        <section className="cp-side">
           <div>
             <h2 className="cp-label">{w.phases}</h2>
             <ol className="phases">
@@ -141,8 +136,7 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
               </a>
             </p>
           ) : null}
-          </aside>
-        </div>
+        </section>
 
         <nav className="cp-nav" aria-label={w.cases}>
           {previous ? (
