@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
+import { slugs } from "@/lib/content";
 
 test("事例を領域で絞り込むと URL に残り、事例を開いて戻っても絞り込みが残る", async ({ page }) => {
   await page.goto("/ja/cases");
@@ -27,36 +28,51 @@ test("「すべて」に戻すと、URL から絞り込みが消える", async (
   await expect(cards).toHaveCount(10);
 });
 
+async function wrongBreaks(blocks: Locator) {
+  return blocks.evaluateAll((elements) =>
+    elements.flatMap((element) => {
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      let text = "";
+      let top: number | null = null;
+      const wrong: string[] = [];
+      while (walker.nextNode()) {
+        const node = walker.currentNode as Text;
+        const afterBreak = node.previousSibling?.nodeName === "WBR";
+        for (let i = 0; i < node.length; i++) {
+          const range = document.createRange();
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+          const rect = range.getClientRects()[0];
+          if (!rect) continue;
+          const atBreak = (i === 0 && afterBreak) || /[・、。）」]$/.test(text);
+          if (top !== null && rect.top - top > 4 && !atBreak) wrong.push(`${text}｜${node.data.slice(i)}`);
+          top = rect.top;
+          text += node.data[i];
+        }
+      }
+      return wrong;
+    }),
+  );
+}
+
 for (const width of [390, 1280]) {
   test(`幅 ${width}px で、日本語の事例の題は文節の区切りでだけ行が変わる`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/ja/cases");
     const titles = page.getByRole("main").getByRole("heading", { level: 2 });
     await expect(titles).toHaveCount(10);
-    const bad = await titles.evaluateAll((headings) =>
-      headings.flatMap((h) => {
-        const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
-        let text = "";
-        let top: number | null = null;
-        const wrong: string[] = [];
-        while (walker.nextNode()) {
-          const node = walker.currentNode as Text;
-          const afterBreak = node.previousSibling?.nodeName === "WBR";
-          for (let i = 0; i < node.length; i++) {
-            const range = document.createRange();
-            range.setStart(node, i);
-            range.setEnd(node, i + 1);
-            const rect = range.getClientRects()[0];
-            if (!rect) continue;
-            const atBreak = (i === 0 && afterBreak) || /[・、。）」]$/.test(text);
-            if (top !== null && rect.top - top > 4 && !atBreak) wrong.push(`${text}｜${node.data.slice(i)}`);
-            top = rect.top;
-            text += node.data[i];
-          }
-        }
-        return wrong;
-      }),
-    );
-    expect(bad).toEqual([]);
+    expect(await wrongBreaks(titles)).toEqual([]);
+  });
+}
+
+for (const width of [320, 1280]) {
+  test(`幅 ${width}px で、日本語の事例の結果の文は、英字の前後の空白やハイフンでも行が変わらない`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const wrong: string[] = [];
+    for (const slug of slugs) {
+      await page.goto(`/ja/cases/${slug}`);
+      wrong.push(...(await wrongBreaks(page.locator("main section").filter({ has: page.getByRole("heading", { name: "結果" }) }).locator("p"))));
+    }
+    expect(wrong).toEqual([]);
   });
 }
