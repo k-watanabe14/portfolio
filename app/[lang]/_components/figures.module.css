@@ -1,21 +1,5 @@
 .fig {
   margin: 0;
-  padding: 32px;
-  background: var(--panel);
   font-size: var(--text-sm);
   line-height: 1.7;
-}
-.fig p {
-  margin: 0;
-}
-.fig > figcaption {
-  margin-top: 20px;
-  font-size: var(--text-sm);
-  color: var(--muted);
-}
-
-@media (max-width: 1055px) {
-  .fig {
-    padding: 20px;
-  }
 }

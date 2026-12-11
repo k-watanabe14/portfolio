@@ -164,10 +164,6 @@
 .cpActions li + li {
   margin-top: var(--space-02);
 }
-.cpFigure > figure {
-  padding: 0;
-  background: none;
-}
 .cpLink {
   margin-top: var(--space-05);
 }
