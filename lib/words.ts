@@ -8,8 +8,8 @@ function month(locale: string, value: YearMonth, options: Intl.DateTimeFormatOpt
 
 const ja = {
   name: "渡部和馬",
-  description: "渡部和馬のポートフォリオ",
   notFound: "ページが見つかりません",
+  home: "トップ",
   menu: "メニュー",
   language: "言語",
   cases: "事例",
@@ -74,6 +74,7 @@ const ja = {
     return `${f(from)}〜${to ? f(to) : ""}`;
   },
   list: (items: string[]) => items.join("・"),
+  term: (term: string, body: string) => `${term}：${body}`,
   meta: (kind: string, industry: string | undefined, period: string) =>
     `${[kind, industry].filter(Boolean).join("・")}　${period}`,
 };
@@ -82,8 +83,8 @@ export const words: Record<Language, typeof ja> = {
   ja,
   en: {
     name: "Kazuma Watanabe",
-    description: "Portfolio of Kazuma Watanabe",
     notFound: "Page not found",
+    home: "Home",
     menu: "Menu",
     language: "Language",
     cases: "Case studies",
@@ -148,6 +149,7 @@ export const words: Record<Language, typeof ja> = {
       return `${f(from)} – ${to ? f(to) : "present"}`;
     },
     list: (items: string[]) => items.join(", "),
+    term: (term: string, body: string) => `${term}: ${body}`,
     meta: (kind: string, industry: string | undefined, period: string) =>
       `${[kind, industry].filter(Boolean).join(", ")} · ${period}`,
   },

@@ -1,6 +1,8 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Lato, Noto_Sans_JP } from "next/font/google";
-import { isLanguage, languages, original } from "@/lib/languages";
+import { isLanguage, languages, origin, original } from "@/lib/languages";
+import { Track } from "./_components/track";
 import "../globals.css";
 
 const font = Noto_Sans_JP({ subsets: ["latin"], weight: ["300", "400", "500"], display: "swap", variable: "--font-ja" });
@@ -14,7 +16,8 @@ export async function generateStaticParams() {
 export const dynamicParams = false;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kazumawatanabe.com"),
+  metadataBase: new URL(origin),
+  twitter: { card: "summary_large_image" },
   robots: { index: false },
 };
 
@@ -26,7 +29,11 @@ export default async function Layout({
 
   return (
     <html lang={isLanguage(lang) ? lang : original} className={`${font.variable} ${latin.variable} ${numerals.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Track />
+        <Analytics />
+      </body>
     </html>
   );
 }

@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { caseStudy, isSlug, phases, slugs } from "@/lib/content";
-import { alternates, isLanguage } from "@/lib/languages";
+import { isLanguage } from "@/lib/languages";
+import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { CaseFigure } from "../../_components/case-figures";
 import { photoFor } from "../../_components/case-photo";
@@ -22,11 +23,7 @@ export async function generateMetadata({
   const { lang, slug } = await params;
   if (!isLanguage(lang) || !isSlug(slug)) notFound();
   const c = caseStudy(lang, slug);
-  return {
-    title: `${c.title} | ${words[lang].cases} | ${words[lang].name}`,
-    description: c.summary,
-    alternates: alternates(lang, `/cases/${slug}`),
-  };
+  return pageMetadata(lang, `/cases/${slug}`, [c.title, words[lang].cases], c.summary);
 }
 
 export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[slug]">) {

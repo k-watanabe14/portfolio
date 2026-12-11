@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { career, careerSteps, content, educationYears, site } from "@/lib/content";
-import { alternates, isLanguage } from "@/lib/languages";
+import { isLanguage, languages, origin, type Language } from "@/lib/languages";
+import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import {
   BikeIcon,
@@ -26,10 +27,7 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
-  return {
-    title: `${words[lang].about} | ${words[lang].name}`,
-    alternates: alternates(lang, "/about"),
-  };
+  return pageMetadata(lang, "/about", [words[lang].about], content(lang).about.lead);
 }
 
 const axis = { from: 2016, to: 2027 };
@@ -48,6 +46,23 @@ const technologies = [
   "GitLab",
 ];
 
+function jsonLd(lang: Language) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: `${origin}/${lang}/about`,
+    mainEntity: {
+      "@type": "Person",
+      name: words[lang].name,
+      alternateName: languages.filter((l) => l !== lang).map((l) => words[l].name),
+      description: content(lang).home.kicker,
+      image: `${origin}/images/portrait.jpg`,
+      sameAs: [site.linkedin],
+    },
+  };
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
 export default async function About({ params }: PageProps<"/[lang]/about">) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
@@ -60,6 +75,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
 
   return (
     <Page lang={lang} path="/about">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(lang) }} />
       <main className="wrap page">
         <PageTitle en="About">{w.about}</PageTitle>
 

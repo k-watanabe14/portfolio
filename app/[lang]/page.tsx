@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { content, site } from "@/lib/content";
-import { alternates, isLanguage } from "@/lib/languages";
+import { isLanguage } from "@/lib/languages";
+import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { Coverage } from "./_components/coverage";
 import { Heading, More, Page, href } from "./_components/site";
@@ -14,11 +15,7 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
 
-  return {
-    title: words[lang].name,
-    description: words[lang].description,
-    alternates: alternates(lang, ""),
-  };
+  return pageMetadata(lang, "", [], content(lang).home.lead);
 }
 
 export default async function Top({ params }: PageProps<"/[lang]">) {
@@ -44,7 +41,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
             <p className="hero-message">{t.message}</p>
             <p className="lead">{t.lead}</p>
             <div className="actions">
-              <More href={href(lang, "/contact")} primary>
+              <More href={href(lang, "/contact")} primary track="hero">
                 {w.contact}
               </More>
               <More href={href(lang, "/cases")}>{w.seeCases}</More>

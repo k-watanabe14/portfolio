@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { content } from "@/lib/content";
-import { alternates, isLanguage } from "@/lib/languages";
+import { isLanguage } from "@/lib/languages";
+import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { Page, PageTitle } from "../_components/site";
 import { ContactForm } from "./contact-form";
@@ -9,7 +10,9 @@ import { ContactForm } from "./contact-form";
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
-  return { title: `${words[lang].contact} | ${words[lang].name}`, alternates: alternates(lang, "/contact") };
+  const w = words[lang];
+  const description = content(lang).contact.terms.map((t) => w.term(t.term, t.body)).join(" ");
+  return pageMetadata(lang, "/contact", [w.contact], description);
 }
 
 

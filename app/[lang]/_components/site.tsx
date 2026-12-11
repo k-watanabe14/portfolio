@@ -39,15 +39,22 @@ export function More<T extends string>({
   children,
   lang,
   primary = false,
+  track,
 }: {
   href: Route<T>;
   children: ReactNode;
   lang?: Language;
   primary?: boolean;
+  track?: string;
 }) {
   if (to.startsWith("/")) {
     return (
-      <Link className={primary ? "button" : "more"} href={to}>
+      <Link
+        className={primary ? "button" : "more"}
+        href={to}
+        data-track={track ? "contact-click" : undefined}
+        data-track-place={track}
+      >
         <span>{children}</span>
         <span className="arrow" aria-hidden="true">
           →
@@ -108,6 +115,8 @@ export function Header({ lang, path }: { lang: Language; path: Path }) {
           <Link
             className="nav-cta"
             href={href(lang, "/contact")}
+            data-track="contact-click"
+            data-track-place="header"
             aria-current={current(path, "/contact") ? "page" : undefined}
           >
             {w.contact}

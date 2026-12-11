@@ -12,11 +12,21 @@ export default function GlobalNotFound() {
   return (
     <html lang={original}>
       <body>
-        <main>
+        <main className="wrap not-found">
+          <p className="not-found-code" aria-hidden="true">
+            404
+          </p>
           {languages.map((lang) => (
-            <section key={lang} lang={lang}>
+            <section key={lang} lang={lang} className="not-found-section">
               <h1>{words[lang].notFound}</h1>
-              <Link href={`/${lang}`}>{words[lang].name}</Link>
+              <p className="mores">
+                <Link className="more" href={`/${lang}`}>
+                  {words[lang].home}
+                </Link>
+                <Link className="more" href={`/${lang}/cases`}>
+                  {words[lang].cases}
+                </Link>
+              </p>
             </section>
           ))}
         </main>

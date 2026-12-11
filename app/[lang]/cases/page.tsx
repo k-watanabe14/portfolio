@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { caseStudies } from "@/lib/content";
-import { alternates, isLanguage } from "@/lib/languages";
+import { caseStudies, content } from "@/lib/content";
+import { isLanguage } from "@/lib/languages";
+import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { Page, PageTitle } from "../_components/site";
 import { CaseFigure } from "../_components/case-figures";
@@ -13,7 +14,7 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/cases">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
-  return { title: `${words[lang].cases} | ${words[lang].name}`, alternates: alternates(lang, "/cases") };
+  return pageMetadata(lang, "/cases", [words[lang].cases], content(lang).home.areasLead);
 }
 
 export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
