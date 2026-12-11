@@ -196,26 +196,30 @@ export function History({
       draw();
     }
 
-    function draw() {
+    let started = 0;
+    function draw(now = performance.now()) {
       frame = 0;
       if (!section || !gl || !ready) return;
       const box = section.getBoundingClientRect();
       const p = clamp(-box.top / (box.height - innerHeight));
-      const fill = span(p, 0.06, 0.46);
-      const real = span(p, 0.82, 0.9);
+      if (!started && box.top < innerHeight * 0.4) started = now;
+      const played = started ? clamp((now - started) / 3200) : 0;
+      const fill = Math.max(easeOut(played), span(p, 0.1, 0.2));
+      const real = span(p, 0.66, 0.78);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(uniform("uFill"), fill * 1.05);
-      gl.uniform1f(uniform("uMorph"), span(p, 0.52, 0.8));
+      gl.uniform1f(uniform("uMorph"), span(p, 0.2, 0.62));
       gl.uniform1f(uniform("uFade"), real * 0.999);
       gl.drawArrays(gl.POINTS, 0, count);
       for (const counter of counters) {
-        const text = format.format(Math.round(counter.value * easeOut(fill)));
+        const text = format.format(Math.round(counter.value * fill));
         if (text !== counter.shown) counter.el.textContent = counter.shown = text;
       }
-      section.style.setProperty("--phone", String(span(p, 0.76, 0.84)));
+      section.style.setProperty("--phone", String(span(p, 0.58, 0.7)));
       section.style.setProperty("--real", String(real));
-      section.style.setProperty("--turn", String(1 - span(p, 0.82, 1)));
+      section.style.setProperty("--turn", String(1 - span(p, 0.66, 1)));
+      if (started && fill < 1) request();
     }
 
     const request = () => {

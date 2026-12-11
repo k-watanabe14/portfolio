@@ -574,7 +574,7 @@
   font-size: clamp(var(--text-sm), 1.2vw, var(--text-md));
 }
 .history[data-live] {
-  height: 620vh;
+  height: 380vh;
 }
 .history[data-live] > div {
   display: block;
