@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { site } from "@/lib/content";
 import type { Language } from "@/lib/languages";
 import { words } from "@/lib/words";
@@ -12,6 +12,7 @@ const initial: ContactState = { status: "idle" };
 export function ContactForm({ lang }: { lang: Language }) {
   const w = words[lang];
   const [state, action, pending] = useActionState(sendContact, initial);
+  const [count, setCount] = useState(0);
 
   if (state.status === "sent") {
     return (
@@ -48,11 +49,23 @@ export function ContactForm({ lang }: { lang: Language }) {
         <label htmlFor="message">
           {w.message}
           <span className="form-mark">{w.required}</span>
+          <span className="form-mark" id="message-hint">
+            {w.messageLimit}
+          </span>
         </label>
-        <p className="form-hint" id="message-hint">
-          {w.messageLimit}
+        <textarea
+          id="message"
+          name="message"
+          rows={8}
+          maxLength={5000}
+          required
+          aria-describedby="message-hint"
+          onInput={(e) => setCount(e.currentTarget.value.length)}
+        />
+        {/* 上限は欄の説明で読み上げる。数は目で見る人のため */}
+        <p className="form-count" aria-hidden="true">
+          {count.toLocaleString("en-US")} / 5,000
         </p>
-        <textarea id="message" name="message" rows={8} maxLength={5000} required aria-describedby="message-hint" />
       </div>
 
       {/* 人には見えない欄。機械が埋めたら捨てる */}
@@ -76,7 +89,10 @@ export function ContactForm({ lang }: { lang: Language }) {
       ) : null}
 
       <button className="form-send" type="submit" disabled={pending}>
-        {pending ? w.sending : w.send}
+        <span>{pending ? w.sending : w.send}</span>
+        <span className="form-send-arrow" aria-hidden="true">
+          →
+        </span>
       </button>
     </form>
   );

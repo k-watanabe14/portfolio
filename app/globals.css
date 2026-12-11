@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
-/* 手本は yasudayuko.com（docs/rules/screen.md 4章）。灰色の地に白い帯、細い書体、広い行間と字間。
-   縦書きの見出しに小さな英字のラベル、細い大きな数字、丸い矢印のリンク。
+/* いまの地・書体・見出しは yasudayuko.com を手本にして作ったもの（docs/decisions/0039）。灰色の地に白い帯、細い書体、
+   広い行間と字間、縦書きの見出しに小さな英字のラベル、細い大きな数字、丸い矢印のリンク。
+   手本は方針の参考にとどめ、部品はいまのサイトとアプリの定石に沿う（docs/decisions/0052）。手を入れるページから直す。
    AI が作ったように見える型（数字の枠、角の丸い箱と丸いラベル）は使わない（docs/rules/design.md 4章）。
    色と大きさの値はプロトタイプの仮の値 */
 :root {
@@ -1657,7 +1658,8 @@ mark.ask {
   max-width: 60em;
 }
 /* 日本語は文節で折り返し、1〜2字だけが次の行に落ちないようにする */
-.contact-terms :where(dd, li) {
+.contact-terms :where(dd, li),
+.contact-form-section :where(p, label) {
   word-break: auto-phrase;
   text-wrap: pretty;
 }
