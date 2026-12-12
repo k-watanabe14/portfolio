@@ -34,20 +34,16 @@
 }
 .title {
   margin: 0;
-  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-size: clamp(1.625rem, 3vw, 2.375rem);
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.35;
   text-wrap: balance;
 }
+/* 日本語では、文節の区切りが「〜と／して」にも入る。行をそろえると、そこで折れるので、そろえない */
 :lang(ja) .title {
   word-break: keep-all;
   overflow-wrap: anywhere;
-}
-.role {
-  max-width: 26em;
-  margin: var(--space-07) 0 0;
-  font-size: var(--text-md);
-  color: var(--color-secondary);
+  text-wrap: wrap;
 }
 .frame {
   grid-area: frame;
@@ -249,59 +245,12 @@
   font-weight: 400;
   color: var(--color-secondary);
 }
-.phone {
-  position: absolute;
-  right: -6%;
-  bottom: -16%;
-  width: clamp(8rem, 15vw, 13.75rem);
-  overflow: hidden;
-  border: 6px solid var(--ink);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 30px 60px color-mix(in srgb, var(--color-shadow) 28%, transparent);
-}
-.phone img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 .club .h2 {
   font-size: clamp(1.5rem, 2.2vw, 2rem);
 }
 .body {
   margin: var(--space-07) 0 0;
   max-width: 30em;
-}
-.counts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-07) var(--space-08);
-  margin: var(--space-09) 0 0;
-  padding-top: var(--space-07);
-  border-top: 1px solid var(--rule);
-}
-.counts div {
-  display: flex;
-  flex-direction: column-reverse;
-}
-.counts dt {
-  font-size: var(--text-sm);
-  color: var(--color-secondary);
-}
-.counts dd {
-  margin: 0;
-  font-size: clamp(2rem, 2.8vw, 2.75rem);
-  font-weight: 500;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-.counts small {
-  margin-left: var(--space-02);
-  font-size: var(--text-base);
-}
-.asOf {
-  margin: var(--space-04) 0 var(--space-05);
-  font-size: var(--text-sm);
-  color: var(--muted);
 }
 
 /* 4. トライアスロンと旅 */
@@ -391,11 +340,6 @@
   font-weight: 500;
   line-height: 1.25;
 }
-.ctaBody {
-  max-width: 32em;
-  margin: var(--space-06) 0 0;
-  color: var(--color-border);
-}
 .rule {
   position: relative;
   height: 1px;
@@ -484,9 +428,6 @@
   height: 124%;
   transform: translateY(calc((var(--p) - 0.5) * -14%));
 }
-.about[data-motion] .phone {
-  transform: translateY(calc((var(--p) - 0.5) * -200px));
-}
 /* 出てくる動き（translate）と重ねるので、transform で動かす */
 .about[data-motion] .tall {
   transform: translateY(calc((var(--p) - 0.5) * -60px));
@@ -530,7 +471,7 @@
     transform: translateY(calc(var(--p, 0) * -90px));
   }
   .about[data-motion] .title {
-    font-size: clamp(2rem, 3.9vw, 3.5rem);
+    font-size: clamp(1.625rem, 3vw, 2.375rem);
   }
   .about[data-motion] .frame {
     --e: min(1, calc(var(--p, 0) * 1.55));
@@ -588,17 +529,6 @@
   .ring {
     left: auto;
     right: var(--space-04);
-  }
-  .pic {
-    margin-bottom: var(--space-10);
-  }
-  .phone {
-    right: var(--space-05);
-    bottom: -12%;
-    width: clamp(7rem, 30vw, 11rem);
-  }
-  .about[data-motion] .phone {
-    transform: none;
   }
   .wide {
     margin-top: 0;

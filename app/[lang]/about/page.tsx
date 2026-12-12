@@ -15,7 +15,6 @@ import portraitWide from "@/public/images/portrait-wide.jpg";
 import triathlon from "@/public/images/triathlon.jpg";
 import travel from "@/public/images/travel.jpg";
 import bookclub from "@/public/images/bookclub.jpg";
-import library from "@/public/images/hontabi/library.jpg";
 import ui from "../_components/site.module.css";
 import styles from "./page.module.css";
 
@@ -50,8 +49,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
   const w = words[lang];
-  const { home, about: t, contact } = content(lang);
-  const number = new Intl.NumberFormat(lang);
+  const { home, about: t } = content(lang);
   const periods = careerSteps.map((step) => {
     const { from, to } = career[step];
     return { key: step, ...t.career[step], years: `${from}–${to ?? ""}`, current: !to };
@@ -68,13 +66,8 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
         <section className={styles.hero} data-p="pin">
           <div className={styles.stage}>
             <div className={styles.lead}>
-              <h1 className={styles.kicker}>
-                {w.name} — {home.kicker}
-              </h1>
+              <h1 className={styles.kicker}>{w.name}</h1>
               <p className={styles.title}>
-                <Phrases>{home.message}</Phrases>
-              </p>
-              <p className={styles.role}>
                 <Phrases>{t.role}</Phrases>
               </p>
             </div>
@@ -147,7 +140,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           </div>
         </section>
 
-        {/* 読書会の写真とアプリの画面が、別々の速さで動く */}
+        {/* 読書会の写真が枠の中で動き、輪がスクロールに合わせて回る */}
         <section className={styles.club} data-p="pass" aria-labelledby="bookclub">
           <div className={`${ui.wrap} ${styles.clubGrid}`}>
             <div className={styles.pic} data-reveal>
@@ -171,9 +164,6 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                   ))}
                 </span>
               </div>
-              <span className={styles.phone}>
-                <Image src={library} alt="" sizes="220px" />
-              </span>
             </div>
             <div>
               <h2 id="bookclub" className={styles.h2} data-reveal>
@@ -182,18 +172,6 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
               <p className={styles.body} data-reveal>
                 <Phrases>{t.bookclub.body}</Phrases>
               </p>
-              <dl className={styles.counts} data-reveal>
-                {home.people.map((n, i) => (
-                  <div key={n.label}>
-                    <dt>{t.bookclub.counts[i]}</dt>
-                    <dd>
-                      <span data-count={n.value}>{number.format(n.value)}</span>
-                      {n.unit ? <small>{n.unit}</small> : null}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <p className={styles.asOf}>{t.bookclub.asOf}</p>
               <More href={site.hontotabibito} lang={lang}>
                 {t.bookclub.link}
               </More>
@@ -235,9 +213,6 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                 <Phrases>{w.contactLead}</Phrases>
               </h2>
             </div>
-            <p className={styles.ctaBody}>
-              <Phrases>{contact.description}</Phrases>
-            </p>
             <div className={styles.rule}>
               <Link
                 className={styles.round}

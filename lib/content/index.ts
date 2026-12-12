@@ -231,8 +231,6 @@ export type Content = {
       lead: string;
       body: string;
       link: string;
-      counts: [string, string, string];
-      asOf: string;
       ring: string;
       badge: [string, string, string];
     };
