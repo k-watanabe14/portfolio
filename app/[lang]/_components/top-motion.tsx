@@ -52,6 +52,7 @@ export function TopMotion() {
     let flight: { dx: number; dy: number; scale: number }[] = [];
 
     function measure() {
+      measurePin();
       if (!lead || !stage || !message) return;
       lead.style.transform = "";
       nodes.forEach((node) => (node.style.transform = ""));
@@ -97,16 +98,29 @@ export function TopMotion() {
       flow.style.setProperty("--line", String(easeInOut(span(p, 0.56, 0.72))));
     }
 
+    let pinStuck = 0;
+    let pinPad = 0;
+    let pinSmall = 1;
+    let lastStuck = 0;
+    function measurePin() {
+      if (!pin?.parentElement) return;
+      pinStuck = parseFloat(getComputedStyle(pin).top) || 0;
+      pinPad = parseFloat(getComputedStyle(pin.parentElement).paddingTop) || 0;
+      pinSmall =
+        (parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.25) /
+        parseFloat(getComputedStyle(pin).fontSize);
+      const last = cards.at(-1);
+      lastStuck = last ? parseFloat(getComputedStyle(last).top) || 0 : 0;
+    }
+
     function framePin() {
       if (!pin?.parentElement) return;
-      const stuck = parseFloat(getComputedStyle(pin).top) || 0;
-      const natural =
-        pin.parentElement.getBoundingClientRect().top + parseFloat(getComputedStyle(pin.parentElement).paddingTop);
-      const small = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.25;
-      const t = easeOut(span(stuck - natural, 0, 100));
+      const natural = pin.parentElement.getBoundingClientRect().top + pinPad;
+      const t = easeOut(span(pinStuck - natural, 0, 100));
       const last = cards.at(-1);
-      const lift = last ? Math.min(0, last.getBoundingClientRect().top - parseFloat(getComputedStyle(last).top)) : 0;
-      pin.style.transform = `translateY(${lift}px) scale(${lerp(1, small / parseFloat(getComputedStyle(pin).fontSize), t)})`;
+      const gone = last ? span(lastStuck - last.getBoundingClientRect().top, 0, 32) : 0;
+      pin.style.transform = `scale(${lerp(1, pinSmall, t)})`;
+      pin.style.opacity = String(1 - gone);
     }
 
     function frameCards() {
