@@ -316,14 +316,11 @@
 }
 .cardCases {
   display: grid;
-  grid-template-rows: minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: var(--space-04);
   margin: 0;
   padding: clamp(var(--space-05), 2vw, var(--space-07));
   list-style: none;
-}
-.cardMain .cardCases {
-  grid-template-rows: repeat(2, minmax(0, 1fr));
 }
 .caseLink {
   position: relative;
@@ -975,9 +972,6 @@
     line-height: 1.8;
   }
   .cardCases {
-    grid-template-rows: 19rem;
-  }
-  .cardMain .cardCases {
     grid-template-rows: repeat(2, 10.5rem);
   }
   .history > div {
