@@ -186,7 +186,7 @@ export const en: Content = {
       short: "Full rollout of forecasting and order recommendations",
       kind: "Previous employer (Accenture)",
       industry: "Retail",
-      role: "Developer",
+      role: "Developer and team lead",
       roleDetail:
         "I handled test planning, leading the team and the development guidelines. The team was about 100 people, with 4 reporting to me.",
       summary:
@@ -252,7 +252,7 @@ export const en: Content = {
       short: "Document classification, search and analysis",
       kind: "Secondment (from Japan Post to IBM Japan)",
       industry: "In-house product",
-      role: "Developer",
+      role: "Developer and pre-sales",
       roleDetail: "I handled development of the classification feature and demos for clients.",
       summary: "Developed a product that groups similar documents, even for clients who cannot prepare labeled data.",
       challenge:
