@@ -150,6 +150,7 @@
 }
 .formField {
   display: grid;
+  align-content: start;
   gap: 8px;
 }
 .formField label {

@@ -28,6 +28,17 @@ test("空のまま送ると、送らずに、必須の欄に誤りを出し、�
   expect(violations.map((v) => v.id)).toEqual([]);
 });
 
+test("お名前に誤りが出ても、横に並ぶ会社名の欄は位置も高さも変わらない", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.getByRole("button", { name: "送信する" }).click();
+  await expect(page.getByLabel("お名前")).toHaveAttribute("aria-invalid", "true");
+
+  const company = await page.getByLabel("会社名").boundingBox();
+  const name = await page.getByLabel("お名前").boundingBox();
+  expect(company?.y).toBe(name?.y);
+  expect(company?.height).toBe(name?.height);
+});
+
 test("メールアドレスの形が違えば誤りを出し、直せば消す", async ({ page }) => {
   await page.getByLabel("お名前").fill(valid.name);
   await page.getByLabel("メールアドレス").fill("taro@example");
