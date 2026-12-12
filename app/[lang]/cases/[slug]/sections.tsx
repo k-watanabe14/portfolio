@@ -194,9 +194,37 @@ export function Hard({ lang, c }: { lang: Language; c: CaseStudy }) {
                 <span className={s.hardNo} aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </span>
+                <span className={s.hardMark} aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  >
+                    <path d="M12 7.5v6M12 16.6v.1" />
+                  </svg>
+                </span>
                 <h3 className={s.hardProblem}>
                   <Text phrases>{h.problem}</Text>
                 </h3>
+                <span className={s.hardPeek} aria-hidden="true">
+                  {w.fix}
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M20 12a8 8 0 1 1-2.4-5.7M20 4.5v4h-4" />
+                  </svg>
+                </span>
               </div>
               <div className={s.hardBack}>
                 <p className={s.hardRecap} aria-hidden="true">

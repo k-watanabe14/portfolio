@@ -375,6 +375,10 @@
 .hardRecap {
   display: none;
 }
+.hardMark,
+.hardPeek {
+  display: none;
+}
 .hardSteps {
   display: grid;
   align-content: start;
@@ -672,16 +676,42 @@
     backface-visibility: hidden;
   }
   .casePage[data-case] .hardFront {
-    grid-template-rows: auto 1fr;
+    position: relative;
+    grid-template-rows: auto 1fr auto;
     align-content: stretch;
-    border: 1px solid var(--color-border-subtle);
-    background: var(--bg);
+    border: 1px solid color-mix(in srgb, var(--color-caution) 22%, var(--bg));
+    background:
+      radial-gradient(120% 80% at 0% 0%, var(--color-caution-soft), transparent 60%),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-caution-soft) 45%, var(--bg)), var(--bg));
   }
   .casePage[data-case] .hardFront .hardNo {
     font-size: var(--text-4xl);
     line-height: 1;
     letter-spacing: -0.02em;
-    color: color-mix(in srgb, var(--accent) 22%, transparent);
+    color: color-mix(in srgb, var(--color-caution) 40%, transparent);
+  }
+  .casePage[data-case] .hardMark {
+    position: absolute;
+    top: var(--space-06);
+    right: var(--space-06);
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--color-caution) 12%, var(--color-caution-soft));
+    color: var(--color-caution);
+  }
+  .casePage[data-case] .hardPeek {
+    display: flex;
+    gap: var(--space-02);
+    align-items: center;
+    margin-top: var(--space-05);
+    padding-top: var(--space-04);
+    border-top: 1px solid color-mix(in srgb, var(--color-caution) 22%, var(--bg));
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-caution);
   }
   .casePage[data-case] .hardFront .hardProblem {
     align-self: end;
