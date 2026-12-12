@@ -1,9 +1,10 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, ViewTransition, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import type { CutoutShape } from "@/lib/case-stills";
 import { areas, type Area, type Slug } from "@/lib/content";
 import type { Language } from "@/lib/languages";
 import { words } from "@/lib/words";
@@ -15,7 +16,7 @@ export type CaseIndexItem = {
   area: Area;
   title: ReactNode;
   summary: string;
-  still: string;
+  cutout: { image: StaticImageData; shape: CutoutShape };
 };
 
 type Props = { lang: Language; items: CaseIndexItem[] };
@@ -32,23 +33,19 @@ function choose(area: Area | null) {
   window.history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
 }
 
-/** 6列の格子で、各行の幅の組。大きい絵と小さい絵が交互に来る */
-const rows = [
-  [4, 2],
-  [2, 2, 2],
-  [2, 4],
-  [2, 2, 2],
+/** 12列の格子での置き場所。始まりの列・幅・上のずれ（px）。1行に2件ずつ、左右と大きさを変えて順に当てる */
+const slots: [number, number, number][] = [
+  [1, 6, 0],
+  [8, 4, 64],
+  [2, 5, 24],
+  [8, 5, 0],
+  [1, 6, 40],
+  [8, 4, 0],
+  [2, 4, 0],
+  [7, 5, 48],
+  [1, 5, 16],
+  [8, 4, 0],
 ];
-
-function spans(n: number) {
-  const out: number[] = [];
-  for (let r = 0; out.length < n; r++) {
-    const row = rows[r % rows.length];
-    const left = n - out.length;
-    out.push(...(left < row.length ? Array<number>(left).fill(6 / left) : row));
-  }
-  return out;
-}
 
 function Tiles({ lang, items, area }: Props & { area: Area | null }) {
   const w = words[lang];
@@ -84,39 +81,39 @@ function Tiles({ lang, items, area }: Props & { area: Area | null }) {
 
 function CaseGrid({ lang, shown }: { lang: Language; shown: CaseIndexItem[] }) {
   const w = words[lang];
-  const widths = spans(shown.length);
 
   return (
     <ol className={styles.caseList}>
-      {shown.map((c, i) => (
-        <ViewTransition key={c.slug} name={`case-card-${c.slug}`} share="grow" default="none">
-          <li
-            className={styles.caseItem}
-            data-big={widths[i] >= 4 || undefined}
-            style={{ "--span": widths[i] } as CSSProperties}
-          >
-            <span className={styles.caseShot}>
-              <Image
-                className={styles.casePhoto}
-                src={c.still}
-                alt=""
-                width={1600}
-                height={900}
-                sizes={`(max-width: 671px) 100vw, (max-width: 1055px) 50vw, ${Math.round((1120 * widths[i]) / 6)}px`}
-              />
-            </span>
-            <h2 className={styles.caseTitle}>
-              <Link className={styles.caseLink} href={`/${lang}/cases/${c.slug}`} transitionTypes={["case-open"]}>
-                {c.title}
-              </Link>
-            </h2>
-            <p className={styles.caseArea}>
-              <AreaIcon area={c.area} size={14} />
-              {w.areaNames[c.area]}
-            </p>
-          </li>
-        </ViewTransition>
-      ))}
+      {shown.map((c, i) => {
+        const [start, span, drop] = slots[i % slots.length];
+        return (
+          <ViewTransition key={c.slug} name={`case-card-${c.slug}`} share="grow" default="none">
+            <li
+              className={styles.caseItem}
+              data-big={span >= 6 || undefined}
+              style={{ "--start": start, "--span": span, "--drop": `${drop}px` } as CSSProperties}
+            >
+              <span className={styles.caseShot} data-shape={c.cutout.shape}>
+                <Image
+                  className={styles.casePhoto}
+                  src={c.cutout.image}
+                  alt=""
+                  sizes={`(max-width: 671px) 92vw, ${Math.round((1120 * span) / 12)}px`}
+                />
+              </span>
+              <h2 className={styles.caseTitle}>
+                <Link className={styles.caseLink} href={`/${lang}/cases/${c.slug}`} transitionTypes={["case-open"]}>
+                  {c.title}
+                </Link>
+              </h2>
+              <p className={styles.caseArea}>
+                <AreaIcon area={c.area} size={14} />
+                {w.areaNames[c.area]}
+              </p>
+            </li>
+          </ViewTransition>
+        );
+      })}
     </ol>
   );
 }

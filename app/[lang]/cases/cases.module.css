@@ -76,37 +76,45 @@
 
 .caseList {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: var(--space-10) var(--space-06);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-11) var(--space-06);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .caseItem {
   position: relative;
-  grid-column: span var(--span, 2);
+  grid-column: var(--start, auto) / span var(--span, 6);
   align-self: start;
+  margin-top: var(--drop, 0);
 }
 .caseShot {
   display: block;
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  background: var(--panel);
-  box-shadow: 0 0 0 1px var(--color-border-subtle);
+  transition: translate 0.5s var(--ease);
 }
 .casePhoto {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
-  transition: scale 0.6s var(--ease);
 }
-.caseItem:hover .casePhoto {
-  scale: 1.03;
+.caseShot[data-shape="window"] .casePhoto {
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 0 0 1px var(--color-border-subtle),
+    0 2px 4px -1px color-mix(in srgb, var(--color-shadow) 12%, transparent),
+    0 18px 40px -12px color-mix(in srgb, var(--color-shadow) 24%, transparent);
+}
+.caseShot[data-shape="device"] .casePhoto {
+  filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--color-shadow) 12%, transparent))
+    drop-shadow(0 14px 22px color-mix(in srgb, var(--color-shadow) 16%, transparent));
+}
+.caseItem:hover .caseShot {
+  translate: 0 -4px;
 }
 .caseItem:focus-within .caseShot {
   outline: 2px solid var(--accent);
-  outline-offset: 4px;
+  outline-offset: 6px;
+  border-radius: var(--radius-sm);
 }
 .caseTitle {
   margin: var(--space-05) 0 0;
@@ -147,13 +155,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tileFace,
-  .casePhoto {
+  .caseShot {
     transition: none;
   }
   .areaTile:hover .tileFace,
-  .caseItem:hover .casePhoto {
+  .caseItem:hover .caseShot {
     translate: none;
-    scale: none;
   }
 }
 
@@ -173,14 +180,10 @@
     flex: none;
   }
   .caseList {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-09) var(--space-05);
-  }
-  .caseItem {
-    grid-column: auto;
+    gap: var(--space-10) var(--space-05);
   }
   .caseItem[data-big] .caseTitle {
-    font-size: var(--text-md);
+    font-size: var(--text-lg);
   }
 }
 
@@ -205,7 +208,27 @@
     margin-left: 4px;
   }
   .caseList {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-08);
+    display: block;
+  }
+  .caseItem {
+    width: 88%;
+    margin: 0 0 var(--space-09);
+  }
+  .caseItem:nth-child(4n + 1) {
+    width: 100%;
+  }
+  .caseItem:nth-child(4n + 2) {
+    margin-left: 20%;
+    width: 80%;
+  }
+  .caseItem:nth-child(4n + 3) {
+    margin-left: 4%;
+  }
+  .caseItem:nth-child(4n) {
+    margin-left: 22%;
+    width: 78%;
+  }
+  .caseItem[data-big] .caseTitle {
+    font-size: var(--text-md);
   }
 }
