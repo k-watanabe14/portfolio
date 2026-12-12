@@ -4,7 +4,7 @@ import { ja } from "./ja";
 
 export const ask = /［本人に聞く：[^］]*］/g;
 
-export const phases = ["proposal", "requirements", "design", "development", "testing", "operation"] as const;
+export const phases = ["concept", "proposal", "requirements", "design", "development", "testing", "operation"] as const;
 export type Phase = (typeof phases)[number];
 
 export const areas = ["forecasting", "language", "vision", "optimization", "generative-ai", "ai-development"] as const;
@@ -117,14 +117,14 @@ const caseFacts = {
   "data-platform": {
     group: "work",
     area: "generative-ai",
-    phases: ["proposal", "requirements", "design", "development"],
+    phases: ["concept", "proposal", "requirements", "design", "development"],
     from: "2025-02",
     technologies: ["Python", "SQL", "BigQuery", "Gemini", "Power BI"],
   },
   hontabi: {
     group: "development",
     area: "ai-development",
-    phases: ["proposal", "requirements", "design", "development", "testing", "operation"],
+    phases: ["concept", "proposal", "requirements", "design", "development", "testing", "operation"],
     from: "2026-07",
     technologies: ["TypeScript", "Next.js", "React", "Prisma", "Supabase", "Vercel", "GitHub", "Claude Code"],
     link: site.hontotabibito,

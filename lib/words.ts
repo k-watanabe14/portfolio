@@ -79,6 +79,7 @@ const ja = {
     "ai-development": "AI 駆動開発",
   } satisfies Record<Area, string> as Record<Area, string>,
   phaseNames: {
+    concept: "構想",
     proposal: "提案",
     requirements: "要件定義",
     design: "設計",
@@ -169,6 +170,7 @@ export const words: Record<Language, typeof ja> = {
       "ai-development": "AI-driven development",
     },
     phaseNames: {
+      concept: "Concept",
       proposal: "Proposal",
       requirements: "Requirements",
       design: "Design",

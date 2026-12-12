@@ -439,7 +439,7 @@
 .band {
   --dot: 44px;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   list-style: none;
   margin: 0;
   padding: 0;
@@ -841,6 +841,28 @@
   .nodeBare .nodeRole {
     grid-row: span 2;
   }
+  .band {
+    --dot: 28px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-02);
+  }
+  .band li {
+    grid-template-columns: var(--dot) minmax(0, 1fr);
+    justify-items: start;
+    align-items: center;
+    text-align: left;
+  }
+  .band li::before,
+  .band li::after {
+    top: var(--dot);
+    left: calc(var(--dot) / 2 - 1.5px);
+    width: 3px;
+    height: var(--space-02);
+  }
+  .band li[data-link]::after {
+    background: linear-gradient(180deg, var(--accent), var(--color-accent-bright));
+    transform-origin: top;
+  }
 }
 @media (max-width: 671px) {
   .head {
@@ -891,28 +913,6 @@
   .hardBack {
     margin-inline: var(--space-05);
     padding-bottom: var(--space-05);
-  }
-  .band {
-    --dot: 28px;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-02);
-  }
-  .band li {
-    grid-template-columns: var(--dot) minmax(0, 1fr);
-    justify-items: start;
-    align-items: center;
-    text-align: left;
-  }
-  .band li::before,
-  .band li::after {
-    top: var(--dot);
-    left: calc(var(--dot) / 2 - 1.5px);
-    width: 3px;
-    height: var(--space-02);
-  }
-  .band li[data-link]::after {
-    background: linear-gradient(180deg, var(--accent), var(--color-accent-bright));
-    transform-origin: top;
   }
   .stack {
     padding: var(--space-05);
