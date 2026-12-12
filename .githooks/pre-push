@@ -4,7 +4,7 @@
 zero=0000000000000000000000000000000000000000
 while read -r _ local_sha _ _; do
   [ "$local_sha" = "$zero" ] && continue
-  echo "検査中（$(git rev-parse --short "$local_sha")）… 飛ばすなら git push --no-verify"
+  echo "検査中（$(git rev-parse --short "${local_sha}")）… 飛ばすなら git push --no-verify"
   if ! sh scripts/check-snapshot.sh "$local_sha"; then
     printf '\033[31m\nnpm run check で落ちました。直すか、--no-verify で飛ばしてください。\033[0m\n'
     exit 1

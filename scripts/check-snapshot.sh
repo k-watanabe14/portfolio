@@ -20,12 +20,13 @@ fi
 # 同じ中身を2度流さない（コミットの前に通った中身を、push の前にもう一度流さない）
 passed="$(git rev-parse --git-common-dir)/check-passed"
 if [ -f "$passed/$tree" ]; then
-  echo "この中身は検査を通っています（$tree）"
+  echo "この中身は検査を通っています（${tree}）"
   exit 0
 fi
 
 dir=$(mktemp -d "${TMPDIR:-/tmp}/portfolio-check.XXXXXX")
-trap 'rm -rf "$dir"' EXIT
+# 片付けで終了コードを上書きしない（macOS の sh は、EXIT の trap の最後のコマンドの値を返す）
+trap 'status=$?; rm -rf "$dir"; exit $status' EXIT
 trap 'exit 130' HUP INT TERM
 
 if [ $# -eq 0 ]; then
@@ -47,7 +48,7 @@ fi
 
 port=$(node -e 'const s = require("node:net").createServer().listen(0, () => { console.log(s.address().port); s.close(); });')
 
-echo "検査中…（$dir）"
+echo "検査中…（${dir}）"
 (cd "$dir" && E2E_PORT="$port" npm run check --silent)
 
 mkdir -p "$passed"
