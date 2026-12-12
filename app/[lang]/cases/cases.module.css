@@ -44,8 +44,10 @@
   position: relative;
   display: grid;
   grid-template-columns: min(11rem, 30%) minmax(0, 1fr);
-  gap: var(--space-06);
-  align-items: center;
+  grid-template-areas:
+    "thumb area"
+    "thumb title";
+  column-gap: var(--space-06);
   padding: var(--space-05) 0;
   border-bottom: 1px solid var(--color-border-subtle);
   transition: opacity 0.25s;
@@ -55,6 +57,8 @@
   outline-offset: 4px;
 }
 .caseThumb {
+  grid-area: thumb;
+  align-self: center;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border: 1px solid var(--color-border-subtle);
@@ -67,12 +71,12 @@
   height: 100%;
   object-fit: cover;
 }
-.caseMain {
-  min-width: 0;
-}
 .caseTitle {
+  grid-area: title;
+  align-self: start;
+  min-width: 0;
   margin: 0;
-  font-size: var(--text-lg);
+  font-size: var(--text-md);
   font-weight: 600;
   line-height: 1.5;
 }
@@ -89,10 +93,12 @@
   outline: none;
 }
 .caseArea {
+  grid-area: area;
+  align-self: end;
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: var(--space-02) 0 0;
+  margin: 0 0 var(--space-02);
   font-size: var(--text-sm);
   line-height: 1.6;
   color: var(--muted);
@@ -146,31 +152,19 @@
 
 @media (min-width: 1056px) {
   .caseRow {
-    grid-template-columns: 12% minmax(0, 1fr);
+    grid-template-columns: 22% min(8rem, 14%) minmax(0, 1fr);
+    grid-template-areas: "area thumb title";
+    padding: var(--space-04) 0;
   }
-  .caseMain {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 24%;
-    column-gap: var(--space-06);
-    align-items: center;
-  }
+  .caseArea,
   .caseTitle {
-    font-size: clamp(var(--text-lg), 1.9vw, var(--text-2xl));
-    line-height: 1.4;
-    letter-spacing: -0.01em;
+    align-self: center;
   }
   .caseArea {
     margin: 0;
-    color: var(--ink);
   }
 }
 @media (min-width: 1056px) and (hover: hover) and (pointer: fine) {
-  .caseRow {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .caseThumb {
-    display: none;
-  }
   .caseRows[data-pointing] .caseRow:not([data-on]) {
     opacity: 0.35;
   }
@@ -192,9 +186,6 @@
   }
   .caseRow {
     grid-template-columns: min(6.5rem, 30%) minmax(0, 1fr);
-    gap: var(--space-04);
-  }
-  .caseTitle {
-    font-size: var(--text-md);
+    column-gap: var(--space-04);
   }
 }

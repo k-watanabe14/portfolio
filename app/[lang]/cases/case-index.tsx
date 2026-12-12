@@ -145,20 +145,18 @@ function CaseRows({ lang, shown }: { lang: Language; shown: CaseIndexItem[] }) {
               }}
               onBlur={rest}
             >
+              <p className={styles.caseArea}>
+                <AreaIcon area={c.area} size={14} />
+                {w.areaNames[c.area]}
+              </p>
               <div className={styles.caseThumb} aria-hidden="true" inert>
                 <Still src={c.still} sizes="(max-width: 671px) 104px, 176px" />
               </div>
-              <div className={styles.caseMain}>
-                <h2 className={styles.caseTitle}>
-                  <Link className={styles.caseLink} href={`/${lang}/cases/${c.slug}`} transitionTypes={["case-open"]}>
-                    {c.title}
-                  </Link>
-                </h2>
-                <p className={styles.caseArea}>
-                  <AreaIcon area={c.area} size={14} />
-                  {w.areaNames[c.area]}
-                </p>
-              </div>
+              <h2 className={styles.caseTitle}>
+                <Link className={styles.caseLink} href={`/${lang}/cases/${c.slug}`} transitionTypes={["case-open"]}>
+                  {c.title}
+                </Link>
+              </h2>
             </li>
           </ViewTransition>
         ))}
