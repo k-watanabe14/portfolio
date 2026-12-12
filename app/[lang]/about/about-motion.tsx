@@ -5,12 +5,12 @@ import { useEffect } from "react";
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
 // 自己紹介のページの動き。スクロールの速さや向きは変えず、スクロールした量を CSS の --p（0〜1）に渡すだけにする。
-// 「動きを減らす」設定の人には何もしない。そのときは CSS が、動かない並びで見せる
+// 動く並びにするかは、CSS が「動きを減らす」設定と JS の有無で決める（読み込んだあとに組み直さないため）。
+// 「動きを減らす」設定の人には何もしない
 export function AboutMotion() {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>("[data-about]");
     if (!root || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    root.dataset.motion = "";
     const cleanup: (() => void)[] = [];
     const listen = (target: EventTarget, type: string, fn: EventListener, options?: AddEventListenerOptions) => {
       target.addEventListener(type, fn, options);
@@ -73,7 +73,6 @@ export function AboutMotion() {
 
     return () => {
       cleanup.forEach((fn) => fn());
-      delete root.dataset.motion;
     };
   }, []);
 
