@@ -97,7 +97,13 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
             </h2>
             <ol className={styles.rows}>
               {periods.map((p, i) => (
-                <li key={p.key} className={p.current ? styles.now : undefined} style={order(i)} data-reveal>
+                <li
+                  key={p.key}
+                  className={p.current ? styles.now : undefined}
+                  style={order(i)}
+                  data-step={p.key}
+                  data-reveal
+                >
                   <p className={styles.years}>{p.years}</p>
                   <h3 className={styles.name}>
                     <span className={styles.mask}>

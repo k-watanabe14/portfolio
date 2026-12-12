@@ -152,6 +152,10 @@
   --color-error: #a3261c;
   --color-success: #2f6b3f;
   --color-ask: #fff1c2;
+  /* 経歴の線と点に使う会社の色（content.md 3章）。日本郵政は日本郵便の公式サイトのロゴの赤、日本 IBM は IBM の Blue 60 */
+  --color-japan-post: #cc0000;
+  --color-ibm: #0f62fe;
+  --color-accenture: #a100ff;
 
   --text-sm: 0.875rem;
   --text-base: 1rem;
