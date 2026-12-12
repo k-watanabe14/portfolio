@@ -18,15 +18,6 @@ const nextConfig: NextConfig = {
   experimental: {
     globalNotFound: true,
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        condition: { not: { path: /\.module\.css$/ } },
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;
