@@ -780,7 +780,9 @@
     margin-top: var(--space-08);
   }
   .career {
-    gap: var(--space-01);
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: var(--space-03);
   }
   .careerYear,
   .careerName {
@@ -904,6 +906,16 @@
   .top[data-motion] .card {
     top: calc(var(--space-04) + var(--n) * 16px);
     height: auto;
+  }
+}
+@media (max-width: 389px) {
+  .career {
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    gap: var(--space-06) var(--space-09);
+  }
+  .career::before {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
