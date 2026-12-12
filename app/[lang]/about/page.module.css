@@ -644,6 +644,13 @@
   fill: currentColor;
   stroke: none;
 }
+.who .far {
+  stroke-opacity: 0.45;
+}
+/* 手足のコマは、動かないときは1コマ目だけを見せる */
+.pose + .pose {
+  display: none;
+}
 
 /* 旅の地図。点で描いた世界地図の上に、日本から3つの街への航路を点線で引き、飛行機を飛ばす。
    地図の点は文字の色で薄く、航路と飛行機と降りる街の印はサイトの青（--line）で描く。
@@ -770,29 +777,32 @@
   top: calc(100cqh - var(--w) / 1.5);
   left: calc(100cqw - var(--w));
 }
-/* 旅は、真ん中に1枚ずつ落として、下の写真の端が見えるように重ねる */
+/* 旅は、3枚を横に並べ、なるべく重ねない。左にサントリーニ、真ん中にコペンハーゲン、右にクスコ */
+.chapter[data-kind="travel"] .stack {
+  aspect-ratio: 16 / 5;
+}
 .chapter[data-kind="travel"] .shot {
-  --w: min(52cqw, 80cqh);
+  --w: min(31cqw, 88cqh * 4 / 3);
   top: calc(50% + var(--dy));
   left: calc(50% + var(--dx));
   aspect-ratio: 4 / 3;
   translate: -50% -50%;
 }
 .chapter[data-kind="travel"] .shot[data-i="0"] {
-  --dx: -20cqw;
-  --dy: -6cqh;
-  --r: -7deg;
+  --dx: 33cqw;
+  --dy: 2cqh;
+  --r: 2.5deg;
 }
 .chapter[data-kind="travel"] .shot[data-i="1"] {
-  --dx: 20cqw;
-  --dy: -10cqh;
-  --r: 5deg;
+  --dx: -33cqw;
+  --dy: -2cqh;
+  --r: -3deg;
   aspect-ratio: 3 / 2;
 }
 .chapter[data-kind="travel"] .shot[data-i="2"] {
   --dx: 0cqw;
-  --dy: 8cqh;
-  --r: -2deg;
+  --dy: 1cqh;
+  --r: -1.5deg;
 }
 
 @media (max-width: 671px) {
@@ -805,20 +815,24 @@
   .chapter[data-kind="triathlon"] .shot {
     --w: min(70cqw, 90cqh);
   }
+  /* 幅の狭い画面では、左、右、左と、縦にずらして並べる */
+  .chapter[data-kind="travel"] .stack {
+    aspect-ratio: 4 / 5;
+  }
   .chapter[data-kind="travel"] .shot {
-    --w: min(68cqw, 60cqh);
+    --w: min(58cqw, 42cqh);
   }
   .chapter[data-kind="travel"] .shot[data-i="0"] {
-    --dx: -12cqw;
-    --dy: -24cqh;
+    --dx: -17cqw;
+    --dy: -33cqh;
   }
   .chapter[data-kind="travel"] .shot[data-i="1"] {
-    --dx: 12cqw;
-    --dy: -2cqh;
+    --dx: 17cqw;
+    --dy: 0cqh;
   }
   .chapter[data-kind="travel"] .shot[data-i="2"] {
-    --dx: -2cqw;
-    --dy: 22cqh;
+    --dx: -17cqw;
+    --dy: 33cqh;
   }
 }
 
@@ -837,6 +851,7 @@
     --side: max(var(--gutter), calc((100% - var(--content)) / 2 + var(--gutter)));
     position: sticky;
     top: var(--head);
+    container-type: size;
     max-width: none;
     height: calc(100svh - var(--head));
     padding: 0;
@@ -930,8 +945,21 @@
     left: calc(var(--l) * (100% - var(--who)));
     opacity: clamp(0, calc(var(--l) * 12), 1);
   }
+  /* 手足: 区間の進み具合（--l）を、繰り返す回数（--c）とコマの数（--n）で割って、いまのコマ（--frame）を決める。
+     スクロールを止めれば、手足も止まる。mod() と round() が使えないときは、1コマ目のまま進む */
+  @supports (opacity: mod(3, 2)) {
+    .about[data-about] .who {
+      --frame: mod(round(down, var(--l) * var(--c) * var(--n)), var(--n));
+    }
+    .about[data-about] .pose + .pose {
+      display: inline;
+    }
+    .about[data-about] .pose {
+      opacity: clamp(0, calc(1 - (var(--frame) - var(--i)) * (var(--frame) - var(--i))), 1);
+    }
+  }
   /* 航路: 区間の進み具合は JS が決める（点線の見える長さ、着いた街、飛行機の位置と向き）。
-     地図は舞台の幅いっぱいに置き、写真は大きく真ん中に重ねる（航路は地図の上の側を通るので、真ん中にはかからない）。街の印は、着くまで薄くしておく */
+     地図は舞台の幅いっぱいに置き、写真は地図の下の側に重ねる（航路は地図の上の側を通るので、かからない）。街の印は、着くまで薄くしておく */
   .about[data-about] .route {
     --paper: var(--panel);
     position: absolute;
@@ -955,11 +983,12 @@
   .about[data-about] .plane {
     opacity: 0;
   }
+  /* 旅の写真は、地図の下の側に横に並べる。上の端は、いちばん下の街（クスコ、地図の高さの 66.5%）より下にする */
   .about[data-about] .chapter[data-kind="travel"] .stack {
-    top: 28%;
-    right: 25%;
-    bottom: 4%;
-    left: 19%;
+    top: calc(15cqh + (100cqw - 2 * var(--gutter)) / 2.7 * 0.665 + var(--space-07));
+    right: var(--gutter);
+    bottom: var(--space-07);
+    left: var(--gutter);
   }
   /* 写真: 自分の区間（--at）の、トライアスロンは入ってすぐ、旅は飛んでいる途中（--lag）に重なる。組が終わると、まとめて少し縮んで消える */
   .about[data-about] .stack {

@@ -75,39 +75,89 @@ const hobbyGroups = [
 ] as const;
 // 最後の段（6）は、旅の写真が全部重なった画面を見せておくための間
 const hobbySteps = 7;
-const stepVars = (v: { from?: number; to?: number; at?: number; k?: number }) =>
+const stepVars = (v: { from?: number; to?: number; at?: number; k?: number; i?: number; n?: number; c?: number }) =>
   Object.fromEntries(Object.entries(v).flatMap(([k, n]) => (typeof n === "number" ? [[`--${k}`, n]] : [])));
 
-// コースを進む3人（右向き）。頭は塗り、手足は線で描く。泳ぐ人は、体が波の高さに来るよう下に寄せて描く
+// コースを進む3人（右向き）。頭は塗り、手足は線で描く。泳ぐ人は、体が波の高さに来るよう下に寄せて描く。
+// 動かない部分（still）と、手足のコマ（poses）に分け、進むあいだはコマを順に替えて、腕で水をかく・ペダルをこぐ・走る。
+// 奥の手足（far）は薄く描く。cycles は、1区間のあいだに繰り返す回数。止まっているときは1コマ目を見せる
 const legs = [
   {
     key: "swim",
-    figure: (
+    cycles: 8,
+    still: (
       <>
         <circle className={styles.head} cx="35" cy="37" r="3.6" />
-        <path d="M6 40 L29 38 M6 40 L2 37 M26 37.5 Q33 18 45 36" />
+        <path d="M6 40 L29 38" />
       </>
     ),
+    // 水から出た腕が、前で入水し、後ろで抜け、頭の上を回って、また前へ。足は交互に蹴る
+    poses: [
+      <path key="0" d="M26 37.5 Q33 18 45 36 M6 40 L2 37" />,
+      <path key="1" d="M26 37.5 Q19 27 13 31 M6 40 L2 42.5" />,
+      <path key="2" d="M27 37.5 Q26 24 33 21 M6 40 L2 37" />,
+      <path key="3" d="M26 37.5 Q35 19 43 27 M6 40 L2 42.5" />,
+    ],
   },
   {
     key: "bike",
-    figure: (
+    cycles: 12,
+    still: (
       <>
         <circle cx="11" cy="35" r="7.5" />
         <circle cx="37" cy="35" r="7.5" />
         <circle className={styles.head} cx="31" cy="7" r="3.4" />
-        <path d="M11 35 L18 24 L31 24 L37 35 M18 24 L23 35 L11 35 M31 24 L30 20 L33 20 M18 21 L27 12 L31 20 M18 21 L27 27 L23 34" />
+        <path d="M11 35 L18 24 L31 24 L37 35 M18 24 L23 35 L11 35 M31 24 L30 20 L33 20 M18 21 L27 12 L31 20" />
       </>
     ),
+    // クランクが上、前、下、後ろと回り、足はペダルに乗ったまま膝を曲げ伸ばしする
+    poses: [
+      <g key="0">
+        <path className={styles.far} d="M18 21 L21.1 31.4 L23 39.2" />
+        <path d="M23 30.8 L23 39.2 M18 21 L28.2 24.6 L23 30.8" />
+      </g>,
+      <g key="1">
+        <path className={styles.far} d="M18 21 L24.7 29.5 L18.8 35" />
+        <path d="M27.2 35 L18.8 35 M18 21 L27 26.9 L27.2 35" />
+      </g>,
+      <g key="2">
+        <path className={styles.far} d="M18 21 L28.2 24.6 L23 30.8" />
+        <path d="M23 39.2 L23 30.8 M18 21 L21.1 31.4 L23 39.2" />
+      </g>,
+      <g key="3">
+        <path className={styles.far} d="M18 21 L27 26.9 L27.2 35" />
+        <path d="M18.8 35 L27.2 35 M18 21 L24.7 29.5 L18.8 35" />
+      </g>,
+    ],
   },
   {
     key: "run",
-    figure: (
+    cycles: 12,
+    still: (
       <>
         <circle className={styles.head} cx="30" cy="8" r="3.6" />
-        <path d="M27.5 14 L22 26 M27 16 L33 21 L37 17 M27 16 L20 19 L17 14 M22 26 L30 31 L28 40 M22 26 L18 34 L11 35" />
+        <path d="M27.5 14 L22 26" />
       </>
     ),
+    // 手前の脚が前、すれ違い、後ろ、すれ違い。腕は脚と逆に振る
+    poses: [
+      <g key="0">
+        <path className={styles.far} d="M22 26 L18 34 L11 35 M27 16 L33 21 L37 17" />
+        <path d="M22 26 L30 31 L28 40 M27 16 L20 19 L17 14" />
+      </g>,
+      <g key="1">
+        <path className={styles.far} d="M22 26 L28.5 29.5 L24 35 M27 16 L31 21.5 L34.5 18.5" />
+        <path d="M22 26 L25.5 32.5 L22 40 M27 16 L23.5 22 L27 25" />
+      </g>,
+      <g key="2">
+        <path className={styles.far} d="M22 26 L30 31 L28 40 M27 16 L20 19 L17 14" />
+        <path d="M22 26 L18 34 L11 35 M27 16 L33 21 L37 17" />
+      </g>,
+      <g key="3">
+        <path className={styles.far} d="M22 26 L25.5 32.5 L22 40 M27 16 L23.5 22 L27 25" />
+        <path d="M22 26 L28.5 29.5 L24 35 M27 16 L31 21.5 L34.5 18.5" />
+      </g>,
+    ],
   },
 ];
 
@@ -315,8 +365,17 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                         ) : (
                           <span className={styles.line} />
                         )}
-                        <svg className={styles.who} viewBox="0 0 48 48">
-                          {leg.figure}
+                        <svg
+                          className={styles.who}
+                          viewBox="0 0 48 48"
+                          style={stepVars({ n: leg.poses.length, c: leg.cycles })}
+                        >
+                          {leg.still}
+                          {leg.poses.map((pose, i) => (
+                            <g key={i} className={styles.pose} style={stepVars({ i })}>
+                              {pose}
+                            </g>
+                          ))}
                         </svg>
                       </div>
                     ))}
