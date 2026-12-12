@@ -178,21 +178,26 @@
   font-variant-numeric: tabular-nums;
   color: var(--color-secondary);
 }
-/* 資格は、経歴の下に1行で並べる */
-.exams {
+/* 学歴と資格。見出しの幅を経歴の年の列とそろえ、中身を社名の列の頭から始める */
+.facts {
+  display: grid;
+  gap: var(--space-05);
+  margin-top: var(--space-08);
+}
+.fact {
   display: flex;
   gap: var(--space-08);
   align-items: baseline;
-  margin-top: var(--space-08);
 }
-.examsLabel {
+.factLabel {
   flex: none;
+  width: 8rem;
   margin: 0;
   font-size: var(--text-sm);
   font-weight: 400;
   color: var(--color-secondary);
 }
-.examList {
+.factList {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-03) var(--space-07);
@@ -201,12 +206,12 @@
   list-style: none;
   font-size: var(--text-sm);
 }
-/* 文字を大きくしたとき、長い試験の名前が画面の外へ出ないよう、語の途中でも折る */
-.examList li {
+/* 文字を大きくしたとき、長い名前が画面の外へ出ないよう、語の途中でも折る */
+.factList li {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.examYear {
+.factYear {
   margin-right: var(--space-03);
   color: var(--color-secondary);
   font-variant-numeric: tabular-nums;
@@ -538,6 +543,9 @@
       ". clients";
     row-gap: var(--space-03);
   }
+  .factLabel {
+    width: 6rem;
+  }
   .clubGrid,
   .life {
     grid-template-columns: minmax(0, 1fr);
@@ -552,9 +560,15 @@
 }
 
 @media (max-width: 671px) {
-  .exams {
+  .fact {
     flex-direction: column;
     gap: var(--space-04);
+  }
+  .factLabel {
+    width: auto;
+  }
+  .facts {
+    gap: var(--space-07);
   }
   .hero {
     padding-top: var(--space-08);

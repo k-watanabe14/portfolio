@@ -125,18 +125,26 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                 </li>
               ))}
             </ol>
-            <div className={styles.exams} data-reveal>
-              <h3 className={styles.examsLabel}>
-                <Phrases>{w.exams}</Phrases>
-              </h3>
-              <ul className={styles.examList}>
-                {t.exams.map((item) => (
-                  <li key={item.name}>
-                    <span className={styles.examYear}>{item.year}</span>
-                    <Phrases>{item.name}</Phrases>
-                  </li>
-                ))}
-              </ul>
+            {/* 学歴と資格は、経歴の下にそれぞれ1行で並べる */}
+            <div className={styles.facts} data-reveal>
+              {[
+                { label: w.school, items: t.school },
+                { label: w.exams, items: t.exams },
+              ].map(({ label, items }) => (
+                <div key={label} className={styles.fact}>
+                  <h3 className={styles.factLabel}>
+                    <Phrases>{label}</Phrases>
+                  </h3>
+                  <ul className={styles.factList}>
+                    {items.map((item) => (
+                      <li key={item.name}>
+                        <span className={styles.factYear}>{item.year}</span>
+                        <Phrases>{item.name}</Phrases>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
             <div className={styles.linkedin} data-reveal>
               <More href={site.linkedin} lang={lang}>
