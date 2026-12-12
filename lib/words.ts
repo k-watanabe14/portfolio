@@ -59,7 +59,7 @@ const ja = {
   timeline: "経歴",
   school: "学歴",
   exams: "資格",
-  person: "人となり",
+  hobbies: "趣味",
   service: "頼めること",
   areaNames: {
     forecasting: "需要予測",
@@ -141,7 +141,7 @@ export const words: Record<Language, typeof ja> = {
     timeline: "Career",
     school: "Education",
     exams: "Certifications",
-    person: "About me",
+    hobbies: "Hobbies",
     service: "What I offer",
     areaNames: {
       forecasting: "Demand forecasting",

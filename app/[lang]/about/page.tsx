@@ -150,11 +150,6 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                 </div>
               ))}
             </div>
-            <div className={styles.linkedin} data-reveal>
-              <More href={site.linkedin} lang={lang}>
-                LinkedIn
-              </More>
-            </div>
           </div>
         </section>
 
@@ -193,29 +188,28 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           </div>
         </section>
 
-        {/* 写真2枚が、別々の速さで動く */}
-        <section className={`${ui.wrap} ${styles.life}`} data-p="pass" aria-labelledby="person">
-          <h2 id="person" className="visually-hidden">
-            {w.person}
-          </h2>
-          <figure className={`${styles.shot} ${styles.tall}`} data-reveal>
-            <div className={styles.shotPhoto}>
-              <Image src={triathlon} alt={t.triathlon.alt} sizes="(max-width: 1055px) 100vw, 440px" />
+        {/* 趣味。焼いた写真2枚が、回りながら飛んできて机に落ちる */}
+        <section className={styles.hobbies} data-p="pin" aria-labelledby="hobbies">
+          <div className={styles.desk}>
+            <h2 id="hobbies" className="visually-hidden">
+              {w.hobbies}
+            </h2>
+            <div className={`${ui.wrap} ${styles.table}`}>
+              <div className={styles.under} data-word={w.hobbies} aria-hidden="true" />
+              {[
+                { key: "triathlon", image: triathlon, text: t.triathlon, sizes: "(max-width: 671px) 80vw, 400px" },
+                { key: "travel", image: travel, text: t.travel, sizes: "(max-width: 671px) 80vw, 580px" },
+              ].map((item, i) => (
+                <figure key={item.key} className={styles.print} data-i={i}>
+                  <Image src={item.image} alt={item.text.alt} sizes={item.sizes} />
+                  <figcaption>
+                    <span>{item.text.lead}</span>
+                    <span className={styles.printNote}>{item.text.body}</span>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
-            <figcaption>
-              <span>{t.triathlon.lead}</span>
-              <span className={styles.caption}>{t.triathlon.body}</span>
-            </figcaption>
-          </figure>
-          <figure className={`${styles.shot} ${styles.wide}`} data-reveal>
-            <div className={styles.shotPhoto}>
-              <Image src={travel} alt={t.travel.alt} sizes="(max-width: 1055px) 100vw, 640px" />
-            </div>
-            <figcaption>
-              <span>{t.travel.lead}</span>
-              <span className={styles.caption}>{t.travel.body}</span>
-            </figcaption>
-          </figure>
+          </div>
         </section>
 
         {/* 黒い面の上の丸みが、近づくと平らになる */}

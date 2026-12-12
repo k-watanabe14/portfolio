@@ -225,9 +225,6 @@
   color: var(--color-secondary);
   font-variant-numeric: tabular-nums;
 }
-.linkedin {
-  margin-top: var(--space-09);
-}
 
 /* 3. 読書会 */
 .club {
@@ -289,50 +286,49 @@
   max-width: 30em;
 }
 
-/* 4. トライアスロンと旅 */
-.life {
-  --p: 0.5;
+/* 4. 趣味。焼いた写真2枚を机に置いたように見せる。動きがあるときは、場面を止めて写真が飛んでくる */
+.hobbies {
+  --p: 1;
+  padding-block: var(--space-11) var(--space-13);
+}
+.table {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 6vw;
   align-items: start;
-  padding-block: var(--space-11) var(--space-13);
 }
-.shot {
+.under {
+  display: none;
+}
+.print {
   margin: 0;
+  padding: 12px 12px 0;
+  background: var(--bg);
+  box-shadow:
+    0 2px 4px color-mix(in srgb, var(--ink) 10%, transparent),
+    0 18px 40px color-mix(in srgb, var(--ink) 18%, transparent);
 }
-.shotPhoto {
-  overflow: hidden;
-  border-radius: var(--radius-md);
+.print[data-i="0"] {
+  rotate: -4deg;
 }
-.shotPhoto img {
+.print[data-i="1"] {
+  margin-top: 12vh;
+  rotate: 3deg;
+}
+.print img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
 }
-.tall .shotPhoto {
-  aspect-ratio: 3 / 4;
-}
-.tall img {
-  object-position: 46% 30%;
-}
-.wide {
-  margin-top: 22vh;
-}
-.wide .shotPhoto {
-  aspect-ratio: 4 / 3;
-}
-.shot figcaption {
+.print figcaption {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-02) var(--space-05);
-  margin-top: var(--space-05);
-  padding-top: var(--space-04);
-  border-top: 1px solid var(--rule);
+  gap: var(--space-02) var(--space-04);
+  padding: var(--space-04) var(--space-02) var(--space-05);
+  font-size: var(--text-sm);
 }
-.caption {
+.printNote {
   color: var(--color-secondary);
 }
 
@@ -464,18 +460,60 @@
   height: 124%;
   transform: translateY(calc((var(--p) - 0.5) * -14%));
 }
-/* 出てくる動き（translate）と重ねるので、transform で動かす */
-.about[data-motion] .tall {
-  transform: translateY(calc((var(--p) - 0.5) * -60px));
+/* 趣味: 場面を止め、写真が回りながら飛んできて机に落ちる。止める長さは画面2枚ぶん */
+.about[data-motion] .hobbies {
+  --p: 0;
+  height: 300vh;
+  padding: 0;
 }
-.about[data-motion] .wide {
-  transform: translateY(calc((var(--p) - 0.5) * -200px));
+.about[data-motion] .desk {
+  position: sticky;
+  top: var(--head);
+  height: calc(100vh - var(--head));
+  overflow: hidden;
 }
-.about[data-motion] .shotPhoto img {
-  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+.about[data-motion] .table {
+  display: block;
+  position: absolute;
+  inset: 0;
 }
-.about[data-motion] .shot:hover .shotPhoto img {
-  transform: scale(1.04);
+.about[data-motion] .under {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: clamp(4rem, 15vw, 15rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-layer-accent);
+  transform: scale(calc(0.92 + var(--p) * 0.12));
+}
+/* 背景に敷く飾りの文字。見出しは別にあるので、読ませる文字にしない（対比の決まりは飾りには効かない） */
+.about[data-motion] .under::before {
+  content: attr(data-word);
+}
+.about[data-motion] .print {
+  position: absolute;
+  margin: 0;
+  rotate: none;
+  --e: calc(var(--k) * (2 - var(--k)));
+}
+.about[data-motion] .print[data-i="0"] {
+  --k: clamp(0, calc(var(--p) / 0.35), 1);
+  left: 16%;
+  top: 8%;
+  width: min(30vw, 400px, 55vh);
+  transform: translate(calc((1 - var(--e)) * -40vw), calc((1 - var(--e)) * 80vh))
+    rotate(calc(-6deg - (1 - var(--e)) * 30deg));
+}
+.about[data-motion] .print[data-i="1"] {
+  --k: clamp(0, calc((var(--p) - 0.3) / 0.35), 1);
+  right: 12%;
+  top: 22%;
+  width: min(42vw, 580px, 75vh);
+  transform: translate(calc((1 - var(--e)) * 40vw), calc((1 - var(--e)) * 90vh))
+    rotate(calc(4deg + (1 - var(--e)) * 26deg));
 }
 
 @media (min-width: 1056px) {
@@ -555,20 +593,33 @@
   .factLabel {
     width: 6rem;
   }
-  .clubGrid,
-  .life {
+  .clubGrid {
     grid-template-columns: minmax(0, 1fr);
   }
   .ring {
     left: auto;
     right: var(--space-04);
   }
-  .wide {
-    margin-top: 0;
-  }
 }
 
 @media (max-width: 671px) {
+  .table {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-09);
+  }
+  .print[data-i="1"] {
+    margin-top: 0;
+  }
+  .about[data-motion] .print[data-i="0"] {
+    left: 6%;
+    top: 4%;
+    width: 62vw;
+  }
+  .about[data-motion] .print[data-i="1"] {
+    right: 4%;
+    top: 40%;
+    width: 80vw;
+  }
   .fact {
     flex-direction: column;
     gap: var(--space-04);
