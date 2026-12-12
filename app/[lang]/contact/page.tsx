@@ -41,15 +41,14 @@ function contactTexts(lang: Language): ContactTexts {
   const limits = Object.fromEntries(
     contactFields.map((field) => [field, <Phrases key={field}>{w.errorTooLong(contactLimits[field])}</Phrases>]),
   ) as Record<ContactField, ReactNode>;
-  const [sentTitle, ...sentNote] = sentences(w.sent);
   return {
     privacy: sentences(w.privacy).map((sentence, i) => (
       <span key={i}>
         <Phrases>{sentence}</Phrases>
       </span>
     )),
-    sentTitle: <Phrases>{sentTitle.replace(/[。.]$/, "")}</Phrases>,
-    sentNote: <Phrases>{sentNote.join(lang === "ja" ? "" : " ")}</Phrases>,
+    sentTitle: <Phrases>{w.sentTitle}</Phrases>,
+    sentNote: <Phrases>{w.sentNote}</Phrases>,
     next: (
       <>
         <More href={href(lang, "/cases")} primary>
@@ -58,14 +57,8 @@ function contactTexts(lang: Language): ContactTexts {
         <More href={href(lang, "")}>{w.home}</More>
       </>
     ),
-    sendFailedTitle: <Phrases>{sentences(w.sendFailed)[0].replace(/[。.]$/, "")}</Phrases>,
-    sendFailedNote: (
-      <Phrases>
-        {sentences(w.sendFailed)
-          .slice(1)
-          .join(lang === "ja" ? "" : " ")}
-      </Phrases>
-    ),
+    sendFailedTitle: <Phrases>{w.sendFailedTitle}</Phrases>,
+    sendFailedNote: <Phrases>{w.sendFailedNote}</Phrases>,
     errorRequired: <Phrases>{w.errorRequired}</Phrases>,
     errorEmail: <Phrases>{w.errorEmail}</Phrases>,
     errorTooLong: limits,
