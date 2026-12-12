@@ -50,7 +50,7 @@ export const en: Content = {
         ],
       },
       independent: {
-        name: "Self-employed",
+        name: "Freelance",
         points: ["PM, consultant and developer on AI projects"],
       },
     },

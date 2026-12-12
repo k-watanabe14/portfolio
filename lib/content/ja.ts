@@ -49,7 +49,7 @@ export const ja: Content = {
         ],
       },
       independent: {
-        name: "個人事業",
+        name: "フリーランス",
         points: ["AI プロジェクトの PM とコンサルタント、開発"],
       },
     },
