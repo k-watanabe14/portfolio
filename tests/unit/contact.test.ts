@@ -93,6 +93,21 @@ describe("お問い合わせの送信", () => {
     expect(body.reply_to).toBe(valid.email);
     expect(body.text).toContain(valid.message);
   });
+
+  it("会社名とお名前の改行やタブは空白にし、本文の改行は残す", async () => {
+    vi.stubEnv("RESEND_API_KEY", "key");
+    vi.stubEnv("CONTACT_FROM", "form@kazumawatanabe.com");
+    const fetch = vi.fn().mockResolvedValue(new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", fetch);
+
+    const values = { ...valid, company: "株式会社\r\nテスト", name: "山田\t太郎", message: "1行目\n2行目" };
+    expect(await sendContact(idle, form(values))).toEqual({ status: "sent" });
+
+    const body = JSON.parse(fetch.mock.calls[0][1].body);
+    expect(body.subject).toBe("お問い合わせ：株式会社 テスト");
+    expect(body.text).toContain("お名前：山田 太郎");
+    expect(body.text).toContain("1行目\n2行目");
+  });
 });
 
 describe("お問い合わせの入力の確かめ", () => {

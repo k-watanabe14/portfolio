@@ -66,19 +66,21 @@ describe("Vercel の上では、ボットと送りすぎを断る", () => {
     );
   });
 
-  it("送りすぎの確かめが失敗しても、送る", async () => {
-    // current behavior: 確かめられないときは通す
+  it("送りすぎの確かめが失敗しても送り、記録を残す", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
     checkBotId.mockResolvedValue({ isBot: false });
     checkRateLimit.mockRejectedValue(new Error("timeout"));
     expect(await sendContact(idle, form(valid))).toEqual({ status: "sent" });
     expect(fetch).toHaveBeenCalledOnce();
+    expect(console.warn).toHaveBeenCalledOnce();
   });
 
-  it("ボットの確かめが失敗したら、例外のまま返る", async () => {
-    // current behavior: 送れなかったという状態ではなく、例外になる
+  it("ボットの確かめが失敗したら、送らずに、送れなかったと返す", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
     checkBotId.mockRejectedValue(new Error("botid down"));
-    await expect(sendContact(idle, form(valid))).rejects.toThrow("botid down");
+    expect(await sendContact(idle, form(valid))).toEqual({ status: "failed", values: valid });
     expect(fetch).not.toHaveBeenCalled();
+    expect(console.error).toHaveBeenCalledOnce();
   });
 
   it("入力が正しくなければ、確かめる前に返す", async () => {

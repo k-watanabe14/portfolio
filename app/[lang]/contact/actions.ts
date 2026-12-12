@@ -3,7 +3,13 @@
 import { checkRateLimit } from "@vercel/firewall";
 import { checkBotId } from "botid/server";
 import { headers } from "next/headers";
-import { contactFields, validateContact, type ContactErrors, type ContactValues } from "@/lib/contact";
+import {
+  contactFields,
+  validateContact,
+  type ContactErrors,
+  type ContactField,
+  type ContactValues,
+} from "@/lib/contact";
 import { site } from "@/lib/content";
 
 export type ContactState =
@@ -12,20 +18,34 @@ export type ContactState =
   | { status: "invalid"; errors: ContactErrors; values: ContactValues }
   | { status: "failed"; values: ContactValues };
 
+// 1行で書く欄の制御文字（改行・タブなど）は空白にする。件名とメールの頭に入るので、行を割らせない
+const control = /[\u0000-\u001f\u007f]+/g;
+const oneLine: readonly ContactField[] = ["company", "name"];
+
 function read(form: FormData): ContactValues {
   const entries = contactFields.map((field) => {
-    const value = form.get(field);
-    return [field, typeof value === "string" ? value.trim() : ""] as const;
+    const raw = form.get(field);
+    const value = typeof raw === "string" ? raw : "";
+    return [field, (oneLine.includes(field) ? value.replace(control, " ") : value).trim()] as const;
   });
   return Object.fromEntries(entries) as ContactValues;
 }
 
+// ボットの確かめが失敗したら送らない。送りすぎの確かめが失敗したら、問い合わせを落とさないよう通し、記録だけ残す
 async function refused() {
   if (!process.env.NEXT_PUBLIC_VERCEL_ENV) return false;
-  const verification = await checkBotId();
-  if (verification.isBot) return true;
+  try {
+    const verification = await checkBotId();
+    if (verification.isBot) return true;
+  } catch (error) {
+    console.error("お問い合わせを止めた：ボットの確かめが失敗した", error);
+    return true;
+  }
   const { rateLimited } = await checkRateLimit("contact-form", { headers: await headers(), timeout: 2000 }).catch(
-    () => ({ rateLimited: false }),
+    (error: unknown) => {
+      console.warn("お問い合わせを通した：送りすぎの確かめが失敗した", error);
+      return { rateLimited: false };
+    },
   );
   return rateLimited;
 }
