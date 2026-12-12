@@ -86,10 +86,12 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           <ol className={styles.tl}>
             {periods.map((p) => (
               <li key={p.key} className={p.current ? styles.tlNow : undefined}>
-                <p className={styles.tlYears}>{p.years}</p>
-                <h3 className={styles.tlName}>
-                  <Phrases>{p.name}</Phrases>
-                </h3>
+                <div className={styles.tlHead}>
+                  <p className={styles.tlYears}>{p.years}</p>
+                  <h3 className={styles.tlName}>
+                    <Phrases>{p.name}</Phrases>
+                  </h3>
+                </div>
                 <ul className={styles.tlPoints}>
                   {p.points.map((point) => (
                     <li key={point}>

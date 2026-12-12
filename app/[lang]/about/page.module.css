@@ -27,14 +27,24 @@
   margin-top: var(--space-12);
 }
 .tl {
-  max-width: 760px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .tl > li {
   position: relative;
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: var(--space-05) var(--space-07);
+  align-items: start;
   padding: 0 0 var(--space-08) var(--space-08);
+}
+.tlHead {
+  grid-row: span 2;
+}
+.tlPoints,
+.clients {
+  grid-column: 2;
 }
 .tl > li::before {
   content: "";
@@ -107,9 +117,10 @@
 }
 .clients {
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-03);
   list-style: none;
-  margin: var(--space-05) 0 0;
+  margin: 0;
   padding: 0;
 }
 .clients li {
@@ -287,7 +298,12 @@
     margin-top: 80px;
   }
   .tl > li {
+    display: block;
     padding-left: var(--space-07);
+  }
+  .clients {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: var(--space-05);
   }
   .tlName {
     font-size: var(--text-md);
@@ -344,6 +360,23 @@
     border-top: 1px solid var(--color-border-subtle);
   }
   .skillTiles .tileHead {
-    margin-bottom: var(--space-04);
+    margin-bottom: var(--space-03);
+  }
+  .chips {
+    gap: 0;
+  }
+  .chips li {
+    padding: 0;
+    border: 0;
+    background: none;
+    line-height: 1.8;
+  }
+  .chips li:not(:last-child)::after {
+    content: "·";
+    margin-inline: 0.5em;
+    color: var(--muted);
+  }
+  :lang(ja) .aboutText .lead {
+    word-break: normal;
   }
 }
