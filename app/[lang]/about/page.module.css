@@ -81,10 +81,6 @@
   font-weight: 500;
   line-height: 1.35;
 }
-.dots i {
-  font-style: normal;
-  color: var(--color-border-strong);
-}
 .rows {
   margin: var(--space-11) 0 0;
   padding: 0;
@@ -410,20 +406,6 @@
   }
   .about[data-about] [data-in] .mask > span {
     transform: none;
-  }
-  /* 点は2回だけ打ち直して止まる（5秒を超えて動き続けない） */
-  .about[data-about] [data-in] .dots i {
-    animation: dot 1.6s calc(var(--i) * 0.22s) 2 both;
-  }
-  @keyframes dot {
-    0%,
-    15% {
-      opacity: 0;
-    }
-    40%,
-    100% {
-      opacity: 1;
-    }
   }
   .about[data-about] .photo img {
     height: 124%;

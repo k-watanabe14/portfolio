@@ -7,7 +7,7 @@ import { isLanguage, languageInfo, languages, origin, type Language } from "@/li
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { Phrases } from "../_components/phrases";
-import { ExternalArrow, More, Page, Text, href } from "../_components/site";
+import { ExternalArrow, More, Page, href } from "../_components/site";
 import { AboutMotion } from "./about-motion";
 import portrait from "@/public/images/portrait.jpg";
 import portraitWide from "@/public/images/portrait-wide.jpg";
@@ -156,13 +156,6 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           <div className={ui.wrap}>
             <h2 id="timeline" className={styles.h2} data-reveal>
               <Phrases>{w.timeline}</Phrases>
-              <span className={styles.dots} aria-hidden="true">
-                {[0, 1, 2].map((i) => (
-                  <i key={i} style={order(i)}>
-                    .
-                  </i>
-                ))}
-              </span>
             </h2>
             <ol className={styles.rows}>
               {periods.map((p, i) => (
