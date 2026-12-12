@@ -781,25 +781,26 @@
   height: 100%;
   object-fit: cover;
 }
-/* トライアスロンは、左上から右下へ順に重ねる */
+/* トライアスロンは、左上から右下へ順に重ねる。隣の写真とは、幅の 4 分の 1 だけ重ねる
+   （3枚で写真 2.5 枚分の幅になり、枠の真ん中にそろえる） */
 .chapter[data-kind="triathlon"] .shot {
-  --w: min(56cqw, 90cqh);
+  --w: min(40cqw, 90cqh);
   aspect-ratio: 3 / 2;
 }
 .chapter[data-kind="triathlon"] .shot[data-i="0"] {
   --r: -3deg;
   top: 0;
-  left: 0;
+  left: calc(50cqw - var(--w) * 1.25);
 }
 .chapter[data-kind="triathlon"] .shot[data-i="1"] {
   --r: 2deg;
   top: calc((100cqh - var(--w) / 1.5) / 2);
-  left: calc((100cqw - var(--w)) / 2);
+  left: calc(50cqw - var(--w) * 0.5);
 }
 .chapter[data-kind="triathlon"] .shot[data-i="2"] {
   --r: -1.5deg;
   top: calc(100cqh - var(--w) / 1.5);
-  left: calc(100cqw - var(--w));
+  left: calc(50cqw + var(--w) * 0.25);
 }
 /* 旅は、3枚を左上から右下へ段をつけて並べ、隣とは端だけ少し重ねる。
    左にサントリーニ（いちばん上）、真ん中にコペンハーゲン、右にクスコ（いちばん下）。
@@ -838,8 +839,18 @@
   .stack {
     aspect-ratio: 4 / 5;
   }
+  /* 幅の狭い画面では、縦にずらすぶん上下の重なりが小さいので、左の端、真ん中、右の端に置く */
   .chapter[data-kind="triathlon"] .shot {
     --w: min(70cqw, 90cqh);
+  }
+  .chapter[data-kind="triathlon"] .shot[data-i="0"] {
+    left: 0;
+  }
+  .chapter[data-kind="triathlon"] .shot[data-i="1"] {
+    left: calc((100cqw - var(--w)) / 2);
+  }
+  .chapter[data-kind="triathlon"] .shot[data-i="2"] {
+    left: calc(100cqw - var(--w));
   }
   /* 幅の狭い画面では、左、右、左と、縦にずらして並べる。上下の写真とは端だけ少し重ねる */
   .chapter[data-kind="travel"] .stack {
@@ -1035,10 +1046,10 @@
   /* 写真: 自分の区間（--at）の、トライアスロンは入ってすぐ、旅は飛んでいる途中（--lag）に重なる。組が終わると、まとめて少し縮んで消える */
   .about[data-about] .stack {
     position: absolute;
-    top: 15%;
+    top: 19%;
     right: var(--gutter);
     bottom: 24%;
-    left: 36%;
+    left: var(--gutter);
     margin: 0;
     aspect-ratio: auto;
     opacity: calc(1 - var(--after));
