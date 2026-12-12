@@ -167,6 +167,9 @@
   word-break: normal;
   line-break: strict;
 }
+.leadKeep {
+  white-space: nowrap;
+}
 .leadStep {
   display: inline-block;
   line-height: 1.2;

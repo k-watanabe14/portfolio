@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { career, careerSteps, caseStudy, content } from "@/lib/content";
 import { isLanguage } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
@@ -259,17 +259,30 @@ function Lead({ text, steps }: { text: string; steps: string[] }) {
     from = at + step.length;
   });
   parts.push({ text: text.slice(from) });
-  return parts.map((part, i) =>
-    part.step === undefined ? (
-      <span key={i} data-rest>
-        <Phrases>{part.text}</Phrases>
-      </span>
-    ) : (
-      <span key={i} className={styles.leadStep} data-step={part.step}>
+  return parts.map((part, i) => {
+    if (part.step === undefined) {
+      const rest = parts[i - 1]?.step === undefined ? part.text : part.text.replace(/^[、。，．,.]/, "");
+      return rest ? (
+        <span key={i} data-rest>
+          <Phrases>{rest}</Phrases>
+        </span>
+      ) : null;
+    }
+    const mark = parts[i + 1]?.text.match(/^[、。，．,.]/)?.[0];
+    const step = (
+      <span className={styles.leadStep} data-step={part.step}>
         {part.text}
       </span>
-    ),
-  );
+    );
+    return mark ? (
+      <span key={i} className={styles.leadKeep}>
+        {step}
+        <span data-rest>{mark}</span>
+      </span>
+    ) : (
+      <Fragment key={i}>{step}</Fragment>
+    );
+  });
 }
 
 function CaseTitle({ children }: { children: string }) {
