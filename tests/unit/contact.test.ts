@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { sendContact } from "@/app/[lang]/contact/actions";
 import { validateContact } from "@/lib/contact";
 
@@ -16,11 +16,6 @@ const valid = {
   email: "taro@example.com",
   message: "AI の導入について相談したいです。",
 };
-
-afterEach(() => {
-  vi.unstubAllEnvs();
-  vi.unstubAllGlobals();
-});
 
 describe("お問い合わせの送信", () => {
   it("見えない欄が埋まっていたら、送らずに送ったことにする", async () => {

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { caseStudies, caseStudy, content, slugs } from "@/lib/content";
+import { ask, caseStudies, caseStudy, content, slugs } from "@/lib/content";
 import { languages } from "@/lib/languages";
 
 const passedOnly = {
@@ -7,7 +7,14 @@ const passedOnly = {
   en: /Registered Information Security Specialist(?! Examination)/,
 };
 
+const toMain = process.env.GITHUB_BASE_REF === "main" || process.env.GITHUB_REF === "refs/heads/main";
+
 describe("本文", () => {
+  test.runIf(toMain).each(languages)("%s では、main に入る前に、［本人に聞く：…］が残っていない", (lang) => {
+    const text = JSON.stringify([content(lang), caseStudies(lang)]);
+    expect(text.match(ask) ?? []).toEqual([]);
+  });
+
   test.each(languages)("%s では、試験に合格しただけの資格を、試験の名前で書く", (lang) => {
     const text = JSON.stringify([content(lang), caseStudies(lang)]);
     expect(text).not.toMatch(passedOnly[lang]);

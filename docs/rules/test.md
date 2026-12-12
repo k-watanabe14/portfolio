@@ -21,6 +21,7 @@
 | 公開する画像に位置情報が残っている（[content.md](./content.md) 2章） | `npm run check`（`scripts/check-images.mjs`）。**中を確かめられない形式**（HEIC・AVIF など）も落とす |
 | 伏せる語（[content.md](./content.md) 3章）が、コミットか、エージェントが `gh` で出す本文に入っている | 一覧と照合する。**一覧は repo の外**に置き、本人が書く。書くのは、公開してはいけない語だけ |
 | 組み合わせで相手が分かる書き方 | **照合では見えない。** repo を公開する前に、それまでに書いたもの（Issue・PR・コメント・コミット・ファイル）をまとめて読み直す（[0022](../decisions/0022-review-everything-once-before-the-repository-opens.md)）。非公開のあいだは、書き込むたびには止めない |
+| 仮の値の印「［本人に聞く：…］」が残ったまま公開される（[content.md](./content.md) 5章） | `main` への PR と push の CI だけで落とす（`tests/unit/content.test.ts`）。`develop` では、本人に見せるために残してよい |
 | ふるまいの仕様が崩れた | テスト（`tests/`）。`npm run check` が流す |
 | WCAG 2.2 AA のうち、自動で確かめられる項目（文字の対比、ラベル、言語の宣言など） | axe（`tests/e2e/accessibility.spec.ts`） |
 | 外のサイトへのリンクが切れた | **門に入れない**（下） |
