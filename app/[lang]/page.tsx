@@ -76,6 +76,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                     <span className={styles.careerYear}>{career[step].from}</span>
                     <span className={styles.careerName}>{careerName(lang, about.career[step])}</span>
                     <i className={styles.careerLine} aria-hidden="true" />
+                    {career[step].to ? null : <span className={styles.careerNowTag}>{w.now}</span>}
                   </li>
                 ))}
               </ol>
