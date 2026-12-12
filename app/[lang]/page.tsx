@@ -8,7 +8,7 @@ import { isLanguage } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { History } from "./_components/history";
-import { ArrowIcon } from "./_components/icons";
+import { CaseFoot } from "./_components/case-foot";
 import { Phrases, phrases } from "./_components/phrases";
 import { More, Page, href } from "./_components/site";
 import { TopMotion } from "./_components/top-motion";
@@ -128,7 +128,9 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                       height={900}
                       sizes="(max-width: 671px) 100vw, 640px"
                     />
-                    <CaseTitle>{caseStudy(lang, slug).title}</CaseTitle>
+                    <CaseFoot>
+                      <Phrases>{caseStudy(lang, slug).title}</Phrases>
+                    </CaseFoot>
                   </Link>
                 </li>
               ))}
@@ -156,7 +158,9 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                       height={900}
                       sizes="(max-width: 671px) 100vw, 640px"
                     />
-                    <CaseTitle>{caseStudy(lang, slug).title}</CaseTitle>
+                    <CaseFoot>
+                      <Phrases>{caseStudy(lang, slug).title}</Phrases>
+                    </CaseFoot>
                   </Link>
                 </li>
               ))}
@@ -281,19 +285,6 @@ function Lead({ text, steps }: { text: string; steps: string[] }) {
       <Fragment key={i}>{step}</Fragment>
     );
   });
-}
-
-function CaseTitle({ children }: { children: string }) {
-  return (
-    <span className={styles.caseFoot}>
-      <span className={styles.caseTitle}>
-        <Phrases>{children}</Phrases>
-      </span>
-      <span className={styles.caseArrow} aria-hidden="true">
-        <ArrowIcon size={16} />
-      </span>
-    </span>
-  );
 }
 
 function Phone({ src, sizes }: { src: StaticImageData; sizes: string }) {

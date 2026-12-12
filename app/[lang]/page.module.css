@@ -352,33 +352,6 @@
   object-fit: cover;
   object-position: top center;
 }
-.caseFoot {
-  display: flex;
-  align-items: center;
-  gap: var(--space-04);
-  padding: var(--space-04) var(--space-05);
-  border-top: 1px solid var(--color-border-subtle);
-}
-.caseTitle {
-  flex: 1;
-  font-size: clamp(0.9375rem, 1.2vw, 1.125rem);
-  font-weight: 700;
-  line-height: 1.5;
-}
-.caseArrow {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-full);
-  background: var(--panel);
-  color: var(--ink);
-  transition: transform 0.5s var(--ease);
-}
-.caseLink:hover .caseArrow {
-  transform: translateX(4px);
-}
 .phone {
   position: relative;
   display: block;
@@ -930,8 +903,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .caseLink,
-  .caseArrow {
+  .caseLink {
     transition: none;
   }
 }

@@ -8,6 +8,7 @@ import { breakpoints } from "@/lib/breakpoints";
 import { areas, type Area, type Slug } from "@/lib/content";
 import type { Language } from "@/lib/languages";
 import { words } from "@/lib/words";
+import { CaseFoot } from "../_components/case-foot";
 import { AreaIcon } from "../_components/icons";
 import styles from "./cases.module.css";
 
@@ -15,9 +16,6 @@ export type CaseIndexItem = {
   slug: Slug;
   area: Area;
   title: ReactNode;
-  summary: string;
-  period: string;
-  role: ReactNode;
   still: string;
 };
 
@@ -112,11 +110,13 @@ function CaseRows({ lang, shown }: { lang: Language; shown: CaseIndexItem[] }) {
       if (preview.current && g.row) aim(preview.current, g, g.row, g.cursor);
     };
     window.addEventListener("scroll", follow, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", follow);
-      cancelAnimationFrame(g.frame);
-    };
+    return () => window.removeEventListener("scroll", follow);
   }, [active]);
+
+  useEffect(() => {
+    const g = glide.current;
+    return () => cancelAnimationFrame(g.frame);
+  }, []);
 
   function rest() {
     setActive(null);
@@ -126,12 +126,6 @@ function CaseRows({ lang, shown }: { lang: Language; shown: CaseIndexItem[] }) {
 
   return (
     <>
-      <div className={styles.caseHead} aria-hidden="true">
-        <span>{w.cases}</span>
-        <span>{w.areas}</span>
-        <span>{w.role}</span>
-        <span>{w.period}</span>
-      </div>
       <ol className={styles.caseRows} data-pointing={(floats && active) || undefined} onPointerLeave={rest}>
         {shown.map((c) => (
           <ViewTransition key={c.slug} name={`case-card-${c.slug}`} share="grow" default="none">
@@ -160,15 +154,10 @@ function CaseRows({ lang, shown }: { lang: Language; shown: CaseIndexItem[] }) {
                     {c.title}
                   </Link>
                 </h2>
-                <p className={styles.caseSummary}>{c.summary}</p>
-              </div>
-              <div className={styles.caseFacts}>
                 <p className={styles.caseArea}>
                   <AreaIcon area={c.area} size={14} />
                   {w.areaNames[c.area]}
                 </p>
-                <p className={styles.caseRole}>{c.role}</p>
-                <p>{c.period}</p>
               </div>
             </li>
           </ViewTransition>
@@ -179,6 +168,7 @@ function CaseRows({ lang, shown }: { lang: Language; shown: CaseIndexItem[] }) {
           {shown.map((c) => (
             <div key={c.slug} data-on={c.slug === active || undefined}>
               <Still src={c.still} sizes="600px" />
+              <CaseFoot>{c.title}</CaseFoot>
             </div>
           ))}
         </div>
