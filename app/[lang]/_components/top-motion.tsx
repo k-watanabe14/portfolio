@@ -63,6 +63,7 @@ export function TopMotion() {
     let pinPad = 0;
     let pinSmall = 1;
     let stack = 0;
+    let lastStuck = 0;
     function measure() {
       if (pin?.parentElement) {
         pinStuck = parseFloat(getComputedStyle(pin).top) || 0;
@@ -72,6 +73,8 @@ export function TopMotion() {
           parseFloat(getComputedStyle(pin).fontSize);
       }
       if (cards[0]) stack = parseFloat(getComputedStyle(cards[0]).getPropertyValue("--stack")) || 0;
+      const last = cards[cards.length - 1];
+      if (last) lastStuck = parseFloat(getComputedStyle(last).top) || 0;
       if (!lead || !stage || !message) return;
       lead.style.transform = "";
       nodes.forEach((node) => (node.style.transform = ""));
@@ -130,7 +133,10 @@ export function TopMotion() {
 
       if (pin) {
         const t = easeOut(span(pinStuck - (r.pinTop + pinPad), 0, 100));
-        pin.style.transform = `scale(${lerp(1, pinSmall, t)})`;
+        // 見出しは背が低いので、カードより長く止まっていられる。最後のカードが流れ出したら、同じだけ上へ流す
+        const last = r.cardTops[r.cardTops.length - 1];
+        const out = last === undefined ? 0 : Math.min(0, last - lastStuck);
+        pin.style.transform = `translateY(${out}px) scale(${lerp(1, pinSmall, t)})`;
       }
 
       cards.forEach((card, i) => {
