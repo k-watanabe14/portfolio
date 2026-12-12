@@ -675,76 +675,81 @@
   }
 }
 
-.top[data-motion] .intro {
-  height: 430vh;
-}
-.top[data-motion] .stage {
-  position: sticky;
-  top: var(--head);
-  height: calc(100svh - var(--head));
-  overflow: hidden;
-}
-.top[data-motion] .lead {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  padding: 0;
-  opacity: 0;
-  translate: 0 -50%;
-  pointer-events: none;
-}
-.top[data-motion] .leadStep {
-  visibility: hidden;
-}
-.top[data-motion] .flow {
-  --line: 0;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  padding-block: 0;
-  translate: -50% -50%;
-  pointer-events: none;
-}
-.top[data-motion] .stepName {
-  opacity: 0;
-}
-.top[data-motion] .steps li {
-  --dot: 0;
-}
-.top[data-motion] .title span,
-.top[data-motion] .historyTitle span {
-  transform: translateY(110%);
-  transition: transform 1.2s var(--ease);
-}
-.top[data-motion] [data-in] span {
-  transform: none;
-}
-.top[data-motion] .services {
-  --pin-room: calc(var(--space-04) + var(--text-lg) * 1.2 + var(--space-04));
-  padding-bottom: 30vh;
-}
-.top[data-motion] .services .title {
-  position: sticky;
-  top: calc(var(--head) + var(--space-04));
-  transform-origin: 0 0;
-}
-.top[data-motion] .card {
-  position: sticky;
-  top: calc(var(--head) + var(--pin-room) + var(--n) * 28px);
-  height: min(calc(100svh - var(--head) - var(--pin-room) - 5rem), 45rem);
-  will-change: transform, filter;
-}
-.top[data-motion] .closing {
-  max-width: none;
-  padding-inline: 0;
-}
-.top[data-motion] .closingBand {
-  padding-inline: max(var(--space-10), var(--edge));
-  border-radius: 0;
-  clip-path: inset(0 calc(var(--inset, 24px) * (1 - var(--p, 0))) round calc(24px * (1 - var(--p, 0))));
-}
-.top[data-motion] .closingBand > * {
-  transform: translateY(calc(28px * (1 - var(--p, 0))));
+/* 動きは、JS が動き、「動きを減らす」設定でないときだけ。HTML の時点で決まるので、読み込んだあとに組み直さない */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .top[data-top] .intro {
+    height: 430vh;
+  }
+  .top[data-top] .stage {
+    position: sticky;
+    top: var(--head);
+    height: calc(100svh - var(--head));
+    overflow: hidden;
+  }
+  .top[data-top] .lead {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    padding: 0;
+    opacity: 0;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+  .top[data-top] .leadStep {
+    visibility: hidden;
+  }
+  .top[data-top] .flow {
+    --line: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding-block: 0;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+  .top[data-top] .stepName {
+    opacity: 0;
+  }
+  .top[data-top] .steps li {
+    --dot: 0;
+  }
+  .top[data-top] .title span,
+  .top[data-top] .historyTitle span {
+    transform: translateY(110%);
+    transition: transform 1.2s var(--ease);
+  }
+  .top[data-top] [data-in] span {
+    transform: none;
+  }
+  .top[data-top] .services {
+    /* 重なったカードの、上端のずれ。動きの JS（top-motion）も読む */
+    --stack: 28px;
+    --pin-room: calc(var(--space-04) + var(--text-lg) * 1.2 + var(--space-04));
+    padding-bottom: 30vh;
+  }
+  .top[data-top] .services .title {
+    position: sticky;
+    top: calc(var(--head) + var(--space-04));
+    transform-origin: 0 0;
+  }
+  .top[data-top] .card {
+    position: sticky;
+    top: calc(var(--head) + var(--pin-room) + var(--n) * var(--stack));
+    height: min(calc(100svh - var(--head) - var(--pin-room) - 5rem), 45rem);
+    will-change: transform, filter;
+  }
+  .top[data-top] .closing {
+    max-width: none;
+    padding-inline: 0;
+  }
+  .top[data-top] .closingBand {
+    padding-inline: max(var(--space-10), var(--edge));
+    border-radius: 0;
+    clip-path: inset(0 calc(var(--inset, 24px) * (1 - var(--p, 0))) round calc(24px * (1 - var(--p, 0))));
+  }
+  .top[data-top] .closingBand > * {
+    transform: translateY(calc(28px * (1 - var(--p, 0))));
+  }
 }
 
 @media (max-width: 1055px) {
@@ -877,7 +882,7 @@
     padding-block: var(--space-10);
   }
   .closingBand,
-  .top[data-motion] .closingBand {
+  .top[data-top] .closingBand {
     grid-template-columns: minmax(0, 1fr);
     justify-items: start;
     gap: var(--space-05);
@@ -887,9 +892,14 @@
     width: 80px;
     height: 80px;
   }
-  .top[data-motion] .card {
-    top: calc(var(--pin-room) + var(--n) * 16px);
-    height: auto;
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .top[data-top] .services {
+      --stack: 16px;
+    }
+    .top[data-top] .card {
+      top: calc(var(--pin-room) + var(--n) * var(--stack));
+      height: auto;
+    }
   }
 }
 @media (max-width: 389px) {

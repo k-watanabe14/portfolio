@@ -680,40 +680,40 @@
   margin-top: var(--space-08);
 }
 
-/* 動き */
-@media (prefers-reduced-motion: no-preference) {
-  .casePage[data-motion] [data-rise] {
+/* 動きは、JS が動き、「動きを減らす」設定でないときだけ。HTML の時点で決まるので、読み込んだあとに組み直さない */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .casePage[data-case] [data-rise] {
     animation: rise 0.9s var(--ease) both;
   }
-  .casePage[data-motion] .kicker[data-rise] {
+  .casePage[data-case] .kicker[data-rise] {
     animation-delay: 0.05s;
   }
-  .casePage[data-motion] h1[data-rise] {
+  .casePage[data-case] h1[data-rise] {
     animation-delay: 0.12s;
   }
-  .casePage[data-motion] p[data-rise] {
+  .casePage[data-case] p[data-rise] {
     animation-delay: 0.24s;
   }
-  .casePage[data-motion] [data-reveal]:not([data-in]) {
+  .casePage[data-case] [data-reveal]:not([data-in]) {
     translate: 0 28px;
   }
-  .casePage[data-motion] [data-reveal] {
+  .casePage[data-case] [data-reveal] {
     transition: translate 0.9s var(--ease);
   }
-  .casePage[data-motion] .change,
-  .casePage[data-motion] .hard,
-  .casePage[data-motion] .stackFlow > li {
+  .casePage[data-case] .change,
+  .casePage[data-case] .hard,
+  .casePage[data-case] .stackFlow > li {
     transition: translate 0.8s var(--ease) calc(0.15s + var(--i) * 0.1s);
   }
-  .casePage[data-motion] .changes:not([data-in]) .change,
-  .casePage[data-motion] .row:not([data-in]) .hard,
-  .casePage[data-motion] .stack:not([data-in]) .stackFlow > li {
+  .casePage[data-case] .changes:not([data-in]) .change,
+  .casePage[data-case] .row:not([data-in]) .hard,
+  .casePage[data-case] .stack:not([data-in]) .stackFlow > li {
     translate: 0 16px;
   }
-  .casePage[data-motion] .hard {
+  .casePage[data-case] .hard {
     perspective: 1400px;
   }
-  .casePage[data-motion] .hardInner {
+  .casePage[data-case] .hardInner {
     grid-template-rows: none;
     grid-template-areas: "face";
     border: 0;
@@ -721,35 +721,35 @@
     transform-style: preserve-3d;
     transition: transform 0.9s var(--ease) calc(var(--i) * 0.12s);
   }
-  .casePage[data-motion] .hard[data-flipped] .hardInner {
+  .casePage[data-case] .hard[data-flipped] .hardInner {
     transform: rotateY(180deg);
   }
-  .casePage[data-motion] .hardFront,
-  .casePage[data-motion] .hardBack {
+  .casePage[data-case] .hardFront,
+  .casePage[data-case] .hardBack {
     grid-area: face;
     margin: 0;
     padding: var(--space-06);
     border-radius: var(--radius-md);
     backface-visibility: hidden;
   }
-  .casePage[data-motion] .hardFront {
+  .casePage[data-case] .hardFront {
     grid-template-rows: auto 1fr;
     align-content: stretch;
     border: 1px solid var(--color-border-subtle);
     background: var(--bg);
   }
-  .casePage[data-motion] .hardFront .hardNo {
+  .casePage[data-case] .hardFront .hardNo {
     font-size: var(--text-4xl);
     line-height: 1;
     letter-spacing: -0.02em;
     color: color-mix(in srgb, var(--accent) 22%, transparent);
   }
-  .casePage[data-motion] .hardFront .hardProblem {
+  .casePage[data-case] .hardFront .hardProblem {
     align-self: end;
     font-size: var(--text-lg);
     line-height: 1.6;
   }
-  .casePage[data-motion] .hardBack {
+  .casePage[data-case] .hardBack {
     display: grid;
     align-content: start;
     gap: var(--space-05);
@@ -758,7 +758,7 @@
     color: var(--on-fill);
     transform: rotateY(180deg);
   }
-  .casePage[data-motion] .hardRecap {
+  .casePage[data-case] .hardRecap {
     display: block;
     margin: 0;
     padding-bottom: var(--space-04);
@@ -767,29 +767,29 @@
     line-height: 1.7;
     color: color-mix(in srgb, var(--on-fill) 78%, transparent);
   }
-  .casePage[data-motion] .hardBack .hardSteps dt {
+  .casePage[data-case] .hardBack .hardSteps dt {
     color: color-mix(in srgb, var(--on-fill) 78%, transparent);
   }
-  .casePage[data-motion] .hardBack .hardAfter dt,
-  .casePage[data-motion] .hardBack .hardAfter dd {
+  .casePage[data-case] .hardBack .hardAfter dt,
+  .casePage[data-case] .hardBack .hardAfter dd {
     color: var(--on-fill);
   }
-  .casePage[data-motion] .hardBack .hardAfter dd {
+  .casePage[data-case] .hardBack .hardAfter dd {
     font-weight: 700;
   }
-  .casePage[data-motion] .band li[data-link]::after {
+  .casePage[data-case] .band li[data-link]::after {
     transform: scaleX(0);
     transition: transform 0.7s var(--ease) calc(0.25s + var(--i) * 0.12s);
   }
-  .casePage[data-motion] .band[data-in] li[data-link]::after {
+  .casePage[data-case] .band[data-in] li[data-link]::after {
     transform: none;
   }
-  .casePage[data-motion] .band .bandOn .bandDot {
+  .casePage[data-case] .band .bandOn .bandDot {
     transition:
       box-shadow 0.6s var(--ease) calc(0.2s + var(--i) * 0.12s),
       scale 0.6s var(--ease) calc(0.2s + var(--i) * 0.12s);
   }
-  .casePage[data-motion] .band:not([data-in]) .bandOn .bandDot {
+  .casePage[data-case] .band:not([data-in]) .bandOn .bandDot {
     scale: 0.82;
     box-shadow: none;
   }
