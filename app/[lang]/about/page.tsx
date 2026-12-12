@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { career, careerSteps, clientKeys, clients, content, site } from "@/lib/content";
-import { isLanguage, languages, origin, type Language } from "@/lib/languages";
+import { isLanguage, languageInfo, languages, origin, type Language } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { Phrases } from "../_components/phrases";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
   const { role, story } = content(lang).about;
-  return pageMetadata(lang, "/about", [words[lang].about], `${role}${lang === "ja" ? "" : " "}${story}`);
+  return pageMetadata(lang, "/about", [words[lang].about], `${role}${languageInfo[lang].sentenceGap}${story}`);
 }
 
 function jsonLd(lang: Language) {

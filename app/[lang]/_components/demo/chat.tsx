@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { cx } from "@/lib/cx";
-import { byLanguage, type Language } from "@/lib/languages";
+import { byLanguage, languageInfo, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
 import { Glyph } from "./glyph";
 import { search, type Part, type Result } from "./chat-search";
@@ -289,7 +289,7 @@ export function ChatDemo({ lang }: { lang: Language }) {
                                         <span className={styles.quoteHead}>{c.heading}</span>
                                         {c.body.map((line, k) => (
                                           <Fragment key={k}>
-                                            {lang === "ja" ? null : " "}
+                                            {languageInfo[lang].sentenceGap}
                                             {k === c.mark ? <mark>{line}</mark> : line}
                                           </Fragment>
                                         ))}

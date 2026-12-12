@@ -8,6 +8,12 @@ export const original: Language = "ja";
 
 export const fallback: Language = "en";
 
+/** 言語ごとの決まり。言語を足すときは、ここにも足す */
+export const languageInfo: Record<Language, { name: string; ogLocale: string; sentenceGap: string }> = {
+  ja: { name: "日本語", ogLocale: "ja_JP", sentenceGap: "" },
+  en: { name: "English", ogLocale: "en_US", sentenceGap: " " },
+};
+
 export function isLanguage(value: string): value is Language {
   return (languages as readonly string[]).includes(value);
 }

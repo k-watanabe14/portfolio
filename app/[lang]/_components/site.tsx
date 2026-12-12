@@ -2,7 +2,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { Fragment, ViewTransition, type ReactNode } from "react";
 import { ask, type Slug } from "@/lib/content";
-import { languages, type Language } from "@/lib/languages";
+import { languageInfo, languages, type Language } from "@/lib/languages";
 import { words } from "@/lib/words";
 import { Phrases } from "./phrases";
 import styles from "./site.module.css";
@@ -161,7 +161,7 @@ export function Footer({ lang, path }: { lang: Language; path: Path }) {
         .map((l) => (
           <Link key={l} className={styles.lang} href={href(l, path)} lang={l} hrefLang={l}>
             <Globe />
-            {l === "ja" ? "日本語" : "English"}
+            {languageInfo[l].name}
           </Link>
         ))}
       <small lang="en">© Kazuma Watanabe</small>
