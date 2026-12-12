@@ -35,8 +35,9 @@ function focusFirst(form: HTMLFormElement | null, found: ContactErrors) {
 }
 
 export type ContactTexts = {
-  privacy: ReactNode;
-  sent: ReactNode;
+  sentTitle: ReactNode;
+  sentNote: ReactNode;
+  next: ReactNode;
   sendFailed: ReactNode;
   errorRequired: ReactNode;
   errorEmail: ReactNode;
@@ -50,7 +51,7 @@ export function ContactForm({ lang, texts }: { lang: Language; texts: ContactTex
   const [errors, setErrors] = useState<ContactErrors>({});
   const [count, setCount] = useState(0);
   const form = useRef<HTMLFormElement>(null);
-  const done = useRef<HTMLParagraphElement>(null);
+  const done = useRef<HTMLDivElement>(null);
 
   const values = "values" in state ? state.values : emptyContact;
 
@@ -89,9 +90,18 @@ export function ContactForm({ lang, texts }: { lang: Language; texts: ContactTex
 
   if (state.status === "sent") {
     return (
-      <p className={styles.formDone} role="status" tabIndex={-1} ref={done}>
-        {texts.sent}
-      </p>
+      <div className={styles.formDone}>
+        <span className={styles.doneMark} aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <path d="M12 25 L21 34 L37 15" />
+          </svg>
+        </span>
+        <div role="status" tabIndex={-1} ref={done}>
+          <p className={styles.doneTitle}>{texts.sentTitle}</p>
+          <p className={styles.doneNote}>{texts.sentNote}</p>
+        </div>
+        <div className={styles.doneNext}>{texts.next}</div>
+      </div>
     );
   }
 
@@ -162,8 +172,6 @@ export function ContactForm({ lang, texts }: { lang: Language; texts: ContactTex
         <label htmlFor="website">website</label>
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
-
-      <p className={styles.formPrivacy}>{texts.privacy}</p>
 
       {state.status === "failed" ? (
         <p className={styles.formError} role="alert">
