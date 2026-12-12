@@ -417,8 +417,10 @@
     height: 124%;
     transform: translateY(calc((var(--p) - 0.5) * -14%));
   }
-  /* 一番上の写真。場面を止め、写真の枠を、右の位置から画面いっぱいまで広げる（--e が 0 から 1）。
-     名前と紹介は、広がり始めると上へ抜けて消える。枠の大きさは、止めた場面（.stage）の幅と高さ（cqw、cqh）で決める */
+  /* 一番上の写真。場面を止め、写真を見せる枠（clip-path）を、右の位置から画面いっぱいまで広げる（--e が 0 から 1）。
+     写真は画面いっぱいのときの大きさのまま拡大せず、見える範囲だけが広がる。
+     最初の枠に顔が入るよう、写真を顔が枠の真ん中に来る位置（--dx、--dy）までずらしておき、広がるにつれて戻す。
+     名前と紹介は、広がり始めると上へ抜けて消える。大きさと位置は、止めた場面（.stage）の幅と高さ（cqw、cqh）で決める */
   @media (min-width: 1056px) {
     .about[data-about] .hero {
       height: 240vh;
@@ -429,6 +431,13 @@
       --cw: calc(100cqw - 2 * var(--side));
       --fw: calc(var(--cw) * 0.55);
       --ft: max(var(--space-08), calc((100cqh - var(--fw) / 1.5) / 2));
+      /* 写真（1500×885）を場面いっぱいに敷いた大きさと位置。最初の枠の真ん中に来るのは、写真の左から 48.7%、上から 39%（顔と髪が入る位置） */
+      --iw: max(100cqw, calc(100cqh * 1500 / 885));
+      --ih: calc(var(--iw) * 885 / 1500);
+      --ix: calc((100cqw - var(--iw)) / 2);
+      --iy: calc((100cqh - var(--ih)) * 0.4);
+      --dx: calc(100cqw - var(--side) - var(--fw) / 2 - var(--ix) - var(--iw) * 0.487);
+      --dy: calc(50cqh - var(--iy) - var(--ih) * 0.39);
       display: block;
       position: sticky;
       top: var(--head);
@@ -453,11 +462,22 @@
       --e: min(1, calc(var(--p, 0) * 1.6));
       --k: calc(1 - var(--e));
       position: absolute;
-      inset: calc(var(--ft) * var(--k)) calc(var(--side) * var(--k)) calc(var(--ft) * var(--k))
-        calc((100cqw - var(--side) - var(--fw)) * var(--k));
+      inset: 0;
       aspect-ratio: auto;
       border-radius: 0;
-      clip-path: inset(0 round calc(var(--radius-lg) * var(--k)));
+      clip-path: inset(
+        calc(var(--ft) * var(--k)) calc(var(--side) * var(--k)) calc(var(--ft) * var(--k))
+          calc((100cqw - var(--side) - var(--fw)) * var(--k)) round calc(var(--radius-lg) * var(--k))
+      );
+    }
+    .about[data-about] .frame img {
+      position: absolute;
+      top: var(--iy);
+      left: var(--ix);
+      width: var(--iw);
+      max-width: none;
+      height: var(--ih);
+      translate: calc(var(--dx) * var(--k)) calc(var(--dy) * var(--k));
     }
   }
 }
