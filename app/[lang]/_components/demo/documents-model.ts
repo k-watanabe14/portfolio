@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { random } from "./random";
 
 export type Corpus = {
   /** デモが打ち込む検索語。最初のまとまりの中で、この語を含む1件を開いて見せる */
@@ -38,17 +39,6 @@ export type Model = {
 
 const K = 6;
 const aspect = 1.45;
-
-export function random(seed: number) {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let v = s;
-    v = Math.imul(v ^ (v >>> 15), v | 1);
-    v ^= v + Math.imul(v ^ (v >>> 7), v | 61);
-    return ((v ^ (v >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 export function hash(s: string) {
   let h = 2166136261;

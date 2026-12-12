@@ -9,6 +9,7 @@ import { Browser } from "./devices";
 import { Glyph } from "./glyph";
 import { Stage, Status, useClock, type Script } from "./stage";
 import styles from "./occupancy.module.css";
+import { random } from "./random";
 
 const text = byLanguage(
   {
@@ -91,13 +92,6 @@ const ticks = 14;
 const total = past + ticks;
 const startMinute = 10;
 const idleLimit = 3;
-
-const random = (seed: number) => () => {
-  seed = (seed + 0x6d2b79f5) | 0;
-  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-};
 
 const series = ((): Record<RoomId, number[]> => {
   const r = random(23);

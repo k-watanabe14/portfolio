@@ -1,4 +1,5 @@
 import type { Language } from "@/lib/languages";
+import { random } from "./random";
 
 export const year = 2026;
 const month = 11;
@@ -33,17 +34,6 @@ export type Result = {
   daily: readonly number[];
   weekly: readonly number[];
 };
-
-function random(seed: number) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 const weekday = (m: number, d: number) => new Date(Date.UTC(year, m - 1, d)).getUTCDay();
 const daysIn = (m: number) => new Date(Date.UTC(year, m, 0)).getUTCDate();

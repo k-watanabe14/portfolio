@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { en, ja } from "@/app/[lang]/_components/demo/documents-corpus";
-import { analyze, centerTerm, cooccur, hash, random } from "@/app/[lang]/_components/demo/documents-model";
+import { analyze, centerTerm, cooccur, hash } from "@/app/[lang]/_components/demo/documents-model";
+import { random } from "@/app/[lang]/_components/demo/random";
 
 describe("種つきの乱数", () => {
   it("同じ種なら同じ列を返し、0 以上 1 未満に収まる", () => {

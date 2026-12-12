@@ -1,3 +1,5 @@
+import { random } from "./random";
+
 export const fields = ["issuer", "date", "total", "due"] as const;
 export type Field = (typeof fields)[number];
 export type Source = "ocr" | "ai";
@@ -181,16 +183,6 @@ function bill(): Doc {
 }
 
 export const docs: Doc[] = [invoice(), delivery(), bill()];
-
-function random(seed: number) {
-  let s = seed | 0;
-  return () => {
-    s = (s + 0x6d2b79f5) | 0;
-    let t = Math.imul(s ^ (s >>> 15), 1 | s);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 const confusions: Record<Noise["kind"], Record<string, string>> = {
   shape: { "0": "O", "1": "l", "5": "S", "8": "B" },
