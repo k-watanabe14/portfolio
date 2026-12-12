@@ -6,7 +6,7 @@ import { byLanguage, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
 import { Glyph } from "./glyph";
 import { Stage, type Script } from "./stage";
-import { analyze, centerTerm, cooccur, en, hash, ja, random, type Model } from "./documents-model";
+import { centerTerm, cooccur, dotStyles, type Model, type Prepared } from "./documents-model";
 import styles from "./documents.module.css";
 
 const text = byLanguage(
@@ -16,7 +16,6 @@ const text = byLanguage(
     collection: "問い合わせ",
     count: (n: number) => `${n.toLocaleString("ja")}件`,
     placeholder: "キーワードで検索",
-    query: "遅延",
     clearSearch: "検索を消す",
     cluster: "自動で分類",
     clustering: "分類中",
@@ -40,7 +39,6 @@ const text = byLanguage(
       collection: "Inquiries",
       count: (n: number) => `${n.toLocaleString("en")} docs`,
       placeholder: "Search",
-      query: "delay",
       clearSearch: "Clear search",
       cluster: "Auto-cluster",
       clustering: "Clustering",
@@ -61,40 +59,6 @@ const text = byLanguage(
 );
 
 type T = (typeof text)["ja"];
-
-const corpora = byLanguage(ja, { en });
-
-type Built = Model & { dots: CSSProperties[]; peekAt: number };
-
-const built = new Map<Language, Built>();
-
-function build(lang: Language): Built {
-  const cached = built.get(lang);
-  if (cached) return cached;
-  const model = analyze(corpora[lang]);
-  const dots = model.at.map(
-    (p, i) =>
-      ({
-        "--x0": p.x0,
-        "--y0": p.y0,
-        "--x": p.x,
-        "--y": p.y,
-        "--d": `${Math.round(random(hash(`d:${i}`))() * 650)}ms`,
-      }) as CSSProperties,
-  );
-  const q = text[lang].query.toLowerCase();
-  const first = model.clusters[0];
-  const peekAt =
-    first.members.find((i) => {
-      const p = model.at[i];
-      return (
-        model.lines[i].toLowerCase().includes(q) && p.y > first.ly + 10 && Math.abs(p.x - first.x) < first.rx * 0.6
-      );
-    }) ?? first.members[0];
-  const out = { ...model, dots, peekAt };
-  built.set(lang, out);
-  return out;
-}
 
 const tones = [styles.tone0, styles.tone1, styles.tone2, styles.tone3, styles.tone4, styles.tone5];
 const spots = [
@@ -153,7 +117,7 @@ function distinct(model: Model, list: number[], n: number) {
   return out;
 }
 
-type DocProps = { t: T; model: Built; i: number; q: string; labeled: boolean; busy: boolean };
+type DocProps = { t: T; model: Prepared; i: number; q: string; labeled: boolean; busy: boolean };
 
 function DocBody({ t, model, i, q, labeled, busy }: DocProps) {
   const k = model.of[i];
@@ -215,9 +179,9 @@ function Cooc({ center, co, k }: { center: string; co: [string, number][]; k: nu
 
 type Phase = "idle" | "busy" | "done";
 
-export function DocumentsDemo({ lang }: { lang: Language }) {
+export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared }) {
   const t = text[lang];
-  const model = useMemo(() => build(lang), [lang]);
+  const dots = useMemo(() => dotStyles(model), [model]);
   const [phase, setPhase] = useState<Phase>("idle");
   const [query, setQuery] = useState("");
   const [typing, setTyping] = useState(false);
@@ -263,7 +227,7 @@ export function DocumentsDemo({ lang }: { lang: Language }) {
       await s.wait(3100);
       await s.tap("search");
       await s.wait(300);
-      await s.type(t.query, setQuery, 160);
+      await s.type(model.query, setQuery, 160);
       await s.wait(1400);
       await s.point("peek");
       setPeek(model.peekAt);
@@ -273,7 +237,7 @@ export function DocumentsDemo({ lang }: { lang: Language }) {
       await s.tap("topic-0");
       await s.wait(5400);
     },
-    [t.query, model],
+    [model],
   );
 
   const done = phase === "done";
@@ -482,7 +446,7 @@ export function DocumentsDemo({ lang }: { lang: Language }) {
                   ))
                 : null}
               <div className={styles.dots} aria-hidden="true">
-                {model.dots.map((style, i) => (
+                {dots.map((style, i) => (
                   <span
                     key={i}
                     className={cx(
