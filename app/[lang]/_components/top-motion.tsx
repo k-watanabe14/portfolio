@@ -71,7 +71,6 @@ export function TopMotion() {
     const rests = all("[data-rest]");
     const nodes = all("[data-node]");
     const sources = all("[data-step]");
-    const zones = all("[data-zone]");
     const cards = all("[data-card]");
     const band = one("[data-band]");
     let flight: { dx: number; dy: number; scale: number }[] = [];
@@ -120,8 +119,6 @@ export function TopMotion() {
         node.parentElement?.style.setProperty("--dot", String(easeOut(span(p, 0.6 + i * 0.03, 0.66 + i * 0.03))));
       });
       flow.style.setProperty("--line", String(easeInOut(span(p, 0.56, 0.72))));
-      zones[0]?.style.setProperty("--show", String(easeOut(span(p, 0.74, 0.84))));
-      zones[1]?.style.setProperty("--show", String(easeOut(span(p, 0.8, 0.9))));
     }
 
     function frameCards() {

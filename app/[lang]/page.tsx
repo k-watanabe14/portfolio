@@ -86,15 +86,9 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
               <Lead text={t.lead} steps={t.steps} />
             </p>
             <div className={styles.flow} data-flow>
-              <p className={`${styles.zone} ${styles.zoneMain}`} data-zone>
-                <span>{t.consulting.name}</span>
-              </p>
-              <p className={`${styles.zone} ${styles.zoneSub}`} data-zone>
-                <span>{t.development.name}</span>
-              </p>
               <ol className={styles.steps}>
                 {t.steps.map((step, i) => (
-                  <li key={step}>
+                  <li key={step} style={{ "--i": i } as CSSProperties}>
                     <span className={styles.stepNo} aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
                     </span>
@@ -152,18 +146,20 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
               </p>
             </div>
             <ul className={styles.cardCases}>
-              <li>
-                <Link className={styles.caseLink} href={href(lang, "/cases/generative-ai")}>
-                  <Image
-                    className={styles.casePhoto}
-                    src={photoFor("generative-ai")}
-                    alt=""
-                    sizes="(max-width: 671px) 100vw, 640px"
-                    data-drift
-                  />
-                  <CaseTitle>{caseStudy(lang, "generative-ai").title}</CaseTitle>
-                </Link>
-              </li>
+              {(["demand-forecasting", "generative-ai"] as const).map((slug) => (
+                <li key={slug}>
+                  <Link className={styles.caseLink} href={href(lang, `/cases/${slug}`)}>
+                    <Image
+                      className={styles.casePhoto}
+                      src={photoFor(slug)}
+                      alt=""
+                      sizes="(max-width: 671px) 100vw, 640px"
+                      data-drift
+                    />
+                    <CaseTitle>{caseStudy(lang, slug).title}</CaseTitle>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </article>
         </section>

@@ -18,11 +18,11 @@ export const en: Content = {
     portraitAlt: "Photo of Kazuma Watanabe",
     consulting: {
       name: "Consulting & PM",
-      body: "I take projects from before requirements and scope are set, through to design. Project management is included.",
+      body: "I start from deciding what to build, then put together the requirements and design. I also manage the project.",
     },
     development: {
       name: "Development",
-      body: "From the PoC to development, I design and build AI and web applications.",
+      body: "I design and build AI and web applications.",
     },
   },
   about: {
