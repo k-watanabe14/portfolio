@@ -101,7 +101,6 @@ export function TopMotion() {
     let pinStuck = 0;
     let pinPad = 0;
     let pinSmall = 1;
-    let lastStuck = 0;
     function measurePin() {
       if (!pin?.parentElement) return;
       pinStuck = parseFloat(getComputedStyle(pin).top) || 0;
@@ -109,18 +108,13 @@ export function TopMotion() {
       pinSmall =
         (parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.25) /
         parseFloat(getComputedStyle(pin).fontSize);
-      const last = cards.at(-1);
-      lastStuck = last ? parseFloat(getComputedStyle(last).top) || 0 : 0;
     }
 
     function framePin() {
       if (!pin?.parentElement) return;
       const natural = pin.parentElement.getBoundingClientRect().top + pinPad;
       const t = easeOut(span(pinStuck - natural, 0, 100));
-      const last = cards.at(-1);
-      const gone = last ? span(lastStuck - last.getBoundingClientRect().top, 0, 32) : 0;
       pin.style.transform = `scale(${lerp(1, pinSmall, t)})`;
-      pin.style.opacity = String(1 - gone);
     }
 
     function frameCards() {
