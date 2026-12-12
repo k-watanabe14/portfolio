@@ -759,7 +759,10 @@
 }
 .top[data-motion] .services {
   --pin-room: calc(var(--space-04) + var(--text-lg) * 1.2 + var(--space-04));
-  padding-bottom: 30vh;
+}
+.top[data-motion] .services::after {
+  content: "";
+  height: 30vh;
 }
 .top[data-motion] .services .title {
   position: sticky;
