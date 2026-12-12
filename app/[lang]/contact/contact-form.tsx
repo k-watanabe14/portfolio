@@ -39,7 +39,8 @@ export type ContactTexts = {
   sentTitle: ReactNode;
   sentNote: ReactNode;
   next: ReactNode;
-  sendFailed: ReactNode;
+  sendFailedTitle: ReactNode;
+  sendFailedNote: ReactNode;
   errorRequired: ReactNode;
   errorEmail: ReactNode;
   errorTooLong: Record<ContactField, ReactNode>;
@@ -175,9 +176,22 @@ export function ContactForm({ lang, texts }: { lang: Language; texts: ContactTex
       </div>
 
       {state.status === "failed" ? (
-        <p className={styles.formError} role="alert">
-          {texts.sendFailed} <a href={`mailto:${site.email}`}>{site.email}</a>
-        </p>
+        <div className={styles.formAlert} role="alert">
+          <p className={styles.alertTitle}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7.5v5.5M12 16.5v.01" />
+            </svg>
+            {texts.sendFailedTitle}
+          </p>
+          <p className={styles.alertNote}>{texts.sendFailedNote}</p>
+          <a className={styles.alertMail} href={`mailto:${site.email}`}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6.5h16v11H4zM4.5 7l7.5 6 7.5-6" />
+            </svg>
+            {site.email}
+          </a>
+        </div>
       ) : null}
 
       <div className={styles.formFoot}>

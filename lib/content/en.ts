@@ -99,18 +99,24 @@ export const en: Content = {
     description: "For AI consulting and development work. I reply within one business day.",
     terms: [
       {
+        icon: "rate",
         term: "Rate",
-        body: "From 2 million yen per person-month (12,500 yen per hour), both excluding tax.",
+        value: "From 2 million yen per person-month",
+        detail: "From 12,500 yen per hour (both excluding tax)",
       },
       {
+        icon: "hours",
         term: "Hours",
-        body: "Up to 120 hours a month, and short engagements are welcome. Hours per day or days per week can be adjusted.",
+        value: "Up to 120 hours a month",
+        detail: "Short engagements are possible. Hours per day and days per week can be adjusted.",
       },
       {
+        icon: "contract",
         term: "Contract and location",
-        body: "I work as a contractor under a quasi-mandate contract. Remote by default, and in person is possible.",
+        value: "Contractor (quasi-mandate)",
+        detail: "Remote by default. In person only when needed.",
       },
-      { term: "First consultation", body: "Free." },
+      { icon: "consultation", term: "First consultation", value: "Free" },
     ],
   },
   firstSteps: {

@@ -26,6 +26,7 @@ export const slugs = [
   "hontabi",
 ] as const;
 export type Slug = (typeof slugs)[number];
+export type TermIcon = "rate" | "hours" | "contract" | "consultation";
 
 export function isSlug(value: string): value is Slug {
   return (slugs as readonly string[]).includes(value);
@@ -229,7 +230,7 @@ export type Content = {
     triathlon: { alt: string; lead: string; body: string };
     travel: { alt: string; lead: string; body: string };
   };
-  contact: { description: string; terms: { term: string; body: string }[] };
+  contact: { description: string; terms: { icon: TermIcon; term: string; value: string; detail?: string }[] };
   casesLead: string;
   cases: Record<Slug, CaseText>;
   firstSteps?: Record<Area, { title: string; body: string }[]>;
