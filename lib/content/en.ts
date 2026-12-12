@@ -26,7 +26,9 @@ export const en: Content = {
     },
   },
   about: {
-    lead: "I lead AI projects as a PM and consultant. After leading internal systems projects at Japan Post, I decided I needed development experience and asked to be seconded to IBM Japan. At Accenture I built demand forecasting AI, and in 2023 I went independent.",
+    role: "I lead AI projects as a PM and consultant.",
+    story:
+      "After leading internal systems projects at Japan Post, I decided I needed development experience and asked to be seconded to IBM Japan. At Accenture I built demand forecasting AI, and in 2023 I went independent.",
     note: "How I went independent, on note (in Japanese)",
     career: {
       "japan-post": {
@@ -79,8 +81,12 @@ export const en: Content = {
     bookclub: {
       alt: "Members of the Hon to Tabibito book club talking about books around a table",
       lead: "Head of the book club Hon to Tabibito",
-      body: "I have headed the club since July 2023. It meets once or twice a week, and by November 2026 it had held 163 sessions with 4,093 participants in total. In October 2026, NHK's Ohayo Nippon aired a segment on the club.",
+      body: "I have headed the club since July 2023. It meets once or twice a week, and sign-ups and check-in run on one app I built myself. In October 2026, NHK's Ohayo Nippon aired a segment on the club.",
       link: "Hon to Tabibito website",
+      counts: ["participants in total", "sessions held", "registered app users"],
+      asOf: "Through November 2026",
+      ring: "Hon to Tabibito · book club · since July 2023 · ",
+      badge: ["NHK", "Ohayo Nippon", "October 2026"],
     },
     triathlon: {
       alt: "Kazuma Watanabe cycling in a triathlon race",

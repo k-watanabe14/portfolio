@@ -217,7 +217,8 @@ export type Content = {
     development: { name: string; body: string };
   };
   about: {
-    lead: string;
+    role: string;
+    story: string;
     note: string;
     career: Record<CareerStep, { name: string; points: string[] }>;
     clients: Record<ClientKey, { name: string; role: string }>;
@@ -225,7 +226,16 @@ export type Content = {
     school: { year: number; name: string; note?: string }[];
     exams: { year: number; name: string }[];
     hometown: string;
-    bookclub: { alt: string; lead: string; body: string; link: string };
+    bookclub: {
+      alt: string;
+      lead: string;
+      body: string;
+      link: string;
+      counts: [string, string, string];
+      asOf: string;
+      ring: string;
+      badge: [string, string, string];
+    };
     triathlon: { alt: string; lead: string; body: string };
     travel: { alt: string; lead: string; body: string };
   };

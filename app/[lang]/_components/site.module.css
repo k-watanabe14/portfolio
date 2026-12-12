@@ -244,11 +244,3 @@ mark.ask {
     padding: 6px 8px;
   }
 }
-
-.sectionH2 {
-  margin: 0 0 var(--space-07);
-  font-size: var(--text-xl);
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0;
-}
