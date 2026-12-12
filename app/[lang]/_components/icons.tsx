@@ -100,6 +100,17 @@ export function PersonIcon({ size }: IconProps) {
   );
 }
 
+export function AllIcon({ size }: IconProps) {
+  return (
+    <Svg size={size}>
+      <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+      <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+      <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+      <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
+    </Svg>
+  );
+}
+
 export function ArrowIcon({ size }: IconProps) {
   return (
     <Svg size={size}>
