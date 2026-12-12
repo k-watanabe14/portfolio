@@ -239,6 +239,10 @@ export type Content = {
     };
     triathlon: { alt: string; lead: string; body: string };
     travel: { alt: string; lead: string; body: string };
+    triathlonSwim: { alt: string };
+    triathlonRun: { alt: string };
+    travelSea: { alt: string };
+    travelRiver: { alt: string };
   };
   contact: { description: string; terms: { icon: TermIcon; term: string; value: string; detail?: string }[] };
   casesLead: string;

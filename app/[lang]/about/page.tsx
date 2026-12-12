@@ -11,7 +11,11 @@ import { ExternalArrow, More, Page, Text, href } from "../_components/site";
 import { AboutMotion } from "./about-motion";
 import portrait from "@/public/images/portrait.jpg";
 import portraitWide from "@/public/images/portrait-wide.jpg";
+import triathlonRun from "@/public/images/triathlon-run.jpg";
+import triathlonSwim from "@/public/images/triathlon-swim.jpg";
 import triathlon from "@/public/images/triathlon.jpg";
+import travelRiver from "@/public/images/travel-river.jpg";
+import travelSea from "@/public/images/travel-sea.jpg";
 import travel from "@/public/images/travel.jpg";
 import bookclub from "@/public/images/bookclub.jpg";
 import logo from "@/public/images/hontabi/logo.png";
@@ -195,7 +199,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           </div>
         </section>
 
-        {/* 趣味。焼いた写真2枚が、回りながら飛んできて机に落ちる */}
+        {/* 趣味。焼いた写真6枚が、回りながら飛んできて机に落ちる */}
         <section className={styles.hobbies} data-p="pin" aria-labelledby="hobbies">
           <div className={styles.desk}>
             <h2 id="hobbies" className="visually-hidden">
@@ -203,16 +207,23 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
             </h2>
             <div className={`${ui.wrap} ${styles.table}`}>
               <div className={styles.under} data-word={w.hobbies} aria-hidden="true" />
+              {/* スイム・バイク・ラン、旅3つ。説明は、それぞれの組の1枚目に付ける */}
               {[
-                { key: "triathlon", image: triathlon, text: t.triathlon, sizes: "(max-width: 671px) 80vw, 400px" },
-                { key: "travel", image: travel, text: t.travel, sizes: "(max-width: 671px) 80vw, 580px" },
+                { key: "swim", image: triathlonSwim, alt: t.triathlonSwim.alt, caption: t.triathlon },
+                { key: "bike", image: triathlon, alt: t.triathlon.alt },
+                { key: "run", image: triathlonRun, alt: t.triathlonRun.alt },
+                { key: "travel", image: travel, alt: t.travel.alt, caption: t.travel },
+                { key: "sea", image: travelSea, alt: t.travelSea.alt },
+                { key: "river", image: travelRiver, alt: t.travelRiver.alt },
               ].map((item, i) => (
                 <figure key={item.key} className={styles.print} data-i={i}>
-                  <Image src={item.image} alt={item.text.alt} sizes={item.sizes} />
-                  <figcaption>
-                    <span>{item.text.lead}</span>
-                    <span className={styles.printNote}>{item.text.body}</span>
-                  </figcaption>
+                  <Image src={item.image} alt={item.alt} sizes="(max-width: 671px) 58vw, 380px" />
+                  {item.caption ? (
+                    <figcaption>
+                      <span>{item.caption.lead}</span>
+                      <span className={styles.printNote}>{item.caption.body}</span>
+                    </figcaption>
+                  ) : null}
                 </figure>
               ))}
             </div>

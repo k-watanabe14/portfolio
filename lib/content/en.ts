@@ -80,11 +80,15 @@ export const en: Content = {
       lead: "Triathlon",
       body: "I also compete in races.",
     },
+    triathlonSwim: { alt: "Kazuma Watanabe coming out of the sea in a triathlon race" },
+    triathlonRun: { alt: "Kazuma Watanabe running along a seaside path in a triathlon race" },
     travel: {
       alt: "Kazuma Watanabe looking down over a mountain valley",
       lead: "Travel",
       body: "I love to travel and have visited about 25 countries.",
     },
+    travelSea: { alt: "Kazuma Watanabe looking toward the sea, with white houses and blue domes behind him" },
+    travelRiver: { alt: "Kazuma Watanabe by a river, looking at the buildings on the far bank" },
   },
   casesLead: "From demand forecasting to generative AI. From proposal to operation.",
   contact: {

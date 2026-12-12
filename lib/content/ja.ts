@@ -80,11 +80,15 @@ export const ja: Content = {
       lead: "トライアスロン",
       body: "大会にも出ています。",
     },
+    triathlonSwim: { alt: "トライアスロンの大会で、海から上がる渡部和馬" },
+    triathlonRun: { alt: "トライアスロンの大会で、海沿いの道を走る渡部和馬" },
     travel: {
       alt: "山あいの谷を見下ろす渡部和馬",
       lead: "旅",
       body: "旅が好きで、これまでに約25か国を訪れました。",
     },
+    travelSea: { alt: "白い家並みと青い丸屋根を背に、海の方を眺める渡部和馬" },
+    travelRiver: { alt: "川沿いで、対岸の街並みを眺める渡部和馬" },
   },
   casesLead: "需要予測から生成 AI まで。提案から運用まで。",
   contact: {
