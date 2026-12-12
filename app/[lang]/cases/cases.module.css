@@ -46,7 +46,7 @@
   grid-template-columns: min(11rem, 30%) minmax(0, 1fr);
   grid-template-areas:
     "thumb area"
-    "thumb title";
+    "thumb main";
   column-gap: var(--space-06);
   padding: var(--space-05) 0;
   border-bottom: 1px solid var(--color-border-subtle);
@@ -71,14 +71,22 @@
   height: 100%;
   object-fit: cover;
 }
-.caseTitle {
-  grid-area: title;
+.caseMain {
+  grid-area: main;
   align-self: start;
   min-width: 0;
+}
+.caseTitle {
   margin: 0;
   font-size: var(--text-md);
   font-weight: 600;
   line-height: 1.5;
+}
+.caseSummary {
+  margin: var(--space-02) 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--muted);
 }
 .caseLink {
   color: var(--ink);
@@ -153,18 +161,27 @@
 @media (min-width: 1056px) {
   .caseRow {
     grid-template-columns: 22% min(8rem, 14%) minmax(0, 1fr);
-    grid-template-areas: "area thumb title";
-    padding: var(--space-04) 0;
+    grid-template-areas: "area thumb main";
+  }
+  .caseThumb {
+    align-self: start;
   }
   .caseArea,
-  .caseTitle {
-    align-self: center;
+  .caseMain {
+    align-self: baseline;
   }
   .caseArea {
     margin: 0;
   }
 }
 @media (min-width: 1056px) and (hover: hover) and (pointer: fine) {
+  .caseRow {
+    grid-template-columns: 22% minmax(0, 1fr);
+    grid-template-areas: "area main";
+  }
+  .caseThumb {
+    display: none;
+  }
   .caseRows[data-pointing] .caseRow:not([data-on]) {
     opacity: 0.35;
   }
@@ -187,5 +204,8 @@
   .caseRow {
     grid-template-columns: min(6.5rem, 30%) minmax(0, 1fr);
     column-gap: var(--space-04);
+  }
+  .caseSummary {
+    display: none;
   }
 }

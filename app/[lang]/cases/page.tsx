@@ -25,6 +25,7 @@ export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
     slug: c.slug,
     area: c.area,
     title: <Phrases>{c.title}</Phrases>,
+    summary: c.summary,
     still: `/images/cases/demo/${c.slug}-${lang}.jpg`,
   }));
 

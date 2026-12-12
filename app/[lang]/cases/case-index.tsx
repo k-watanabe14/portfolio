@@ -16,6 +16,7 @@ export type CaseIndexItem = {
   slug: Slug;
   area: Area;
   title: ReactNode;
+  summary: string;
   still: string;
 };
 
@@ -152,11 +153,14 @@ function CaseRows({ lang, shown }: { lang: Language; shown: CaseIndexItem[] }) {
               <div className={styles.caseThumb} aria-hidden="true" inert>
                 <Still src={c.still} sizes="(max-width: 671px) 104px, 176px" />
               </div>
-              <h2 className={styles.caseTitle}>
-                <Link className={styles.caseLink} href={`/${lang}/cases/${c.slug}`} transitionTypes={["case-open"]}>
-                  {c.title}
-                </Link>
-              </h2>
+              <div className={styles.caseMain}>
+                <h2 className={styles.caseTitle}>
+                  <Link className={styles.caseLink} href={`/${lang}/cases/${c.slug}`} transitionTypes={["case-open"]}>
+                    {c.title}
+                  </Link>
+                </h2>
+                <p className={styles.caseSummary}>{c.summary}</p>
+              </div>
             </li>
           </ViewTransition>
         ))}
