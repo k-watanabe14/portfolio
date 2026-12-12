@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Fragment, type CSSProperties } from "react";
+import { Fragment } from "react";
 import { caseStill } from "@/lib/case-stills";
 import { career, careerName, careerSteps, caseStudy, content, type Slug } from "@/lib/content";
 import { cx } from "@/lib/cx";
@@ -72,11 +72,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
               </div>
               <ol className={styles.career} aria-label={w.timeline} data-fade>
                 {careerSteps.map((step, i) => (
-                  <li
-                    key={step}
-                    className={career[step].to ? undefined : styles.careerNow}
-                    style={{ "--i": i } as CSSProperties}
-                  >
+                  <li key={step} className={career[step].to ? undefined : styles.careerNow} style={{ "--i": i }}>
                     <span className={styles.careerYear}>{career[step].from}</span>
                     <span className={styles.careerName}>{careerName(lang, about.career[step])}</span>
                   </li>
@@ -89,7 +85,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
             <div className={styles.flow} data-flow>
               <ol className={styles.steps}>
                 {t.steps.map((step, i) => (
-                  <li key={step} style={{ "--i": i } as CSSProperties}>
+                  <li key={step} style={{ "--i": i }}>
                     <span className={styles.stepNo} aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
                     </span>
@@ -179,7 +175,7 @@ function ServiceCard({
   cases: readonly Slug[];
 }) {
   return (
-    <article className={cx(styles.card, n === 0 && styles.cardMain)} data-card style={{ "--n": n } as CSSProperties}>
+    <article className={cx(styles.card, n === 0 && styles.cardMain)} data-card style={{ "--n": n }}>
       <div className={styles.cardText}>
         <span className={styles.cardNo}>{String(n + 1).padStart(2, "0")}</span>
         <h3 className={styles.cardName}>
@@ -229,7 +225,7 @@ function Message({ text, accents }: { text: string; accents: string[] }) {
     at += token.length;
     return (
       <span key={i}>
-        <span className={styles.word} style={{ "--i": i } as CSSProperties}>
+        <span className={styles.word} style={{ "--i": i }}>
           {runs.map((run, k) =>
             run.accent ? (
               <em key={k} className={styles.accent}>

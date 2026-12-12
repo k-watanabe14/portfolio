@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { CSSProperties } from "react";
 import { career, careerSteps, clientKeys, clients, content, site } from "@/lib/content";
 import { isLanguage, languageInfo, languages, origin, type Language } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
@@ -55,7 +54,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
     const { from, to } = career[step];
     return { key: step, ...t.career[step], years: `${from}–${to ?? ""}`, current: !to };
   });
-  const order = (i: number) => ({ "--i": i }) as CSSProperties;
+  const order = (i: number) => ({ "--i": i });
 
   return (
     <Page lang={lang} path="/about">

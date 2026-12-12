@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 import { byLanguage, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
@@ -199,7 +199,7 @@ function Segmented({
     <span ref={box} className={cx(styles.seg, disabled && styles.segOff, className)} role="group" aria-label={label}>
       <span
         className={cx(styles.segPill, pill && styles.segPillOn)}
-        style={pill ? ({ "--x": `${pill.x}px`, "--w": `${pill.w}px` } as CSSProperties) : undefined}
+        style={pill ? { "--x": `${pill.x}px`, "--w": `${pill.w}px` } : undefined}
         aria-hidden="true"
       />
       {items.map((item, k) => (
@@ -363,7 +363,7 @@ function Chart({
           ? ranges(c.marks).map(([from, to], k) => (
               <g key={from} className={cx(styles.mark, toneOf[cause!])}>
                 <rect x={x(from) - step / 2} y={top} width={x(to) - x(from) + step} height={bottom - top} />
-                <g className={styles.flag} style={{ "--k": k } as CSSProperties}>
+                <g className={styles.flag} style={{ "--k": k }}>
                   <rect
                     x={x(from) - step / 2}
                     y={3}
@@ -397,7 +397,7 @@ function Chart({
                   rx="1.75"
                   y={y0}
                   height={hh}
-                  style={{ y: y0, height: hh } as CSSProperties}
+                  style={{ y: y0, height: hh }}
                   className={cx(styles.gap, toneOf[cause!])}
                 />
               );
@@ -623,7 +623,7 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                             i === r && j === c && styles.cellOn,
                             now && styles.flash,
                           )}
-                          style={{ "--heat": heat[step] } as CSSProperties}
+                          style={{ "--heat": heat[step] }}
                           onClick={() => pick(i, j)}
                           aria-label={t.cellLabel(sid, pid, v)}
                           aria-pressed={i === r && j === c}
@@ -833,7 +833,7 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                       {call === "done" ? (
                         <pre className={styles.code} key={callId}>
                           {json(storeIds[r], productIds[c], dateOf(view.day + 1), s).map((toks, i) => (
-                            <span key={i} className={styles.line} style={{ "--i": i } as CSSProperties}>
+                            <span key={i} className={styles.line} style={{ "--i": i }}>
                               {toks.map(([v, kind], j) => (
                                 <span key={j} className={tokClass[kind]}>
                                   {v}
@@ -845,7 +845,7 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                       ) : (
                         <span className={cx(styles.code, call === "busy" && styles.loading)} aria-hidden="true">
                           {[46, 70, 58, 64, 40].map((wv, i) => (
-                            <i key={i} style={{ "--w": `${wv}%` } as CSSProperties} />
+                            <i key={i} style={{ "--w": `${wv}%` }} />
                           ))}
                         </span>
                       )}

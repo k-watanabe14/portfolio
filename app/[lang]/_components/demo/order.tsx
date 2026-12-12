@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 import { byLanguage, type Language } from "@/lib/languages";
 import { Tablet } from "./devices";
@@ -368,14 +368,14 @@ export function OrderDemo({ lang }: { lang: Language }) {
                 </span>
                 <Chart it={it} t={t} />
                 <div className={styles.calc}>
-                  <span className={styles.calcRow} style={{ "--i": 0 } as CSSProperties}>
+                  <span className={styles.calcRow} style={{ "--i": 0 }}>
                     <span>{t.demand}</span>
                     <span className={styles.track}>
                       <i className={styles.barBase} style={{ left: 0, width: pct(it.next) }} />
                     </span>
                     <b>{it.next}</b>
                   </span>
-                  <span className={styles.calcRow} style={{ "--i": 1 } as CSSProperties}>
+                  <span className={styles.calcRow} style={{ "--i": 1 }}>
                     <span>{t.minusStock}</span>
                     <span className={styles.track}>
                       <i className={styles.barMinus} style={{ left: pct(after), width: pct(it.next - after) }} />
@@ -397,14 +397,14 @@ export function OrderDemo({ lang }: { lang: Language }) {
                       </button>
                     </span>
                   </span>
-                  <span className={styles.calcRow} style={{ "--i": 2 } as CSSProperties}>
+                  <span className={styles.calcRow} style={{ "--i": 2 }}>
                     <span>{t.plusSafety}</span>
                     <span className={styles.track}>
                       <i className={styles.barPlus} style={{ left: pct(after), width: pct(it.safety) }} />
                     </span>
                     <b>{it.safety}</b>
                   </span>
-                  <span className={cx(styles.calcRow, styles.calcTotal)} style={{ "--i": 3 } as CSSProperties}>
+                  <span className={cx(styles.calcRow, styles.calcTotal)} style={{ "--i": 3 }}>
                     <span>{t.equals}</span>
                     <span className={styles.track}>
                       <i className={styles.barTotal} style={{ left: 0, width: pct(rec) }} />

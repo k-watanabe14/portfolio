@@ -426,16 +426,13 @@ export function prepare(c: Corpus): Prepared {
 
 /** 点ごとの置き場所と、現れる時間のずれ */
 export function dotStyles(model: Model): CSSProperties[] {
-  return model.at.map(
-    (p, i) =>
-      ({
-        "--x0": p.x0,
-        "--y0": p.y0,
-        "--x": p.x,
-        "--y": p.y,
-        "--d": `${Math.round(random(hash(`d:${i}`))() * 650)}ms`,
-      }) as CSSProperties,
-  );
+  return model.at.map((p, i) => ({
+    "--x0": p.x0,
+    "--y0": p.y0,
+    "--x": p.x,
+    "--y": p.y,
+    "--d": `${Math.round(random(hash(`d:${i}`))() * 650)}ms`,
+  }));
 }
 
 const round = (v: number) => Math.round(v * 100) / 100;

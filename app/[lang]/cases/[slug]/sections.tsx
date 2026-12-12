@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ViewTransition, type CSSProperties, type ReactNode } from "react";
+import { ViewTransition, type ReactNode } from "react";
 import { caseStill } from "@/lib/case-stills";
 import { phases, type CaseStudy, type Phase, type StackNode } from "@/lib/content";
 import type { Language } from "@/lib/languages";
@@ -110,7 +110,7 @@ export function Changes({ lang, c }: { lang: Language; c: CaseStudy }) {
       </h2>
       <dl className={s.changesGrid}>
         {c.changes.map((x, i) => (
-          <div key={x.label} className={s.change} style={{ "--i": i } as CSSProperties}>
+          <div key={x.label} className={s.change} style={{ "--i": i }}>
             <dt>{x.label}</dt>
             <dd className={s.changeBefore}>
               <span className="visually-hidden">{w.before}</span>
@@ -187,7 +187,7 @@ export function Hard({ lang, c }: { lang: Language; c: CaseStudy }) {
     <Row label={w.hard}>
       <div className={s.hards}>
         {c.hard.map((h, i) => (
-          <article key={h.problem} className={s.hard} style={{ "--i": i } as CSSProperties} data-flip>
+          <article key={h.problem} className={s.hard} style={{ "--i": i }} data-flip>
             <div className={s.hardInner}>
               <div className={s.hardFront}>
                 <span className={s.hardNo} aria-hidden="true">
@@ -247,7 +247,7 @@ function PhaseBand({ lang, covered }: { lang: Language; covered: Phase[] }) {
             className={on ? s.bandOn : undefined}
             data-link={link ? "" : undefined}
             aria-hidden={on ? undefined : true}
-            style={{ "--i": i } as CSSProperties}
+            style={{ "--i": i }}
           >
             <span className={s.bandDot} aria-hidden="true">
               {String(i + 1).padStart(2, "0")}
@@ -277,7 +277,7 @@ function Stack({ lang, stack }: { lang: Language; stack: NonNullable<CaseStudy["
     <div className={s.stack} data-reveal>
       <ol className={s.stackFlow}>
         {stack.flow.map((step, i) => (
-          <li key={i} className={Array.isArray(step) ? s.stackPair : undefined} style={{ "--i": i } as CSSProperties}>
+          <li key={i} className={Array.isArray(step) ? s.stackPair : undefined} style={{ "--i": i }}>
             {Array.isArray(step) ? (
               step.map((n) => <Node key={n.role} lang={lang} n={n} />)
             ) : (

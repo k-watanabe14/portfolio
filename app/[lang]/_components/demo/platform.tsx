@@ -1,15 +1,6 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import { byLanguage, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
@@ -433,12 +424,10 @@ export function PlatformDemo({ lang }: { lang: Language }) {
                   <span
                     key={`${runId}-${i}-${p}`}
                     className={cx(styles.packet, e.tone !== undefined && sourceTone[e.tone])}
-                    style={
-                      {
-                        offsetPath: `path("${paths[i]}")`,
-                        "--d": `${(e.tone ?? 0) * 0.14 + p * 0.36}s`,
-                      } as CSSProperties
-                    }
+                    style={{
+                      offsetPath: `path("${paths[i]}")`,
+                      "--d": `${(e.tone ?? 0) * 0.14 + p * 0.36}s`,
+                    }}
                     aria-hidden="true"
                   />
                 ))
@@ -524,7 +513,7 @@ export function PlatformDemo({ lang }: { lang: Language }) {
                   aria-hidden="true"
                 >
                   {bars.map((h, i) => (
-                    <i key={i} style={{ "--h": h, "--i": i } as CSSProperties} />
+                    <i key={i} style={{ "--h": h, "--i": i }} />
                   ))}
                 </span>
               </span>
@@ -677,7 +666,7 @@ export function PlatformDemo({ lang }: { lang: Language }) {
                       {result.depts.map((v, i) => {
                         const pct = v ? changeOf(v, result.prev[i]) : null;
                         return (
-                          <span key={i} className={styles.dept} style={{ "--i": i } as CSSProperties}>
+                          <span key={i} className={styles.dept} style={{ "--i": i }}>
                             <span>{deptName(i, lang)}</span>
                             <span className={styles.deptTrack}>
                               <i style={{ width: `${(v / top) * 100}%` }} />
@@ -700,7 +689,7 @@ export function PlatformDemo({ lang }: { lang: Language }) {
                         <i
                           key={i}
                           className={isWeekend(i + 1) || !v ? styles.dayOff : undefined}
-                          style={{ "--h": v / peak, "--i": i } as CSSProperties}
+                          style={{ "--h": v / peak, "--i": i }}
                         />
                       ))}
                     </span>

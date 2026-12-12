@@ -1,15 +1,6 @@
 "use client";
 
-import {
-  Fragment,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type FormEvent,
-  type ReactNode,
-} from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import { byLanguage, languageInfo, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
@@ -246,11 +237,7 @@ export function ChatDemo({ lang }: { lang: Language }) {
                           {turn.phase === "search" || turn.shown === 0 ? (
                             <span className={styles.docs}>
                               {r.docs.slice(0, turn.found).map((d) => (
-                                <span
-                                  key={d.file}
-                                  className={styles.doc}
-                                  style={{ "--hit": `${d.hit}%` } as CSSProperties}
-                                >
+                                <span key={d.file} className={styles.doc} style={{ "--hit": `${d.hit}%` }}>
                                   <Glyph name="doc" />
                                   <b>{d.file}</b>
                                   <i />

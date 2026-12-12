@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useReducer, type CSSProperties } from "react";
+import { useCallback, useEffect, useReducer } from "react";
 import { cx } from "@/lib/cx";
 import { byLanguage, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
@@ -257,18 +257,16 @@ function MiniMap({ target, label }: { target: number; label: string }) {
           <i
             key={tb.id}
             className={cx(styles.miniTable, tb.seats === 2 && styles.miniRound, tb.id === target && styles.miniOn)}
-            style={
-              {
-                "--x": `${tb.wide[0]}%`,
-                "--y": `${tb.wide[1]}%`,
-                "--w": `${w * wideScale}%`,
-                "--h": `${((h * wideScale) / wideHeight) * 100}%`,
-                "--xt": `${tb.tall[0]}%`,
-                "--yt": `${tb.tall[1]}%`,
-                "--wt": `${w}%`,
-                "--ht": `${(h / tallHeight) * 100}%`,
-              } as CSSProperties
-            }
+            style={{
+              "--x": `${tb.wide[0]}%`,
+              "--y": `${tb.wide[1]}%`,
+              "--w": `${w * wideScale}%`,
+              "--h": `${((h * wideScale) / wideHeight) * 100}%`,
+              "--xt": `${tb.tall[0]}%`,
+              "--yt": `${tb.tall[1]}%`,
+              "--wt": `${w}%`,
+              "--ht": `${(h / tallHeight) * 100}%`,
+            }}
           />
         );
       })}
@@ -401,7 +399,7 @@ export function SeatingDemo({ lang }: { lang: Language }) {
                     <span
                       key={kiosk.id}
                       className={styles.drain}
-                      style={{ "--life": `${kiosk.fast ? 1250 : 2300}ms` } as CSSProperties}
+                      style={{ "--life": `${kiosk.fast ? 1250 : 2300}ms` }}
                     />
                   ) : null}
                 </div>
@@ -498,16 +496,14 @@ export function SeatingDemo({ lang }: { lang: Language }) {
                         v ? (soon ? styles.soon : styles.busy) : styles.open,
                         hold && styles.held,
                       )}
-                      style={
-                        {
-                          "--x": `${tb.wide[0]}%`,
-                          "--y": `${tb.wide[1]}%`,
-                          "--xt": `${tb.tall[0]}%`,
-                          "--yt": `${tb.tall[1]}%`,
-                          "--tw": w,
-                          "--th": h,
-                        } as CSSProperties
-                      }
+                      style={{
+                        "--x": `${tb.wide[0]}%`,
+                        "--y": `${tb.wide[1]}%`,
+                        "--xt": `${tb.tall[0]}%`,
+                        "--yt": `${tb.tall[1]}%`,
+                        "--tw": w,
+                        "--th": h,
+                      }}
                     >
                       {Array.from({ length: tb.seats }, (_, k) => (
                         <i
@@ -517,7 +513,7 @@ export function SeatingDemo({ lang }: { lang: Language }) {
                             k % 2 ? styles.chairB : styles.chairT,
                             v && k < v.party && styles.chairOn,
                           )}
-                          style={{ "--slot": Math.floor(k / 2), "--n": tb.seats / 2, "--i": k } as CSSProperties}
+                          style={{ "--slot": Math.floor(k / 2), "--n": tb.seats / 2, "--i": k }}
                         />
                       ))}
                       <span className={styles.surface}>

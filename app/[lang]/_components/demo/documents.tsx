@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import { byLanguage, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
@@ -159,7 +159,7 @@ function Cooc({ center, co, k }: { center: string; co: [string, number][]; k: nu
             x2={spots[i][0]}
             y2={spots[i][1]}
             vectorEffect="non-scaling-stroke"
-            style={{ "--i": i, strokeWidth: 1 + x * 3.2 } as CSSProperties}
+            style={{ "--i": i, strokeWidth: 1 + x * 3.2 }}
           />
         ))}
       </svg>
@@ -168,7 +168,7 @@ function Cooc({ center, co, k }: { center: string; co: [string, number][]; k: nu
         <span
           key={w}
           className={cx(styles.leaf, x >= 0.6 && styles.leafStrong)}
-          style={{ left: `${spots[i][0]}%`, top: `${spots[i][1]}%`, "--i": i } as CSSProperties}
+          style={{ left: `${spots[i][0]}%`, top: `${spots[i][1]}%`, "--i": i }}
         >
           {w}
         </span>
@@ -285,7 +285,7 @@ export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared
       <span
         key={i}
         className={cx(styles.peek, y < 36 && styles.peekBelow, tones[model.of[i]])}
-        style={{ "--x": placed ? p.x : p.x0, "--y": y } as CSSProperties}
+        style={{ "--x": placed ? p.x : p.x0, "--y": y }}
         aria-hidden="true"
       >
         <DocBody t={t} model={model} i={i} q={q} labeled={done} busy={busy} />
@@ -308,7 +308,7 @@ export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared
               className={cx(styles.facet, tones[k], hits && counts[k] === 0 && styles.facetZero)}
               onClick={() => setSel(k)}
               data-demo={`facet-${k}`}
-              style={{ "--i": k } as CSSProperties}
+              style={{ "--i": k }}
             >
               <i className={styles.swatch} />
               <Words t={t} words={c.words} short />
@@ -322,7 +322,7 @@ export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared
             </button>
           ))
         ) : busy ? (
-          [0, 1, 2, 3].map((i) => <span key={i} className={styles.skeleton} style={{ "--i": i } as CSSProperties} />)
+          [0, 1, 2, 3].map((i) => <span key={i} className={styles.skeleton} style={{ "--i": i }} />)
         ) : (
           <span className={cx(styles.facet, styles.facetNone)}>
             <i className={styles.swatch} />
@@ -430,9 +430,7 @@ export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared
                     <span
                       key={k}
                       className={cx(styles.halo, tones[k], sel === k && styles.haloOn)}
-                      style={
-                        { "--x": c.x, "--y": c.y, "--sx": c.rx * 0.55, "--sy": c.ry * 0.55, "--i": k } as CSSProperties
-                      }
+                      style={{ "--x": c.x, "--y": c.y, "--sx": c.rx * 0.55, "--sy": c.ry * 0.55, "--i": k }}
                       aria-hidden="true"
                     />
                   ))
@@ -468,7 +466,7 @@ export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared
                         sel === k && styles.labelOn,
                         sel !== null && sel !== k && styles.labelOff,
                       )}
-                      style={{ left: `${c.lx}%`, top: `${c.ly}%`, "--i": k } as CSSProperties}
+                      style={{ left: `${c.lx}%`, top: `${c.ly}%`, "--i": k }}
                       onClick={() => setSel(k)}
                       data-demo={`topic-${k}`}
                     >

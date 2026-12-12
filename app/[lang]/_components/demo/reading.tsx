@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useId, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useId, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 import { byLanguage, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
@@ -141,7 +141,7 @@ function Paper({
           width: `${it.w}cqi`,
           "--s": `${it.s ?? 2}cqi`,
           "--d": `${(it.y / 120) * 1.05}s`,
-        } as CSSProperties;
+        };
         const lit = !mini && hot?.includes(it.id);
         return (
           <span
@@ -490,7 +490,7 @@ export function ReadingDemo({ lang }: { lang: Language }) {
                         done && c.ok === false && styles.fail,
                         hot.length === c.tokens.length && c.tokens.every((tk) => hot.includes(tk)) && styles.checkHot,
                       )}
-                      style={{ "--i": i } as CSSProperties}
+                      style={{ "--i": i }}
                       onMouseEnter={() => setHot(c.tokens)}
                       onMouseLeave={() => setHot([])}
                       data-demo={`check-${c.key}`}
@@ -529,14 +529,12 @@ export function ReadingDemo({ lang }: { lang: Language }) {
           <span
             key={c.key}
             className={cx(styles.chip, tone[c.key], c.go && styles.go)}
-            style={
-              {
-                left: c.from.x,
-                top: c.from.y,
-                "--dx": `${c.to.x - c.from.x}px`,
-                "--dy": `${c.to.y - c.from.y}px`,
-              } as CSSProperties
-            }
+            style={{
+              left: c.from.x,
+              top: c.from.y,
+              "--dx": `${c.to.x - c.from.x}px`,
+              "--dy": `${c.to.y - c.from.y}px`,
+            }}
             aria-hidden="true"
           >
             {c.text}

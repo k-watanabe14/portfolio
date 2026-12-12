@@ -565,7 +565,7 @@ export function ShiftDemo({ lang }: { lang: Language }) {
     const open = menu === key;
     const dy = moving[key];
     const paired = phase === "plan" && gap?.duty === duty && mode === "set";
-    const style = dy === undefined ? span(d.start, d.len) : ({ ...span(d.start, d.len), "--dy": dy } as CSSProperties);
+    const style = dy === undefined ? span(d.start, d.len) : { ...span(d.start, d.len), "--dy": dy };
     return (
       <span
         key={`b${duty}`}
@@ -644,11 +644,11 @@ export function ShiftDemo({ lang }: { lang: Language }) {
   const partner = gap ? world.assign[gap.duty][other(gap.role)] : null;
   const pair =
     phase === "plan" && gap && lead && partner
-      ? ({
+      ? {
           "--top": Math.min(rowOf(lead.seat), rowOf(partner)),
           "--rows": Math.abs(rowOf(lead.seat) - rowOf(partner)),
           "--from": duties[gap.duty].start - 1,
-        } as CSSProperties)
+        }
       : null;
   const banding = phase === "absent" || phase === "solving" || phase === "plan";
   const inArea = (day: number) => day >= duties[area].start && day <= lastDay(area);
@@ -758,7 +758,7 @@ export function ShiftDemo({ lang }: { lang: Language }) {
                 <span className={styles.cols} aria-hidden="true" />
                 <span
                   className={cx(styles.band, bandTone[phase])}
-                  style={{ "--from": duties[area].start - 1, "--len": duties[area].len } as CSSProperties}
+                  style={{ "--from": duties[area].start - 1, "--len": duties[area].len }}
                   aria-hidden="true"
                 />
                 {pair ? <span className={styles.pairLine} style={pair} aria-hidden="true" /> : null}

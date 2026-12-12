@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 import { byLanguage, type Language } from "@/lib/languages";
 import photo from "@/public/images/cases/occupancy.jpg";
@@ -680,14 +680,12 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
             <span
               key={fly.id}
               className={styles.packet}
-              style={
-                {
-                  "--x0": `${fly.x0}px`,
-                  "--y0": `${fly.y0}px`,
-                  "--x1": `${fly.x1}px`,
-                  "--y1": `${fly.y1}px`,
-                } as CSSProperties
-              }
+              style={{
+                "--x0": `${fly.x0}px`,
+                "--y0": `${fly.y0}px`,
+                "--x1": `${fly.x1}px`,
+                "--y1": `${fly.y1}px`,
+              }}
               aria-hidden="true"
             >
               <Glyph name="person" stroke={2.4} />
