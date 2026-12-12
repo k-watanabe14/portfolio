@@ -49,13 +49,13 @@ function jsonLd(lang: Language) {
 // 輪の文字を沿わせる円（中心 50,50、半径 41）
 const ring = "M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0";
 
-// 趣味の場面の段。0 は「趣味」の見出し。組ごとに3段あり、1段ごとに、スクロールに合わせて人がコースを1区間進むか、飛行機が次の点まで飛ぶ。
+// 趣味の場面の段。組ごとに3段あり、1段ごとに、スクロールに合わせて人がコースを1区間進むか、飛行機が次の点まで飛ぶ。
 // その区間の写真が1枚重なる（トライアスロンは区間に入ったとき、旅は着いたとき）
 const hobbyGroups = [
   {
     key: "triathlon",
-    from: 1,
-    to: 3,
+    from: 0,
+    to: 2,
     photos: [
       { key: "triathlonSwim", image: triathlonSwim },
       { key: "triathlon", image: triathlon },
@@ -64,8 +64,8 @@ const hobbyGroups = [
   },
   {
     key: "travel",
-    from: 4,
-    to: 7,
+    from: 3,
+    to: 6,
     photos: [
       { key: "travel", image: travel },
       { key: "travelSea", image: travelSea },
@@ -73,8 +73,8 @@ const hobbyGroups = [
     ],
   },
 ] as const;
-// 最後の段（7）は、旅の写真が全部重なった画面を見せておくための間
-const hobbySteps = 8;
+// 最後の段（6）は、旅の写真が全部重なった画面を見せておくための間
+const hobbySteps = 7;
 const stepVars = (v: { from?: number; to?: number; at?: number; k?: number }) =>
   Object.fromEntries(Object.entries(v).flatMap(([k, n]) => (typeof n === "number" ? [[`--${k}`, n]] : [])));
 
@@ -236,156 +236,148 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           </div>
         </section>
 
-        {/* 読書会と趣味は1つの束にし、読書会の画面を止めたまま、その上に趣味の場面が下から重なってくる */}
-        <div className={styles.overlap}>
-          {/* 読書会の写真が枠の中で動き、輪がスクロールに合わせて回る */}
-          <section className={styles.club} data-p="pass" data-stick aria-labelledby="bookclub">
-            <div className={`${ui.wrap} ${styles.clubGrid}`}>
-              <div className={styles.pic} data-reveal>
-                <div className={styles.photo}>
-                  <Image src={bookclub} alt={t.bookclub.alt} sizes="(max-width: 1055px) 100vw, 600px" />
-                </div>
-                <div className={styles.ring} aria-hidden="true">
-                  <svg className={styles.ringText} viewBox="0 0 100 100">
-                    <defs>
-                      <path id="ring" d={ring} />
-                    </defs>
-                    <text fontSize="8.4">
-                      <textPath href="#ring" textLength="252" lengthAdjust="spacing">
-                        {t.bookclub.ring}
-                      </textPath>
-                    </text>
-                  </svg>
-                  <Image className={styles.logo} src={logo} alt="" sizes="104px" />
-                </div>
+        {/* 読書会の写真が枠の中で動き、輪がスクロールに合わせて回る */}
+        <section className={styles.club} data-p="pass" aria-labelledby="bookclub">
+          <div className={`${ui.wrap} ${styles.clubGrid}`}>
+            <div className={styles.pic} data-reveal>
+              <div className={styles.photo}>
+                <Image src={bookclub} alt={t.bookclub.alt} sizes="(max-width: 1055px) 100vw, 600px" />
               </div>
-              <div>
-                <h2 id="bookclub" className={styles.h2} data-reveal>
-                  <Phrases>{t.bookclub.lead}</Phrases>
-                </h2>
-                <p className={styles.body} data-reveal>
-                  <Phrases>{t.bookclub.body}</Phrases>
-                </p>
-                <a
-                  className={`${styles.pill} ${styles.clubLink}`}
-                  href={site.hontotabibito}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {t.bookclub.link}
-                  <span className="visually-hidden">{w.external}</span>
-                  <ExternalArrow />
-                </a>
+              <div className={styles.ring} aria-hidden="true">
+                <svg className={styles.ringText} viewBox="0 0 100 100">
+                  <defs>
+                    <path id="ring" d={ring} />
+                  </defs>
+                  <text fontSize="8.4">
+                    <textPath href="#ring" textLength="252" lengthAdjust="spacing">
+                      {t.bookclub.ring}
+                    </textPath>
+                  </text>
+                </svg>
+                <Image className={styles.logo} src={logo} alt="" sizes="104px" />
               </div>
             </div>
-          </section>
-
-          {/* 趣味。組（トライアスロン、旅）ごとに場面を止め、見出しと説明の横へ、焼いた写真3枚が回りながら飛んできて机に落ちる */}
-          <section className={styles.hobbies} aria-labelledby="hobbies" data-p="pin" data-steps={hobbySteps}>
-            <div className={styles.hobStage}>
-              <h2 id="hobbies" className={styles.hobTitle}>
-                <span>{w.hobbies}</span>
+            <div>
+              <h2 id="bookclub" className={styles.h2} data-reveal>
+                <Phrases>{t.bookclub.lead}</Phrases>
               </h2>
-              <ol className={styles.hobIndex} aria-hidden="true">
-                {hobbyGroups.map((group, i) => (
-                  <li key={group.key} style={stepVars(group)}>
-                    <span>{`0${i + 1}`}</span>
-                    {t[group.key].lead}
-                  </li>
-                ))}
-              </ol>
-              {hobbyGroups.map((group) => (
-                <article key={group.key} className={styles.chapter} data-kind={group.key} style={stepVars(group)}>
-                  <h3 className={styles.chTitle}>
-                    <span>{t[group.key].lead}</span>
-                  </h3>
-                  {group.key === "triathlon" ? (
-                    <div className={styles.course} aria-hidden="true">
-                      {legs.map((leg, k) => (
-                        <div key={leg.key} className={styles.leg} data-leg={leg.key} style={stepVars({ k })}>
-                          {leg.key === "swim" ? (
-                            <svg className={styles.line} width="100%" height="12">
-                              <defs>
-                                <pattern id="hobby-wave" width="16" height="12" patternUnits="userSpaceOnUse">
-                                  <path d="M0 6 Q4 0 8 6 T16 6" />
-                                </pattern>
-                              </defs>
-                              <rect width="100%" height="12" fill="url(#hobby-wave)" />
-                            </svg>
-                          ) : (
-                            <span className={styles.line} />
-                          )}
-                          <svg className={styles.who} viewBox="0 0 48 48">
-                            {leg.figure}
+              <p className={styles.body} data-reveal>
+                <Phrases>{t.bookclub.body}</Phrases>
+              </p>
+              <a
+                className={`${styles.pill} ${styles.clubLink}`}
+                href={site.hontotabibito}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.bookclub.link}
+                <span className="visually-hidden">{w.external}</span>
+                <ExternalArrow />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* 趣味。組（トライアスロン、旅）ごとに場面を止め、見出しと説明の横へ、焼いた写真3枚が回りながら飛んできて机に落ちる */}
+        <section className={styles.hobbies} aria-labelledby="hobbies" data-p="pin" data-steps={hobbySteps}>
+          <div className={styles.hobStage}>
+            <h2 id="hobbies" className={styles.hobTitle}>
+              <span>{w.hobbies}</span>
+            </h2>
+            <ol className={styles.hobIndex} aria-hidden="true">
+              {hobbyGroups.map((group, i) => (
+                <li key={group.key} style={stepVars(group)}>
+                  <span>{`0${i + 1}`}</span>
+                  {t[group.key].lead}
+                </li>
+              ))}
+            </ol>
+            {hobbyGroups.map((group) => (
+              <article key={group.key} className={styles.chapter} data-kind={group.key} style={stepVars(group)}>
+                <h3 className={styles.chTitle}>
+                  <span>{t[group.key].lead}</span>
+                </h3>
+                {group.key === "triathlon" ? (
+                  <div className={styles.course} aria-hidden="true">
+                    {legs.map((leg, k) => (
+                      <div key={leg.key} className={styles.leg} data-leg={leg.key} style={stepVars({ k })}>
+                        {leg.key === "swim" ? (
+                          <svg className={styles.line} width="100%" height="12">
+                            <defs>
+                              <pattern id="hobby-wave" width="16" height="12" patternUnits="userSpaceOnUse">
+                                <path d="M0 6 Q4 0 8 6 T16 6" />
+                              </pattern>
+                            </defs>
+                            <rect width="100%" height="12" fill="url(#hobby-wave)" />
                           </svg>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className={styles.route} aria-hidden="true" data-route data-from={group.from}>
-                      <span className={styles.map} />
-                      <svg
-                        className={styles.routeLines}
-                        viewBox={`${mapBox.x} ${mapBox.y} ${mapBox.w} ${mapBox.h}`}
-                        preserveAspectRatio="none"
-                      >
-                        <defs>
-                          {flights.flatMap((parts, k) =>
-                            parts.map((d, i) => (
-                              <mask
-                                key={`${k}-${i}`}
-                                id={`hobby-flight-${k}-${i}`}
-                                maskUnits="userSpaceOnUse"
-                                x="-60"
-                                y="-120"
-                                width="440"
-                                height="220"
-                              >
-                                <path className={styles.trace} d={d} pathLength={1} data-trace />
-                              </mask>
-                            )),
-                          )}
-                        </defs>
-                        {flights.flatMap((parts, k) =>
-                          parts.map((d, i) => (
-                            <path
-                              key={`${k}-${i}`}
-                              className={styles.hop}
-                              d={d}
-                              mask={`url(#hobby-flight-${k}-${i})`}
-                              data-hop={k}
-                            />
-                          )),
+                        ) : (
+                          <span className={styles.line} />
                         )}
-                      </svg>
-                      <span className={styles.home} style={onMap(japan)} />
-                      {stops.map((stop, k) => (
-                        <span key={k} className={styles.pin} style={onMap(stop)} data-stop={k} />
-                      ))}
-                      <span className={styles.plane} style={onMap(stops[2])} data-plane>
-                        <svg viewBox="0 0 48 48">
-                          <path d={plane} />
+                        <svg className={styles.who} viewBox="0 0 48 48">
+                          {leg.figure}
                         </svg>
-                      </span>
-                    </div>
-                  )}
-                  <div className={styles.stack}>
-                    {group.photos.map((photo, j) => (
-                      <figure
-                        key={photo.key}
-                        className={styles.shot}
-                        data-i={j}
-                        style={stepVars({ at: group.from + j })}
-                      >
-                        <Image src={photo.image} alt={t[photo.key].alt} sizes="(max-width: 671px) 70vw, 560px" />
-                      </figure>
+                      </div>
                     ))}
                   </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        </div>
+                ) : (
+                  <div className={styles.route} aria-hidden="true" data-route data-from={group.from}>
+                    <span className={styles.map} />
+                    <svg
+                      className={styles.routeLines}
+                      viewBox={`${mapBox.x} ${mapBox.y} ${mapBox.w} ${mapBox.h}`}
+                      preserveAspectRatio="none"
+                    >
+                      <defs>
+                        {flights.flatMap((parts, k) =>
+                          parts.map((d, i) => (
+                            <mask
+                              key={`${k}-${i}`}
+                              id={`hobby-flight-${k}-${i}`}
+                              maskUnits="userSpaceOnUse"
+                              x="-60"
+                              y="-120"
+                              width="440"
+                              height="220"
+                            >
+                              <path className={styles.trace} d={d} pathLength={1} data-trace />
+                            </mask>
+                          )),
+                        )}
+                      </defs>
+                      {flights.flatMap((parts, k) =>
+                        parts.map((d, i) => (
+                          <path
+                            key={`${k}-${i}`}
+                            className={styles.hop}
+                            d={d}
+                            mask={`url(#hobby-flight-${k}-${i})`}
+                            data-hop={k}
+                          />
+                        )),
+                      )}
+                    </svg>
+                    <span className={styles.home} style={onMap(japan)} />
+                    {stops.map((stop, k) => (
+                      <span key={k} className={styles.pin} style={onMap(stop)} data-stop={k} />
+                    ))}
+                    <span className={styles.plane} style={onMap(stops[2])} data-plane>
+                      <svg viewBox="0 0 48 48">
+                        <path d={plane} />
+                      </svg>
+                    </span>
+                  </div>
+                )}
+                <div className={styles.stack}>
+                  {group.photos.map((photo, j) => (
+                    <figure key={photo.key} className={styles.shot} data-i={j} style={stepVars({ at: group.from + j })}>
+                      <Image src={photo.image} alt={t[photo.key].alt} sizes="(max-width: 671px) 70vw, 560px" />
+                    </figure>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
 
         <section className={styles.cta} data-p="pass" aria-labelledby="about-contact">
           <div className={ui.wrap}>

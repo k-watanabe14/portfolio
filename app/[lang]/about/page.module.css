@@ -805,99 +805,52 @@
 }
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  /* 読書会は、下の端が画面に入ったところで止まり、趣味の場面がその上に下から重なってくる（束の .overlap の終わりまで） */
-  .about[data-about] .club {
-    position: sticky;
-    top: min(var(--head), calc(100svh - var(--h, 100svh)));
-  }
-  .about[data-about] .overlap {
-    position: relative;
-  }
-  /* 趣味が止まったら、読書会は見えなくてよい（ヘッダーが隠れる幅で、上の隙間からのぞかないように） */
-  .about[data-about] .overlap:has(.hobbies[data-on], .hobbies[data-past]) .club {
-    visibility: hidden;
-  }
-  /* 段は 0〜7。--t1 はトライアスロンから先で 1 になる。--t2 は、トライアスロンの最後から旅の最初へ、スクロールに合わせて 0 から 1 になる。
-     背景は白、青、黒の順に替わる */
+  /* 段は 0〜6。--t2 は、トライアスロンの最後から旅の最初へ、スクロールに合わせて 0 から 1 になる。
+     背景は青から黒へ替わる */
   .about[data-about] .hobbies {
     --s: 0;
     --f: 0;
-    --t1: clamp(0, var(--s), 1);
-    --t2: clamp(0, calc((var(--f) - 3.8) / 0.35), 1);
-    position: relative;
-    z-index: 1;
-    height: calc(100svh - var(--head) + 8 * 70vh);
+    --t2: clamp(0, calc((var(--f) - 2.8) / 0.35), 1);
+    height: calc(100svh - var(--head) + 7 * 70vh);
     padding: 0;
   }
-  /* 重なってくる面は、上の端に影と角の丸みを付けて、読書会の上に載っていると分かるようにする。止まったら角を落とす */
-  .about[data-about] .hobbies:not([data-on]) .hobStage {
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    box-shadow: 0 -24px 64px color-mix(in srgb, var(--color-shadow) 14%, transparent);
-  }
-  /* 抜けたあと（data-past）は中身を消し、白い面のまま上へ流す */
-  .about[data-about] .hobStage > * {
-    transition: opacity 0.5s;
-  }
-  .about[data-about] .hobbies[data-past] .hobStage > * {
-    opacity: 0;
-  }
-  .about[data-about] .hobbies[data-past] .hobStage {
-    background: var(--bg);
-    color: var(--ink);
-  }
+  /* 見出しと目次は、ほかの節の本文と同じ幅（--side）の内側に置く。写真やコースや地図は画面の幅で使う */
   .about[data-about] .hobStage {
+    --side: max(var(--gutter), calc((100% - var(--content)) / 2 + var(--gutter)));
     position: sticky;
     top: var(--head);
     max-width: none;
     height: calc(100svh - var(--head));
     padding: 0;
     overflow: hidden;
-    background: color-mix(
-      in srgb,
-      var(--ink) calc(var(--t2) * 100%),
-      color-mix(in srgb, var(--accent) calc(var(--t1) * 100%), var(--bg))
-    );
-    color: color-mix(in srgb, var(--bg) calc(var(--t1) * 100%), var(--ink));
+    background: color-mix(in srgb, var(--ink) calc(var(--t2) * 100%), var(--accent));
+    color: var(--bg);
     transition:
       background-color 0.9s cubic-bezier(0.65, 0, 0.35, 1),
-      color 0.9s cubic-bezier(0.65, 0, 0.35, 1),
-      border-radius 0.4s;
+      color 0.9s cubic-bezier(0.65, 0, 0.35, 1);
   }
-  /* 段 0: 「趣味」を大きく出す。トライアスロンに入ると上へ抜ける */
+  /* 「趣味」の見出しは、経歴の見出しと同じ大きさで左上に置き、組が替わっても残す */
   .about[data-about] .hobTitle {
     position: absolute;
-    top: 50%;
-    right: var(--gutter);
-    left: var(--gutter);
+    top: var(--space-07);
+    left: var(--side);
     margin: 0;
-    overflow: hidden;
-    font-size: clamp(3rem, 8vw, 7.5rem);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    text-align: center;
-    translate: 0 -50%;
-  }
-  .about[data-about] .hobTitle > span {
-    translate: 0 calc(var(--t1) * -110%);
-    transition: translate 0.9s cubic-bezier(0.7, 0, 0.2, 1);
   }
   /* 目次。いまの組を濃くし、下の線で写真の進み具合を見せる */
   .about[data-about] .hobIndex {
     position: absolute;
     top: var(--space-08);
-    right: var(--gutter);
+    right: var(--side);
     display: flex;
     gap: var(--space-07);
     margin: 0;
     padding: 0;
     font-size: var(--text-sm);
     list-style: none;
-    opacity: var(--t1);
-    transition: opacity 0.6s;
   }
   .about[data-about] .hobIndex li {
     --act: calc(1 - clamp(0, calc(var(--from) - var(--s)), 1) - clamp(0, calc(var(--s) - var(--to)), 1));
-    opacity: calc(0.5 + 0.5 * max(var(--act), 1 - var(--t1)));
+    opacity: calc(0.5 + 0.5 * var(--act));
     transition: opacity 0.6s;
   }
   .about[data-about] .hobIndex li > span {
@@ -963,7 +916,7 @@
   .about[data-about] .route {
     --paper: var(--ink);
     position: absolute;
-    top: 11%;
+    top: 15%;
     right: var(--gutter);
     left: var(--gutter);
     margin: 0;
