@@ -18,7 +18,7 @@ export const en: Content = {
     portraitAlt: "Photo of Kazuma Watanabe",
     consulting: {
       name: "Consulting & PM",
-      body: "I start from deciding what to build, then put together the requirements and design. I also manage the project.",
+      body: "I start before anyone decides whether to build anything, by working out what to do, then put together the requirements and design. I also manage the project.",
     },
     development: {
       name: "Development",
