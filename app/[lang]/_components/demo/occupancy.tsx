@@ -101,7 +101,7 @@ const counts = Object.fromEntries(
   roomIds.map((id) => [id, tracks[id].frames.map((f) => f.filter((b) => b[6] === 1).length)]),
 ) as Record<RoomId, number[]>;
 
-const minute = 1000;
+const minute = 700;
 const enter = 9000;
 const leave = 17000;
 type Part = { at: number; from: number; to: number; loop?: boolean };
@@ -487,9 +487,7 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
             </span>
             <span className={styles.clock}>
               <Line d={icons.clock} className={styles.barIcon} />
-              <span key={time} className={styles.roll}>
-                {time}
-              </span>
+              {time}
             </span>
           </div>
 
