@@ -793,32 +793,34 @@
   top: calc(100cqh - var(--w) / 1.5);
   left: calc(100cqw - var(--w));
 }
-/* 旅は、3枚を横に並べ、なるべく重ねない。左にサントリーニ、真ん中にコペンハーゲン、右にクスコ */
+/* 旅は、3枚を左上から右下へ段をつけて並べ、隣とは端だけ少し重ねる。
+   左にサントリーニ（いちばん上）、真ん中にコペンハーゲン、右にクスコ（いちばん下）。
+   --dy は、写真の高さ（3:2 なら幅の 3 分の 2）から、上の端か下の端が枠に合う位置を出す */
 .chapter[data-kind="travel"] .stack {
-  aspect-ratio: 16 / 5;
+  aspect-ratio: 16 / 7;
 }
 .chapter[data-kind="travel"] .shot {
-  --w: min(31cqw, 88cqh * 4 / 3);
+  --w: 36cqw;
   top: calc(50% + var(--dy));
   left: calc(50% + var(--dx));
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   translate: -50% -50%;
 }
 .chapter[data-kind="travel"] .shot[data-i="0"] {
-  --dx: 33cqw;
-  --dy: 2cqh;
+  --dx: 32cqw;
+  --dy: calc(50cqh - var(--w) / 3);
   --r: 2.5deg;
 }
 .chapter[data-kind="travel"] .shot[data-i="1"] {
-  --dx: -33cqw;
-  --dy: -2cqh;
+  --dx: -32cqw;
+  --dy: calc(var(--w) / 3 - 50cqh);
   --r: -3deg;
-  aspect-ratio: 3 / 2;
 }
 .chapter[data-kind="travel"] .shot[data-i="2"] {
   --dx: 0cqw;
-  --dy: 1cqh;
+  --dy: 0cqh;
   --r: -1.5deg;
+  aspect-ratio: 4 / 3;
 }
 
 @media (max-width: 671px) {
@@ -831,24 +833,24 @@
   .chapter[data-kind="triathlon"] .shot {
     --w: min(70cqw, 90cqh);
   }
-  /* 幅の狭い画面では、左、右、左と、縦にずらして並べる */
+  /* 幅の狭い画面では、左、右、左と、縦にずらして並べる。上下の写真とは端だけ少し重ねる */
   .chapter[data-kind="travel"] .stack {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 4;
   }
   .chapter[data-kind="travel"] .shot {
-    --w: min(58cqw, 42cqh);
+    --w: min(66cqw, 50cqh);
   }
   .chapter[data-kind="travel"] .shot[data-i="0"] {
-    --dx: -17cqw;
-    --dy: -33cqh;
+    --dx: -15cqw;
+    --dy: -31cqh;
   }
   .chapter[data-kind="travel"] .shot[data-i="1"] {
-    --dx: 17cqw;
+    --dx: 15cqw;
     --dy: 0cqh;
   }
   .chapter[data-kind="travel"] .shot[data-i="2"] {
-    --dx: -17cqw;
-    --dy: 33cqh;
+    --dx: -15cqw;
+    --dy: 31cqh;
   }
 }
 
@@ -999,12 +1001,28 @@
   .about[data-about] .plane {
     opacity: 0;
   }
-  /* 旅の写真は、地図の下の側に横に並べる。上の端は、いちばん下の街（クスコ、地図の高さの 66.5%）より下にする */
+  /* 旅の写真の枠は、上の端をいちばん下の街（クスコ、地図の高さの 66.5%）より下にする。
+     右のクスコは枠の高さいっぱいに置き、真ん中は枠の高さの 4 分の 1、左は半分だけ上へはみ出させる
+     （地図の下の側に重なるが、航路は地図の上の側を通るので、かからない） */
   .about[data-about] .chapter[data-kind="travel"] .stack {
     top: calc(15cqh + (100cqw - 2 * var(--gutter)) / 2.7 * 0.665 + var(--space-07));
     right: var(--gutter);
     bottom: var(--space-07);
     left: var(--gutter);
+  }
+  @media (min-width: 672px) {
+    .about[data-about] .chapter[data-kind="travel"] .shot {
+      --w: min(36cqw, 150cqh);
+    }
+    .about[data-about] .chapter[data-kind="travel"] .shot[data-i="0"] {
+      --dy: calc(var(--w) / 3 - 50cqh);
+    }
+    .about[data-about] .chapter[data-kind="travel"] .shot[data-i="1"] {
+      --dy: calc(var(--w) / 3 - 100cqh);
+    }
+    .about[data-about] .chapter[data-kind="travel"] .shot[data-i="2"] {
+      --dy: calc(var(--w) * 3 / 8 - 75cqh);
+    }
   }
   /* 写真: 自分の区間（--at）の、トライアスロンは入ってすぐ、旅は飛んでいる途中（--lag）に重なる。組が終わると、まとめて少し縮んで消える */
   .about[data-about] .stack {
@@ -1066,7 +1084,7 @@
       left: 0;
     }
     .about[data-about] .chapter[data-kind="travel"] .stack {
-      top: 40%;
+      top: 36%;
       right: var(--gutter);
       bottom: 4%;
       left: var(--gutter);
