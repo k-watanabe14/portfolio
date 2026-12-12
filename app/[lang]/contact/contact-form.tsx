@@ -35,6 +35,7 @@ function focusFirst(form: HTMLFormElement | null, found: ContactErrors) {
 }
 
 export type ContactTexts = {
+  privacy: ReactNode;
   sentTitle: ReactNode;
   sentNote: ReactNode;
   next: ReactNode;
@@ -179,12 +180,15 @@ export function ContactForm({ lang, texts }: { lang: Language; texts: ContactTex
         </p>
       ) : null}
 
-      <button className={`${ui.button} ${styles.formSend}`} type="submit" disabled={pending}>
-        <span>{pending ? w.sending : w.send}</span>
-        <span className={`${styles.arrow} ${ui.arrow}`} aria-hidden="true">
-          →
-        </span>
-      </button>
+      <div className={styles.formFoot}>
+        <p className={styles.formPrivacy}>{texts.privacy}</p>
+        <button className={`${ui.button} ${styles.formSend}`} type="submit" disabled={pending}>
+          <span>{pending ? w.sending : w.send}</span>
+          <span className={`${styles.arrow} ${ui.arrow}`} aria-hidden="true">
+            →
+          </span>
+        </button>
+      </div>
     </form>
   );
 }

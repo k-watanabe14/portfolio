@@ -6,9 +6,9 @@ import { contactFields, contactLimits, type ContactField } from "@/lib/contact";
 import { isLanguage, type Language } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
-import { Phrases } from "../_components/phrases";
 import Image from "next/image";
 import portrait from "@/public/images/portrait.jpg";
+import { Phrases } from "../_components/phrases";
 import { More, Page, href } from "../_components/site";
 import { ContactForm, type ContactTexts } from "./contact-form";
 import ui from "../_components/site.module.css";
@@ -31,6 +31,11 @@ function contactTexts(lang: Language): ContactTexts {
   ) as Record<ContactField, ReactNode>;
   const [sentTitle, ...sentNote] = sentences(w.sent);
   return {
+    privacy: sentences(w.privacy).map((sentence, i) => (
+      <span key={i}>
+        <Phrases>{sentence}</Phrases>
+      </span>
+    )),
     sentTitle: <Phrases>{sentTitle.replace(/[。.]$/, "")}</Phrases>,
     sentNote: <Phrases>{sentNote.join(lang === "ja" ? "" : " ")}</Phrases>,
     next: (
@@ -52,13 +57,13 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
   const w = words[lang];
-  const t = content(lang).home;
+  const t = content(lang);
 
   return (
     <Page lang={lang} path="/contact">
-      <main className={`${ui.wrap} ${ui.page}`}>
-        <div className={styles.contactSplit}>
-          <div className={styles.contactPanel}>
+      <main className={`${ui.wrap} ${ui.page} ${styles.contact}`}>
+        <div className={styles.contactCard}>
+          <div className={styles.contactSide}>
             <h1 className={styles.contactTitle}>
               <Phrases>{w.contact}</Phrases>
             </h1>
@@ -69,19 +74,22 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
               <Image className={styles.contactPhoto} src={portrait} alt="" sizes="56px" />
               <p>
                 <span className={styles.contactName}>{w.name}</span>
-                <span className={styles.contactKicker}>{t.kicker}</span>
+                <span className={styles.contactKicker}>{t.home.kicker}</span>
               </p>
             </div>
-            <p className={styles.contactNotes}>
-              {sentences(w.privacy).map((sentence, i) => (
-                <span key={i}>
-                  <Phrases>{sentence}</Phrases>
-                </span>
+            <dl className={styles.contactTerms}>
+              {t.contact.terms.map(({ term, body }) => (
+                <div key={term}>
+                  <dt>{term}</dt>
+                  <dd>
+                    <Phrases>{body}</Phrases>
+                  </dd>
+                </div>
               ))}
-            </p>
+            </dl>
           </div>
 
-          <section className={styles.contactFormSection} aria-label={w.contact}>
+          <section className={styles.contactMain} aria-label={w.contact}>
             <ContactForm lang={lang} texts={contactTexts(lang)} />
           </section>
         </div>

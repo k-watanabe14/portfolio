@@ -1,47 +1,42 @@
-.contactSplit {
+.contact {
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  isolation: isolate;
+}
+.contact::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(30% 28% at 80% 22%, color-mix(in srgb, var(--color-accent-bright) 14%, transparent), transparent),
+    radial-gradient(28% 26% at 18% 78%, color-mix(in srgb, var(--accent) 9%, transparent), transparent);
+  pointer-events: none;
+}
+.contactCard {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--accent) 8%, transparent),
-    0 50px 100px -50px color-mix(in srgb, var(--color-shadow) 55%, transparent);
+    0 0 0 1px color-mix(in srgb, var(--accent) 10%, transparent),
+    0 40px 80px -40px color-mix(in srgb, var(--color-shadow) 40%, transparent);
+  color: var(--ink);
 }
-.contactPanel {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  padding: clamp(var(--space-07), 4.5vw, var(--space-10)) clamp(var(--space-06), 4vw, var(--space-09));
-  overflow: hidden;
-  background: radial-gradient(
-    120% 80% at 0% 0%,
-    color-mix(in srgb, var(--color-accent-bright) 55%, var(--accent)),
-    var(--accent) 45%,
-    color-mix(in srgb, var(--accent) 75%, var(--color-shadow))
-  );
-  color: var(--on-fill);
-}
-.contactPanel::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  right: -7.5rem;
-  bottom: -7.5rem;
-  width: 22.5rem;
-  height: 22.5rem;
-  border-radius: var(--radius-full);
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--color-accent-bright) 70%, transparent),
-    transparent
-  );
-}
-.contactPanel :where(p, h1) {
+.contactCard :where(p, h1, dd, label) {
   word-break: keep-all;
   overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.contactSide {
+  padding: clamp(var(--space-07), 4.5vw, var(--space-10)) clamp(var(--space-06), 4vw, var(--space-09));
+  background: linear-gradient(
+    160deg,
+    var(--color-accent-soft),
+    color-mix(in srgb, var(--color-accent-soft) 40%, var(--bg))
+  );
 }
 .contactTitle {
   margin: 0;
@@ -54,13 +49,13 @@
   margin: var(--space-05) 0 0;
   font-size: var(--text-base);
   line-height: 1.8;
-  color: color-mix(in srgb, var(--on-fill) 86%, transparent);
+  color: var(--color-secondary);
 }
 .contactWho {
   display: flex;
   align-items: center;
   gap: var(--space-04);
-  margin: var(--space-10) 0 var(--space-09);
+  margin-top: var(--space-08);
 }
 .contactWho p {
   display: grid;
@@ -72,7 +67,9 @@
   height: 3.5rem;
   border-radius: var(--radius-full);
   object-fit: cover;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--on-fill) 30%, transparent);
+  box-shadow:
+    0 0 0 3px var(--bg),
+    0 6px 16px -6px color-mix(in srgb, var(--color-shadow) 40%, transparent);
 }
 .contactName {
   font-size: var(--text-base);
@@ -80,27 +77,26 @@
 }
 .contactKicker {
   font-size: var(--text-sm);
-  color: color-mix(in srgb, var(--on-fill) 82%, transparent);
+  color: var(--muted);
 }
-.contactNotes {
+.contactTerms {
   display: grid;
-  gap: var(--space-02);
-  margin: auto 0 0;
-  padding-top: var(--space-06);
-  border-top: 1px solid color-mix(in srgb, var(--on-fill) 22%, transparent);
+  gap: var(--space-05);
+  margin: var(--space-08) 0 0;
+}
+.contactTerms dt {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent);
+}
+.contactTerms dd {
+  margin: var(--space-02) 0 0;
   font-size: var(--text-sm);
   line-height: 1.8;
-  color: color-mix(in srgb, var(--on-fill) 86%, transparent);
 }
-.contactFormSection :where(p, label) {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-  text-wrap: pretty;
-}
-.contactFormSection {
+.contactMain {
   display: grid;
   padding: clamp(var(--space-07), 4.5vw, var(--space-10)) clamp(var(--space-06), 4vw, var(--space-09));
-  color: var(--ink);
 }
 .contactForm {
   display: grid;
@@ -189,8 +185,24 @@
   margin: 0;
   color: var(--color-error);
 }
+.formFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-05) var(--space-07);
+}
+.formPrivacy {
+  display: grid;
+  flex: 1 1 18rem;
+  gap: var(--space-01);
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  color: var(--muted);
+}
 .formSend {
-  justify-self: start;
+  flex: none;
   min-width: min(16em, 100%);
   box-shadow: 0 16px 30px -14px color-mix(in srgb, var(--accent) 70%, transparent);
 }
@@ -213,8 +225,10 @@
 
 .formDone {
   display: grid;
-  justify-items: start;
+  justify-items: center;
   align-content: center;
+  padding-block: var(--space-07);
+  text-align: center;
   gap: var(--space-05);
 }
 .doneMark {
@@ -268,6 +282,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: var(--space-04) var(--space-07);
   margin-top: var(--space-06);
 }
@@ -309,17 +324,14 @@
   }
 }
 @media (max-width: 1055px) {
-  .contactSplit {
+  .contactCard {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .contactWho {
-    margin-top: var(--space-07);
-  }
-  .formSend {
-    justify-self: stretch;
   }
 }
 @media (max-width: 671px) {
+  .formSend {
+    flex: 1 1 100%;
+  }
   .contactForm {
     grid-template-columns: minmax(0, 1fr);
   }
