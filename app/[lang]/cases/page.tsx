@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { caseStudies, content } from "@/lib/content";
 import { isLanguage } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { Page, PageTitle } from "../_components/site";
-import { CasePhoto } from "../_components/case-photo";
 import { Phrases } from "../_components/phrases";
 import { CaseIndex } from "./case-index";
 import ui from "../_components/site.module.css";
@@ -29,7 +29,15 @@ export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
     summary: c.summary,
     period: w.dates(c.from, c.to),
     role: c.role,
-    thumb: <CasePhoto slug={c.slug} sizes="(max-width: 671px) 100vw, (max-width: 1100px) 50vw, 360px" />,
+    thumb: (
+      <Image
+        src={`/images/cases/demo/${c.slug}-${lang}.jpg`}
+        alt=""
+        width={1600}
+        height={900}
+        sizes="(max-width: 671px) 100vw, 540px"
+      />
+    ),
   }));
 
   return (
