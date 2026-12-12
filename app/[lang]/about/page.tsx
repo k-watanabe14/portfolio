@@ -105,6 +105,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                     <span className={styles.mask}>
                       <span>
                         <Phrases>{p.name}</Phrases>
+                        {p.note ? <span className={styles.note}> {p.note}</span> : null}
                       </span>
                     </span>
                   </h3>

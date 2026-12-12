@@ -3,7 +3,7 @@ import Image, { type StaticImageData } from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Fragment, type CSSProperties } from "react";
-import { career, careerSteps, caseStudy, content } from "@/lib/content";
+import { career, careerName, careerSteps, caseStudy, content } from "@/lib/content";
 import { isLanguage } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
@@ -75,7 +75,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                     style={{ "--i": i } as CSSProperties}
                   >
                     <span className={styles.careerYear}>{career[step].from}</span>
-                    <span className={styles.careerName}>{about.career[step].name}</span>
+                    <span className={styles.careerName}>{careerName(lang, about.career[step])}</span>
                   </li>
                 ))}
               </ol>

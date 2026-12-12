@@ -36,7 +36,8 @@ export const en: Content = {
         role: "Project leader for internal systems",
       },
       ibm: {
-        name: "IBM Japan (secondment)",
+        name: "IBM Japan",
+        note: "secondment",
         role: "Development and presales of a machine learning product",
       },
       accenture: {

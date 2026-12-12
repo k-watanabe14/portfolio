@@ -35,7 +35,8 @@ export const ja: Content = {
         role: "社内システム構築のプロジェクトリーダー",
       },
       ibm: {
-        name: "日本 IBM（出向）",
+        name: "日本 IBM",
+        note: "出向",
         role: "機械学習を使った製品の開発とプリセールス",
       },
       accenture: {
