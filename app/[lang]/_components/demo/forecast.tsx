@@ -50,8 +50,6 @@ const text = byLanguage(
     down: "減らす",
     partsChart: (day: string) =>
       `予測を、ベースの推移と、週と年の周期・祝日・イベントの効果に分けた折れ線と棒。選んだ日は${day}`,
-    low: "少",
-    high: "多",
     store: (s: string) => `店舗${s}`,
     product: (p: string) => `商品${p}`,
     cellLabel: (p: string, day: string, v: number) => `商品${p}・${day}：${v}`,
@@ -106,8 +104,6 @@ const text = byLanguage(
       down: "Subtracts",
       partsChart: (day: string) =>
         `Forecast split into the base trend and weekly, yearly, holiday and event effects. Selected day: ${day}`,
-      low: "Low",
-      high: "High",
       store: (s: string) => `Store ${s}`,
       product: (p: string) => `Product ${p}`,
       cellLabel: (p: string, day: string, v: number) => `Product ${p}, ${day}: ${v}`,
@@ -124,7 +120,7 @@ const text = byLanguage(
       end: "+7 days",
       range: "P10–P90",
       span: (a: number, b: number) => `${a}–${b}`,
-      week: "Next 7 days",
+      week: "7-day total",
       breakdown: "Error breakdown",
       causes: ["New items", "Events", "Stockouts"],
       other: "Other",
@@ -139,13 +135,6 @@ const text = byLanguage(
 );
 
 type Text = (typeof text)["ja"];
-
-const heatPool = [stateAt(TODAY - 1), stateAt(TODAY)].flatMap((st) => st.cells.flat().flatMap((x) => x.p50));
-const heatLo = Math.min(...heatPool);
-const heatHi = Math.max(...heatPool);
-const mixOf = (v: number) => Math.sqrt(Math.min(1, Math.max(0, (v - heatLo) / (heatHi - heatLo))));
-const heat = ["#eef3fa", "#dbe6f4", "#c2d4ec", "#9fbbe0", "#6f95cc", "#3f6db0", "#2a5596", "#1b3f75"];
-const stepOf = (v: number) => Math.min(heat.length - 1, Math.floor(mixOf(v) * heat.length));
 
 type Cell = readonly [number, number];
 
@@ -813,15 +802,10 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                       <i />
                       {t.causes[0]}
                     </span>
-                    <span className={styles.scale}>
-                      {t.low}
-                      <i />
-                      {t.high}
-                    </span>
                   </span>
                 </div>
                 <div className={styles.heat}>
-                  <span />
+                  <span className={styles.corner} />
                   {days.map((iso, j) => {
                     const [wd, dd] = t.dayHead(iso);
                     return (
@@ -838,6 +822,7 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                       </span>
                     );
                   })}
+                  <span className={cx(styles.colHead, styles.colTotal)}>{t.week}</span>
                   {productIds.map((pid, i) => {
                     const own = view.cells[r][i];
                     return [
@@ -846,6 +831,7 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                         className={cx(
                           styles.rowHead,
                           i === c && styles.headOn,
+                          i === c && styles.rowOn,
                           i === NEW && view.fresh && styles.rowNew,
                         )}
                       >
@@ -858,18 +844,17 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                         const now = reached(i, j);
                         const x = stateAt(busy && !now ? day - 1 : day).cells[r][i];
                         const v = x.p50[j];
-                        const step = stepOf(v);
                         return (
                           <button
                             key={`${pid}${j}-${r}-${runs}-${now ? 1 : 0}`}
                             type="button"
                             className={cx(
                               styles.cell,
-                              step >= 5 && styles.cellDark,
+                              i === c && styles.rowOn,
+                              isHolidayDate(iso) && styles.cellHoliday,
                               i === c && j === k && styles.cellOn,
                               now && styles.flash,
                             )}
-                            style={{ "--heat": heat[step] }}
                             onClick={() => pick(i, j)}
                             aria-label={t.cellLabel(pid, t.dayName(j, iso), v)}
                             aria-pressed={i === c && j === k}
@@ -879,6 +864,9 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                           </button>
                         );
                       }),
+                      <span key={`${pid}-total`} className={cx(styles.total, i === c && styles.rowOn)}>
+                        {own.p50.reduce((a, b) => a + b, 0)}
+                      </span>,
                     ];
                   })}
                   {phase === "busy" ? <span key={runs} className={styles.sweep} aria-hidden="true" /> : null}
