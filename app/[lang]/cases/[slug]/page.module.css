@@ -619,65 +619,6 @@
   font-weight: 700;
 }
 
-/* 最初の2週間 */
-.first {
-  margin-top: var(--space-12);
-  padding: var(--space-08);
-  border-radius: var(--radius-lg);
-  background: var(--accent-soft);
-}
-.firstHead {
-  margin: 0 0 var(--space-07);
-  font-size: var(--text-2xl);
-  font-weight: 800;
-  line-height: 1.4;
-}
-.firstSteps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-07);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  counter-reset: none;
-}
-.firstSteps li {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: var(--space-03);
-}
-.firstSteps li + li::before {
-  content: "";
-  position: absolute;
-  top: 18px;
-  right: calc(100% + var(--space-03));
-  width: calc(var(--space-07) - var(--space-03) * 2);
-  height: 2px;
-  background: color-mix(in srgb, var(--accent) 35%, transparent);
-}
-.firstNo {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-full);
-  background: var(--accent);
-  color: var(--on-fill);
-  font-weight: 800;
-}
-.firstTitle {
-  margin: var(--space-02) 0 0;
-  font-size: var(--text-md);
-  font-weight: 700;
-}
-.firstBody {
-  margin: 0;
-  font-size: var(--text-sm);
-  line-height: 1.8;
-  color: var(--color-secondary);
-}
-
 /* お問い合わせと前後の事例 */
 .contact {
   margin-top: var(--space-12);
@@ -761,14 +702,12 @@
   }
   .casePage[data-motion] .change,
   .casePage[data-motion] .hard,
-  .casePage[data-motion] .stackFlow > li,
-  .casePage[data-motion] .firstSteps li {
+  .casePage[data-motion] .stackFlow > li {
     transition: translate 0.8s var(--ease) calc(0.15s + var(--i) * 0.1s);
   }
   .casePage[data-motion] .changes:not([data-in]) .change,
   .casePage[data-motion] .row:not([data-in]) .hard,
-  .casePage[data-motion] .stack:not([data-in]) .stackFlow > li,
-  .casePage[data-motion] .first:not([data-in]) .firstSteps li {
+  .casePage[data-motion] .stack:not([data-in]) .stackFlow > li {
     translate: 0 16px;
   }
   .casePage[data-motion] .hard {
@@ -983,29 +922,6 @@
   }
   .stackPair {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .first {
-    padding: var(--space-06);
-  }
-  .firstHead {
-    font-size: var(--text-xl);
-  }
-  .firstSteps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-06);
-  }
-  .firstSteps li {
-    grid-template-columns: 36px minmax(0, 1fr);
-    column-gap: var(--space-05);
-  }
-  .firstNo {
-    grid-row: span 2;
-  }
-  .firstTitle {
-    margin: 5px 0 0;
-  }
-  .firstSteps li + li::before {
-    display: none;
   }
   .contact {
     margin-top: var(--space-10);

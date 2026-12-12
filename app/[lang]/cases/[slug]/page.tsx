@@ -12,7 +12,6 @@ import {
   Contact,
   Crumb,
   Demo,
-  FirstSteps,
   Hard,
   Head,
   Neighbors,
@@ -64,7 +63,6 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
         <Hard lang={lang} c={c} />
         <Notes c={c} />
         <Role lang={lang} c={c} />
-        <FirstSteps lang={lang} c={c} steps={text.firstSteps?.[c.area]} />
         <Contact lang={lang} body={text.contact.description} />
         <Neighbors lang={lang} previous={previous} next={next} />
       </Shell>

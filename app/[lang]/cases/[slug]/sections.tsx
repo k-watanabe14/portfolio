@@ -333,39 +333,6 @@ export function Role({ lang, c }: { lang: Language; c: CaseStudy }) {
   );
 }
 
-export function FirstSteps({
-  lang,
-  c,
-  steps,
-}: {
-  lang: Language;
-  c: CaseStudy;
-  steps?: { title: string; body: string }[];
-}) {
-  if (!steps) return null;
-  const w = words[lang];
-  return (
-    <section className={s.first} aria-labelledby="first-steps" data-reveal>
-      <h2 id="first-steps" className={s.firstHead}>
-        <Phrases>{w.firstSteps(w.areaNames[c.area])}</Phrases>
-      </h2>
-      <ol className={s.firstSteps}>
-        {steps.map((x, i) => (
-          <li key={x.title} style={{ "--i": i } as CSSProperties}>
-            <span className={s.firstNo} aria-hidden="true">
-              {i + 1}
-            </span>
-            <h3 className={s.firstTitle}>{x.title}</h3>
-            <p className={s.firstBody}>
-              <Text>{x.body}</Text>
-            </p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
 export function Contact({ lang, body }: { lang: Language; body: string }) {
   const w = words[lang];
   return (

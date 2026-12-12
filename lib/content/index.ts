@@ -233,7 +233,6 @@ export type Content = {
   contact: { description: string; terms: { icon: TermIcon; term: string; value: string; detail?: string }[] };
   casesLead: string;
   cases: Record<Slug, CaseText>;
-  firstSteps?: Record<Area, { title: string; body: string }[]>;
 };
 
 const contents: Record<Language, Content> = { ja, en };
