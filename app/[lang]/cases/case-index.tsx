@@ -171,7 +171,7 @@ function CaseList({ lang, shown }: { lang: Language; shown: CaseIndexItem[] }) {
           {shown.map((c) => (
             <div key={c.slug} data-on={c.slug === active || undefined}>
               <Still src={c.still} sizes="600px" />
-              <CaseFoot>{c.title}</CaseFoot>
+              <CaseFoot arrow={false}>{c.title}</CaseFoot>
             </div>
           ))}
         </div>
