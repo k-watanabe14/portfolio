@@ -181,7 +181,7 @@ export function StackFigure({ lang, stack }: { lang: Language; stack: Stack }) {
               data-step={i}
               data-host-start={span && i === span[0] ? "" : undefined}
               className={Array.isArray(step) ? s.stackPair : undefined}
-              style={{ "--col": i + 1 }}
+              style={{ "--col": i + 1, "--i": i }}
             >
               {Array.isArray(step) ? (
                 step.map((n) => <Node key={n.role} lang={lang} n={n} />)
@@ -247,6 +247,12 @@ export function StackFigure({ lang, stack }: { lang: Language; stack: Stack }) {
             </text>
           ))}
         </svg>
+        {/* 処理の流れを、点が1つ矢印をたどって見せる。動きは CSS が決める */}
+        {art.wires
+          .filter((w) => w.kind === "flow")
+          .map((w, k) => (
+            <span key={k} className={f.dot} style={{ offsetPath: `path("${w.d}")`, "--k": k }} aria-hidden="true" />
+          ))}
       </div>
     </div>
   );
