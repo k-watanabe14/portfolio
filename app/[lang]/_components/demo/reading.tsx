@@ -1,11 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useId, useRef, useState, type CSSProperties } from "react";
 import { cx } from "@/lib/cx";
 import { byLanguage, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
 import { Glyph } from "./glyph";
-import { Stage, type Script } from "./stage";
+import { Stage, Status, useClock, type Script } from "./stage";
 import {
   checks,
   docs,
@@ -190,16 +190,8 @@ export function ReadingDemo({ lang }: { lang: Language }) {
   const [savedDocs, setSavedDocs] = useState<number[]>([]);
   const [toast, setToast] = useState(0);
   const root = useRef<HTMLDivElement>(null);
-  const timers = useRef<number[]>([]);
-
-  const later = useCallback((ms: number, fn: () => void) => {
-    timers.current.push(window.setTimeout(fn, ms));
-  }, []);
-  const clear = useCallback(() => {
-    timers.current.forEach((n) => clearTimeout(n));
-    timers.current = [];
-  }, []);
-  useEffect(() => clear, [clear]);
+  const timer = useClock();
+  const { later, clear } = timer;
 
   const r = readings[doc];
   const m = merges[doc];
@@ -338,7 +330,7 @@ export function ReadingDemo({ lang }: { lang: Language }) {
     c.shown === null ? "—" : c.key === "term" ? t.days(c.shown) : money(c.shown);
 
   return (
-    <Stage lang={lang} caption={t.caption} script={script} reset={reset}>
+    <Stage lang={lang} caption={t.caption} clock={timer} script={script} reset={reset}>
       <div ref={root} className={styles.wrap}>
         <Browser address={t.address} className={styles.window}>
           <div className={styles.head}>
@@ -378,10 +370,10 @@ export function ReadingDemo({ lang }: { lang: Language }) {
             <div className={styles.viewer}>
               <Paper doc={docs[doc]} phase={phase} hot={hot} onHot={setHot} labels={t.labels} key={`doc-${doc}`} />
               {toast ? (
-                <span key={`toast-${toast}`} className={styles.toast} role="status">
+                <Status key={`toast-${toast}`} className={styles.toast}>
                   <Glyph name="check" stroke={2.6} />
                   {t.saved}
-                </span>
+                </Status>
               ) : null}
             </div>
             <div className={styles.panel}>

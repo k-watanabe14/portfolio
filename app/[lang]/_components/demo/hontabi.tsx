@@ -1,11 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
+import { useCallback, useRef, useState, type MouseEvent } from "react";
 import { cx } from "@/lib/cx";
 import { byLanguage, type Language } from "@/lib/languages";
 import { Phone } from "./devices";
 import { Glyph } from "./glyph";
-import { Stage, type Script } from "./stage";
+import { Stage, useClock, type Script } from "./stage";
 import styles from "./hontabi.module.css";
 
 const text = byLanguage(
@@ -170,17 +170,10 @@ export function HontabiDemo({ lang }: { lang: Language }) {
   const [focus, setFocus] = useState<Side>("member");
   const [dev, setDev] = useState(-1);
   const [shipped, setShipped] = useState(0);
-  const timers = useRef<number[]>([]);
+  const timer = useClock();
+  const { later, clear } = timer;
   const jump = useRef<number>(undefined);
   const flowId = useRef(0);
-
-  const later = useCallback((ms: number, fn: () => void) => {
-    const id = window.setTimeout(fn, ms);
-    timers.current.push(id);
-    return id;
-  }, []);
-
-  useEffect(() => () => timers.current.forEach((id) => clearTimeout(id)), []);
 
   const send = useCallback(
     (path: Path, arrive?: () => void) => {
@@ -210,7 +203,7 @@ export function HontabiDemo({ lang }: { lang: Language }) {
 
   const cancel = () => {
     setSigned(false);
-    clearTimeout(jump.current);
+    timer.cancel(jump.current);
     send("up", () => setRoster((r) => r.filter((p) => !p.you)));
   };
 
@@ -249,8 +242,7 @@ export function HontabiDemo({ lang }: { lang: Language }) {
   };
 
   const reset = useCallback(() => {
-    timers.current.forEach((id) => clearTimeout(id));
-    timers.current = [];
+    clear();
     setRoster(startRoster(t));
     setSigned(false);
     setScreen("event");
@@ -263,7 +255,7 @@ export function HontabiDemo({ lang }: { lang: Language }) {
     setFocus("member");
     setDev(-1);
     setShipped(0);
-  }, [t]);
+  }, [t, clear]);
 
   const script = useCallback(
     async (s: Script) => {
@@ -284,11 +276,13 @@ export function HontabiDemo({ lang }: { lang: Language }) {
     [runDev],
   );
 
-  const bring = (side: Side) => (e: MouseEvent) => {
+  // 狭い幅では2台が重なる。後ろに描かれている側への最初のクリックは、手前に出すだけにする。並んでいるときは、そのまま押させる
+  const bring = (side: Side) => (e: MouseEvent<HTMLElement>) => {
     if (focus === side) return;
+    setFocus(side);
+    if (getComputedStyle(e.currentTarget).zIndex !== "1") return;
     e.preventDefault();
     e.stopPropagation();
-    setFocus(side);
   };
 
   const waiting = roster.filter((p) => !p.done);
@@ -297,7 +291,7 @@ export function HontabiDemo({ lang }: { lang: Language }) {
   const flowClass = flow ? pathClass[flow.path] : undefined;
 
   return (
-    <Stage lang={lang} caption={t.caption} pointer="touch" script={script} reset={reset}>
+    <Stage lang={lang} caption={t.caption} clock={timer} pointer="touch" script={script} reset={reset}>
       <div className={cx(styles.scene, focus === "staff" && styles.staffFront)}>
         <div className={styles.arch}>
           <div className={cx(styles.live, flowClass)} key={flow?.id ?? 0} aria-hidden="true">

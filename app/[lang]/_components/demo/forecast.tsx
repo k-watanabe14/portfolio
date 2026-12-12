@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { cx } from "@/lib/cx";
 import { byLanguage, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
@@ -17,7 +17,7 @@ import {
   type Series,
 } from "./forecast-data";
 import { Glyph } from "./glyph";
-import { Stage, type Script } from "./stage";
+import { Stage, useClock, type Script } from "./stage";
 import styles from "./forecast.module.css";
 
 const text = byLanguage(
@@ -468,16 +468,8 @@ export function ForecastDemo({ lang }: { lang: Language }) {
   const [after, setAfter] = useState(false);
   const [call, setCall] = useState<"idle" | "busy" | "done">("idle");
   const [callId, setCallId] = useState(0);
-  const timers = useRef<number[]>([]);
-
-  const later = useCallback((ms: number, fn: () => void) => {
-    timers.current.push(window.setTimeout(fn, ms));
-  }, []);
-  const clear = useCallback(() => {
-    timers.current.forEach((id) => clearTimeout(id));
-    timers.current = [];
-  }, []);
-  useEffect(() => clear, [clear]);
+  const timer = useClock();
+  const { later, clear } = timer;
 
   const run = useCallback(() => {
     clear();
@@ -540,7 +532,7 @@ export function ForecastDemo({ lang }: { lang: Language }) {
   const sum = s.p50.reduce((a, b) => a + b, 0);
 
   return (
-    <Stage lang={lang} caption={t.caption} script={script} reset={reset}>
+    <Stage lang={lang} caption={t.caption} clock={timer} script={script} reset={reset}>
       <Browser address={t.address} className={styles.window}>
         <div className={styles.shell}>
           <span className={styles.rail} aria-hidden="true">

@@ -6,6 +6,14 @@
 .stage[data-paused] * {
   animation-play-state: paused !important;
 }
+/* 「動きを減らす」設定で、台本を一瞬で流しているあいだは、動きを途中で見せずに終わりへ飛ばす */
+.stage[data-skipping] *,
+.stage[data-skipping] *::before,
+.stage[data-skipping] *::after {
+  transition: none !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+}
 :where(.stage) button {
   font: inherit;
   letter-spacing: inherit;

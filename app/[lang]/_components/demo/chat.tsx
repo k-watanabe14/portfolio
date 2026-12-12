@@ -15,7 +15,7 @@ import { byLanguage, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
 import { Glyph } from "./glyph";
 import { search, type Part, type Result } from "./chat-search";
-import { Stage, type Script } from "./stage";
+import { Stage, useClock, type Script } from "./stage";
 import styles from "./chat.module.css";
 
 type Turn = { q: string; r: Result; phase: "search" | "write" | "done"; found: number; shown: number };
@@ -122,17 +122,9 @@ export function ChatDemo({ lang }: { lang: Language }) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
   const [cite, setCite] = useState<{ turn: number; n: number } | null>(null);
-  const timers = useRef<number[]>([]);
   const log = useRef<HTMLDivElement>(null);
-
-  const later = useCallback((ms: number, fn: () => void) => {
-    timers.current.push(window.setTimeout(fn, ms));
-  }, []);
-  const clear = useCallback(() => {
-    timers.current.forEach((id) => clearTimeout(id));
-    timers.current = [];
-  }, []);
-  useEffect(() => clear, [clear]);
+  const timer = useClock();
+  const { later, clear } = timer;
 
   useEffect(() => {
     const el = log.current;
@@ -196,7 +188,7 @@ export function ChatDemo({ lang }: { lang: Language }) {
   const follow = t.suggest.map((q, i) => ({ q, i })).filter(({ q }) => !asked.has(q));
 
   return (
-    <Stage lang={lang} caption={t.caption} script={script} reset={reset}>
+    <Stage lang={lang} caption={t.caption} clock={timer} script={script} reset={reset}>
       <Browser address={t.address} className={styles.window}>
         <div className={styles.app}>
           <aside className={styles.side}>

@@ -6,7 +6,7 @@ import { byLanguage, type Language } from "@/lib/languages";
 import { Tablet } from "./devices";
 import { smooth } from "./forecast-model";
 import { Glyph } from "./glyph";
-import { Stage, type Script } from "./stage";
+import { Stage, Status, useClock, type Script } from "./stage";
 import styles from "./order.module.css";
 
 const text = byLanguage(
@@ -222,9 +222,9 @@ export function OrderDemo({ lang }: { lang: Language }) {
   const [qty, setQty] = useState<(number | null)[]>(() => items.map(() => null));
   const [done, setDone] = useState<number[]>([]);
   const [toast, setToast] = useState(0);
-  const timer = useRef<number>(undefined);
+  const timer = useClock();
+  const toastAt = useRef<number>(undefined);
   const list = useRef<HTMLDivElement>(null);
-  useEffect(() => () => clearTimeout(timer.current), []);
   useEffect(() => {
     const box = list.current;
     const row = box?.querySelector<HTMLElement>(`[data-demo="row-${pick}"]`);
@@ -254,8 +254,8 @@ export function OrderDemo({ lang }: { lang: Language }) {
   };
   const send = () => {
     setToast((n) => n + 1);
-    clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setToast(0), 2200);
+    timer.cancel(toastAt.current);
+    toastAt.current = timer.later(2200, () => setToast(0));
   };
 
   const reset = useCallback(() => {
@@ -291,7 +291,7 @@ export function OrderDemo({ lang }: { lang: Language }) {
   const diff = amount - rec;
 
   return (
-    <Stage lang={lang} caption={t.caption} script={script} reset={reset}>
+    <Stage lang={lang} caption={t.caption} clock={timer} script={script} reset={reset}>
       <div className={styles.scene}>
         <Tablet time="16:20" className={styles.device}>
           <div className={styles.app}>
@@ -319,7 +319,7 @@ export function OrderDemo({ lang }: { lang: Language }) {
               </button>
             </div>
             <div className={styles.body}>
-              <div className={styles.list} role="list" ref={list}>
+              <div className={styles.list} ref={list}>
                 <span className={styles.listHead} aria-hidden="true">
                   <span>{t.product}</span>
                   <span>{t.trend}</span>
@@ -333,7 +333,6 @@ export function OrderDemo({ lang }: { lang: Language }) {
                     <button
                       key={i}
                       type="button"
-                      role="listitem"
                       className={cx(styles.row, pick === i && styles.rowOn, done.includes(i) && styles.rowDone)}
                       onClick={() => setPick(i)}
                       data-demo={`row-${i}`}
@@ -443,10 +442,10 @@ export function OrderDemo({ lang }: { lang: Language }) {
               </div>
             </div>
             {toast ? (
-              <span key={toast} className={styles.toast} role="status">
+              <Status key={toast} className={styles.toast}>
                 <Glyph name="check" stroke={2.6} />
                 {t.sent(done.length)}
-              </span>
+              </Status>
             ) : null}
           </div>
         </Tablet>

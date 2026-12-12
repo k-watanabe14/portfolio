@@ -7,7 +7,7 @@ import { byLanguage, type Language } from "@/lib/languages";
 import photo from "@/public/images/cases/occupancy.jpg";
 import { Browser } from "./devices";
 import { Glyph } from "./glyph";
-import { Stage, type Script } from "./stage";
+import { Stage, Status, useClock, type Script } from "./stage";
 import styles from "./occupancy.module.css";
 
 const text = byLanguage(
@@ -369,18 +369,10 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
   const app = useRef<HTMLDivElement>(null);
   const count = useRef<HTMLElement>(null);
   const roomA = useRef<HTMLButtonElement>(null);
-  const timers = useRef<number[]>([]);
   const clockOn = useRef(false);
   const noticeRef = useRef<RoomId | undefined>(undefined);
-
-  const later = useCallback((ms: number, fn: () => void) => {
-    timers.current.push(window.setTimeout(fn, ms));
-  }, []);
-  const clear = useCallback(() => {
-    timers.current.forEach((id) => clearTimeout(id));
-    timers.current = [];
-  }, []);
-  useEffect(() => clear, [clear]);
+  const timer = useClock();
+  const { later, clear } = timer;
 
   const send = useCallback(() => {
     const box = app.current?.getBoundingClientRect();
@@ -469,7 +461,7 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
   }, [notice]);
 
   return (
-    <Stage lang={lang} caption={t.caption} script={script} reset={reset}>
+    <Stage lang={lang} caption={t.caption} clock={timer} script={script} reset={reset}>
       <Browser address={t.address} className={styles.window}>
         <div className={styles.app} ref={app}>
           <div className={styles.bar}>
@@ -648,7 +640,7 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
                   );
                 })}
                 {notice && acNow(notice) ? (
-                  <span className={styles.notice} role="status">
+                  <Status className={styles.notice}>
                     <span className={styles.noticeText}>
                       <span className={styles.noticeDot} aria-hidden="true" />
                       {t.empty(t.rooms[notice])}
@@ -662,7 +654,7 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
                       <Fan state="off" />
                       {t.stopAc}
                     </button>
-                  </span>
+                  </Status>
                 ) : null}
               </div>
 

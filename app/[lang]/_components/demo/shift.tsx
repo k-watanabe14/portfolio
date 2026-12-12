@@ -5,7 +5,7 @@ import { cx } from "@/lib/cx";
 import { byLanguage, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
 import { Glyph } from "./glyph";
-import { Stage, type Script } from "./stage";
+import { Stage, Status, useClock, type Script } from "./stage";
 import styles from "./shift.module.css";
 
 type Who = "A" | "B" | "C" | "D" | "E" | "F";
@@ -406,16 +406,8 @@ export function ShiftDemo({ lang }: { lang: Language }) {
   const [checked, setChecked] = useState(0);
   const [fresh, setFresh] = useState<Record<string, number>>({});
   const slot = useRef<HTMLSpanElement>(null);
-  const timers = useRef<number[]>([]);
-
-  const later = useCallback((ms: number, fn: () => void) => {
-    timers.current.push(window.setTimeout(fn, ms));
-  }, []);
-  const clear = useCallback(() => {
-    timers.current.forEach((id) => clearTimeout(id));
-    timers.current = [];
-  }, []);
-  useEffect(() => clear, [clear]);
+  const timer = useClock();
+  const { later, clear } = timer;
 
   useEffect(() => {
     if (menu === null) return;
@@ -674,7 +666,7 @@ export function ShiftDemo({ lang }: { lang: Language }) {
             : t.applied;
 
   return (
-    <Stage lang={lang} caption={t.caption} script={script} reset={reset}>
+    <Stage lang={lang} caption={t.caption} clock={timer} script={script} reset={reset}>
       <Browser address={t.address} className={styles.window}>
         <div className={cx(styles.app, lang === "en" && styles.en)}>
           <div className={styles.top}>
@@ -707,7 +699,7 @@ export function ShiftDemo({ lang }: { lang: Language }) {
             </span>
           </div>
 
-          <div className={cx(styles.status, statusTone[phase])} role="status">
+          <Status as="div" className={cx(styles.status, statusTone[phase])}>
             <span key={phase} className={cx(styles.statusIn, phase !== "idle" && styles.enter)}>
               <span className={styles.statusIcon}>
                 {phase === "absent" ? (
@@ -748,7 +740,7 @@ export function ShiftDemo({ lang }: { lang: Language }) {
                 </span>
               ) : null}
             </span>
-          </div>
+          </Status>
 
           <div className={styles.body}>
             <div className={styles.board} role="group" aria-label={t.label}>

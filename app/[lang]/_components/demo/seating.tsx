@@ -4,7 +4,7 @@ import { useCallback, useEffect, useReducer, type CSSProperties } from "react";
 import { cx } from "@/lib/cx";
 import { byLanguage, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
-import { Stage, type Script } from "./stage";
+import { Stage, useClock, type Script } from "./stage";
 import styles from "./seating.module.css";
 
 const text = byLanguage(
@@ -287,30 +287,27 @@ export function SeatingDemo({ lang }: { lang: Language }) {
   const t = text[lang];
   const [state, dispatch] = useReducer(reducer, initial);
   const { kiosk, minute } = state;
+  const timer = useClock();
 
   useEffect(() => {
-    let id = 0;
+    let id: number | undefined;
     if (kiosk.screen === "search") {
-      id = window.setTimeout(() => dispatch({ type: "decide", id: kiosk.id }), kiosk.fast ? 520 : 950);
+      id = timer.later(kiosk.fast ? 520 : 950, () => dispatch({ type: "decide", id: kiosk.id }));
     } else if (kiosk.screen === "seat" || kiosk.screen === "called") {
-      id = window.setTimeout(() => dispatch({ type: "home", id: kiosk.id }), kiosk.fast ? 1250 : 2300);
+      id = timer.later(kiosk.fast ? 1250 : 2300, () => dispatch({ type: "home", id: kiosk.id }));
     }
-    return () => clearTimeout(id);
-  }, [kiosk]);
+    return () => timer.cancel(id);
+  }, [kiosk, timer]);
 
   const pending = state.holds[0];
   const until = pending ? (activeAt(state, pending.table)?.end ?? minute) - minute : 0;
   useEffect(() => {
     if (!pending) return;
-    const id = window.setTimeout(
-      () =>
-        dispatch(
-          until > 0 ? { type: "tick", by: Math.max(1, Math.ceil(until / 3)) } : { type: "call", id: pending.id },
-        ),
-      until > 0 ? 650 : 750,
+    const id = timer.later(until > 0 ? 650 : 750, () =>
+      dispatch(until > 0 ? { type: "tick", by: Math.max(1, Math.ceil(until / 3)) } : { type: "call", id: pending.id }),
     );
-    return () => clearTimeout(id);
-  }, [pending, until]);
+    return () => timer.cancel(id);
+  }, [pending, until, timer]);
 
   const reset = useCallback(() => dispatch({ type: "reset" }), []);
 
@@ -361,7 +358,7 @@ export function SeatingDemo({ lang }: { lang: Language }) {
           : t.seated;
 
   return (
-    <Stage lang={lang} caption={t.caption} pointer="touch" script={script} reset={reset}>
+    <Stage lang={lang} caption={t.caption} clock={timer} pointer="touch" script={script} reset={reset}>
       <div className={styles.scene}>
         <div className={styles.kioskSide}>
           <div className={styles.kiosk}>

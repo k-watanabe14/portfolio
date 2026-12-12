@@ -24,7 +24,7 @@ import {
   type Item,
   type Result,
 } from "./platform-data";
-import { Stage, type Script } from "./stage";
+import { Stage, useClock, type Script } from "./stage";
 import styles from "./platform.module.css";
 
 type Down = { name: string; before: string; now: string; pct: number };
@@ -204,16 +204,8 @@ export function PlatformDemo({ lang }: { lang: Language }) {
   const [paths, setPaths] = useState<string[]>([]);
   const canvas = useRef<HTMLDivElement>(null);
   const chat = useRef<HTMLDivElement>(null);
-  const timers = useRef<number[]>([]);
-
-  const later = useCallback((ms: number, fn: () => void) => {
-    timers.current.push(window.setTimeout(fn, ms));
-  }, []);
-  const clear = useCallback(() => {
-    timers.current.forEach((id) => clearTimeout(id));
-    timers.current = [];
-  }, []);
-  useEffect(() => clear, [clear]);
+  const timer = useClock();
+  const { later, clear } = timer;
 
   useLayoutEffect(() => {
     const el = canvas.current;
@@ -395,7 +387,7 @@ export function PlatformDemo({ lang }: { lang: Language }) {
   );
 
   return (
-    <Stage lang={lang} caption={t.caption} script={script} reset={reset}>
+    <Stage lang={lang} caption={t.caption} clock={timer} script={script} reset={reset}>
       <Browser address={t.address} className={styles.window}>
         <div className={styles.bar}>
           <span className={styles.name}>

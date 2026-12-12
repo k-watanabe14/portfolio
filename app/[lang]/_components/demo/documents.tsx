@@ -1,11 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import { byLanguage, type Language } from "@/lib/languages";
 import { Browser } from "./devices";
 import { Glyph } from "./glyph";
-import { Stage, type Script } from "./stage";
+import { Stage, useClock, type Script } from "./stage";
 import { centerTerm, cooccur, dotStyles, type Model, type Prepared } from "./documents-model";
 import styles from "./documents.module.css";
 
@@ -187,16 +187,8 @@ export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared
   const [typing, setTyping] = useState(false);
   const [sel, setSel] = useState<number | null>(null);
   const [peek, setPeek] = useState<number | null>(null);
-  const timers = useRef<number[]>([]);
-
-  const later = useCallback((ms: number, fn: () => void) => {
-    timers.current.push(window.setTimeout(fn, ms));
-  }, []);
-  const clear = useCallback(() => {
-    timers.current.forEach((id) => clearTimeout(id));
-    timers.current = [];
-  }, []);
-  useEffect(() => clear, [clear]);
+  const timer = useClock();
+  const { later, clear } = timer;
 
   const q = query.trim().toLowerCase();
   const total = model.lines.length;
@@ -361,7 +353,7 @@ export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared
   );
 
   return (
-    <Stage lang={lang} caption={t.caption} script={script} reset={reset}>
+    <Stage lang={lang} caption={t.caption} clock={timer} script={script} reset={reset}>
       <Browser address={t.address} className={styles.window}>
         <div className={styles.bar}>
           <span className={styles.name}>
