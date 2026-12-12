@@ -59,7 +59,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
             <Image
               src={portrait}
               alt={home.portraitAlt}
-              sizes="(max-width: 1055px) 100vw, 480px"
+              sizes="(max-width: 1055px) 8em, 12em"
               loading="eager"
               fetchPriority="high"
             />

@@ -1,21 +1,21 @@
 .aboutIntro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-columns: 12rem minmax(0, 1fr);
   align-items: center;
-  gap: 56px;
+  gap: var(--space-10);
 }
 .aboutPhoto {
+  width: 12rem;
   margin: 0;
   overflow: hidden;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-full);
 }
 .aboutPhoto img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
   object-fit: cover;
-  object-position: 48% 50%;
 }
 .aboutText .lead {
   color: var(--ink);
@@ -277,12 +277,11 @@
 }
 @media (max-width: 1055px) {
   .aboutIntro {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-07);
   }
-  .aboutPhoto img {
-    aspect-ratio: 3 / 2;
-    object-position: 50% 25%;
+  .aboutPhoto {
+    width: 8rem;
   }
   .aboutSection {
     margin-top: 80px;
