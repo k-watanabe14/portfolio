@@ -324,7 +324,10 @@ export function Role({ lang, c }: { lang: Language; c: CaseStudy }) {
       )}
       {c.link && c.linkLabel ? (
         <p className={s.siteLink}>
-          <a href={c.link}>{c.linkLabel}</a>
+          <a href={c.link} target="_blank" rel="noopener noreferrer">
+            {c.linkLabel}
+            <span className="visually-hidden">{words[lang].external}</span>
+          </a>
         </p>
       ) : null}
     </Row>

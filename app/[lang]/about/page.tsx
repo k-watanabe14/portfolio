@@ -15,6 +15,7 @@ import portraitWide from "@/public/images/portrait-wide.jpg";
 import triathlon from "@/public/images/triathlon.jpg";
 import travel from "@/public/images/travel.jpg";
 import bookclub from "@/public/images/bookclub.jpg";
+import logo from "@/public/images/hontabi/logo.png";
 import ui from "../_components/site.module.css";
 import styles from "./page.module.css";
 
@@ -76,14 +77,9 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                 <Phrases>{t.story}</Phrases>
               </p>
               <p className={styles.hometown}>{t.hometown}</p>
-              {/* 読み終えてもこのページに戻れるよう、note は別タブで開く（本人の指示、2026-12-12） */}
-              <a className={`${ui.more} ${ui.moreExternal}`} href={site.note} target="_blank" rel="noopener noreferrer">
-                <span>{t.note}</span>
-                <span className="visually-hidden">{w.external}</span>
-                <span className={ui.arrow} aria-hidden="true">
-                  <ExternalArrow />
-                </span>
-              </a>
+              <More href={site.note} lang={lang}>
+                {t.note}
+              </More>
             </div>
           </div>
         </section>
@@ -167,18 +163,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                     </textPath>
                   </text>
                 </svg>
-                <svg
-                  className={styles.book}
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.25"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M12 6.5C10.5 5.2 8.2 4.5 3 4.5v14c5.2 0 7.5.7 9 2 1.5-1.3 3.8-2 9-2v-14c-5.2 0-7.5.7-9 2z" />
-                  <path d="M12 6.5v14" />
-                </svg>
+                <Image className={styles.logo} src={logo} alt="" sizes="104px" />
               </div>
             </div>
             <div>
@@ -241,7 +226,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
               </Link>
             </div>
             <div className={styles.pills}>
-              <a className={styles.pill} href={site.linkedin}>
+              <a className={styles.pill} href={site.linkedin} target="_blank" rel="noopener noreferrer">
                 LinkedIn
                 <span className="visually-hidden">{w.external}</span>
                 <ExternalArrow />

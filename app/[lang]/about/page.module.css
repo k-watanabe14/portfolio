@@ -253,10 +253,11 @@
 .ring text {
   fill: currentColor;
 }
-.book {
-  width: 44px;
-  height: 44px;
-  color: var(--ink);
+/* 本と旅人のロゴ（アプリのサイトと同じ画像） */
+.logo {
+  position: relative;
+  width: 104px;
+  height: auto;
 }
 .club .h2 {
   font-size: clamp(1.5rem, 2.2vw, 2rem);

@@ -61,7 +61,7 @@ export function More<T extends string>({
     );
   }
   return (
-    <a className={`${styles.more} ${styles.moreExternal}`} href={to}>
+    <a className={`${styles.more} ${styles.moreExternal}`} href={to} target="_blank" rel="noopener noreferrer">
       <span>{children}</span>
       {lang ? <span className="visually-hidden">{words[lang].external}</span> : null}
       <span className={styles.arrow} aria-hidden="true">

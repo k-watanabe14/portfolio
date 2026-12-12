@@ -76,7 +76,7 @@ export const en: Content = {
       lead: "Head of the book club Hon to Tabibito",
       body: "I have headed the club since July 2023. It meets once or twice a week. In October 2026, NHK's Ohayo Nippon aired a segment on the club.",
       link: "Hon to Tabibito website",
-      ring: "Hon to Tabibito · book club · since July 2023 · ",
+      ring: "book club · since July 2023 · once or twice a week · ",
     },
     triathlon: {
       alt: "Kazuma Watanabe cycling in a triathlon race",
