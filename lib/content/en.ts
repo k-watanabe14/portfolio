@@ -18,11 +18,11 @@ export const en: Content = {
     portraitAlt: "Photo of Kazuma Watanabe",
     consulting: {
       name: "Consulting & PM",
-      body: "I start before anyone decides whether to build anything, by working out what to do, then put together the requirements and design. I also manage the project.",
+      body: "I start by deciding what to do, then work out the approach and the requirements. I also manage the project as it runs.",
     },
     development: {
       name: "Development",
-      body: "I design and build AI and web applications.",
+      body: "I develop AI systems such as demand forecasting models and internal chatbots, and the web applications that use them.",
     },
   },
   about: {
