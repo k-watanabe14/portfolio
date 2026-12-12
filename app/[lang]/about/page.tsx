@@ -129,7 +129,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                 </li>
               ))}
             </ol>
-            {/* 学歴と資格は、経歴の下にそれぞれ1行で並べる */}
+            {/* 学歴と資格は、経歴の下に同じ幅の2列で並べ、年と名前の頭をそろえる */}
             <div className={styles.facts} data-reveal>
               {[
                 { label: w.school, items: t.school },
@@ -181,9 +181,16 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
               <p className={styles.body} data-reveal>
                 <Phrases>{t.bookclub.body}</Phrases>
               </p>
-              <More href={site.hontotabibito} lang={lang}>
+              <a
+                className={`${styles.pill} ${styles.clubLink}`}
+                href={site.hontotabibito}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {t.bookclub.link}
-              </More>
+                <span className="visually-hidden">{w.external}</span>
+                <ExternalArrow />
+              </a>
             </div>
           </div>
         </section>

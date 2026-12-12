@@ -207,9 +207,11 @@
   color: var(--color-secondary);
 }
 .factList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-03) var(--space-07);
+  flex: 1;
+  display: grid;
+  /* 経歴の行（社名の列と役割の列）と同じ割合と間隔にして、2列目の頭を役割の列にそろえる */
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-03) var(--space-08);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -217,11 +219,13 @@
 }
 /* 文字を大きくしたとき、長い名前が画面の外へ出ないよう、語の途中でも折る */
 .factList li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-03);
   min-width: 0;
   overflow-wrap: anywhere;
 }
 .factYear {
-  margin-right: var(--space-03);
   color: var(--color-secondary);
   font-variant-numeric: tabular-nums;
 }
@@ -284,6 +288,16 @@
 .body {
   margin: var(--space-07) 0 0;
   max-width: 30em;
+}
+/* 本と旅人のサイトへ。外へのリンクは、ページの下の LinkedIn と同じ丸い枠の形にそろえる */
+.club .clubLink {
+  margin-top: var(--space-08);
+  border-color: var(--color-border);
+}
+.club .clubLink:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 /* 4. 趣味。焼いた写真2枚を机に置いたように見せる。動きがあるときは、場面を止めて写真が飛んでくる */
@@ -484,7 +498,7 @@
     display: grid;
     place-items: center;
     margin: 0;
-    font-size: clamp(4rem, 15vw, 15rem);
+    font-size: clamp(3rem, 8vw, 8rem);
     font-weight: 700;
     letter-spacing: -0.03em;
     color: var(--color-layer-accent);
@@ -627,6 +641,9 @@
   .fact {
     flex-direction: column;
     gap: var(--space-04);
+  }
+  .factList {
+    grid-template-columns: minmax(0, 1fr);
   }
   .factLabel {
     width: auto;
