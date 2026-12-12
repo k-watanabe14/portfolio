@@ -1,19 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition, type CSSProperties, type ReactNode } from "react";
+import { caseStill } from "@/lib/case-stills";
 import { phases, type CaseStudy, type Phase, type StackNode } from "@/lib/content";
 import type { Language } from "@/lib/languages";
 import { words } from "@/lib/words";
-import portrait from "@/public/images/portrait.jpg";
 import { CaseFigure } from "../../_components/case-figures";
+import { ClosingBand } from "../../_components/closing-band";
 import { CalendarIcon, IndustryIcon, PersonIcon, StackIcon } from "../../_components/icons";
 import { Phrases } from "../../_components/phrases";
 import { More, Text, href } from "../../_components/site";
 import ui from "../../_components/site.module.css";
-import top from "../../page.module.css";
 import s from "./page.module.css";
-
-const still = (slug: string, lang: Language) => `/images/cases/demo/${slug}-${lang}.jpg`;
 
 export function Shell({ slug, children }: { slug: string; children: ReactNode }) {
   return (
@@ -335,23 +333,9 @@ export function Role({ lang, c }: { lang: Language; c: CaseStudy }) {
 }
 
 export function Contact({ lang, body }: { lang: Language; body: string }) {
-  const w = words[lang];
   return (
     <section className={s.contact} aria-labelledby="case-contact" data-reveal>
-      <div className={top.closingBand}>
-        <Image className={top.closingPhoto} src={portrait} alt="" sizes="112px" />
-        <div>
-          <h2 id="case-contact" className={top.closingTitle}>
-            {w.contact}
-          </h2>
-          <p className={top.closingBody}>
-            <Phrases>{body}</Phrases>
-          </p>
-        </div>
-        <More href={href(lang, "/contact")} primary>
-          {w.contact}
-        </More>
-      </div>
+      <ClosingBand lang={lang} id="case-contact" body={body} track="case" />
     </section>
   );
 }
@@ -361,7 +345,7 @@ export function Neighbors({ lang, previous, next }: { lang: Language; previous: 
   const card = (to: CaseStudy, label: string, dir: "nav-back" | "nav-forward") => (
     <Link className={s.nCard} href={href(lang, `/cases/${to.slug}`)} transitionTypes={[dir]}>
       <span className={s.nThumb}>
-        <Image src={still(to.slug, lang)} alt="" width={1600} height={900} sizes="(max-width: 671px) 128px, 540px" />
+        <Image src={caseStill(to.slug, lang)} alt="" sizes="(max-width: 671px) 128px, 540px" />
       </span>
       <span className={s.nMeta}>
         <span className={s.nDir}>{label}</span>

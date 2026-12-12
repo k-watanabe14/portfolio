@@ -3,12 +3,15 @@ import Image, { type StaticImageData } from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Fragment, type CSSProperties } from "react";
-import { career, careerName, careerSteps, caseStudy, content } from "@/lib/content";
-import { isLanguage } from "@/lib/languages";
+import { caseStill } from "@/lib/case-stills";
+import { career, careerName, careerSteps, caseStudy, content, type Slug } from "@/lib/content";
+import { cx } from "@/lib/cx";
+import { isLanguage, type Language } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { History } from "./_components/history";
 import { CaseFoot } from "./_components/case-foot";
+import { ClosingBand } from "./_components/closing-band";
 import { Phrases, phrases } from "./_components/phrases";
 import { More, Page, href } from "./_components/site";
 import { TopMotion } from "./_components/top-motion";
@@ -106,66 +109,8 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
               <Phrases>{w.service}</Phrases>
             </span>
           </h2>
-          <article className={`${styles.card} ${styles.cardMain}`} data-card style={{ "--n": 0 } as CSSProperties}>
-            <div className={styles.cardText}>
-              <span className={styles.cardNo}>01</span>
-              <h3 className={styles.cardName}>
-                <Phrases>{t.consulting.name}</Phrases>
-              </h3>
-              <p className={styles.cardBody}>
-                <Phrases>{t.consulting.body}</Phrases>
-              </p>
-            </div>
-            <ul className={styles.cardCases}>
-              {(["data-platform", "document-reading"] as const).map((slug) => (
-                <li key={slug}>
-                  <Link className={styles.caseLink} href={href(lang, `/cases/${slug}`)}>
-                    <Image
-                      className={styles.casePhoto}
-                      src={`/images/cases/demo/${slug}-${lang}.jpg`}
-                      alt=""
-                      width={1600}
-                      height={900}
-                      sizes="(max-width: 671px) 100vw, 640px"
-                    />
-                    <CaseFoot>
-                      <Phrases>{caseStudy(lang, slug).title}</Phrases>
-                    </CaseFoot>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </article>
-          <article className={styles.card} data-card style={{ "--n": 1 } as CSSProperties}>
-            <div className={styles.cardText}>
-              <span className={styles.cardNo}>02</span>
-              <h3 className={styles.cardName}>
-                <Phrases>{t.development.name}</Phrases>
-              </h3>
-              <p className={styles.cardBody}>
-                <Phrases>{t.development.body}</Phrases>
-              </p>
-            </div>
-            <ul className={styles.cardCases}>
-              {(["demand-forecasting", "generative-ai"] as const).map((slug) => (
-                <li key={slug}>
-                  <Link className={styles.caseLink} href={href(lang, `/cases/${slug}`)}>
-                    <Image
-                      className={styles.casePhoto}
-                      src={`/images/cases/demo/${slug}-${lang}.jpg`}
-                      alt=""
-                      width={1600}
-                      height={900}
-                      sizes="(max-width: 671px) 100vw, 640px"
-                    />
-                    <CaseFoot>
-                      <Phrases>{caseStudy(lang, slug).title}</Phrases>
-                    </CaseFoot>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </article>
+          <ServiceCard lang={lang} n={0} name={t.consulting.name} body={t.consulting.body} cases={services[0]} />
+          <ServiceCard lang={lang} n={1} name={t.development.name} body={t.development.body} cases={services[1]} />
         </section>
 
         <History className={styles.history} screen={library.src} count={t.people[0].value} lang={lang}>
@@ -196,23 +141,68 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
         </History>
 
         <section className={styles.closing} aria-labelledby="closing">
-          <div className={styles.closingBand} data-band>
-            <Image className={styles.closingPhoto} src={portrait} alt="" sizes="112px" />
-            <div>
-              <h2 id="closing" className={styles.closingTitle}>
-                {w.contact}
-              </h2>
-              <p className={styles.closingBody}>
-                <Phrases>{contact.description}</Phrases>
-              </p>
-            </div>
-            <More href={href(lang, "/contact")} primary track="closing">
-              {w.contact}
-            </More>
-          </div>
+          <ClosingBand
+            lang={lang}
+            id="closing"
+            body={contact.description}
+            track="closing"
+            className={styles.closingBand}
+            motion
+          />
         </section>
       </main>
     </Page>
+  );
+}
+
+// 頼めることのカードと、その下に並べる事例。上から重なっていく
+const services = [
+  ["data-platform", "document-reading"],
+  ["demand-forecasting", "generative-ai"],
+] as const satisfies readonly (readonly Slug[])[];
+
+function ServiceCard({
+  lang,
+  n,
+  name,
+  body,
+  cases,
+}: {
+  lang: Language;
+  n: number;
+  name: string;
+  body: string;
+  cases: readonly Slug[];
+}) {
+  return (
+    <article className={cx(styles.card, n === 0 && styles.cardMain)} data-card style={{ "--n": n } as CSSProperties}>
+      <div className={styles.cardText}>
+        <span className={styles.cardNo}>{String(n + 1).padStart(2, "0")}</span>
+        <h3 className={styles.cardName}>
+          <Phrases>{name}</Phrases>
+        </h3>
+        <p className={styles.cardBody}>
+          <Phrases>{body}</Phrases>
+        </p>
+      </div>
+      <ul className={styles.cardCases}>
+        {cases.map((slug) => (
+          <li key={slug}>
+            <Link className={styles.caseLink} href={href(lang, `/cases/${slug}`)}>
+              <Image
+                className={styles.casePhoto}
+                src={caseStill(slug, lang)}
+                alt=""
+                sizes="(max-width: 671px) 100vw, 640px"
+              />
+              <CaseFoot>
+                <Phrases>{caseStudy(lang, slug).title}</Phrases>
+              </CaseFoot>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </article>
   );
 }
 

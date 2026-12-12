@@ -8,10 +8,8 @@
 :lang(ja) .title,
 :lang(ja) .cardName,
 :lang(ja) .historyTitle,
-:lang(ja) .closingTitle,
 :lang(ja) .cardBody,
-:lang(ja) .statLabel,
-:lang(ja) .closingBody {
+:lang(ja) .statLabel {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -511,59 +509,6 @@
   margin-inline: auto;
   padding: var(--space-12) var(--gutter);
 }
-.closingBand {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(var(--space-06), 4vw, var(--space-10));
-  overflow: hidden;
-  padding: var(--space-11) var(--space-10);
-  border-radius: var(--radius-lg);
-  background: var(--accent);
-  color: var(--on-fill);
-}
-.closingBand::before {
-  content: "";
-  position: absolute;
-  inset: -40%;
-  background: radial-gradient(
-    40% 50% at var(--glow, 30%) 40%,
-    color-mix(in srgb, var(--color-accent-bright) 55%, transparent),
-    transparent 70%
-  );
-  pointer-events: none;
-}
-.closingBand > * {
-  position: relative;
-}
-.closingPhoto {
-  width: 112px;
-  height: 112px;
-  border-radius: var(--radius-full);
-  object-fit: cover;
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--on-fill) 12%, transparent);
-}
-.closingTitle {
-  margin: 0;
-  font-size: clamp(2.125rem, 4.6vw, 4.5rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-}
-.closingBody {
-  max-width: 30em;
-  margin: var(--space-04) 0 0;
-  line-height: 1.8;
-  color: color-mix(in srgb, var(--on-fill) 86%, transparent);
-}
-.closingBand a {
-  background: var(--on-fill);
-  color: var(--accent);
-}
-.closingBand a:hover {
-  background: color-mix(in srgb, var(--on-fill) 88%, transparent);
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .steps::after {
@@ -881,16 +826,8 @@
   .closing {
     padding-block: var(--space-10);
   }
-  .closingBand,
   .top[data-top] .closingBand {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
-    gap: var(--space-05);
     padding: var(--space-10) var(--space-06);
-  }
-  .closingPhoto {
-    width: 80px;
-    height: 80px;
   }
   @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
     .top[data-top] .services {

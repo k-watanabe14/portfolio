@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { caseStill } from "@/lib/case-stills";
 import { caseStudies, content } from "@/lib/content";
 import { isLanguage } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
@@ -26,7 +27,7 @@ export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
     area: c.area,
     title: <Phrases>{c.title}</Phrases>,
     summary: c.summary,
-    still: `/images/cases/demo/${c.slug}-${lang}.jpg`,
+    still: caseStill(c.slug, lang).src,
   }));
 
   return (
