@@ -199,35 +199,50 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           </div>
         </section>
 
-        {/* 趣味。焼いた写真6枚が、回りながら飛んできて机に落ちる */}
-        <section className={styles.hobbies} data-p="pin" aria-labelledby="hobbies">
-          <div className={styles.desk}>
-            <h2 id="hobbies" className="visually-hidden">
-              {w.hobbies}
-            </h2>
-            <div className={`${ui.wrap} ${styles.table}`}>
-              <div className={styles.under} data-word={w.hobbies} aria-hidden="true" />
-              {/* スイム・バイク・ラン、旅3つ。説明は、それぞれの組の1枚目に付ける */}
-              {[
-                { key: "swim", image: triathlonSwim, alt: t.triathlonSwim.alt, caption: t.triathlon },
-                { key: "bike", image: triathlon, alt: t.triathlon.alt },
-                { key: "run", image: triathlonRun, alt: t.triathlonRun.alt },
-                { key: "travel", image: travel, alt: t.travel.alt, caption: t.travel },
-                { key: "sea", image: travelSea, alt: t.travelSea.alt },
-                { key: "river", image: travelRiver, alt: t.travelRiver.alt },
-              ].map((item, i) => (
-                <figure key={item.key} className={styles.print} data-i={i}>
-                  <Image src={item.image} alt={item.alt} sizes="(max-width: 671px) 58vw, 380px" />
-                  {item.caption ? (
-                    <figcaption>
-                      <span>{item.caption.lead}</span>
-                      <span className={styles.printNote}>{item.caption.body}</span>
-                    </figcaption>
-                  ) : null}
-                </figure>
-              ))}
+        {/* 趣味。組（トライアスロン、旅）ごとに場面を止め、見出しと説明の横へ、焼いた写真3枚が回りながら飛んできて机に落ちる */}
+        <section className={styles.hobbies} aria-labelledby="hobbies">
+          <h2 id="hobbies" className="visually-hidden">
+            {w.hobbies}
+          </h2>
+          {[
+            {
+              key: "triathlon",
+              text: t.triathlon,
+              photos: [
+                { key: "swim", image: triathlonSwim, ...t.triathlonSwim },
+                { key: "bike", image: triathlon, ...t.triathlon },
+                { key: "run", image: triathlonRun, ...t.triathlonRun },
+              ],
+            },
+            {
+              key: "travel",
+              text: t.travel,
+              photos: [
+                { key: "valley", image: travel, ...t.travel },
+                { key: "sea", image: travelSea, ...t.travelSea },
+                { key: "river", image: travelRiver, ...t.travelRiver },
+              ],
+            },
+          ].map((group) => (
+            <div key={group.key} className={styles.scene} data-p="pin">
+              <div className={styles.desk}>
+                <div className={`${ui.wrap} ${styles.table}`}>
+                  <div className={styles.groupText}>
+                    <h3>{group.text.lead}</h3>
+                    <p>
+                      <Phrases>{group.text.body}</Phrases>
+                    </p>
+                  </div>
+                  {group.photos.map((photo, i) => (
+                    <figure key={photo.key} className={styles.print} data-i={i}>
+                      <Image src={photo.image} alt={photo.alt} sizes="(max-width: 671px) 60vw, 360px" />
+                      <figcaption>{photo.label}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
+          ))}
         </section>
 
         {/* 黒い面の上の丸みが、近づくと平らになる */}

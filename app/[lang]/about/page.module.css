@@ -300,53 +300,50 @@
   color: var(--bg);
 }
 
-/* 4. 趣味。焼いた写真6枚を机に置いたように見せる。動きがあるときは、場面を止めて写真が飛んでくる */
+/* 4. 趣味。組（トライアスロン、旅）ごとに、見出しと説明の横へ、焼いた写真3枚を机に置いたように見せる。
+   動きがあるときは、組ごとに場面を止めて写真が飛んでくる */
 .hobbies {
-  --p: 1;
   padding-block: var(--space-11) var(--space-13);
+}
+.scene {
+  --p: 1;
+}
+.scene + .scene {
+  margin-top: var(--space-12);
 }
 .table {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-09) 4vw;
+  grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr));
+  gap: var(--space-07) 3vw;
   align-items: start;
 }
-.under {
-  display: none;
+.groupText h3 {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.groupText p {
+  max-width: 18em;
+  margin: var(--space-05) 0 0;
 }
 .print {
   margin: 0;
-  padding: 12px 12px 40px;
+  padding: 12px 12px 14px;
   background: var(--bg);
   box-shadow:
     0 2px 4px color-mix(in srgb, var(--ink) 10%, transparent),
     0 18px 40px color-mix(in srgb, var(--ink) 18%, transparent);
 }
-/* 説明のある写真は、説明の段が下の余白になる */
-.print:has(figcaption) {
-  padding-bottom: 0;
-}
-/* 動かないときは、スイム・バイク・ランと旅3つを1段ずつ並べ、真ん中の列を少し下げる */
 .print[data-i="0"] {
   rotate: -4deg;
 }
 .print[data-i="1"] {
+  margin-top: 6vh;
   rotate: 3deg;
 }
 .print[data-i="2"] {
-  rotate: 2deg;
-}
-.print[data-i="3"] {
-  rotate: -3deg;
-}
-.print[data-i="4"] {
   rotate: -2deg;
-}
-.print[data-i="5"] {
-  rotate: 4deg;
-}
-.print:nth-child(3n + 2 of .print) {
-  margin-top: 8vh;
 }
 .print img {
   display: block;
@@ -354,15 +351,10 @@
   height: auto;
 }
 .print figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-02) var(--space-04);
-  padding: var(--space-04) var(--space-02) var(--space-05);
+  margin-top: 10px;
   font-size: var(--text-sm);
-}
-.printNote {
-  color: var(--color-secondary);
+  line-height: 1;
+  text-align: center;
 }
 
 /* 5. 相談の入口 */
@@ -494,11 +486,16 @@
     height: 124%;
     transform: translateY(calc((var(--p) - 0.5) * -14%));
   }
-  /* 趣味: 場面を止め、写真が回りながら飛んできて机に落ちる。止める長さは画面4枚ぶん */
+  /* 趣味: 組ごとに場面を止め、写真3枚が回りながら飛んできて机に落ちる。止める長さは、組ごとに画面1枚半ぶん */
   .about[data-about] .hobbies {
-    --p: 0;
-    height: 500vh;
     padding: 0;
+  }
+  .about[data-about] .scene {
+    --p: 0;
+    height: 250vh;
+  }
+  .about[data-about] .scene + .scene {
+    margin-top: 0;
   }
   .about[data-about] .desk {
     position: sticky;
@@ -511,26 +508,17 @@
     position: absolute;
     inset: 0;
   }
-  .about[data-about] .under {
+  .about[data-about] .groupText {
     position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    margin: 0;
-    font-size: clamp(3rem, 8vw, 8rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--color-layer-accent);
-    transform: scale(calc(0.92 + var(--p) * 0.12));
+    top: 50%;
+    left: var(--gutter);
+    width: calc(33% - var(--gutter));
+    transform: translateY(-50%);
   }
-  /* 背景に敷く飾りの文字。見出しは別にあるので、読ませる文字にしない（対比の決まりは飾りには効かない） */
-  .about[data-about] .under::before {
-    content: attr(data-word);
-  }
-  /* 写真ごとに、飛び始める時点（--a）、飛んでくる元（--fx・--fy）、落ちたときの傾き（--r）、回る量（--spin）を決める */
-  /* .table を挟んで、動かないときの列の段差（:nth-child の指定）より強くする */
+  /* 写真ごとに、飛び始める時点（--a）、飛んでくる元（--fx・--fy）、落ちたときの傾き（--r）、回る量（--spin）を決める。
+     .table を挟んで、動かないときの段差（margin-top）より強くする */
   .about[data-about] .table > .print {
-    --k: clamp(0, calc((var(--p) - var(--a)) / 0.25), 1);
+    --k: clamp(0, calc((var(--p) - var(--a)) / 0.3), 1);
     --e: calc(var(--k) * (2 - var(--k)));
     position: absolute;
     margin: 0;
@@ -540,63 +528,33 @@
   }
   .about[data-about] .print[data-i="0"] {
     --a: 0;
-    --fx: -40vw;
+    --fx: -30vw;
     --fy: 80vh;
-    --r: -6deg;
-    --spin: -30deg;
-    left: 4%;
-    top: 5%;
-    width: min(24vw, 340px, 40vh);
+    --r: -5deg;
+    --spin: -28deg;
+    left: 34%;
+    top: 8%;
+    width: min(24vw, 330px, 38vh);
   }
   .about[data-about] .print[data-i="1"] {
-    --a: 0.13;
-    --fx: 0vw;
-    --fy: 95vh;
+    --a: 0.2;
+    --fx: 30vw;
+    --fy: 90vh;
     --r: 4deg;
     --spin: 26deg;
-    left: 37%;
-    top: 3%;
-    width: min(24vw, 340px, 40vh);
+    left: 66%;
+    top: 5%;
+    width: min(24vw, 330px, 38vh);
   }
   .about[data-about] .print[data-i="2"] {
-    --a: 0.26;
-    --fx: 40vw;
-    --fy: 75vh;
-    --r: -3deg;
-    --spin: -24deg;
-    right: 4%;
-    top: 7%;
-    width: min(24vw, 340px, 40vh);
-  }
-  .about[data-about] .print[data-i="3"] {
-    --a: 0.39;
-    --fx: -35vw;
-    --fy: 90vh;
-    --r: 3deg;
-    --spin: 28deg;
-    left: 7%;
-    top: 47%;
-    width: min(26vw, 370px, 42vh);
-  }
-  .about[data-about] .print[data-i="4"] {
-    --a: 0.52;
-    --fx: 5vw;
+    --a: 0.4;
+    --fx: 0vw;
     --fy: 95vh;
-    --r: -5deg;
-    --spin: -26deg;
-    left: 39%;
-    top: 50%;
-    width: min(24vw, 340px, 40vh);
-  }
-  .about[data-about] .print[data-i="5"] {
-    --a: 0.65;
-    --fx: 40vw;
-    --fy: 85vh;
-    --r: 5deg;
-    --spin: 30deg;
-    right: 6%;
-    top: 49%;
-    width: min(22vw, 320px, 40vh);
+    --r: -2deg;
+    --spin: -22deg;
+    left: 48%;
+    top: 47%;
+    width: min(26vw, 360px, 40vh);
   }
   @media (min-width: 1056px) {
     .about[data-about] .hero {
@@ -656,13 +614,10 @@
 
 @media (max-width: 1055px) {
   .table {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .print:nth-child(3n + 2 of .print) {
-    margin-top: 0;
-  }
-  .print:nth-child(even of .print) {
-    margin-top: 6vh;
+  .groupText {
+    grid-column: 1 / -1;
   }
   .stage {
     grid-template-columns: minmax(0, 1fr);
@@ -696,48 +651,39 @@
 
 @media (max-width: 671px) {
   .table {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-07) var(--space-05);
   }
   .print {
-    padding: 8px 8px 28px;
+    padding: 8px 8px 10px;
   }
-  /* スマホでは左右2列に落とす。説明のある2枚（スイムと山あいの谷）は、あとから落ちる写真に説明が隠れない場所に置く */
+  .print[data-i="2"] {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 64%;
+  }
+  /* スマホでは、見出しと説明を上に置き、写真はその下に落とす */
   @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .about[data-about] .groupText {
+      top: 3%;
+      width: calc(100% - var(--gutter) * 2);
+      transform: none;
+    }
     .about[data-about] .print[data-i="0"] {
-      right: auto;
-      left: 3%;
-      top: 2%;
-      width: 46vw;
+      left: 2%;
+      top: 26%;
+      width: 56vw;
     }
     .about[data-about] .print[data-i="1"] {
       left: auto;
-      right: 3%;
-      top: 9%;
-      width: 46vw;
+      right: 2%;
+      top: 38%;
+      width: 56vw;
     }
     .about[data-about] .print[data-i="2"] {
-      left: auto;
-      right: 3%;
-      top: 36%;
-      width: 46vw;
-    }
-    .about[data-about] .print[data-i="3"] {
-      right: auto;
-      left: 3%;
-      top: 33%;
-      width: 50vw;
-    }
-    .about[data-about] .print[data-i="4"] {
-      right: auto;
-      left: 3%;
-      top: 67%;
-      width: 46vw;
-    }
-    .about[data-about] .print[data-i="5"] {
-      left: auto;
-      right: 3%;
-      top: 63%;
-      width: 46vw;
+      left: 12%;
+      top: 60%;
+      width: 60vw;
     }
   }
   .fact {
