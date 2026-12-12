@@ -214,9 +214,9 @@ mark.ask {
     white-space: nowrap;
   }
   .siteNav {
-    flex-wrap: nowrap;
-    gap: 12px;
-    font-size: 0.8125rem;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-size: var(--text-sm);
     letter-spacing: 0;
     white-space: nowrap;
   }
@@ -238,7 +238,7 @@ mark.ask {
   }
   .siteNav {
     gap: 10px;
-    font-size: var(--text-xs);
+    font-size: var(--text-sm);
   }
   .siteNav .navCta {
     padding: 6px 8px;

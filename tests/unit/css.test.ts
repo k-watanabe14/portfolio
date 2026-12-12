@@ -19,6 +19,13 @@ describe("CSS", () => {
     expect(lines).toEqual([]);
   });
 
+  test.each(outsideDemos)("%s は、文字を 0.875rem（14px）より小さくしない", (file) => {
+    const small = [...readFileSync(file, "utf8").matchAll(/font-size\s*:\s*([^;]+);/g)]
+      .map((m) => m[1].trim())
+      .filter((v) => [...v.matchAll(/(\d*\.?\d+)rem/g)].some((n) => Number(n[1]) < 0.875));
+    expect(small).toEqual([]);
+  });
+
   test.each(outsideDemos)("%s は、角の丸みを --radius-sm・md・lg・full からだけ選ぶ", (file) => {
     const values = [...readFileSync(file, "utf8").matchAll(/border(?:-[a-z]+)*-radius\s*:\s*([^;]+);/g)]
       .flatMap((m) => m[1].trim().split(/\s+(?![^(]*\))/))

@@ -318,7 +318,7 @@
 }
 .panelTitle {
   color: #4b5563;
-  font-size: var(--text-xs);
+  font-size: 0.75rem;
   font-weight: 700;
 }
 .fields {
@@ -678,7 +678,7 @@
   background: #111827;
   box-shadow: 0 14px 28px -12px rgb(0 0 0 / 0.55);
   color: #fff;
-  font-size: var(--text-xs);
+  font-size: 0.75rem;
   font-weight: 600;
   animation: toast 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
@@ -836,7 +836,7 @@
   }
   .input {
     min-height: 32px;
-    font-size: var(--text-xs);
+    font-size: 0.75rem;
   }
   .toast {
     bottom: 10px;
