@@ -37,7 +37,6 @@ export const en: Content = {
         name: "IBM Japan (secondment)",
         points: [
           "Development and presales of a machine learning product for searching and analyzing large volumes of documents",
-          "After returning from the secondment, mid-term IT strategy and the rollout of the remote work environment at Japan Post",
         ],
       },
       accenture: {
