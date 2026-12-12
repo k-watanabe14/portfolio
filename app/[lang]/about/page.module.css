@@ -493,6 +493,22 @@
   .copy {
     display: contents;
   }
+  /* 幅の狭い画面では動かさず、顔のまわりを丸く切り抜いて見せる（幅の広い画面の最初の丸と同じ範囲）。
+     写真の左から 48.7%、上から 40% を丸の真ん中に置く */
+  .frame {
+    position: relative;
+    width: min(100%, 22rem);
+    aspect-ratio: 1;
+    border-radius: var(--radius-full);
+  }
+  .frame img {
+    position: absolute;
+    top: -18.4%;
+    left: -91.2%;
+    width: 290%;
+    max-width: none;
+    height: auto;
+  }
   .rows > li {
     grid-template-columns: 6rem minmax(0, 1fr);
     grid-template-areas:

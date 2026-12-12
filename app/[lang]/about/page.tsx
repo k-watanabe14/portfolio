@@ -219,7 +219,13 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
               </div>
             </div>
             <figure className={styles.frame}>
-              <Image src={portraitWide} alt={home.portraitAlt} sizes="100vw" loading="eager" fetchPriority="high" />
+              <Image
+                src={portraitWide}
+                alt={home.portraitAlt}
+                sizes="(max-width: 1055px) 1020px, 100vw"
+                loading="eager"
+                fetchPriority="high"
+              />
             </figure>
           </div>
         </section>
