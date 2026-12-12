@@ -9,6 +9,8 @@ function month(locale: string, value: YearMonth, options: Intl.DateTimeFormatOpt
 const ja = {
   name: "渡部和馬",
   notFound: "ページが見つかりません",
+  pageFailed: "ページを表示できませんでした",
+  retry: "もう一度読み込む",
   home: "トップ",
   breadcrumb: "パンくずリスト",
   menu: "メニュー",
@@ -88,6 +90,8 @@ export const words: Record<Language, typeof ja> = {
   en: {
     name: "Kazuma Watanabe",
     notFound: "Page not found",
+    pageFailed: "This page could not be shown",
+    retry: "Try again",
     home: "Home",
     breadcrumb: "Breadcrumb",
     menu: "Menu",
