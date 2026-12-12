@@ -53,14 +53,9 @@
   max-width: 30em;
 }
 .story p {
-  margin: 0;
+  margin: 0 0 var(--space-04);
   font-size: var(--text-md);
   line-height: 2;
-}
-.story .hometown {
-  margin: var(--space-05) 0 var(--space-04);
-  font-size: var(--text-sm);
-  color: var(--color-secondary);
 }
 
 /* 見出しの見出し語が、下から現れる */

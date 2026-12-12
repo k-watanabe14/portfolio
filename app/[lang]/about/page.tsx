@@ -75,7 +75,6 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
               <p>
                 <Phrases>{t.story}</Phrases>
               </p>
-              <p className={styles.hometown}>{t.hometown}</p>
               <More href={site.note} lang={lang}>
                 {t.note}
               </More>

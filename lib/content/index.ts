@@ -225,7 +225,6 @@ export type Content = {
     skillsLead: string;
     school: { year: number; name: string; note?: string }[];
     exams: { year: number; name: string }[];
-    hometown: string;
     bookclub: {
       alt: string;
       lead: string;
