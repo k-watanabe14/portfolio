@@ -145,7 +145,31 @@ export type CaseText = {
   notes?: { heading: string; body: string }[];
   linkLabel?: string;
   highlight?: { value: number; unit: string; label: string };
+  reasons?: string[];
+  hard?: { problem: string; fix: string; after: string }[];
+  changes?: { label: string; before: string; after: string }[];
+  changesNote?: string;
+  stack?: { flow: (StackNode | StackNode[])[]; base?: { label: string; tech: string[] }[] };
 };
+
+export const stackIcons = [
+  "document",
+  "text",
+  "spark",
+  "merge",
+  "screen",
+  "system",
+  "database",
+  "api",
+  "model",
+  "camera",
+  "phone",
+  "files",
+  "chart",
+  "rules",
+] as const;
+export type StackIconName = (typeof stackIcons)[number];
+export type StackNode = { role: string; tech?: string[]; icon: StackIconName };
 
 export type CaseStudy = CaseFacts & CaseText & { slug: Slug };
 
@@ -208,6 +232,7 @@ export type Content = {
   contact: { description: string };
   casesLead: string;
   cases: Record<Slug, CaseText>;
+  firstSteps?: Record<Area, { title: string; body: string }[]>;
 };
 
 const contents: Record<Language, Content> = { ja, en };

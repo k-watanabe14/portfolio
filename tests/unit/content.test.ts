@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { caseStudies, caseStudy, content } from "@/lib/content";
+import { caseStudies, caseStudy, content, slugs } from "@/lib/content";
 import { languages } from "@/lib/languages";
 
 const passedOnly = {
@@ -33,5 +33,28 @@ describe("トップページ", () => {
   test.each(languages)("%s では、本と旅人の数字がどれも、事例の本文と同じ", (lang) => {
     const text = JSON.stringify(caseStudy(lang, "hontabi"));
     for (const { value } of content(lang).home.people) expect(text).toContain(value.toLocaleString("en-US"));
+  });
+});
+
+describe("事例", () => {
+  const shape = (c: ReturnType<typeof caseStudy>) => ({
+    actions: c.actions.length,
+    reasons: c.reasons?.length,
+    hard: c.hard?.length,
+    changes: c.changes?.length,
+    changesNote: c.changesNote !== undefined,
+    flow: c.stack?.flow.map((step) => [step].flat().map((n) => [n.icon, n.tech])),
+    base: c.stack?.base?.map((b) => b.tech),
+  });
+
+  test.each(slugs)("%s は、日本語と英語で、項目の数と、技術の図の形と名前が同じ", (slug) => {
+    expect(shape(caseStudy("en", slug))).toEqual(shape(caseStudy("ja", slug)));
+  });
+
+  test.each(slugs)("%s は、取り組みの1つずつに理由が1つある", (slug) => {
+    for (const lang of languages) {
+      const c = caseStudy(lang, slug);
+      if (c.reasons) expect(c.reasons).toHaveLength(c.actions.length);
+    }
   });
 });

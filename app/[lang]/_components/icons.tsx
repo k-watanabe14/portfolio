@@ -1,4 +1,4 @@
-import type { Area, SkillGroup } from "@/lib/content";
+import type { Area, SkillGroup, StackIconName } from "@/lib/content";
 
 type IconProps = { size?: number };
 
@@ -206,4 +206,62 @@ const skillIcons: Record<SkillGroup, React.ReactNode> = {
 
 export function SkillIcon({ group, size }: IconProps & { group: SkillGroup }) {
   return <Svg size={size}>{skillIcons[group]}</Svg>;
+}
+
+const stackIcons: Record<StackIconName, React.ReactNode> = {
+  document: areaIcons.language,
+  text: <path d="M5 7V4.5h14V7M12 4.5v15M9 19.5h6" />,
+  spark: areaIcons["generative-ai"],
+  merge: (
+    <>
+      <path d="M5.5 3.5v2.5c0 3 6.5 4 6.5 8v6.5M18.5 3.5v2.5c0 3-6.5 4-6.5 8" />
+      <path d="M9 17.5l3 3 3-3" />
+    </>
+  ),
+  screen: skillIcons.web,
+  system: (
+    <>
+      <rect x="4" y="4" width="16" height="6.5" rx="1.5" />
+      <rect x="4" y="13.5" width="16" height="6.5" rx="1.5" />
+      <path d="M7.5 7.25h.01M7.5 16.75h.01M11 7.25h5.5M11 16.75h5.5" />
+    </>
+  ),
+  database: skillIcons.databases,
+  api: <path d="M4 8.5h14M14.5 5L18 8.5 14.5 12M20 15.5H6M9.5 12L6 15.5 9.5 19" />,
+  model: (
+    <>
+      <rect x="6.5" y="6.5" width="11" height="11" rx="1.5" />
+      <path d="M10 10h4v4h-4zM9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3" />
+    </>
+  ),
+  camera: (
+    <>
+      <rect x="3" y="7" width="12" height="10" rx="2" />
+      <path d="M15 10.5l6-3.5v10l-6-3.5" />
+    </>
+  ),
+  phone: (
+    <>
+      <rect x="7" y="3" width="10" height="18" rx="2" />
+      <path d="M11 18h2" />
+    </>
+  ),
+  files: (
+    <>
+      <path d="M8.5 6.5v-3H16l3.5 3.5v10.5H16" />
+      <path d="M4.5 6.5H12l3.5 3.5v10.5h-11z" />
+    </>
+  ),
+  chart: <path d="M3.5 20.5h17M6.5 20.5v-6M11 20.5V9.5M15.5 20.5v-8M19.5 20.5V5" />,
+  rules: (
+    <>
+      <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+      <circle cx="15" cy="7" r="2" />
+      <circle cx="9" cy="17" r="2" />
+    </>
+  ),
+};
+
+export function StackIcon({ icon, size }: IconProps & { icon: StackIconName }) {
+  return <Svg size={size}>{stackIcons[icon]}</Svg>;
 }

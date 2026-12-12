@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, type ReactNode } from "react";
+import { Suspense, ViewTransition, type ReactNode } from "react";
 import { areas, type Area, type Slug } from "@/lib/content";
 import type { Language } from "@/lib/languages";
 import { words } from "@/lib/words";
@@ -59,9 +59,11 @@ function View({ lang, items, area }: Props & { area: Area | null }) {
       <ol className={styles.caseCards}>
         {shown.map((c) => (
           <li key={c.slug} className={styles.caseCard}>
-            <div className={styles.caseCardThumb} aria-hidden="true" inert>
-              {c.thumb}
-            </div>
+            <ViewTransition name={`case-still-${c.slug}`} share="morph" default="none">
+              <div className={styles.caseCardThumb} aria-hidden="true" inert>
+                {c.thumb}
+              </div>
+            </ViewTransition>
             <div className={styles.caseCardBody}>
               <p className={styles.caseCardArea}>
                 <span className={styles.caseCardNumber}>{c.number}</span>
