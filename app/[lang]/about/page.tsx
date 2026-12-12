@@ -49,12 +49,12 @@ function jsonLd(lang: Language) {
 // 輪の文字を沿わせる円（中心 50,50、半径 41）
 const ring = "M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0";
 
-// 趣味の場面の段。0 は「趣味」の見出し。組ごとに、最初の段で動き（コースを進む人、飛ぶ飛行機）を流し、続く3段で写真を1枚ずつ重ねる
+// 趣味の場面の段。0 は「趣味」の見出し。組ごとに、最初の2段で動き（コースを進む人、飛ぶ飛行機）をスクロールに合わせて進め、続く3段で写真を1枚ずつ重ねる
 const hobbyGroups = [
   {
     key: "triathlon",
     from: 1,
-    to: 4,
+    to: 5,
     photos: [
       { key: "triathlonSwim", image: triathlonSwim },
       { key: "triathlon", image: triathlon },
@@ -63,8 +63,8 @@ const hobbyGroups = [
   },
   {
     key: "travel",
-    from: 5,
-    to: 8,
+    from: 6,
+    to: 10,
     photos: [
       { key: "travel", image: travel },
       { key: "travelSea", image: travelSea },
@@ -72,7 +72,7 @@ const hobbyGroups = [
     ],
   },
 ] as const;
-const hobbySteps = 9;
+const hobbySteps = 11;
 const stepVars = (v: { from?: number; to?: number; at?: number }) =>
   Object.fromEntries(Object.entries(v).flatMap(([k, n]) => (typeof n === "number" ? [[`--${k}`, n]] : [])));
 
@@ -324,7 +324,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                       key={photo.key}
                       className={styles.shot}
                       data-i={j}
-                      style={stepVars({ at: group.from + 1 + j })}
+                      style={stepVars({ at: group.from + 2 + j })}
                     >
                       <Image src={photo.image} alt={t[photo.key].alt} sizes="(max-width: 671px) 70vw, 560px" />
                     </figure>

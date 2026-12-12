@@ -554,7 +554,7 @@
 }
 
 /* 4. 趣味。「趣味」の見出しから、トライアスロン、旅の順に場面が切り替わる。
-   動くときは、場面を止めたままスクロールの段（--s）で切り替え、段が変わった後の動きは決まった速さで流す。
+   動くときは、場面を止めたままスクロールの段（--s）で切り替える。コースを進む人と飛行機は、スクロールの量（--f）に合わせて動く。
    トライアスロンは、スイム・バイク・ランの人がコースを進んでから、写真が右から1枚ずつ重なる。
    旅は、飛行機が左から右へ飛んでから、写真が上から1枚ずつ落ちて重なる。
    動かないときは、組ごとに見出し、コースか飛んだ跡、重なった写真3枚を縦に並べる */
@@ -787,12 +787,13 @@
 }
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  /* 段は 0〜8。--t1 はトライアスロンから先、--t2 は旅から先で 1 になる。背景は白、青、黒の順に替わる */
+  /* 段は 0〜10。--t1 はトライアスロンから先、--t2 は旅から先で 1 になる。背景は白、青、黒の順に替わる */
   .about[data-about] .hobbies {
     --s: 0;
+    --f: 0;
     --t1: clamp(0, var(--s), 1);
-    --t2: clamp(0, calc(var(--s) - 4), 1);
-    height: calc(100svh - var(--head) + 9 * 55vh);
+    --t2: clamp(0, calc(var(--s) - 5), 1);
+    height: calc(100svh - var(--head) + 11 * 50vh);
     padding: 0;
   }
   .about[data-about] .hobStage {
@@ -820,7 +821,7 @@
     left: var(--gutter);
     margin: 0;
     overflow: hidden;
-    font-size: clamp(5rem, 17vw, 16rem);
+    font-size: clamp(3rem, 8vw, 7.5rem);
     line-height: 1.1;
     letter-spacing: -0.03em;
     text-align: center;
@@ -858,33 +859,31 @@
     margin-top: var(--space-03);
     background: currentColor;
     transform-origin: left;
-    scale: clamp(0, calc((var(--s) - var(--from) + 1) / 4), 1) 1;
+    scale: clamp(0, calc((var(--s) - var(--from) + 1) / 5), 1) 1;
     transition: scale 0.6s cubic-bezier(0.65, 0, 0.35, 1);
   }
-  /* 組。--before は始まる前、--after は終わった後、--go は始まってから 1 */
+  /* 組。--before は始まる前、--after は終わった後に 1。--ph は写真の段に入ってから 1。
+     --m は動きの進み具合（0〜1）で、動きの2段の 9 割で終わる */
   .about[data-about] .chapter {
     --before: clamp(0, calc(var(--from) - var(--s)), 1);
     --after: clamp(0, calc(var(--s) - var(--to)), 1);
     --act: calc(1 - var(--before) - var(--after));
-    --go: clamp(0, calc(var(--s) - var(--from) + 1), 1);
-    --ph: clamp(0, calc(var(--s) - var(--from)), 1);
+    --ph: clamp(0, calc(var(--s) - var(--from) - 1), 1);
+    --m: clamp(0, calc((var(--f) - var(--from)) / 1.8), 1);
     position: absolute;
     inset: 0;
     margin: 0;
   }
+  /* 組の見出しは、右上の目次で分かるので、画面には出さず読み上げにだけ残す */
   .about[data-about] .chTitle {
     position: absolute;
-    top: var(--space-08);
-    left: var(--gutter);
-    padding-bottom: 0.08em;
+    width: 1px;
+    height: 1px;
     overflow: hidden;
-    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
-  .about[data-about] .chTitle > span {
-    translate: 0 calc((var(--before) - var(--after)) * 110%);
-    transition: translate 0.9s cubic-bezier(0.7, 0, 0.2, 1) calc(var(--act) * 0.3s);
-  }
-  /* コース: 入ってから、スイム、バイク、ランの順に、線を引きながら人が進む */
+  /* コース: スクロールに合わせて、スイム、バイク、ランの順に、線を引きながら人が進む */
   .about[data-about] .course {
     position: absolute;
     right: var(--gutter);
@@ -909,25 +908,18 @@
     --k: 2;
   }
   .about[data-about] .leg {
-    --run: calc(var(--go) * 0.9s);
-    --wait: calc(var(--go) * (0.4s + var(--k) * 0.9s));
+    --l: clamp(0, calc(var(--m) * 3 - var(--k)), 1);
   }
   .about[data-about] .line {
-    clip-path: inset(0 calc((1 - var(--go)) * 100%) 0 0);
-    transition: clip-path var(--run) cubic-bezier(0.45, 0, 0.55, 1) var(--wait);
+    clip-path: inset(0 calc((1 - var(--l)) * 100%) 0 0);
   }
   .about[data-about] .who {
-    left: calc(var(--go) * (100% - var(--who)));
-    opacity: var(--go);
-    transition:
-      left var(--run) cubic-bezier(0.45, 0, 0.55, 1) var(--wait),
-      opacity calc(var(--go) * 0.2s) linear var(--wait);
+    left: calc(var(--l) * (100% - var(--who)));
+    opacity: clamp(0, calc(var(--l) * 12), 1);
   }
-  /* 飛行機: 入ってから、左の外から右上の外へ、点線を残しながら飛ぶ。
-     弧は横が一定の速さ、縦が 85% - 70% × t²（ease-in の二次）なので、跡の線と同じ形をたどる */
+  /* 飛行機: スクロールに合わせて、左の外から右上の外へ、点線を残しながら飛ぶ。
+     弧は横が --m に比例、縦が 85% - 70% × --m²（跡の線の二次ベジェと同じ式）なので、跡の線と同じ形をたどる */
   .about[data-about] .flight {
-    --fly: calc(var(--go) * 2.2s);
-    --wait: calc(var(--go) * 0.4s);
     position: absolute;
     top: 16%;
     right: -14%;
@@ -939,25 +931,19 @@
     transition: opacity 0.5s;
   }
   .about[data-about] .trail {
-    clip-path: inset(0 calc((1 - var(--go)) * 100%) 0 0);
-    transition: clip-path var(--fly) linear var(--wait);
+    clip-path: inset(0 calc((1 - var(--m)) * 100%) 0 0);
   }
   .about[data-about] .planeX {
-    left: calc(var(--go) * 100%);
-    transition: left var(--fly) linear var(--wait);
+    left: calc(var(--m) * 100%);
   }
   .about[data-about] .planeY {
-    top: calc(85% - var(--go) * 70%);
-    transition: top var(--fly) cubic-bezier(0.11, 0, 0.5, 0) var(--wait);
+    top: calc(85% - var(--m) * var(--m) * 70%);
   }
   .about[data-about] .plane {
     width: 56px;
     height: 56px;
-    opacity: var(--go);
-    rotate: calc(var(--go) * -24deg);
-    transition:
-      rotate var(--fly) cubic-bezier(0.11, 0, 0.5, 0) var(--wait),
-      opacity calc(var(--go) * 0.2s) linear var(--wait);
+    opacity: clamp(0, calc(var(--m) * 12), 1);
+    rotate: calc(var(--m) * -24deg);
   }
   /* 写真: 自分の段（--at）に来たら重なる。組が終わると、まとめて少し縮んで消える */
   .about[data-about] .stack {
@@ -1002,11 +988,8 @@
 
   @media (max-width: 671px) {
     .about[data-about] .hobIndex {
-      display: none;
-    }
-    .about[data-about] .chTitle {
-      top: var(--space-07);
-      font-size: clamp(2.25rem, 11vw, 3rem);
+      top: var(--space-06);
+      gap: var(--space-06);
     }
     .about[data-about] .course {
       --who: 48px;
