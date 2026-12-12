@@ -124,7 +124,6 @@ export const en: Content = {
       field: "Demand forecasting",
       title: "Sales forecasts by store and product",
       short: "Demand forecasting for store products",
-      kind: "Previous employer (Accenture)",
       industry: "Retail",
       role: "Developer",
       roleDetail:
@@ -184,7 +183,6 @@ export const en: Content = {
       field: "Demand forecasting",
       title: "Full rollout of order recommendations from daily demand forecasts",
       short: "Full rollout of forecasting and order recommendations",
-      kind: "Previous employer (Accenture)",
       industry: "Retail",
       role: "Developer and team lead",
       roleDetail:
@@ -250,7 +248,6 @@ export const en: Content = {
       field: "Natural language processing",
       title: "Automatic classification, search and analysis of large volumes of documents",
       short: "Document classification, search and analysis",
-      kind: "Secondment (from Japan Post to IBM Japan)",
       industry: "In-house product",
       role: "Developer and pre-sales",
       roleDetail: "I handled development of the classification feature and demos for clients.",
@@ -300,7 +297,6 @@ export const en: Content = {
       field: "Image recognition",
       title: "Room occupancy and air conditioning management by detecting people",
       short: "Occupancy from camera video and air conditioning",
-      kind: "Client project",
       industry: "Construction",
       role: "PM and developer",
       roleDetail:
@@ -349,7 +345,6 @@ export const en: Content = {
       field: "Regression analysis",
       title: "Automatic seating at a store's reception, based on predicted departures",
       short: "Departure prediction and automatic seating",
-      kind: "Client project",
       industry: "Manufacturing",
       role: "PM and developer",
       roleDetail:
@@ -408,7 +403,6 @@ export const en: Content = {
       field: "Combinatorial optimization",
       title: "Shift optimization under complex constraints when staff are absent",
       short: "Reworking shifts when staff are absent",
-      kind: "Client project",
       industry: "Transportation",
       role: "Consultant",
       roleDetail: "I handled organizing the requirements and constraints, and running the project.",
@@ -459,7 +453,6 @@ export const en: Content = {
       field: "OCR + generative AI",
       title: "Reading business forms in widely varied formats",
       short: "Reading business forms",
-      kind: "Client project",
       industry: "Manufacturing",
       role: "PM",
       roleDetail:
@@ -533,7 +526,6 @@ export const en: Content = {
       field: "Generative AI (RAG)",
       title: "Developing an internal chatbot",
       short: "Internal RAG chatbot",
-      kind: "Client project",
       role: "Developer",
       roleDetail:
         "I handled everything from requirements and design to implementation, including the dashboard and batch jobs.",
@@ -588,7 +580,6 @@ export const en: Content = {
       field: "Data platform and data analysis",
       title: "Hands-on support for using company data",
       short: "Building a data platform and data analysis",
-      kind: "Client project",
       industry: "Manufacturing",
       role: "PM and consultant",
       roleDetail: "I handle interviews, organizing issues and planning, and hands-on support for the client.",
@@ -636,7 +627,6 @@ export const en: Content = {
       field: "AI-driven development",
       title: "Building and running an app for a book club's members and organizers",
       short: "Building and running a book club app",
-      kind: "My own project",
       role: "Developer and head",
       roleDetail:
         "I handle everything: planning, design, development and operation. AI agents (Claude Code) write the code. I approve the direction and specifications, check the screens and decide whether to ship, and I keep a record of what was decided.",

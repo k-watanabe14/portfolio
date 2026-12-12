@@ -135,7 +135,6 @@ export type CaseText = {
   field: string;
   title: string;
   short: string;
-  kind: string;
   industry?: string;
   role: string;
   roleDetail: string;

@@ -6,7 +6,7 @@ import type { Language } from "@/lib/languages";
 import { words } from "@/lib/words";
 import portrait from "@/public/images/portrait.jpg";
 import { CaseFigure } from "../../_components/case-figures";
-import { CalendarIcon, IndustryIcon, PersonIcon, StackIcon, WorkIcon } from "../../_components/icons";
+import { CalendarIcon, IndustryIcon, PersonIcon, StackIcon } from "../../_components/icons";
 import { Phrases } from "../../_components/phrases";
 import { More, Text, href } from "../../_components/site";
 import ui from "../../_components/site.module.css";
@@ -64,10 +64,6 @@ export function Head({ lang, c }: { lang: Language; c: CaseStudy }) {
         <li>
           <PersonIcon size={18} />
           {c.role}
-        </li>
-        <li>
-          <WorkIcon size={18} />
-          {c.kind}
         </li>
         {c.industry ? (
           <li>
