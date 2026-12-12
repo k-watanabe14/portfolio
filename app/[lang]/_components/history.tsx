@@ -53,13 +53,11 @@ const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 
 
 export function History({
   className,
-  screen,
   count,
   lang,
   children,
 }: {
   className: string;
-  screen: string;
   count: number;
   lang: Language;
   children: ReactNode;
@@ -69,25 +67,64 @@ export function History({
   useEffect(() => {
     const section = ref.current;
     const canvas = section?.querySelector("canvas");
-    if (!section || !canvas || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // 色は、画面に出している電話の画像から取る。元の画像をもう一度読み込まない
+    const img = section?.querySelector<HTMLImageElement>("[data-history-phone] img");
+    if (!section || !canvas || !img || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const gl = canvas.getContext("webgl", { antialias: false, premultipliedAlpha: false });
     if (!gl) return;
 
+    const shaders: WebGLShader[] = [];
     const compile = (type: number, source: string) => {
       const shader = gl.createShader(type)!;
       gl.shaderSource(shader, source);
       gl.compileShader(shader);
+      shaders.push(shader);
       return shader;
     };
     const program = gl.createProgram();
     gl.attachShader(program, compile(gl.VERTEX_SHADER, vertex));
     gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragment));
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    const release = () => {
+      for (const b of Object.values(buffers)) gl.deleteBuffer(b);
+      shaders.forEach((sh) => gl.deleteShader(sh));
+      gl.deleteProgram(program);
+    };
+    // 点ごとの値の入れ物は、最初に1度だけ作る。大きさが変わったら、中身だけ入れ替える
+    const attributes = { aFrom: 2, aTo: 2, aColor: 3, aOrder: 1, aSeed: 1 } as const;
+    const buffers = Object.fromEntries(Object.keys(attributes).map((name) => [name, gl.createBuffer()])) as Record<
+      keyof typeof attributes,
+      WebGLBuffer
+    >;
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      release();
+      return;
+    }
     gl.useProgram(program);
-    const uniform = (name: string) => gl.getUniformLocation(program, name);
+    for (const [name, size] of Object.entries(attributes)) {
+      const at = gl.getAttribLocation(program, name);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffers[name as keyof typeof attributes]);
+      gl.enableVertexAttribArray(at);
+      gl.vertexAttribPointer(at, size, gl.FLOAT, false, 0, 0);
+    }
+    const u = Object.fromEntries(
+      ["uSize", "uFill", "uMorph", "uFade", "uDot", "uCell", "uRatio", "uAccent"].map((name) => [
+        name,
+        gl.getUniformLocation(program, name),
+      ]),
+    );
+    const fill = (name: keyof typeof attributes, data: Float32Array) => {
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffers[name]);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    };
+    gl.uniform3f(u.uAccent, ...rgb(colors.accent));
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    fill(
+      "aSeed",
+      Float32Array.from({ length: count }, () => Math.random()),
+    );
 
-    const seed = Float32Array.from({ length: count }, () => Math.random());
     const counters = [...section.querySelectorAll<HTMLElement>("[data-count]")].map((el) => ({
       el,
       value: Number(el.dataset.count),
@@ -95,23 +132,12 @@ export function History({
     }));
     const format = new Intl.NumberFormat("en-US");
 
-    const image = new Image();
-    image.src = screen;
     let ready = false;
     let frame = 0;
     let visible = false;
 
-    const buffer = (data: Float32Array, name: string, size: number) => {
-      const b = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, b);
-      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-      const at = gl.getAttribLocation(program, name);
-      gl.enableVertexAttribArray(at);
-      gl.vertexAttribPointer(at, size, gl.FLOAT, false, 0, 0);
-    };
-
     function layout() {
-      if (!section || !canvas || !gl || !image.naturalWidth) return;
+      if (!section || !canvas || !img || !gl || !img.complete || !img.naturalWidth) return;
       const narrow = innerWidth < breakpoints.md;
       const ratio = Math.min(2, devicePixelRatio);
       const width = canvas.clientWidth;
@@ -141,18 +167,17 @@ export function History({
 
       section.style.setProperty("--turn", "0");
       const box = canvas.getBoundingClientRect();
-      const img = section.querySelector<HTMLElement>("[data-history-phone] img");
-      const shot = img?.getBoundingClientRect();
-      const frameRect = img?.parentElement?.getBoundingClientRect();
-      if (!shot || !frameRect) return;
+      const shot = img.getBoundingClientRect();
+      const frameRect = img.parentElement?.getBoundingClientRect();
+      if (!frameRect) return;
       const across = narrow ? 46 : 64;
-      const down = Math.round((across * image.naturalHeight) / image.naturalWidth);
+      const down = Math.round((across * img.naturalHeight) / img.naturalWidth);
       const cell = shot.width / across;
       const sample = document.createElement("canvas");
       sample.width = across;
       sample.height = down;
       const pen = sample.getContext("2d", { willReadFrequently: true })!;
-      pen.drawImage(image, 0, 0, across, down);
+      pen.drawImage(img, 0, 0, across, down);
       const pixels = pen.getImageData(0, 0, across, down).data;
       const cells: { x: number; y: number; r: number; g: number; b: number; key: number }[] = [];
       for (let y = 0; y < down; y++) {
@@ -180,18 +205,14 @@ export function History({
         color[p * 3 + 2] = c.b / 255;
       });
 
-      buffer(from, "aFrom", 2);
-      buffer(to, "aTo", 2);
-      buffer(color, "aColor", 3);
-      buffer(order, "aOrder", 1);
-      buffer(seed, "aSeed", 1);
-      gl.uniform2f(uniform("uSize"), width, height);
-      gl.uniform1f(uniform("uRatio"), ratio);
-      gl.uniform1f(uniform("uDot"), Math.max(1.4, gap * 0.72));
-      gl.uniform1f(uniform("uCell"), cell * 1.08);
-      gl.uniform3f(uniform("uAccent"), ...rgb(colors.accent));
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      fill("aFrom", from);
+      fill("aTo", to);
+      fill("aColor", color);
+      fill("aOrder", order);
+      gl.uniform2f(u.uSize, width, height);
+      gl.uniform1f(u.uRatio, ratio);
+      gl.uniform1f(u.uDot, Math.max(1.4, gap * 0.72));
+      gl.uniform1f(u.uCell, cell * 1.08);
       ready = true;
       draw();
     }
@@ -201,16 +222,16 @@ export function History({
       if (!section || !gl || !ready) return;
       const box = section.getBoundingClientRect();
       const p = clamp(-box.top / (box.height - innerHeight));
-      const fill = span(p, 0.06, 0.46);
+      const shown = span(p, 0.06, 0.46);
       const real = span(p, 0.82, 0.9);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform1f(uniform("uFill"), fill * 1.05);
-      gl.uniform1f(uniform("uMorph"), span(p, 0.52, 0.8));
-      gl.uniform1f(uniform("uFade"), real * 0.999);
+      gl.uniform1f(u.uFill, shown * 1.05);
+      gl.uniform1f(u.uMorph, span(p, 0.52, 0.8));
+      gl.uniform1f(u.uFade, real * 0.999);
       gl.drawArrays(gl.POINTS, 0, count);
       for (const counter of counters) {
-        const text = format.format(Math.round(counter.value * easeOut(fill)));
+        const text = format.format(Math.round(counter.value * easeOut(shown)));
         if (text !== counter.shown) counter.el.textContent = counter.shown = text;
       }
       section.style.setProperty("--phone", String(span(p, 0.76, 0.84)));
@@ -226,20 +247,23 @@ export function History({
       request();
     });
     seen.observe(section);
+    const resized = new ResizeObserver(layout);
+    resized.observe(canvas);
     section.dataset.live = "";
-    image.onload = layout;
-    if (image.complete) layout();
+    img.addEventListener("load", layout);
+    layout();
     addEventListener("scroll", request, { passive: true });
-    addEventListener("resize", layout);
     return () => {
       seen.disconnect();
+      resized.disconnect();
+      img.removeEventListener("load", layout);
       removeEventListener("scroll", request);
-      removeEventListener("resize", layout);
       cancelAnimationFrame(frame);
+      release();
       for (const counter of counters) counter.el.textContent = format.format(counter.value);
       delete section.dataset.live;
     };
-  }, [count, screen]);
+  }, [count]);
 
   return (
     <section ref={ref} className={className} lang={lang}>

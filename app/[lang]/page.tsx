@@ -113,7 +113,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
           <ServiceCard lang={lang} n={1} name={t.development.name} body={t.development.body} cases={services[1]} />
         </section>
 
-        <History className={styles.history} screen={library.src} count={t.people[0].value} lang={lang}>
+        <History className={styles.history} count={t.people[0].value} lang={lang}>
           <div className={styles.historyCopy}>
             <p className={styles.kicker}>{w.areaNames["ai-development"]}</p>
             <h2 className={styles.historyTitle} data-reveal>
@@ -126,7 +126,11 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
             {t.people.map((item, i) => (
               <p key={item.label} className={i ? styles.stat : `${styles.stat} ${styles.statMain}`}>
                 <span className={styles.statValue}>
-                  <span data-count={item.value}>{item.value.toLocaleString("en-US")}</span>
+                  {/* 数え上げる途中の数は読み上げない。読み上げるのは、最後の数だけ */}
+                  <span data-count={item.value} aria-hidden="true">
+                    {item.value.toLocaleString("en-US")}
+                  </span>
+                  <span className="visually-hidden">{item.value.toLocaleString("en-US")}</span>
                   {item.unit ? <span className={styles.statUnit}>{item.unit}</span> : null}
                 </span>
                 <span className={styles.statLabel}>
