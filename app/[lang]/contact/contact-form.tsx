@@ -126,11 +126,9 @@ export function ContactForm({ lang, texts }: { lang: Language; texts: ContactTex
           "aria-describedby": described || undefined,
           onInput: (event) => recheck(name, event.currentTarget.value),
         })}
-        {error ? (
-          <p className={styles.formError} id={`${name}-error`}>
-            {message(error, name)}
-          </p>
-        ) : null}
+        <p className={styles.formError} id={`${name}-error`}>
+          {error ? message(error, name) : null}
+        </p>
       </div>
     );
   }

@@ -39,6 +39,20 @@ test("お名前に誤りが出ても、横に並ぶ会社名の欄は位置も�
   expect(company?.height).toBe(name?.height);
 });
 
+test("誤りが出ても、ほかの欄と送信のボタンは動かず、誤りは欄のすぐ下に出る", async ({ page }) => {
+  const send = page.getByRole("button", { name: "送信する" });
+  const at = async () =>
+    Promise.all([page.getByLabel("メールアドレス"), page.getByLabel("ご相談の内容"), send].map((l) => l.boundingBox()));
+  const before = await at();
+  await send.click();
+  await expect(page.getByLabel("ご相談の内容")).toHaveAttribute("aria-invalid", "true");
+  expect(await at()).toEqual(before);
+
+  const message = await page.getByLabel("ご相談の内容").boundingBox();
+  const error = await page.locator("#message-error").boundingBox();
+  expect(error!.y - (message!.y + message!.height)).toBeLessThan(16);
+});
+
 test("メールアドレスの形が違えば誤りを出し、直せば消す", async ({ page }) => {
   await page.getByLabel("お名前").fill(valid.name);
   await page.getByLabel("メールアドレス").fill("taro@example");

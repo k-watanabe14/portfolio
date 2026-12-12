@@ -139,7 +139,7 @@
 .contactForm {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-07) var(--space-05);
+  gap: var(--space-05);
   align-content: start;
 }
 .contactForm > * {
@@ -221,8 +221,26 @@
   overflow: hidden;
 }
 .contactForm .formError {
+  min-height: 1.7em;
   margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.7;
   color: var(--color-error);
+}
+.formField:has(textarea) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-05);
+}
+.formField:has(textarea) > :is(label, textarea) {
+  grid-column: 1 / -1;
+}
+.formField:has(textarea) .formError {
+  grid-row: 3;
+  grid-column: 1;
+}
+.formField:has(textarea) .formCount {
+  grid-row: 3;
+  grid-column: 2;
 }
 .formAlert {
   padding: var(--space-05) var(--space-06);
