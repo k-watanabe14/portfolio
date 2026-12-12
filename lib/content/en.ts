@@ -56,7 +56,7 @@ export const en: Content = {
       { year: 2014, name: "Graduated from the School of Engineering, Osaka University" },
       {
         year: 2016,
-        name: "Completed the master's program at the Graduate School of Engineering, Osaka University (Electrical, Electronic and Information Engineering)",
+        name: "Completed the master's program in Electrical, Electronic and Information Engineering, Graduate School of Engineering, Osaka University",
         note: "My research was on distributed cooperative control of mobile sensor networks",
       },
     ],
@@ -71,9 +71,9 @@ export const en: Content = {
     bookclub: {
       alt: "Members of the Hon to Tabibito book club talking about books around a table",
       lead: "Head of the book club Hon to Tabibito",
-      body: "I have headed the club since July 2023. It meets once or twice a week. In October 2026, NHK's Ohayo Nippon aired a segment on the club.",
+      body: "I have headed the club since July 2023. It meets every week. In October 2026, NHK's Ohayo Nippon aired a segment on the club.",
       link: "Hon to Tabibito website",
-      ring: "book club · since July 2023 · once or twice a week · ",
+      ring: "book club · since July 2023 · every week · ",
     },
     triathlon: {
       alt: "Kazuma Watanabe cycling in a triathlon race",
