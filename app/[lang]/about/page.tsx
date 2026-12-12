@@ -192,7 +192,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
   const { home, about: t } = content(lang);
   const periods = careerSteps.map((step) => {
     const { from, to } = career[step];
-    return { key: step, ...t.career[step], years: `${from}–${to ?? ""}`, current: !to };
+    return { key: step, ...t.career[step], years: `${from}–${to ?? w.now}`, current: !to };
   });
   const order = (i: number) => ({ "--i": i });
 
