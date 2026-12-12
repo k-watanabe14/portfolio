@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { caseStudies, content } from "@/lib/content";
 import { isLanguage } from "@/lib/languages";
@@ -22,23 +21,14 @@ export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
   const w = words[lang];
-  const items = caseStudies(lang).map((c, i) => ({
+  const items = caseStudies(lang).map((c) => ({
     slug: c.slug,
-    number: String(i + 1).padStart(2, "0"),
     area: c.area,
     title: <Phrases>{c.title}</Phrases>,
     summary: c.summary,
     period: w.dates(c.from, c.to),
-    role: c.role,
-    thumb: (
-      <Image
-        src={`/images/cases/demo/${c.slug}-${lang}.jpg`}
-        alt=""
-        width={1600}
-        height={900}
-        sizes="(max-width: 671px) 100vw, 540px"
-      />
-    ),
+    role: <Phrases>{c.role}</Phrases>,
+    still: `/images/cases/demo/${c.slug}-${lang}.jpg`,
   }));
 
   return (

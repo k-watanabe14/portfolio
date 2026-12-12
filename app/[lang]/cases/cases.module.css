@@ -34,113 +34,177 @@
   font-size: var(--text-sm);
   opacity: 0.6;
 }
-.caseCards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
-  list-style: none;
+.caseHead {
+  display: none;
+}
+.caseRows {
   margin: 0;
   padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border-subtle);
 }
-.caseCard {
+.caseRow {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: min(11rem, 30%) minmax(0, 1fr);
+  gap: var(--space-03) var(--space-06);
+  align-items: start;
+  padding: var(--space-05) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+  transition: opacity 0.25s;
+}
+.caseRow:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.caseThumb {
+  grid-row: span 2;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
   background: var(--panel);
-  transition:
-    translate 0.3s var(--ease),
-    box-shadow 0.3s var(--ease);
 }
-@media (hover: hover) {
-  .caseCard:hover {
-    translate: 0 -6px;
-    box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--color-shadow) 45%, transparent);
-  }
+.caseThumb img,
+.casePreview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-.caseCardLink::after {
+.caseMain {
+  min-width: 0;
+}
+.caseTitle {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.caseLink {
+  color: var(--ink);
+  text-decoration: none;
+}
+.caseLink::after {
   content: "";
   position: absolute;
   inset: 0;
 }
-.caseCard:focus-within {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.caseCardLink:focus-visible {
+.caseLink:focus-visible {
   outline: none;
 }
-.caseCardLink {
-  color: var(--ink);
-  text-decoration: none;
-  text-underline-offset: 4px;
-}
-.caseCard:hover .caseCardLink {
-  text-decoration-line: underline;
-}
-.caseCardThumb {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: var(--bg);
-}
-.caseCardThumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s;
-}
-.caseCard:hover .caseCardThumb img {
-  transform: scale(1.04);
-}
-.caseCardBody {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 20px 22px 24px;
-}
-.caseCardArea {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 10px;
+.caseSummary {
+  margin: var(--space-02) 0 0;
   font-size: var(--text-sm);
-  letter-spacing: 0.04em;
+  line-height: 1.7;
   color: var(--muted);
 }
-.caseCardNumber {
-  margin-right: 6px;
-  color: var(--ink);
-}
-.caseCardTitle {
-  margin: 0;
-  font-size: var(--text-md);
-  font-weight: 600;
-  line-height: 1.6;
-  letter-spacing: 0.02em;
-}
-.caseCardSummary {
-  flex: 1;
-  margin: 10px 0 0;
-  font-size: var(--text-sm);
-  line-height: 1.8;
-  color: var(--muted);
-}
-.caseCardMeta {
+.caseFacts {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 20px;
-  margin: 16px 0 0;
+  gap: 2px var(--space-05);
   font-size: var(--text-sm);
-  color: var(--ink);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.caseFacts p {
+  margin: 0;
+}
+:lang(ja) .caseRole {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.caseArea {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.casePreview {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  width: clamp(480px, 40vw, 600px);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--color-shadow) 55%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.92;
+  transition:
+    opacity 0.25s,
+    scale 0.35s var(--ease);
+}
+.casePreview[data-show] {
+  opacity: 1;
+  scale: 1;
+}
+.casePreview > div {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.casePreview > div[data-on] {
+  opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
-  .caseCard,
-  .caseCardThumb img {
+  .caseRow,
+  .casePreview,
+  .casePreview > div {
     transition: none;
+  }
+}
+
+@media (min-width: 1056px) {
+  .caseHead,
+  .caseRow {
+    grid-template-columns: 12% minmax(0, 1fr) 19% 14% 17%;
+    column-gap: var(--space-06);
+  }
+  .caseHead {
+    display: grid;
+    padding-bottom: var(--space-04);
+    font-size: var(--text-sm);
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .caseHead::before {
+    content: "";
+  }
+  .caseRow {
+    align-items: baseline;
+  }
+  .caseThumb {
+    grid-row: auto;
+    align-self: start;
+  }
+  .caseTitle {
+    font-size: clamp(var(--text-lg), 1.9vw, var(--text-2xl));
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .caseFacts {
+    display: contents;
+    color: var(--ink);
+  }
+}
+@media (min-width: 1056px) and (hover: hover) and (pointer: fine) {
+  .caseHead,
+  .caseRow {
+    grid-template-columns: minmax(0, 1fr) 19% 14% 17%;
+  }
+  .caseHead::before {
+    content: none;
+  }
+  .caseThumb {
+    display: none;
+  }
+  .caseRows[data-pointing] .caseRow:not([data-on]) {
+    opacity: 0.35;
   }
 }
 
@@ -148,20 +212,24 @@
   .caseFilter {
     margin-bottom: 32px;
   }
-  .caseCards {
-    gap: 24px;
-  }
 }
 
 @media (max-width: 671px) {
-  .caseCards {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .caseFilter {
     gap: 6px;
   }
   .caseFilter button {
     gap: 6px;
     padding: 6px 12px;
+  }
+  .caseRow {
+    grid-template-columns: min(6.5rem, 30%) minmax(0, 1fr);
+    gap: var(--space-02) var(--space-04);
+  }
+  .caseTitle {
+    font-size: var(--text-md);
+  }
+  .caseSummary {
+    display: none;
   }
 }
