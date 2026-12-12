@@ -268,7 +268,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                             {t.clients[key].name}
                             <span
                               className={styles.clientYears}
-                            >{`${clients[key].from}–${clients[key].to ?? ""}`}</span>
+                            >{`${clients[key].from}–${clients[key].to ?? w.now}`}</span>
                           </li>
                         ))}
                       </ul>
