@@ -122,10 +122,6 @@ export function TopMotion() {
         card.style.transform = `scale(${1 - k * 0.06})`;
         card.style.filter = k > 0 ? `brightness(${1 - k * 0.25})` : "";
       });
-      all("[data-drift]").forEach((img) => {
-        const r = img.parentElement!.getBoundingClientRect();
-        img.style.setProperty("--drift", `${((r.top + r.height / 2 - vh / 2) / vh) * -24}px`);
-      });
     }
 
     function frameBand() {

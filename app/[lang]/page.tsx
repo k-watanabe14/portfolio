@@ -127,7 +127,6 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                       width={1600}
                       height={900}
                       sizes="(max-width: 671px) 100vw, 640px"
-                      data-drift
                     />
                     <CaseTitle>{caseStudy(lang, slug).title}</CaseTitle>
                   </Link>
@@ -156,7 +155,6 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                       width={1600}
                       height={900}
                       sizes="(max-width: 671px) 100vw, 640px"
-                      data-drift
                     />
                     <CaseTitle>{caseStudy(lang, slug).title}</CaseTitle>
                   </Link>
@@ -287,14 +285,14 @@ function Lead({ text, steps }: { text: string; steps: string[] }) {
 
 function CaseTitle({ children }: { children: string }) {
   return (
-    <>
+    <span className={styles.caseFoot}>
       <span className={styles.caseTitle}>
         <Phrases>{children}</Phrases>
       </span>
       <span className={styles.caseArrow} aria-hidden="true">
         <ArrowIcon size={16} />
       </span>
-    </>
+    </span>
   );
 }
 
