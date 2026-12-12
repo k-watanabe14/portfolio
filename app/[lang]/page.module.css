@@ -334,6 +334,15 @@
   color: var(--on-fill);
   text-decoration: none;
   isolation: isolate;
+  transition:
+    translate 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+@media (hover: hover) {
+  .caseLink:hover {
+    translate: 0 -6px;
+    box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--color-shadow) 45%, transparent);
+  }
 }
 .caseLink::after {
   content: "";
@@ -922,6 +931,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .caseLink,
   .casePhoto,
   .caseArrow {
     transition: none;
