@@ -31,6 +31,11 @@ const text = byLanguage(
     samples: "代表の文書",
     map: "文書の地図",
     sep: "・",
+    drop: "ファイルをここにドロップ",
+    choose: "ファイルを選ぶ",
+    files: "ファイル",
+    noFiles: "まだありません",
+    fileName: (m: string) => `問い合わせ_2026-${m}`,
   },
   {
     en: {
@@ -54,6 +59,11 @@ const text = byLanguage(
       samples: "Representative documents",
       map: "Document map",
       sep: " · ",
+      drop: "Drop files here",
+      choose: "Choose files",
+      files: "Files",
+      noFiles: "No files yet",
+      fileName: (m: string) => `inquiries_2026-${m}`,
     },
   },
 );
@@ -178,6 +188,15 @@ function Cooc({ center, co, k }: { center: string; co: [string, number][]; k: nu
 }
 
 type Phase = "idle" | "busy" | "done";
+type Load = "empty" | "upload" | "read" | "ready";
+
+const months = ["09", "10", "11"];
+const upStart = [0, 160, 320];
+const upTake = [700, 880, 1040];
+const TICK = 100;
+const upEnd = Math.max(...upStart.map((a, k) => a + upTake[k]));
+const READ_STEPS = 18;
+const READ_STEP = 90;
 
 export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared }) {
   const t = text[lang];
@@ -187,6 +206,9 @@ export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared
   const [typing, setTyping] = useState(false);
   const [sel, setSel] = useState<number | null>(null);
   const [peek, setPeek] = useState<number | null>(null);
+  const [load, setLoad] = useState<Load>("empty");
+  const [tick, setTick] = useState(0);
+  const [loaded, setLoaded] = useState(0);
   const timer = useClock();
   const { later, clear } = timer;
 
@@ -196,6 +218,24 @@ export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared
   const hits = useMemo(() => (q ? model.lines.map((line) => line.toLowerCase().includes(q)) : null), [q, model]);
   const counts = model.clusters.map((c) => (hits ? c.members.filter((i) => hits[i]).length : c.n));
   const found = hits ? hits.filter(Boolean).length : total;
+  const ready = load === "ready";
+  const parts = [Math.round(total * 0.32), Math.round(total * 0.335)];
+  parts.push(total - parts[0] - parts[1]);
+  const sent = (k: number) => Math.min(1, Math.max(0, (tick * TICK - upStart[k]) / upTake[k]));
+
+  const upload = useCallback(() => {
+    clear();
+    setLoad("upload");
+    setTick(0);
+    setLoaded(0);
+    const ticks = Math.ceil(upEnd / TICK);
+    for (let j = 1; j <= ticks; j++) later(j * TICK, () => setTick(j));
+    const start = ticks * TICK + 300;
+    later(start, () => setLoad("read"));
+    for (let j = 1; j <= READ_STEPS; j++)
+      later(start + j * READ_STEP, () => setLoaded(Math.round((total * j) / READ_STEPS)));
+    later(start + READ_STEPS * READ_STEP + 350, () => setLoad("ready"));
+  }, [clear, later, total]);
 
   const run = useCallback(() => {
     clear();
@@ -210,11 +250,16 @@ export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared
     setTyping(false);
     setSel(null);
     setPeek(null);
+    setLoad("empty");
+    setTick(0);
+    setLoaded(0);
   }, [clear]);
 
   const script = useCallback(
     async (s: Script) => {
-      await s.wait(1300);
+      await s.wait(900);
+      await s.tap("upload");
+      await s.wait(4300);
       await s.tap("cluster");
       await s.wait(3100);
       await s.tap("search");
@@ -293,6 +338,49 @@ export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared
     );
   };
 
+  const filesView = (
+    <div className={styles.view} key="files">
+      <span className={styles.heading}>
+        {t.files}
+        {load !== "empty" ? <span className={styles.headingMeta}>{months.length}</span> : null}
+      </span>
+      {load === "empty" ? (
+        <span className={styles.empty}>{t.noFiles}</span>
+      ) : (
+        <ul className={styles.files}>
+          {months.map((m, k) => {
+            const p = sent(k);
+            return (
+              <li key={m} className={cx(styles.file, p >= 1 && styles.fileDone)} style={{ "--i": k }}>
+                <Glyph name="doc" className={styles.fileIcon} />
+                <span className={styles.fileName}>{t.fileName(m)}</span>
+                <span className={styles.fileMeta}>
+                  {p >= 1 ? (
+                    <>
+                      {t.count(parts[k])}
+                      <Glyph name="check" stroke={2.6} className={styles.fileCheck} />
+                    </>
+                  ) : (
+                    `${Math.round(p * 100)}%`
+                  )}
+                </span>
+                <span className={styles.fileTrack} aria-hidden="true">
+                  <i style={{ width: `${p * 100}%` }} />
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {load === "read" ? (
+        <span className={styles.heading}>
+          {t.documents}
+          <span className={styles.headingMeta}>{t.count(loaded)}</span>
+        </span>
+      ) : null}
+    </div>
+  );
+
   const overview = (
     <div className={styles.view} key="all">
       <span className={styles.heading}>
@@ -359,11 +447,11 @@ export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared
           <span className={styles.name}>
             <Glyph name="doc" className={styles.nameIcon} />
             {t.collection}
-            <span className={styles.nameMeta}>{t.count(total)}</span>
+            <span className={styles.nameMeta}>{ready ? t.count(total) : load === "read" ? t.count(loaded) : "—"}</span>
           </span>
           <div
-            className={cx(styles.search, (typing || query) && styles.searchOn)}
-            onClick={() => setTyping(true)}
+            className={cx(styles.search, (typing || query) && styles.searchOn, !ready && styles.searchOff)}
+            onClick={() => ready && setTyping(true)}
             data-demo="search"
           >
             <Glyph name="search" stroke={2} className={styles.searchIcon} />
@@ -375,6 +463,7 @@ export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared
                 placeholder={t.placeholder}
                 aria-label={t.placeholder}
                 className={styles.input}
+                disabled={!ready}
               />
               {typing ? (
                 <span className={styles.ghost} aria-hidden="true">
@@ -401,9 +490,9 @@ export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared
           </div>
           <button
             type="button"
-            className={cx(styles.run, done && styles.runDone)}
+            className={cx(styles.run, done && styles.runDone, !ready && styles.runOff)}
             onClick={run}
-            disabled={phase !== "idle"}
+            disabled={phase !== "idle" || !ready}
             data-demo="cluster"
           >
             {busy ? (
@@ -415,12 +504,20 @@ export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared
             )}
             {busy ? t.clustering : done ? t.clustered : t.cluster}
           </button>
-          {busy ? <span className={styles.progress} aria-hidden="true" /> : null}
+          {busy || load === "upload" || load === "read" ? (
+            <span className={styles.progress} aria-hidden="true" />
+          ) : null}
         </div>
 
         <div className={styles.body}>
           <div
-            className={cx(styles.map, placed && styles.placed, hits && styles.searching, sel !== null && styles.picked)}
+            className={cx(
+              styles.map,
+              placed && styles.placed,
+              hits && styles.searching,
+              sel !== null && styles.picked,
+              (load === "empty" || load === "upload") && styles.blank,
+            )}
             role="group"
             aria-label={t.map}
           >
@@ -445,6 +542,7 @@ export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared
                       hits?.[i] && styles.hit,
                       sel !== null && sel !== model.of[i] && styles.off,
                       peek === i && styles.peeked,
+                      load === "read" && i >= loaded && styles.unread,
                     )}
                     style={style}
                     onPointerEnter={() => setPeek(i)}
@@ -478,9 +576,27 @@ export function DocumentsDemo({ lang, model }: { lang: Language; model: Prepared
                 : null}
               {peek !== null ? peekCard(peek) : null}
             </div>
+            <div
+              className={cx(styles.drop, load !== "empty" && load !== "upload" && styles.dropOut)}
+              inert={load !== "empty" && load !== "upload"}
+            >
+              <span className={styles.dropIcon} aria-hidden="true">
+                <Glyph name="upload" stroke={2} />
+              </span>
+              <span className={styles.dropText}>{t.drop}</span>
+              <button
+                type="button"
+                className={styles.choose}
+                onClick={upload}
+                disabled={load !== "empty"}
+                data-demo="upload"
+              >
+                {t.choose}
+              </button>
+            </div>
           </div>
-          <div className={cx(styles.side, phase === "idle" && !query && sel === null && styles.still)}>
-            {sel === null ? overview : detail(sel)}
+          <div className={cx(styles.side, load === "empty" && styles.still)}>
+            {!ready ? filesView : sel === null ? overview : detail(sel)}
           </div>
         </div>
       </Browser>

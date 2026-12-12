@@ -79,6 +79,10 @@
     background 0.2s,
     box-shadow 0.2s;
 }
+.searchOff {
+  opacity: 0.55;
+  pointer-events: none;
+}
 .searchOn,
 .search:focus-within {
   background: #fff;
@@ -190,6 +194,9 @@
 }
 .run:disabled {
   cursor: default;
+}
+.runOff {
+  opacity: 0.4;
 }
 .runDone {
   background: #e7f5ec;
@@ -324,6 +331,11 @@
 .picked .dot.off {
   opacity: 0.07;
 }
+.blank .dot,
+.map .dot.unread {
+  opacity: 0;
+  scale: 0.3;
+}
 .map .dot.peeked {
   z-index: 1;
   opacity: 1;
@@ -334,6 +346,142 @@
 }
 .searching:not(.placed) .dot.peeked {
   --tone: var(--accent);
+}
+
+.drop {
+  position: absolute;
+  inset: 18px 20px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border: 1.5px dashed #c5ccd6;
+  border-radius: 14px;
+  background: rgb(251 252 253 / 0.8);
+  text-align: center;
+  transition:
+    opacity 0.45s,
+    scale 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dropOut {
+  opacity: 0;
+  scale: 0.97;
+  pointer-events: none;
+}
+.dropIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #e6eef8;
+  color: var(--accent);
+}
+.dropIcon svg {
+  width: 21px;
+  height: 21px;
+}
+.dropText {
+  color: #374151;
+  font-weight: 600;
+}
+.choose {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 8px;
+  background: #111827;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    opacity 0.25s,
+    scale 0.12s;
+}
+.choose:active {
+  scale: 0.96;
+}
+.choose:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.files {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.file {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 8px 10px 9px;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px #eceef1;
+  animation: rowIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+.fileIcon {
+  width: 15px;
+  height: 15px;
+  color: #5f6672;
+}
+.fileName {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.fileMeta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #5f6672;
+  font-size: 0.625rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fileCheck {
+  width: 12px;
+  height: 12px;
+  color: #15803d;
+  animation: pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+.fileTrack {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #f1f3f6;
+}
+.fileTrack i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  transition:
+    width 0.12s linear,
+    background 0.3s;
+}
+.fileDone .fileTrack i {
+  background: #22a05a;
 }
 
 .peek {
@@ -933,7 +1081,8 @@
     grid-template-columns: minmax(0, 1fr);
     height: auto;
   }
-  .plane {
+  .plane,
+  .drop {
     inset: 14px;
   }
   .side {
@@ -984,7 +1133,13 @@
   .leaf,
   .edges line,
   .peek,
-  .clear {
+  .clear,
+  .file,
+  .fileCheck {
     animation: none;
+  }
+  .drop,
+  .fileTrack i {
+    transition: none;
   }
 }
