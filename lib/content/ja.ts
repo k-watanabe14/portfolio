@@ -161,8 +161,18 @@ export const ja: Content = {
           { role: "発注の画面", icon: "screen", tech: ["Vue.js"] },
         ],
         base: [
-          { label: "移す前の分析", tech: ["R"] },
-          { label: "コードの管理", tech: ["GitHub"] },
+          {
+            label: "移す前の分析",
+            icon: "chart",
+            tech: ["R"],
+            rel: { col: 1, to: { node: [1] }, label: "Python に移した" },
+          },
+          {
+            label: "コードの管理",
+            icon: "code",
+            tech: ["GitHub"],
+            rel: { col: 2, to: { node: [1, 2] }, label: "コード" },
+          },
         ],
       },
     },
@@ -214,9 +224,19 @@ export const ja: Content = {
           { role: "店舗の発注", icon: "system" },
         ],
         base: [
-          { label: "動かす場所", tech: ["AWS"] },
-          { label: "モデルの管理", tech: ["MLflow"] },
-          { label: "コードの管理", tech: ["GitLab"] },
+          { label: "動かす場所", icon: "cloud", tech: ["AWS"], rel: { hosts: [0, 3] } },
+          {
+            label: "モデルの管理",
+            icon: "model",
+            tech: ["MLflow"],
+            rel: { col: 2, to: { node: [2] }, label: "モデルを記録" },
+          },
+          {
+            label: "コードの管理",
+            icon: "code",
+            tech: ["GitLab"],
+            rel: { col: 3, to: { host: true }, label: "コード" },
+          },
         ],
       },
     },
@@ -265,7 +285,7 @@ export const ja: Content = {
           { role: "教師なしの分類", icon: "model", tech: ["Python"] },
           { role: "検索・分析の画面", icon: "screen" },
         ],
-        base: [{ label: "動かす場所", tech: ["Docker", "Kubernetes"] }],
+        base: [{ label: "動かす場所", icon: "cloud", tech: ["Docker", "Kubernetes"], rel: { hosts: [0, 3] } }],
       },
     },
     occupancy: {
@@ -310,7 +330,14 @@ export const ja: Content = {
           { role: "人数だけを集める", icon: "api", tech: ["AWS"] },
           { role: "空室の表示・空調", icon: "screen" },
         ],
-        base: [{ label: "コードの管理", tech: ["GitLab"] }],
+        base: [
+          {
+            label: "コードの管理",
+            icon: "code",
+            tech: ["GitLab"],
+            rel: { col: 1, to: { node: [1, 2] }, label: "コード" },
+          },
+        ],
       },
     },
     seating: {
@@ -362,7 +389,14 @@ export const ja: Content = {
           { role: "退席の予測", icon: "model", tech: ["Python"] },
           { role: "席の割り当て", icon: "rules", tech: ["Python"] },
         ],
-        base: [{ label: "コードの管理", tech: ["GitLab"] }],
+        base: [
+          {
+            label: "コードの管理",
+            icon: "code",
+            tech: ["GitLab"],
+            rel: { col: 2, to: { node: [1, 2, 3] }, label: "コード" },
+          },
+        ],
       },
     },
     "shift-optimization": {
@@ -474,8 +508,13 @@ export const ja: Content = {
           { role: "業務システム", icon: "system" },
         ],
         base: [
-          { label: "動かす場所", tech: ["AWS"] },
-          { label: "コードの管理", tech: ["GitLab"] },
+          { label: "動かす場所", icon: "cloud", tech: ["AWS"], rel: { hosts: [1, 3] } },
+          {
+            label: "コードの管理",
+            icon: "code",
+            tech: ["GitLab"],
+            rel: { col: 2, to: { host: true }, label: "コード" },
+          },
         ],
       },
     },
@@ -526,8 +565,18 @@ export const ja: Content = {
           { role: "チャットの画面", icon: "screen", tech: ["Next.js", "TypeScript"] },
         ],
         base: [
-          { label: "利用状況のダッシュボード", tech: ["Streamlit"] },
-          { label: "管理と記録", tech: ["Django", "MySQL"] },
+          {
+            label: "利用状況のダッシュボード",
+            icon: "chart",
+            tech: ["Streamlit"],
+            rel: { col: 2, to: { base: 1 }, back: true, label: "記録を集計" },
+          },
+          {
+            label: "管理と記録",
+            icon: "database",
+            tech: ["Django", "MySQL"],
+            rel: { col: 3, to: { node: [3] }, back: true, label: "やり取りを記録" },
+          },
         ],
       },
     },
@@ -639,9 +688,19 @@ export const ja: Content = {
           { role: "データベース", icon: "database", tech: ["Supabase"] },
         ],
         base: [
-          { label: "動かす場所", tech: ["Vercel"] },
-          { label: "コードの管理", tech: ["GitHub"] },
-          { label: "実装とテスト", tech: ["Claude Code"] },
+          { label: "動かす場所", icon: "cloud", tech: ["Vercel"], rel: { hosts: [1, 2] } },
+          {
+            label: "コードの管理",
+            icon: "code",
+            tech: ["GitHub"],
+            rel: { col: 2, to: { host: true }, label: "デプロイ" },
+          },
+          {
+            label: "実装とテスト",
+            icon: "spark",
+            tech: ["Claude Code"],
+            rel: { col: 1, to: { base: 1 }, label: "コードを積む" },
+          },
         ],
       },
     },

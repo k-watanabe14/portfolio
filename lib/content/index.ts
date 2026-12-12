@@ -149,7 +149,10 @@ export type CaseText = {
   hard?: { problem: string; fix: string; after: string }[];
   changes?: { label: string; before: string; after: string }[];
   changesNote?: string;
-  stack?: { flow: (StackNode | StackNode[])[]; base?: { label: string; tech: string[] }[] };
+  stack?: {
+    flow: (StackNode | StackNode[])[];
+    base?: { label: string; tech: string[]; icon: StackIconName; rel?: StackRel }[];
+  };
 };
 
 export const stackIcons = [
@@ -167,8 +170,13 @@ export const stackIcons = [
   "files",
   "chart",
   "rules",
+  "cloud",
+  "code",
 ] as const;
 export type StackIconName = (typeof stackIcons)[number];
+export type StackRel =
+  | { hosts: [number, number] }
+  | { col: number; to: { node: number[] } | { host: true } | { base: number }; label?: string; back?: boolean };
 export type StackNode = { role: string; tech?: string[]; icon: StackIconName };
 
 export type CaseStudy = CaseFacts & CaseText & { slug: Slug };

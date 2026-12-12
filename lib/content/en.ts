@@ -169,8 +169,18 @@ export const en: Content = {
           { role: "Ordering screen", icon: "screen", tech: ["Vue.js"] },
         ],
         base: [
-          { label: "Analysis before the move", tech: ["R"] },
-          { label: "Source control", tech: ["GitHub"] },
+          {
+            label: "Analysis before the move",
+            icon: "chart",
+            tech: ["R"],
+            rel: { col: 1, to: { node: [1] }, label: "Ported to Python" },
+          },
+          {
+            label: "Source control",
+            icon: "code",
+            tech: ["GitHub"],
+            rel: { col: 2, to: { node: [1, 2] }, label: "Code" },
+          },
         ],
       },
     },
@@ -233,9 +243,19 @@ export const en: Content = {
           { role: "Store ordering", icon: "system" },
         ],
         base: [
-          { label: "Runs on", tech: ["AWS"] },
-          { label: "Model management", tech: ["MLflow"] },
-          { label: "Source control", tech: ["GitLab"] },
+          { label: "Runs on", icon: "cloud", tech: ["AWS"], rel: { hosts: [0, 3] } },
+          {
+            label: "Model management",
+            icon: "model",
+            tech: ["MLflow"],
+            rel: { col: 2, to: { node: [2] }, label: "Tracks models" },
+          },
+          {
+            label: "Source control",
+            icon: "code",
+            tech: ["GitLab"],
+            rel: { col: 3, to: { host: true }, label: "Code" },
+          },
         ],
       },
     },
@@ -285,7 +305,7 @@ export const en: Content = {
           { role: "Unsupervised classification", icon: "model", tech: ["Python"] },
           { role: "Search and analysis screens", icon: "screen" },
         ],
-        base: [{ label: "Runs on", tech: ["Docker", "Kubernetes"] }],
+        base: [{ label: "Runs on", icon: "cloud", tech: ["Docker", "Kubernetes"], rel: { hosts: [0, 3] } }],
       },
     },
     occupancy: {
@@ -333,7 +353,14 @@ export const en: Content = {
           { role: "Collecting head counts only", icon: "api", tech: ["AWS"] },
           { role: "Free rooms and air conditioning", icon: "screen" },
         ],
-        base: [{ label: "Source control", tech: ["GitLab"] }],
+        base: [
+          {
+            label: "Source control",
+            icon: "code",
+            tech: ["GitLab"],
+            rel: { col: 1, to: { node: [1, 2] }, label: "Code" },
+          },
+        ],
       },
     },
     seating: {
@@ -391,7 +418,14 @@ export const en: Content = {
           { role: "Departure prediction", icon: "model", tech: ["Python"] },
           { role: "Table assignment", icon: "rules", tech: ["Python"] },
         ],
-        base: [{ label: "Source control", tech: ["GitLab"] }],
+        base: [
+          {
+            label: "Source control",
+            icon: "code",
+            tech: ["GitLab"],
+            rel: { col: 2, to: { node: [1, 2, 3] }, label: "Code" },
+          },
+        ],
       },
     },
     "shift-optimization": {
@@ -512,8 +546,13 @@ export const en: Content = {
           { role: "Business system", icon: "system" },
         ],
         base: [
-          { label: "Runs on", tech: ["AWS"] },
-          { label: "Source control", tech: ["GitLab"] },
+          { label: "Runs on", icon: "cloud", tech: ["AWS"], rel: { hosts: [1, 3] } },
+          {
+            label: "Source control",
+            icon: "code",
+            tech: ["GitLab"],
+            rel: { col: 2, to: { host: true }, label: "Code" },
+          },
         ],
       },
     },
@@ -566,8 +605,18 @@ export const en: Content = {
           { role: "Chat screen", icon: "screen", tech: ["Next.js", "TypeScript"] },
         ],
         base: [
-          { label: "Usage dashboard", tech: ["Streamlit"] },
-          { label: "Admin and logs", tech: ["Django", "MySQL"] },
+          {
+            label: "Usage dashboard",
+            icon: "chart",
+            tech: ["Streamlit"],
+            rel: { col: 2, to: { base: 1 }, back: true, label: "Aggregates logs" },
+          },
+          {
+            label: "Admin and logs",
+            icon: "database",
+            tech: ["Django", "MySQL"],
+            rel: { col: 3, to: { node: [3] }, back: true, label: "Logs chats" },
+          },
         ],
       },
     },
@@ -680,9 +729,19 @@ export const en: Content = {
           { role: "Database", icon: "database", tech: ["Supabase"] },
         ],
         base: [
-          { label: "Runs on", tech: ["Vercel"] },
-          { label: "Source control", tech: ["GitHub"] },
-          { label: "Implementation and tests", tech: ["Claude Code"] },
+          { label: "Runs on", icon: "cloud", tech: ["Vercel"], rel: { hosts: [1, 2] } },
+          {
+            label: "Source control",
+            icon: "code",
+            tech: ["GitHub"],
+            rel: { col: 2, to: { host: true }, label: "Deploys" },
+          },
+          {
+            label: "Implementation and tests",
+            icon: "spark",
+            tech: ["Claude Code"],
+            rel: { col: 1, to: { base: 1 }, label: "Commits code" },
+          },
         ],
       },
     },

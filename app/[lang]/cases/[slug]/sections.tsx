@@ -2,16 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition, type ReactNode } from "react";
 import { caseStill } from "@/lib/case-stills";
-import { phases, type CaseStudy, type Phase, type StackNode } from "@/lib/content";
+import { phases, type CaseStudy, type Phase } from "@/lib/content";
 import type { Language } from "@/lib/languages";
 import { words } from "@/lib/words";
 import { CaseFigure } from "../../_components/case-figures";
 import { ClosingBand } from "../../_components/closing-band";
-import { CalendarIcon, IndustryIcon, PersonIcon, StackIcon } from "../../_components/icons";
+import { CalendarIcon, IndustryIcon, PersonIcon } from "../../_components/icons";
 import { Phrases } from "../../_components/phrases";
 import { More, Text, href } from "../../_components/site";
 import ui from "../../_components/site.module.css";
 import s from "./page.module.css";
+import { StackFigure } from "./stack-figure";
 
 export function Shell({ slug, children }: { slug: string; children: ReactNode }) {
   return (
@@ -260,46 +261,6 @@ function PhaseBand({ lang, covered }: { lang: Language; covered: Phase[] }) {
   );
 }
 
-function Node({ lang, n }: { lang: Language; n: StackNode }) {
-  return (
-    <div className={n.tech ? s.node : `${s.node} ${s.nodeBare}`}>
-      <span className={s.nodeMark}>
-        <StackIcon icon={n.icon} size={22} />
-      </span>
-      <span className={s.nodeRole}>{n.role}</span>
-      {n.tech ? <span className={s.nodeTech}>{words[lang].list(n.tech)}</span> : null}
-    </div>
-  );
-}
-
-function Stack({ lang, stack }: { lang: Language; stack: NonNullable<CaseStudy["stack"]> }) {
-  return (
-    <div className={s.stack} data-reveal>
-      <ol className={s.stackFlow}>
-        {stack.flow.map((step, i) => (
-          <li key={i} className={Array.isArray(step) ? s.stackPair : undefined} style={{ "--i": i }}>
-            {Array.isArray(step) ? (
-              step.map((n) => <Node key={n.role} lang={lang} n={n} />)
-            ) : (
-              <Node lang={lang} n={step} />
-            )}
-          </li>
-        ))}
-      </ol>
-      {stack.base ? (
-        <dl className={s.stackBase}>
-          {stack.base.map((b) => (
-            <div key={b.label} className={s.basePair}>
-              <dt>{b.label}</dt>
-              <dd>{words[lang].list(b.tech)}</dd>
-            </div>
-          ))}
-        </dl>
-      ) : null}
-    </div>
-  );
-}
-
 export function Role({ lang, c }: { lang: Language; c: CaseStudy }) {
   const w = words[lang];
   return (
@@ -312,7 +273,7 @@ export function Role({ lang, c }: { lang: Language; c: CaseStudy }) {
       <PhaseBand lang={lang} covered={c.phases} />
       <h3 className={s.subLabel}>{w.technologies}</h3>
       {c.stack ? (
-        <Stack lang={lang} stack={c.stack} />
+        <StackFigure lang={lang} stack={c.stack} />
       ) : (
         <ul className={s.chips}>
           {c.technologies.map((t) => (

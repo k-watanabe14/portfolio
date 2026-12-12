@@ -164,6 +164,8 @@ const stackIcons: Record<StackIconName, React.ReactNode> = {
     </>
   ),
   chart: <path d="M3.5 20.5h17M6.5 20.5v-6M11 20.5V9.5M15.5 20.5v-8M19.5 20.5V5" />,
+  cloud: <path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5Z" />,
+  code: <path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.5 5l-3 14" />,
   rules: (
     <>
       <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
