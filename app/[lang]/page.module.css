@@ -94,23 +94,27 @@
   margin-top: var(--space-08);
 }
 .career {
+  --gap: var(--space-05);
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-05);
+  gap: var(--gap);
   margin: auto 0 0;
   padding: var(--space-10) 0 0;
   list-style: none;
 }
-.career::before {
-  content: "";
+/* 丸から次の丸までの線。最後の線は、終わりの端まで */
+.careerLine {
   position: absolute;
-  top: calc(var(--space-10) + 7px);
-  right: 0;
+  top: 7px;
   left: 0;
+  width: calc(100% + var(--gap));
   height: 2px;
   background: var(--color-border-subtle);
   transform-origin: 0 50%;
+}
+.careerNow .careerLine {
+  width: 100%;
 }
 .career li {
   position: relative;
@@ -132,6 +136,7 @@
   border: 2px solid var(--accent);
   border-radius: var(--radius-full);
   background: var(--bg);
+  z-index: 1;
 }
 .career .careerNow::before,
 .careerNow::after {
@@ -528,19 +533,22 @@
   .actions {
     animation-delay: 0.9s;
   }
+  /* 丸が現れ、線が次の丸まで伸び、着いたところで次の丸が現れる */
+  .career li {
+    --at: calc(1.3s + var(--i) * 0.5s);
+  }
   .career li > span {
     animation-duration: 0.8s;
-    animation-delay: calc(1.4s + var(--i) * 0.38s);
+    animation-delay: calc(var(--at) + 0.1s);
   }
-  .career::before {
-    animation: draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) 1.3s both;
+  .careerLine {
+    animation: draw 0.35s cubic-bezier(0.45, 0, 0.55, 1) calc(var(--at) + 0.15s) both;
   }
   .career li::before {
-    animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-    animation-delay: calc(1.3s + var(--i) * 0.38s);
+    animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--at) both;
   }
   .careerNow::after {
-    animation: ping 2s cubic-bezier(0, 0, 0.2, 1) 2.7s 2;
+    animation: ping 2s cubic-bezier(0, 0, 0.2, 1) 3s 2;
   }
 }
 @keyframes run {
@@ -709,10 +717,13 @@
   .message {
     margin-top: var(--space-08);
   }
+  /*
+   * 余りを列のあいだでなく前の3段に配り、線を次の丸までの幅にする。
+   * 最後の段は auto と同じ大きさで、余りだけ受けない。並びは両端そろえと同じ
+   */
   .career {
-    grid-template-columns: repeat(4, auto);
-    justify-content: space-between;
-    gap: var(--space-03);
+    --gap: var(--space-03);
+    grid-template-columns: repeat(3, auto) minmax(auto, max-content);
   }
   .careerYear,
   .careerName {
@@ -845,7 +856,7 @@
     justify-content: start;
     gap: var(--space-06) var(--space-09);
   }
-  .career::before {
+  .careerLine {
     display: none;
   }
 }
