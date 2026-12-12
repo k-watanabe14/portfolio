@@ -299,7 +299,21 @@ export function Role({ lang, c }: { lang: Language; c: CaseStudy }) {
       </p>
       <h3 className={s.subLabel}>{w.phases}</h3>
       <PhaseBand lang={lang} covered={c.phases} />
-      <h3 className={s.subLabel}>{w.technologies}</h3>
+      {c.link && c.linkLabel ? (
+        <p className={s.siteLink}>
+          <a href={c.link} target="_blank" rel="noopener noreferrer">
+            {c.linkLabel}
+            <span className="visually-hidden">{words[lang].external}</span>
+          </a>
+        </p>
+      ) : null}
+    </Row>
+  );
+}
+
+export function Tech({ lang, c }: { lang: Language; c: CaseStudy }) {
+  return (
+    <Row label={words[lang].technologies}>
       {c.stack ? (
         <StackFigure lang={lang} stack={c.stack} />
       ) : (
@@ -309,14 +323,6 @@ export function Role({ lang, c }: { lang: Language; c: CaseStudy }) {
           ))}
         </ul>
       )}
-      {c.link && c.linkLabel ? (
-        <p className={s.siteLink}>
-          <a href={c.link} target="_blank" rel="noopener noreferrer">
-            {c.linkLabel}
-            <span className="visually-hidden">{words[lang].external}</span>
-          </a>
-        </p>
-      ) : null}
     </Row>
   );
 }

@@ -20,6 +20,7 @@ import {
   Role,
   Row,
   Shell,
+  Tech,
 } from "./sections";
 import s from "./page.module.css";
 
@@ -63,6 +64,7 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
         <Hard lang={lang} c={c} />
         <Notes c={c} />
         <Role lang={lang} c={c} />
+        <Tech lang={lang} c={c} />
         <Contact lang={lang} body={text.contact.description} />
         <Neighbors lang={lang} previous={previous} next={next} />
       </Shell>

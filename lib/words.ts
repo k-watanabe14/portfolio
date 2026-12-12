@@ -109,7 +109,7 @@ export const words: Record<Language, typeof ja> = {
     mechanism: "How it works",
     role: "Role",
     phases: "Phases covered",
-    technologies: "Technologies",
+    technologies: "Tech stack",
     decisions: "What I did and why",
     why: "Why",
     hard: "What was hard",
