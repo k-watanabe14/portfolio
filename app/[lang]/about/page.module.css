@@ -630,21 +630,17 @@
   stroke: none;
 }
 
-/* 旅の道のり。点（旅先）から点へ、弧の点線の上を飛行機が飛ぶ。動かないときは、最後の区間の上に飛行機を置く */
-.chapter[data-kind="travel"] .course {
-  --arc: clamp(56px, 7vw, 88px);
-  gap: 0;
-}
-.leg[data-leg="hop"] {
-  height: var(--arc);
-}
-.leg[data-leg="hop"] .line {
-  top: 0;
+/* 旅の航路。島から島へ、点線の上を飛行機が飛ぶ。島は、浅瀬、波打ち際の点線、陸、陸の中の等高線で描く。
+   動かないときは、航路を全部引き、3つ目の島に飛行機を置く */
+.route {
+  --paper: var(--bg);
+  display: block;
   width: 100%;
-  height: 100%;
+  height: clamp(320px, 40vw, 440px);
+  margin-top: var(--space-09);
   overflow: visible;
 }
-.leg[data-leg="hop"] .line path {
+.hop {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
@@ -652,34 +648,49 @@
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
-.leg[data-leg="hop"]::after,
-.leg[data-leg="hop"]:first-child::before {
-  content: "";
-  position: absolute;
-  bottom: -5px;
-  width: 10px;
-  height: 10px;
-  border-radius: var(--radius-full);
-  background: currentColor;
+/* 点線を見せる範囲（マスク）。pathLength を 1 にして、見せる長さを stroke-dashoffset で決める */
+.trace {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 24;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
 }
-.leg[data-leg="hop"]::after {
-  right: -5px;
+.island path {
+  vector-effect: non-scaling-stroke;
+  transition:
+    fill-opacity 0.6s,
+    stroke-opacity 0.6s;
 }
-.leg[data-leg="hop"]:first-child::before {
-  left: -5px;
-}
-.leg[data-leg="hop"] .who {
-  top: 0;
-  bottom: auto;
-  left: 50%;
-  width: 40px;
-  height: 40px;
-  translate: -50% -50%;
+.shallow {
   fill: currentColor;
-  stroke: none;
+  fill-opacity: 0.07;
 }
-.leg[data-leg="hop"]:not(:last-child) .who {
-  opacity: 0;
+.shore {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-opacity: 0.4;
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+}
+.land {
+  fill: currentColor;
+  fill-opacity: 0.92;
+}
+.contour {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1;
+  stroke-opacity: 0.6;
+}
+/* 飛行機は、塗った島の上でも見えるよう、背景の色で縁を取る */
+.plane {
+  fill: currentColor;
+  stroke: var(--paper);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  paint-order: stroke;
 }
 
 /* 写真の重なり。大きさと位置は、重ねる枠（.stack）の幅（cqw）と高さ（cqh）で決める */
@@ -788,6 +799,18 @@
     height: calc(100svh - var(--head) + 7 * 70vh);
     padding: 0;
   }
+  /* 止まっている間（data-on）だけ中身を出し、背景の色を付ける。入るときも抜けるときも、白い面のまま動き、止まってから切り替わる */
+  .about[data-about] .hobStage > * {
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .about[data-about] .hobbies[data-on] .hobStage > * {
+    opacity: 1;
+  }
+  .about[data-about] .hobbies:not([data-on]) .hobStage {
+    background: var(--bg);
+    color: var(--ink);
+  }
   .about[data-about] .hobStage {
     position: sticky;
     top: var(--head);
@@ -892,17 +915,40 @@
     left: calc(var(--l) * (100% - var(--who)));
     opacity: clamp(0, calc(var(--l) * 12), 1);
   }
-  /* 飛行機: 弧の点線（二次ベジェ）と同じく、横は --l に比例、縦は 4 × --l × (1 - --l) だけ上がる。
-     次の区間の飛行機が飛び立ったら消え、一機が点から点へ飛び続けるように見せる。最後の区間の飛行機は着いたまま残す */
-  .about[data-about] .leg[data-leg="hop"] .who {
-    --next: clamp(0, calc((var(--f) - var(--from) - var(--k) - 1) / 0.9), 1);
-    top: calc((1 - 4 * var(--l) * (1 - var(--l))) * 100%);
-    left: calc(var(--l) * 100%);
-    rotate: calc((var(--l) - 0.5) * 70deg);
-    opacity: calc(clamp(0, calc(var(--l) * 12), 1) * (1 - clamp(0, calc(var(--next) * 12), 1)));
+  /* 航路: 区間の進み具合は JS が決める（点線の見える長さ、着いた島、飛行機の位置と向き）。
+     島は、着くまでは薄く、着いたら塗る */
+  .about[data-about] .route {
+    --paper: var(--ink);
+    position: absolute;
+    top: 14%;
+    left: var(--gutter);
+    width: 40%;
+    height: 78%;
+    margin: 0;
+    opacity: var(--act);
+    transition: opacity 0.5s;
   }
-  .about[data-about] .leg[data-leg="hop"]:last-child .who {
-    --next: 0;
+  .about[data-about] .trace {
+    stroke-dashoffset: 1;
+  }
+  .about[data-about] .land {
+    fill-opacity: 0.22;
+  }
+  .about[data-about] .contour {
+    stroke-opacity: 0;
+  }
+  .about[data-about] .island[data-landed] .land {
+    fill-opacity: 0.92;
+  }
+  .about[data-about] .island[data-landed] .contour {
+    stroke-opacity: 0.6;
+  }
+  .about[data-about] .plane {
+    opacity: 0;
+  }
+  .about[data-about] .chapter[data-kind="travel"] .stack {
+    bottom: 10%;
+    left: 46%;
   }
   /* 写真: 自分の区間（--at）の、トライアスロンは入ってすぐ、旅は着いたとき（--lag）に重なる。組が終わると、まとめて少し縮んで消える */
   .about[data-about] .stack {
@@ -958,9 +1004,16 @@
       bottom: 20%;
       left: var(--gutter);
     }
-    .about[data-about] .leg[data-leg="hop"] .who {
-      width: 32px;
-      height: 32px;
+    .about[data-about] .route {
+      top: 7%;
+      right: var(--gutter);
+      width: auto;
+      height: 40%;
+    }
+    .about[data-about] .chapter[data-kind="travel"] .stack {
+      top: 50%;
+      bottom: 4%;
+      left: var(--gutter);
     }
   }
 }

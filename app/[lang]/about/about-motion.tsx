@@ -4,6 +4,40 @@ import { useEffect } from "react";
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
+// 旅の航路。区間ごとの進み具合（f は段の位置、from は旅の最初の段）を、点線の見える長さ、着いた島、
+// 飛行機の位置と向き（航路の接線）にする。区間は段の 9 割で着く
+function flyRoute(route: SVGSVGElement, f: number) {
+  const from = Number(route.dataset.from);
+  const hops = [...route.querySelectorAll<SVGPathElement>("[data-hop]")];
+  const traces = route.querySelectorAll<SVGPathElement>("[data-trace]");
+  const plane = route.querySelector<SVGGElement>("[data-plane]");
+  let at = -1;
+  let done = 0;
+  hops.forEach((hop, k) => {
+    const l = clamp((f - from - k) / 0.9);
+    traces[k]?.style.setProperty("stroke-dashoffset", String(1 - l));
+    route.querySelector(`[data-island="${k}"]`)?.toggleAttribute("data-landed", l >= 1);
+    if (l > 0) {
+      at = k;
+      done = l;
+    }
+  });
+  if (!plane) return;
+  if (at < 0) {
+    plane.style.opacity = "0";
+    return;
+  }
+  const hop = hops[at];
+  const length = hop.getTotalLength();
+  const s = done * length;
+  const p = hop.getPointAtLength(s);
+  const a = hop.getPointAtLength(Math.max(0, s - 2));
+  const b = hop.getPointAtLength(Math.min(length, s + 2));
+  const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+  plane.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
+  plane.style.opacity = "1";
+}
+
 // 自己紹介のページの動き。スクロールの速さや向きは変えず、スクロールした量を CSS の --p（0〜1）に渡すだけにする。
 // 動く並びにするかは、CSS が「動きを減らす」設定と JS の有無で決める（読み込んだあとに組み直さないため）。
 // 「動きを減らす」設定の人には何もしない
@@ -49,11 +83,15 @@ export function AboutMotion() {
         }
         el.style.setProperty("--p", clamp(p).toFixed(4));
         // data-steps があれば、止まっている区間をその数に分け、いまの段（0から）を --s に、
-        // 段の途中まで含めた位置を --f に入れる。--s で場面を切り替え、--f でスクロールに合わせて動かす
+        // 段の途中まで含めた位置を --f に入れる。--s で場面を切り替え、--f でスクロールに合わせて動かす。
+        // 止まっている間だけ data-on を付け、入るときと抜けるときは、流れてこずに切り替わって見せる
         const steps = Number(el.dataset.steps);
         if (steps) {
-          el.style.setProperty("--s", String(Math.min(steps - 1, Math.floor(clamp(p) * steps))));
-          el.style.setProperty("--f", (clamp(p) * steps).toFixed(3));
+          const f = clamp(p) * steps;
+          el.style.setProperty("--s", String(Math.min(steps - 1, Math.floor(f))));
+          el.style.setProperty("--f", f.toFixed(3));
+          el.toggleAttribute("data-on", p >= 0 && p < 1);
+          el.querySelectorAll<SVGSVGElement>("[data-route]").forEach((route) => flyRoute(route, f));
         }
       }
     }
