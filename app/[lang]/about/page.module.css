@@ -627,9 +627,11 @@
 }
 
 /* 旅の地図。点で描いた世界地図の上に、日本から3つの街への航路を点線で引き、飛行機を飛ばす。
+   地図の点は文字の色で薄く、航路と飛行機と降りる街の印はサイトの青（--line）で描く。
    地図と航路と印は、同じ縦横比の箱に重ねる。動かないときは、航路を全部引き、最後の街に飛行機を置く */
 .route {
   --paper: var(--bg);
+  --line: var(--accent);
   position: relative;
   aspect-ratio: 360 / 133;
   margin-top: var(--space-09);
@@ -650,7 +652,7 @@
 }
 .hop {
   fill: none;
-  stroke: currentColor;
+  stroke: var(--line);
   stroke-width: 1.5;
   stroke-dasharray: 2 6;
   stroke-linecap: round;
@@ -677,13 +679,14 @@
 .pin {
   width: 22px;
   height: 22px;
+  border-color: var(--line);
   transition: opacity 0.4s;
 }
 .pin::after {
   position: absolute;
   inset: 5px;
   border-radius: var(--radius-full);
-  background: currentColor;
+  background: var(--line);
   content: "";
 }
 /* 飛行機は、点線の上でも見えるよう、背景の色で縁を取る。向きは右が前 */
@@ -697,7 +700,7 @@
 .plane svg {
   display: block;
   width: 100%;
-  fill: currentColor;
+  fill: var(--line);
   stroke: var(--paper);
   stroke-width: 2.5;
   stroke-linejoin: round;
@@ -802,7 +805,7 @@
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   /* 段は 0〜6。--t2 は、トライアスロンの最後から旅の最初へ、スクロールに合わせて 0 から 1 になる。
-     背景は青から黒へ替わる */
+     背景は青から薄い灰へ、文字は白から濃い色へ替わる（下のお問い合わせの黒と続かないように） */
   .about[data-about] .hobbies {
     --s: 0;
     --f: 0;
@@ -819,8 +822,9 @@
     height: calc(100svh - var(--head));
     padding: 0;
     overflow: hidden;
-    background: color-mix(in srgb, var(--ink) calc(var(--t2) * 100%), var(--accent));
-    color: var(--bg);
+    background: color-mix(in srgb, var(--panel) calc(var(--t2) * 100%), var(--accent));
+    /* 文字の色は、混ぜると途中で背景と近い灰になって読めないので、背景が半分替わったところで一度に替える */
+    color: color-mix(in srgb, var(--ink) calc(clamp(0, (var(--t2) - 0.5) * 1000, 1) * 100%), var(--bg));
     transition:
       background-color 0.9s cubic-bezier(0.65, 0, 0.35, 1),
       color 0.9s cubic-bezier(0.65, 0, 0.35, 1);
@@ -910,7 +914,7 @@
   /* 航路: 区間の進み具合は JS が決める（点線の見える長さ、着いた街、飛行機の位置と向き）。
      地図は舞台の幅いっぱいに置き、写真は大きく真ん中に重ねる（航路は地図の上の側を通るので、真ん中にはかからない）。街の印は、着くまで薄くしておく */
   .about[data-about] .route {
-    --paper: var(--ink);
+    --paper: var(--panel);
     position: absolute;
     top: 15%;
     right: var(--gutter);
