@@ -15,9 +15,16 @@ const week = [1.24, 0.9, 0.86, 0.94, 1, 1.12, 1.34];
 const weekday = (d: number) => (d + 6) % 7;
 
 export function dateOf(d: number) {
-  const t = Date.UTC(2026, 10, 11 + d - TODAY);
+  const t = Date.UTC(2026, 10, 18 + d - TODAY);
   return new Date(t).toISOString().slice(0, 10);
 }
+
+const holidays = new Set(["2026-10-12", "2026-11-03", "2026-11-23"]);
+export const isHolidayDate = (iso: string) => holidays.has(iso);
+const isHoliday = (d: number) => holidays.has(dateOf(d));
+const holidayLift = (c: number) => 1.16 + 0.02 * ((c * 3) % 4);
+const weekMean = week.reduce((a, b) => a + b, 0) / 7;
+const yearly = (d: number) => 1.04 + 0.0025 * Number(dateOf(d).slice(8, 10));
 
 const eventDay = [6, null, 0, null, 9, null];
 const isEvent = (r: number, _c: number, d: number) => d >= 14 && eventDay[r] !== null && d % 14 === eventDay[r];
@@ -35,6 +42,7 @@ function demand(r: number, c: number, d: number): Day {
     if (d < LAUNCH) return { y: null };
     norm = b * w * Math.max(1, 1.55 - 0.035 * (d - LAUNCH));
   }
+  if (isHoliday(d)) norm *= holidayLift(c);
   const event = isEvent(r, c, d);
   const stockout = isStockout(r, c, d);
   const y = stockout
@@ -137,7 +145,7 @@ function cellAt(r: number, c: number, day: number): Series {
   const p10: number[] = [];
   const p90: number[] = [];
   for (let k = 0; k < AHEAD; k++) {
-    const m = best.ahead(k + 1, isEvent(r, c, day + k + 1));
+    const m = best.ahead(k + 1, isEvent(r, c, day + k + 1)) * (isHoliday(day + k + 1) ? holidayLift(c) : 1);
     p50.push(Math.round(m));
     p10.push(Math.round(m * (1 - down * widen(k))));
     p90.push(Math.round(m * (1 + up * widen(k))));
@@ -186,4 +194,55 @@ export function stateAt(day: number): State {
   const state = { day, cells, shares: sums.map((v) => v / total), worst, fresh: day - LAUNCH < HISTORY };
   cache.set(day, state);
   return state;
+}
+
+function factorsAt(r: number, c: number, d: number) {
+  return [
+    week[weekday(d)] / weekMean,
+    yearly(d),
+    isHoliday(d) ? holidayLift(c) : 1,
+    isEvent(r, c, d) ? liftOf(r, c) : 1,
+  ];
+}
+
+function split(r: number, c: number, d: number, total: number) {
+  const factors = factorsAt(r, c, d);
+  let v = total / factors.reduce((a, b) => a * b, 1);
+  const base = v;
+  const parts = factors.map((f) => {
+    const add = v * (f - 1);
+    v += add;
+    return add;
+  });
+  return { base, parts, total };
+}
+
+function expected(r: number, c: number, d: number) {
+  const b = productBase[c] * storeScale[r];
+  const w = week[weekday(d)];
+  let norm = b * w * (1 + (productTrend[c] * (d - TODAY)) / 28);
+  if (c === NEW) {
+    if (d < LAUNCH) return null;
+    norm = b * w * Math.max(1, 1.55 - 0.035 * (d - LAUNCH));
+  }
+  if (isHoliday(d)) norm *= holidayLift(c);
+  return norm * (isEvent(r, c, d) ? liftOf(r, c) : 1);
+}
+
+export type Split = { base: number; parts: number[]; total: number };
+
+export function partsSeries(r: number, c: number, day: number, p50: number[]): (Split | null)[] {
+  const out: (Split | null)[] = [];
+  for (let i = 0; i < HISTORY + AHEAD; i++) {
+    const d = day - HISTORY + 1 + i;
+    const total = i < HISTORY ? expected(r, c, d) : p50[i - HISTORY];
+    out.push(total === null ? null : split(r, c, d, total));
+  }
+  return out;
+}
+
+export function breakdown(r: number, c: number, day: number, k: number, total: number) {
+  const { parts } = split(r, c, day + k + 1, total);
+  const steps = parts.map(Math.round);
+  return { base: total - steps.reduce((a, b) => a + b, 0), steps, total };
 }

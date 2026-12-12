@@ -261,31 +261,33 @@
   position: relative;
   display: grid;
   flex: 1;
-  grid-template-rows: auto repeat(6, minmax(31px, 1fr));
-  grid-template-columns: auto repeat(8, minmax(1.6rem, 1fr));
-  gap: 5px;
+  grid-template-rows: auto repeat(8, minmax(25px, 1fr));
+  grid-template-columns: auto repeat(7, minmax(1.75rem, 1fr));
+  gap: 4px 5px;
 }
 .colHead {
   position: relative;
-  display: grid;
-  place-items: center;
-  height: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding-bottom: 2px;
+  line-height: 1.15;
   color: #5b6676;
   font-size: 0.6875rem;
   font-weight: 600;
   transition: color 0.2s;
 }
-.colNew::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  right: calc(50% - 10px);
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #7a5af5;
+.colHead small {
+  color: #6b7280;
+  font-size: 0.5625rem;
+  font-weight: 500;
+}
+.headOn small {
+  color: #111827;
 }
 .rowHead {
+  position: relative;
   display: flex;
   align-items: center;
   padding-right: 6px;
@@ -381,7 +383,8 @@
 .seg {
   position: relative;
   display: flex;
-  flex: none;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
   padding: 2px;
   border-radius: 8px;
   background: #f1f3f6;
@@ -409,23 +412,24 @@
 }
 .segPill {
   position: absolute;
-  top: 2px;
-  bottom: 2px;
+  top: 0;
   left: 0;
   width: var(--w, 0);
+  height: var(--h, 0);
   border-radius: 6px;
   background: #fff;
   box-shadow:
     0 1px 2px rgb(15 23 42 / 0.12),
     0 0 0 0.5px rgb(15 23 42 / 0.06);
   opacity: 0;
-  transform: translateX(var(--x, 0));
+  transform: translate(var(--x, 0), var(--y, 0));
 }
 .segPillOn {
   opacity: 1;
   transition:
     transform 0.34s cubic-bezier(0.3, 0.8, 0.2, 1),
-    width 0.34s cubic-bezier(0.3, 0.8, 0.2, 1);
+    width 0.34s cubic-bezier(0.3, 0.8, 0.2, 1),
+    height 0.34s cubic-bezier(0.3, 0.8, 0.2, 1);
 }
 .segOff {
   opacity: 0.45;
@@ -1059,7 +1063,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .heat {
-    grid-template-rows: auto repeat(6, 31px);
+    grid-template-rows: auto repeat(8, 29px);
     width: 100%;
     max-width: 560px;
     margin: 0 auto;
@@ -1090,7 +1094,7 @@
   }
   .heat {
     gap: 3px;
-    grid-template-rows: auto repeat(6, 27px);
+    grid-template-rows: auto repeat(8, 25px);
   }
   .cell {
     border-radius: 5px;
@@ -1199,5 +1203,183 @@
   .segPill,
   .gap {
     transition: none;
+  }
+}
+
+.rowNew::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: #7a5af5;
+}
+.rowCause {
+  position: static;
+  margin-left: 5px;
+  width: 7px;
+  height: 7px;
+  box-shadow: none;
+}
+.pick {
+  position: relative;
+}
+.picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px 0 10px;
+  border: 1px solid #dfe3e9;
+  border-radius: 8px;
+  background: #fff;
+  color: #111827;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.picker:hover,
+.pickerOn {
+  border-color: #b8c3d3;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 12%, transparent);
+}
+.pickerCaret {
+  width: 12px;
+  height: 12px;
+  color: #6b7280;
+  transition: rotate 0.2s;
+}
+.pickerOn .pickerCaret {
+  rotate: 180deg;
+}
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 10;
+  display: grid;
+  min-width: 128px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px #e3e7ed,
+    0 12px 28px -8px rgb(15 23 42 / 0.28);
+  animation: menuIn 0.16s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+.option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #374151;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.option:hover {
+  background: #f3f5f8;
+}
+.optionOn {
+  color: #111827;
+}
+.option svg {
+  width: 12px;
+  height: 12px;
+  color: var(--accent);
+}
+
+.colHoliday small {
+  color: #d1435b;
+  font-weight: 700;
+}
+.partsTitle {
+  margin-right: auto;
+  color: #111827;
+  font-size: 0.75rem;
+}
+.lgBase {
+  width: 14px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.lgTotal {
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: #c9d0da;
+}
+.ptTotal {
+  fill: none;
+  stroke: #cfd5de;
+  stroke-width: 1.5;
+}
+.ptBase {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.ptAhead {
+  stroke-dasharray: 4 3;
+}
+.ptBar {
+  fill: var(--accent);
+  animation: wfText 0.4s ease both;
+}
+.ptDown {
+  fill: #e0788a;
+}
+.ptAheadBar {
+  opacity: 0.75;
+}
+.ptName {
+  fill: #6b7280;
+  font-size: 0.625rem;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.ptValue {
+  fill: #111827;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ptZero {
+  fill: #9ca3af;
+}
+.ptSel {
+  stroke: #111827;
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+@keyframes wfText {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ptBar {
+    animation: none;
   }
 }

@@ -9,12 +9,16 @@ import {
   HISTORY,
   NEW,
   TODAY,
+  breakdown,
   dateOf,
+  partsSeries,
+  isHolidayDate,
   productIds,
   stateAt,
   storeIds,
   type CauseId,
   type Series,
+  type Split,
 } from "./forecast-data";
 import { Glyph } from "./glyph";
 import { Stage, useClock, type Script } from "./stage";
@@ -29,14 +33,30 @@ const text = byLanguage(
     updated: (today: boolean) => `更新：${today ? "今日" : "昨日"}`,
     updating: "更新中",
     run: "予測を更新",
-    heat: "明日の予測",
+    heat: "7日間の予測",
+    storePick: "店舗",
+    dayHead: (iso: string) => {
+      const d = new Date(`${iso}T00:00:00Z`);
+      return [isHolidayDate(iso) ? "祝" : "日月火水木金土"[d.getUTCDay()], String(d.getUTCDate())] as const;
+    },
+    dayName: (k: number, iso: string) => {
+      const d = new Date(`${iso}T00:00:00Z`);
+      const wd = "日月火水木金土"[d.getUTCDay()] + (isHolidayDate(iso) ? "・祝" : "");
+      return k === 0 ? "明日" : `${d.getUTCDate()}日（${wd}）`;
+    },
+    parts: (day: string) => `${day}の内訳`,
+    partNames: ["ベース", "週の周期", "年の周期", "祝日", "イベント"],
+    up: "増やす",
+    down: "減らす",
+    partsChart: (day: string) =>
+      `予測を、ベースの推移と、週と年の周期・祝日・イベントの効果に分けた折れ線と棒。選んだ日は${day}`,
     low: "少",
     high: "多",
     store: (s: string) => `店舗${s}`,
     product: (p: string) => `商品${p}`,
-    cellLabel: (s: string, p: string, v: number) => `店舗${s}・商品${p}：${v}`,
+    cellLabel: (p: string, day: string, v: number) => `商品${p}・${day}：${v}`,
     pair: (s: string, p: string) => `店舗${s} ・ 商品${p}`,
-    tabs: ["予測", "誤差の要因", "API"],
+    tabs: ["予測", "内訳", "誤差の要因", "API"],
     views: "表示",
     actual: "実績",
     forecast: "予測",
@@ -46,7 +66,6 @@ const text = byLanguage(
     start: "4週前",
     today: "今日",
     end: "7日後",
-    tomorrow: "明日",
     range: "P10〜P90",
     span: (a: number, b: number) => `${a}〜${b}`,
     week: "7日の合計",
@@ -69,14 +88,31 @@ const text = byLanguage(
       updated: (today: boolean) => `Updated ${today ? "today" : "yesterday"}`,
       updating: "Updating",
       run: "Update",
-      heat: "Tomorrow's forecast",
+      heat: "Next 7 days",
+      storePick: "Store",
+      dayHead: (iso: string) => {
+        const d = new Date(`${iso}T00:00:00Z`);
+        const wd = isHolidayDate(iso) ? "Hol" : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getUTCDay()];
+        return [wd, String(d.getUTCDate())] as const;
+      },
+      dayName: (k: number, iso: string) => {
+        const d = new Date(`${iso}T00:00:00Z`);
+        const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getUTCDay()];
+        return k === 0 ? "Tomorrow" : `${wd} ${d.getUTCDate()}${isHolidayDate(iso) ? " (holiday)" : ""}`;
+      },
+      parts: (day: string) => `Breakdown, ${day}`,
+      partNames: ["Base", "Weekly", "Yearly", "Holiday", "Event"],
+      up: "Adds",
+      down: "Subtracts",
+      partsChart: (day: string) =>
+        `Forecast split into the base trend and weekly, yearly, holiday and event effects. Selected day: ${day}`,
       low: "Low",
       high: "High",
       store: (s: string) => `Store ${s}`,
       product: (p: string) => `Product ${p}`,
-      cellLabel: (s: string, p: string, v: number) => `Store ${s}, product ${p}: ${v}`,
+      cellLabel: (p: string, day: string, v: number) => `Product ${p}, ${day}: ${v}`,
       pair: (s: string, p: string) => `Store ${s} · Product ${p}`,
-      tabs: ["Forecast", "Error causes", "API"],
+      tabs: ["Forecast", "Breakdown", "Error causes", "API"],
       views: "View",
       actual: "Actual",
       forecast: "Forecast",
@@ -86,7 +122,6 @@ const text = byLanguage(
       start: "4 weeks ago",
       today: "Today",
       end: "+7 days",
-      tomorrow: "Tomorrow",
       range: "P10–P90",
       span: (a: number, b: number) => `${a}–${b}`,
       week: "Next 7 days",
@@ -105,7 +140,7 @@ const text = byLanguage(
 
 type Text = (typeof text)["ja"];
 
-const heatPool = [stateAt(TODAY - 1), stateAt(TODAY)].flatMap((st) => st.cells.flat().map((x) => x.p50[0]));
+const heatPool = [stateAt(TODAY - 1), stateAt(TODAY)].flatMap((st) => st.cells.flat().flatMap((x) => x.p50));
 const heatLo = Math.min(...heatPool);
 const heatHi = Math.max(...heatPool);
 const mixOf = (v: number) => Math.sqrt(Math.min(1, Math.max(0, (v - heatLo) / (heatHi - heatLo))));
@@ -182,13 +217,13 @@ function Segmented({
   className?: string;
 }) {
   const box = useRef<HTMLSpanElement>(null);
-  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+  const [pill, setPill] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
     const measure = () => {
       const b = el.querySelectorAll("button")[value];
-      if (b) setPill({ x: b.offsetLeft, w: b.offsetWidth });
+      if (b) setPill({ x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: b.offsetHeight });
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -199,7 +234,9 @@ function Segmented({
     <span ref={box} className={cx(styles.seg, disabled && styles.segOff, className)} role="group" aria-label={label}>
       <span
         className={cx(styles.segPill, pill && styles.segPillOn)}
-        style={pill ? { "--x": `${pill.x}px`, "--w": `${pill.w}px` } : undefined}
+        style={
+          pill ? { "--x": `${pill.x}px`, "--y": `${pill.y}px`, "--w": `${pill.w}px`, "--h": `${pill.h}px` } : undefined
+        }
         aria-hidden="true"
       />
       {items.map((item, k) => (
@@ -241,7 +278,9 @@ function Chart({
   label,
   t,
   id,
+  at = 0,
 }: {
+  at?: number;
   s: Series;
   mode: "forecast" | "error";
   cause: CauseId | null;
@@ -297,12 +336,12 @@ function Chart({
         .join("") +
       "Z";
     const mid = `M${x(last)} ${y(a)}` + s.p50.map((v, k) => `L${ahead(k)} ${y(v)}`).join("");
-    const cx0 = ahead(0);
-    const cy0 = y(s.p50[0]);
+    const cx0 = ahead(at);
+    const cy0 = y(s.p50[at]);
     const big = 0.6875 * rem;
-    const cw = Math.max(34, Math.ceil(textWidth(String(s.p50[0]), big)) + 14);
+    const cw = Math.max(34, Math.ceil(textWidth(String(s.p50[at]), big)) + 14);
     const ch = Math.max(18, Math.ceil(big * 1.5));
-    const calloutY = Math.max(2, y(s.p90[0]) - ch - 6);
+    const calloutY = Math.max(2, y(s.p90[at]) - ch - 6);
     const showToday = fits(x(last), ahead(AHEAD - 1) - tw(t.end));
     const showStart = fits(x(0) + tw(t.start), showToday ? x(last) - tw(t.today) : ahead(AHEAD - 1) - tw(t.end));
     let hiY = y(s.p90[AHEAD - 1]) + 3;
@@ -330,7 +369,7 @@ function Chart({
         <g className={styles.callout}>
           <rect x={cx0 - cw / 2} y={calloutY} width={cw} height={ch} rx="5" />
           <text x={cx0} y={calloutY + ch / 2 + big * 0.36} textAnchor="middle">
-            {s.p50[0]}
+            {s.p50[at]}
           </text>
         </g>
         <text x={ahead(AHEAD - 1) + 5} y={hiY} className={styles.edge}>
@@ -424,9 +463,140 @@ function Chart({
   );
 }
 
+function Parts({
+  rows,
+  at,
+  values,
+  names,
+  label,
+  t,
+  id,
+}: {
+  rows: (Split | null)[];
+  at: number;
+  values: { base: number; steps: number[] };
+  names: string[];
+  label: string;
+  t: Text;
+  id: string;
+}) {
+  const [box, { w, h, rem }] = useSize();
+  const small = 0.625 * rem;
+  const tw = (s: string) => textWidth(s, small);
+  const n = HISTORY + AHEAD;
+  const pad = {
+    l: Math.ceil(Math.max(...names.map(tw))) + 12,
+    r: Math.max(34, Math.ceil(tw("+00")) + 14),
+    t: 2,
+    b: Math.max(22, Math.ceil(small * 1.2) + 10),
+  };
+  const step = (w - pad.l - pad.r) / (n - 1);
+  const x = (i: number) => pad.l + i * step;
+  const inner = h - pad.t - pad.b;
+  const gap = 6;
+  const baseH = inner * 0.3;
+  const stripH = (inner - baseH - gap * 4) / 4;
+  const last = HISTORY - 1;
+  const sel = HISTORY + at;
+  const totals = rows.flatMap((r) => (r ? [r.total, r.base] : []));
+  const top = niceMax(Math.max(...totals) * 1.08);
+  const yb = (v: number) => pad.t + (1 - v / top) * baseH;
+  const peak = [0, 1, 2, 3].map((k) => Math.max(0, ...rows.flatMap((r) => (r ? [Math.abs(r.parts[k])] : []))));
+  const scale = peak.map((v) => Math.max(v, Math.max(1, ...peak) * 0.25));
+  const bw = Math.max(2, step * 0.55);
+  const pathOf = (pick: (r: Split) => number, from: number, to: number) => {
+    let d = "";
+    let pen = false;
+    for (let i = from; i <= to; i++) {
+      const r = rows[i];
+      if (!r) {
+        pen = false;
+        continue;
+      }
+      d += `${pen ? "L" : "M"}${x(i).toFixed(1)} ${yb(pick(r)).toFixed(1)}`;
+      pen = true;
+    }
+    return d;
+  };
+  const strips = [0, 1, 2, 3].map((k) => {
+    const y0 = pad.t + baseH + gap + k * (stripH + gap);
+    return { k, y0, mid: y0 + stripH / 2, half: stripH / 2 - 1 };
+  });
+  const sign = (v: number) => (v > 0 ? `+${v}` : v < 0 ? `−${-v}` : "±0");
+  return (
+    <div ref={box} className={styles.chartBox}>
+      <svg viewBox={`0 0 ${w} ${h}`} className={styles.chart} role="img" aria-label={label}>
+        <g key={id}>
+          <rect
+            x={x(last) + step / 2}
+            y={pad.t}
+            width={w - pad.r - x(last) - step / 2 + 2}
+            height={inner}
+            className={styles.future}
+          />
+          <line x1={pad.l} x2={w - pad.r} y1={yb(0)} y2={yb(0)} className={styles.grid} />
+          <path d={pathOf((r) => r.total, 0, n - 1)} className={styles.ptTotal} />
+          <path d={pathOf((r) => r.base, 0, last)} className={styles.ptBase} />
+          <path d={pathOf((r) => r.base, last, n - 1)} className={cx(styles.ptBase, styles.ptAhead)} />
+          <text x={0} y={pad.t + baseH / 2 + small * 0.36} className={styles.ptName}>
+            {names[0]}
+          </text>
+          <text x={w - pad.r + 7} y={yb(rows[sel]?.base ?? 0) + small * 0.36} className={styles.ptValue}>
+            {values.base}
+          </text>
+          {strips.map(({ k, mid, half }) => (
+            <g key={k}>
+              <line x1={pad.l} x2={w - pad.r} y1={mid} y2={mid} className={styles.grid} />
+              {rows.map((r, i) => {
+                if (!r) return null;
+                const v = r.parts[k];
+                const hh = (Math.abs(v) / scale[k]) * half;
+                if (hh < 0.4) return null;
+                return (
+                  <rect
+                    key={i}
+                    x={x(i) - bw / 2}
+                    y={v >= 0 ? mid - hh : mid}
+                    width={bw}
+                    height={hh}
+                    rx="1"
+                    className={cx(styles.ptBar, v < 0 && styles.ptDown, i > last && styles.ptAheadBar)}
+                  />
+                );
+              })}
+              <text x={0} y={mid + small * 0.36} className={styles.ptName}>
+                {names[k + 1]}
+              </text>
+              <text
+                x={w - pad.r + 7}
+                y={mid + small * 0.36}
+                className={cx(styles.ptValue, values.steps[k] === 0 && styles.ptZero)}
+              >
+                {sign(values.steps[k])}
+              </text>
+            </g>
+          ))}
+          <line x1={x(last)} x2={x(last)} y1={pad.t} y2={pad.t + inner} className={styles.todayLine} />
+          <line x1={x(sel)} x2={x(sel)} y1={pad.t} y2={pad.t + inner} className={styles.ptSel} />
+          {rows[sel] ? <circle cx={x(sel)} cy={yb(rows[sel]!.base)} r="3.5" className={styles.dot} /> : null}
+          <text x={x(0)} y={h - 5} className={styles.tick}>
+            {t.start}
+          </text>
+          <text x={x(last)} y={h - 5} className={styles.tick} textAnchor="end">
+            {t.today}
+          </text>
+          <text x={x(n - 1)} y={h - 5} className={cx(styles.tick, styles.tickAccent)} textAnchor="end">
+            {t.end}
+          </text>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 type Tok = [string, "p" | "k" | "s" | "n"];
 
-function json(store: string, item: string, date: string, s: Series): Tok[][] {
+function json(store: string, item: string, date: string, s: Series, k: number): Tok[][] {
   const field = (key: string, value: Tok): Tok[] => [[`  "${key}"`, "k"], [": ", "p"], value, [",", "p"]];
   return [
     [["{", "p"]],
@@ -438,15 +608,15 @@ function json(store: string, item: string, date: string, s: Series): Tok[][] {
       [": { ", "p"],
       ['"p10"', "k"],
       [": ", "p"],
-      [String(s.p10[0]), "n"],
+      [String(s.p10[k]), "n"],
       [", ", "p"],
       ['"p50"', "k"],
       [": ", "p"],
-      [String(s.p50[0]), "n"],
+      [String(s.p50[k]), "n"],
       [", ", "p"],
       ['"p90"', "k"],
       [": ", "p"],
-      [String(s.p90[0]), "n"],
+      [String(s.p90[k]), "n"],
       [" }", "p"],
     ],
     [["}", "p"]],
@@ -464,6 +634,8 @@ export function ForecastDemo({ lang }: { lang: Language }) {
   const [day, setDay] = useState(TODAY - 1);
   const [wave, setWave] = useState(-1);
   const [cell, setCell] = useState<Cell>([0, 0]);
+  const [store, setStore] = useState(0);
+  const [menu, setMenu] = useState(false);
   const [tab, setTab] = useState(0);
   const [after, setAfter] = useState(false);
   const [call, setCall] = useState<"idle" | "busy" | "done">("idle");
@@ -478,12 +650,26 @@ export function ForecastDemo({ lang }: { lang: Language }) {
     setPhase("busy");
     setWave(-1);
     setCall("idle");
-    for (let k = 0; k <= 12; k++) later(260 + k * 80, () => setWave(k));
-    later(260 + 13 * 80 + 380, () => setPhase("done"));
+    for (let k = 0; k <= 13; k++) later(260 + k * 80, () => setWave(k));
+    later(260 + 14 * 80 + 380, () => setPhase("done"));
   }, [clear, later]);
 
-  const pick = (r: number, c: number) => {
-    setCell([r, c]);
+  const pick = (c: number, k: number) => {
+    setCell([c, k]);
+    setAfter(false);
+    setCall("idle");
+  };
+
+  const pickStore = (i: number) => {
+    setStore(i);
+    setMenu(false);
+    setAfter(false);
+    setCall("idle");
+  };
+
+  const pickWorst = ([i, c]: [number, number]) => {
+    setStore(i);
+    setCell([c, 0]);
     setAfter(false);
     setCall("idle");
   };
@@ -501,6 +687,8 @@ export function ForecastDemo({ lang }: { lang: Language }) {
     setDay(TODAY - 1);
     setWave(-1);
     setCell([0, 0]);
+    setStore(0);
+    setMenu(false);
     setTab(0);
     setAfter(false);
     setCall("idle");
@@ -508,24 +696,32 @@ export function ForecastDemo({ lang }: { lang: Language }) {
 
   const script = useCallback(async (s: Script) => {
     await s.wait(700);
+    await s.tap("store");
+    await s.wait(650);
+    await s.tap("store-2");
+    await s.wait(1500);
     await s.tap("run");
     await s.wait(1900);
-    await s.tap("cell-2-1");
-    await s.wait(2600);
+    await s.tap("cell-1-4");
+    await s.wait(2200);
     await s.tap("tab-1");
+    await s.wait(3000);
+    await s.tap("tab-2");
     await s.wait(2300);
     await s.tap("after");
     await s.wait(2600);
-    await s.tap("tab-2");
+    await s.tap("tab-3");
     await s.wait(800);
     await s.tap("send");
     await s.wait(3200);
   }, []);
 
-  const [r, c] = cell;
+  const [c, k] = cell;
+  const r = store;
   const busy = phase === "busy";
   const view = stateAt(busy ? day - 1 : day);
   const s = view.cells[r][c];
+  const days = Array.from({ length: AHEAD }, (_, j) => dateOf(view.day + j + 1));
   const cause = s.cause;
   const pair = t.pair(storeIds[r], productIds[c]);
   const reached = (i: number, j: number) => runs > 0 && wave >= i + j;
@@ -550,6 +746,37 @@ export function ForecastDemo({ lang }: { lang: Language }) {
               <span className={styles.title}>
                 <Glyph name="chart" className={styles.titleIcon} />
                 {t.title}
+              </span>
+              <span className={styles.pick}>
+                <button
+                  type="button"
+                  className={cx(styles.picker, menu && styles.pickerOn)}
+                  onClick={() => setMenu((m) => !m)}
+                  aria-expanded={menu}
+                  aria-label={t.storePick}
+                  data-demo="store"
+                >
+                  <Roll value={t.store(storeIds[r])} />
+                  <Glyph name="down" stroke={2.2} className={styles.pickerCaret} />
+                </button>
+                {menu ? (
+                  <span className={styles.menu} role="listbox" aria-label={t.storePick}>
+                    {storeIds.map((sid, i) => (
+                      <button
+                        key={sid}
+                        type="button"
+                        role="option"
+                        aria-selected={i === r}
+                        className={cx(styles.option, i === r && styles.optionOn)}
+                        onClick={() => pickStore(i)}
+                        data-demo={`store-${i}`}
+                      >
+                        {t.store(sid)}
+                        {i === r ? <Glyph name="check" stroke={2.4} /> : null}
+                      </button>
+                    ))}
+                  </span>
+                ) : null}
               </span>
               <span className={styles.scope}>{t.scope}</span>
               <span className={styles.status}>
@@ -595,46 +822,65 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                 </div>
                 <div className={styles.heat}>
                   <span />
-                  {productIds.map((p, j) => (
-                    <span
-                      key={p}
-                      className={cx(styles.colHead, j === c && styles.headOn, j === NEW && view.fresh && styles.colNew)}
-                    >
-                      {p}
-                    </span>
-                  ))}
-                  {storeIds.map((sid, i) => [
-                    <span key={sid} className={cx(styles.rowHead, i === r && styles.headOn)}>
-                      {t.store(sid)}
-                    </span>,
-                    ...productIds.map((pid, j) => {
-                      const now = reached(i, j);
-                      const x = stateAt(busy && !now ? day - 1 : day).cells[i][j];
-                      const v = x.p50[0];
-                      const step = stepOf(v);
-                      const k = x.cause;
-                      return (
-                        <button
-                          key={`${sid}${pid}-${runs}-${now ? 1 : 0}`}
-                          type="button"
-                          className={cx(
-                            styles.cell,
-                            step >= 5 && styles.cellDark,
-                            i === r && j === c && styles.cellOn,
-                            now && styles.flash,
-                          )}
-                          style={{ "--heat": heat[step] }}
-                          onClick={() => pick(i, j)}
-                          aria-label={t.cellLabel(sid, pid, v)}
-                          aria-pressed={i === r && j === c}
-                          data-demo={`cell-${i}-${j}`}
-                        >
-                          {v}
-                          {tab === 1 && k !== null ? <i className={cx(styles.causeDot, toneOf[k])} /> : null}
-                        </button>
-                      );
-                    }),
-                  ])}
+                  {days.map((iso, j) => {
+                    const [wd, dd] = t.dayHead(iso);
+                    return (
+                      <span
+                        key={iso}
+                        className={cx(
+                          styles.colHead,
+                          j === k && styles.headOn,
+                          isHolidayDate(iso) && styles.colHoliday,
+                        )}
+                      >
+                        <small>{wd}</small>
+                        {dd}
+                      </span>
+                    );
+                  })}
+                  {productIds.map((pid, i) => {
+                    const own = view.cells[r][i];
+                    return [
+                      <span
+                        key={pid}
+                        className={cx(
+                          styles.rowHead,
+                          i === c && styles.headOn,
+                          i === NEW && view.fresh && styles.rowNew,
+                        )}
+                      >
+                        {t.product(pid)}
+                        {tab === 2 && own.cause !== null ? (
+                          <i className={cx(styles.causeDot, styles.rowCause, toneOf[own.cause])} />
+                        ) : null}
+                      </span>,
+                      ...days.map((iso, j) => {
+                        const now = reached(i, j);
+                        const x = stateAt(busy && !now ? day - 1 : day).cells[r][i];
+                        const v = x.p50[j];
+                        const step = stepOf(v);
+                        return (
+                          <button
+                            key={`${pid}${j}-${r}-${runs}-${now ? 1 : 0}`}
+                            type="button"
+                            className={cx(
+                              styles.cell,
+                              step >= 5 && styles.cellDark,
+                              i === c && j === k && styles.cellOn,
+                              now && styles.flash,
+                            )}
+                            style={{ "--heat": heat[step] }}
+                            onClick={() => pick(i, j)}
+                            aria-label={t.cellLabel(pid, t.dayName(j, iso), v)}
+                            aria-pressed={i === c && j === k}
+                            data-demo={`cell-${i}-${j}`}
+                          >
+                            {v}
+                          </button>
+                        );
+                      }),
+                    ];
+                  })}
                   {phase === "busy" ? <span key={runs} className={styles.sweep} aria-hidden="true" /> : null}
                 </div>
               </section>
@@ -648,7 +894,7 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                     items={t.tabs}
                     value={tab}
                     onPick={setTab}
-                    demo={["tab-0", "tab-1", "tab-2"]}
+                    demo={["tab-0", "tab-1", "tab-2", "tab-3"]}
                     label={t.views}
                     className={styles.tabs}
                   />
@@ -678,18 +924,21 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                       label={t.chart(pair)}
                       t={t}
                       id={`${r}-${c}-f`}
+                      at={k}
                     />
                     <span className={styles.stats}>
                       <span className={styles.stat}>
-                        <small>{t.tomorrow}</small>
+                        <small>
+                          <Roll value={t.dayName(k, days[k])} />
+                        </small>
                         <b>
-                          <Roll value={s.p50[0]} />
+                          <Roll value={s.p50[k]} />
                         </b>
                       </span>
                       <span className={styles.stat}>
                         <small>{t.range}</small>
                         <b>
-                          <Roll value={t.span(s.p10[0], s.p90[0])} />
+                          <Roll value={t.span(s.p10[k], s.p90[k])} />
                         </b>
                       </span>
                       <span className={styles.stat}>
@@ -703,6 +952,33 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                 ) : null}
 
                 {tab === 1 ? (
+                  <div className={styles.panel} key="parts">
+                    <span className={styles.legend}>
+                      <b className={styles.partsTitle}>
+                        <Roll value={t.parts(t.dayName(k, days[k]))} />
+                      </b>
+                      <span>
+                        <i className={styles.lgBase} />
+                        {t.partNames[0]}
+                      </span>
+                      <span>
+                        <i className={styles.lgTotal} />
+                        {t.forecast}
+                      </span>
+                    </span>
+                    <Parts
+                      rows={partsSeries(r, c, view.day, s.p50)}
+                      at={k}
+                      values={breakdown(r, c, view.day, k, s.p50[k])}
+                      names={t.partNames}
+                      label={t.partsChart(t.dayName(k, days[k]))}
+                      t={t}
+                      id={`${r}-${c}-${k}-p`}
+                    />
+                  </div>
+                ) : null}
+
+                {tab === 2 ? (
                   <div className={styles.panel} key="error">
                     <span className={styles.legend}>
                       <span>
@@ -733,10 +1009,10 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                       <span className={styles.causeTop}>
                         <small>{t.breakdown}</small>
                         <span className={styles.stack} aria-hidden="true">
-                          {view.shares.map((v, k) => (
+                          {view.shares.map((v, q) => (
                             <i
-                              key={k}
-                              className={cx(toneOf[k], cause !== null && cause !== k && styles.stackDim)}
+                              key={q}
+                              className={cx(toneOf[q], cause !== null && cause !== q && styles.stackDim)}
                               style={{ flexGrow: v }}
                             />
                           ))}
@@ -744,14 +1020,14 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                       </span>
                       <span className={styles.causeRow}>
                         <span className={styles.causeList}>
-                          {t.causes.map((name, k) => (
+                          {t.causes.map((name, q) => (
                             <button
                               key={name}
                               type="button"
-                              className={cx(styles.cause, toneOf[k], cause === k && styles.causeOn)}
-                              onClick={() => pick(...view.worst[k])}
-                              aria-pressed={cause === k}
-                              data-demo={`cause-${k}`}
+                              className={cx(styles.cause, toneOf[q], cause === q && styles.causeOn)}
+                              onClick={() => pickWorst(view.worst[q])}
+                              aria-pressed={cause === q}
+                              data-demo={`cause-${q}`}
                             >
                               <i />
                               {name}
@@ -776,7 +1052,7 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                   </div>
                 ) : null}
 
-                {tab === 2 ? (
+                {tab === 3 ? (
                   <div className={styles.panel} key="api">
                     <span className={styles.flow}>
                       <span className={styles.peer}>
@@ -832,7 +1108,7 @@ export function ForecastDemo({ lang }: { lang: Language }) {
                       </span>
                       {call === "done" ? (
                         <pre className={styles.code} key={callId}>
-                          {json(storeIds[r], productIds[c], dateOf(view.day + 1), s).map((toks, i) => (
+                          {json(storeIds[r], productIds[c], days[k], s, k).map((toks, i) => (
                             <span key={i} className={styles.line} style={{ "--i": i }}>
                               {toks.map(([v, kind], j) => (
                                 <span key={j} className={tokClass[kind]}>
