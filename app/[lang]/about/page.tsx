@@ -49,12 +49,13 @@ function jsonLd(lang: Language) {
 // 輪の文字を沿わせる円（中心 50,50、半径 41）
 const ring = "M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0";
 
-// 趣味の場面の段。0 は「趣味」の見出し。組ごとに、最初の2段で動き（コースを進む人、飛ぶ飛行機）をスクロールに合わせて進め、続く3段で写真を1枚ずつ重ねる
+// 趣味の場面の段。0 は「趣味」の見出し。組ごとに3段あり、1段ごとに、スクロールに合わせて人がコースを1区間進むか、飛行機が次の点まで飛ぶ。
+// その区間の写真が1枚重なる（トライアスロンは区間に入ったとき、旅は着いたとき）
 const hobbyGroups = [
   {
     key: "triathlon",
     from: 1,
-    to: 5,
+    to: 3,
     photos: [
       { key: "triathlonSwim", image: triathlonSwim },
       { key: "triathlon", image: triathlon },
@@ -63,8 +64,8 @@ const hobbyGroups = [
   },
   {
     key: "travel",
-    from: 6,
-    to: 10,
+    from: 4,
+    to: 6,
     photos: [
       { key: "travel", image: travel },
       { key: "travelSea", image: travelSea },
@@ -72,8 +73,8 @@ const hobbyGroups = [
     ],
   },
 ] as const;
-const hobbySteps = 11;
-const stepVars = (v: { from?: number; to?: number; at?: number }) =>
+const hobbySteps = 7;
+const stepVars = (v: { from?: number; to?: number; at?: number; k?: number }) =>
   Object.fromEntries(Object.entries(v).flatMap(([k, n]) => (typeof n === "number" ? [[`--${k}`, n]] : [])));
 
 // コースを進む3人（右向き）。頭は塗り、手足は線で描く。泳ぐ人は、体が波の高さに来るよう下に寄せて描く
@@ -284,8 +285,8 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                 </h3>
                 {group.key === "triathlon" ? (
                   <div className={styles.course} aria-hidden="true">
-                    {legs.map((leg) => (
-                      <div key={leg.key} className={styles.leg} data-leg={leg.key}>
+                    {legs.map((leg, k) => (
+                      <div key={leg.key} className={styles.leg} data-leg={leg.key} style={stepVars({ k })}>
                         {leg.key === "swim" ? (
                           <svg className={styles.line} width="100%" height="12">
                             <defs>
@@ -305,27 +306,22 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                     ))}
                   </div>
                 ) : (
-                  <div className={styles.flight} aria-hidden="true">
-                    <svg className={styles.trail} viewBox="0 0 100 100" preserveAspectRatio="none">
-                      <path d="M0 85 Q50 85 100 15" />
-                    </svg>
-                    <span className={styles.planeX}>
-                      <span className={styles.planeY}>
-                        <svg className={styles.plane} viewBox="0 0 48 48">
+                  <div className={styles.course} aria-hidden="true">
+                    {group.photos.map((photo, k) => (
+                      <div key={photo.key} className={styles.leg} data-leg="hop" style={stepVars({ k })}>
+                        <svg className={styles.line} viewBox="0 0 100 100" preserveAspectRatio="none">
+                          <path d="M0 100 Q50 -100 100 100" />
+                        </svg>
+                        <svg className={styles.who} viewBox="0 0 48 48">
                           <path d={plane} />
                         </svg>
-                      </span>
-                    </span>
+                      </div>
+                    ))}
                   </div>
                 )}
                 <div className={styles.stack}>
                   {group.photos.map((photo, j) => (
-                    <figure
-                      key={photo.key}
-                      className={styles.shot}
-                      data-i={j}
-                      style={stepVars({ at: group.from + 2 + j })}
-                    >
+                    <figure key={photo.key} className={styles.shot} data-i={j} style={stepVars({ at: group.from + j })}>
                       <Image src={photo.image} alt={t[photo.key].alt} sizes="(max-width: 671px) 70vw, 560px" />
                     </figure>
                   ))}

@@ -648,46 +648,56 @@
   stroke: none;
 }
 
-/* 飛んだ跡。右肩上がりの弧の点線と、その先の飛行機 */
-.flight {
-  position: relative;
-  height: clamp(96px, 14vw, 160px);
-  margin-top: var(--space-09);
+/* 旅の道のり。点（旅先）から点へ、弧の点線の上を飛行機が飛ぶ。動かないときは、最後の区間の上に飛行機を置く */
+.chapter[data-kind="travel"] .course {
+  --arc: clamp(56px, 7vw, 88px);
+  gap: 0;
 }
-.trail {
-  position: absolute;
-  inset: 0;
+.leg[data-leg="hop"] {
+  height: var(--arc);
+}
+.leg[data-leg="hop"] .line {
+  top: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
 }
-.trail path {
+.leg[data-leg="hop"] .line path {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
-  stroke-dasharray: 2 9;
+  stroke-dasharray: 2 7;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
-.planeX {
+.leg[data-leg="hop"]::after,
+.leg[data-leg="hop"]:first-child::before {
+  content: "";
   position: absolute;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+.leg[data-leg="hop"]::after {
+  right: -5px;
+}
+.leg[data-leg="hop"]:first-child::before {
+  left: -5px;
+}
+.leg[data-leg="hop"] .who {
   top: 0;
-  bottom: 0;
-  left: 100%;
-  width: 0;
-}
-.planeY {
-  position: absolute;
-  top: 15%;
-  left: 0;
-}
-.plane {
-  display: block;
-  width: 48px;
-  height: 48px;
+  bottom: auto;
+  left: 50%;
+  width: 40px;
+  height: 40px;
   translate: -50% -50%;
-  rotate: -8deg;
   fill: currentColor;
+  stroke: none;
+}
+.leg[data-leg="hop"]:not(:last-child) .who {
+  opacity: 0;
 }
 
 /* 写真の重なり。大きさと位置は、重ねる枠（.stack）の幅（cqw）と高さ（cqh）で決める */
@@ -792,8 +802,8 @@
     --s: 0;
     --f: 0;
     --t1: clamp(0, var(--s), 1);
-    --t2: clamp(0, calc(var(--s) - 5), 1);
-    height: calc(100svh - var(--head) + 11 * 50vh);
+    --t2: clamp(0, calc(var(--s) - 3), 1);
+    height: calc(100svh - var(--head) + 7 * 70vh);
     padding: 0;
   }
   .about[data-about] .hobStage {
@@ -859,17 +869,14 @@
     margin-top: var(--space-03);
     background: currentColor;
     transform-origin: left;
-    scale: clamp(0, calc((var(--s) - var(--from) + 1) / 5), 1) 1;
+    scale: clamp(0, calc((var(--s) - var(--from) + 1) / 3), 1) 1;
     transition: scale 0.6s cubic-bezier(0.65, 0, 0.35, 1);
   }
-  /* 組。--before は始まる前、--after は終わった後に 1。--ph は写真の段に入ってから 1。
-     --m は動きの進み具合（0〜1）で、動きの2段の 9 割で終わる */
+  /* 組。--before は始まる前、--after は終わった後に 1 */
   .about[data-about] .chapter {
     --before: clamp(0, calc(var(--from) - var(--s)), 1);
     --after: clamp(0, calc(var(--s) - var(--to)), 1);
     --act: calc(1 - var(--before) - var(--after));
-    --ph: clamp(0, calc(var(--s) - var(--from) - 1), 1);
-    --m: clamp(0, calc((var(--f) - var(--from)) / 1.8), 1);
     position: absolute;
     inset: 0;
     margin: 0;
@@ -883,32 +890,18 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  /* コース: スクロールに合わせて、スイム、バイク、ランの順に、線を引きながら人が進む */
+  /* コースと道のり: 区間（--k）ごとに1段。スクロールに合わせて、線を引きながら人や飛行機が進み、段の 9 割で着く */
   .about[data-about] .course {
     position: absolute;
     right: var(--gutter);
     bottom: var(--space-08);
     left: var(--gutter);
     margin: 0;
-    opacity: calc(1 - var(--after));
-    /* 人が進む間は画面の真ん中に大きく置き、写真が来たら下へ退く */
-    --who: 64px;
-    translate: 0 calc((1 - var(--ph)) * (var(--head) / 2 - 50svh + var(--space-08) + var(--who) / 2 + 8px));
-    transition:
-      opacity 0.5s,
-      translate 0.9s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  .about[data-about] .leg[data-leg="swim"] {
-    --k: 0;
-  }
-  .about[data-about] .leg[data-leg="bike"] {
-    --k: 1;
-  }
-  .about[data-about] .leg[data-leg="run"] {
-    --k: 2;
+    opacity: var(--act);
+    transition: opacity 0.5s;
   }
   .about[data-about] .leg {
-    --l: clamp(0, calc(var(--m) * 3 - var(--k)), 1);
+    --l: clamp(0, calc((var(--f) - var(--from) - var(--k)) / 0.9), 1);
   }
   .about[data-about] .line {
     clip-path: inset(0 calc((1 - var(--l)) * 100%) 0 0);
@@ -917,35 +910,19 @@
     left: calc(var(--l) * (100% - var(--who)));
     opacity: clamp(0, calc(var(--l) * 12), 1);
   }
-  /* 飛行機: スクロールに合わせて、左の外から右上の外へ、点線を残しながら飛ぶ。
-     弧は横が --m に比例、縦が 85% - 70% × --m²（跡の線の二次ベジェと同じ式）なので、跡の線と同じ形をたどる */
-  .about[data-about] .flight {
-    position: absolute;
-    top: 16%;
-    right: -14%;
-    bottom: 18%;
-    left: -4%;
-    height: auto;
-    margin: 0;
-    opacity: calc(1 - var(--after));
-    transition: opacity 0.5s;
+  /* 飛行機: 弧の点線（二次ベジェ）と同じく、横は --l に比例、縦は 4 × --l × (1 - --l) だけ上がる。
+     次の区間の飛行機が飛び立ったら消え、一機が点から点へ飛び続けるように見せる。最後の区間の飛行機は着いたまま残す */
+  .about[data-about] .leg[data-leg="hop"] .who {
+    --next: clamp(0, calc((var(--f) - var(--from) - var(--k) - 1) / 0.9), 1);
+    top: calc((1 - 4 * var(--l) * (1 - var(--l))) * 100%);
+    left: calc(var(--l) * 100%);
+    rotate: calc((var(--l) - 0.5) * 70deg);
+    opacity: calc(clamp(0, calc(var(--l) * 12), 1) * (1 - clamp(0, calc(var(--next) * 12), 1)));
   }
-  .about[data-about] .trail {
-    clip-path: inset(0 calc((1 - var(--m)) * 100%) 0 0);
+  .about[data-about] .leg[data-leg="hop"]:last-child .who {
+    --next: 0;
   }
-  .about[data-about] .planeX {
-    left: calc(var(--m) * 100%);
-  }
-  .about[data-about] .planeY {
-    top: calc(85% - var(--m) * var(--m) * 70%);
-  }
-  .about[data-about] .plane {
-    width: 56px;
-    height: 56px;
-    opacity: clamp(0, calc(var(--m) * 12), 1);
-    rotate: calc(var(--m) * -24deg);
-  }
-  /* 写真: 自分の段（--at）に来たら重なる。組が終わると、まとめて少し縮んで消える */
+  /* 写真: 自分の区間（--at）の、トライアスロンは入ってすぐ、旅は着いたとき（--lag）に重なる。組が終わると、まとめて少し縮んで消える */
   .about[data-about] .stack {
     position: absolute;
     top: 15%;
@@ -960,12 +937,8 @@
       opacity 0.6s,
       scale 0.8s cubic-bezier(0.65, 0, 0.35, 1);
   }
-  .about[data-about] .chapter[data-kind="travel"] .stack {
-    top: 18%;
-    bottom: 10%;
-  }
   .about[data-about] .shot {
-    --on: clamp(0, calc(var(--s) - var(--at) + 1), 1);
+    --on: clamp(0, calc((var(--f) - var(--at) - var(--lag)) * 1000), 1);
     opacity: var(--on);
     transform: translate(calc((1 - var(--on)) * var(--fx)), calc((1 - var(--on)) * var(--fy)))
       rotate(calc((1 - var(--on)) * var(--fr))) scale(calc(1 + (1 - var(--on)) * var(--fs)));
@@ -974,12 +947,14 @@
       opacity 0.35s;
   }
   .about[data-about] .chapter[data-kind="triathlon"] .shot {
+    --lag: 0.05;
     --fx: 70cqw;
     --fy: 0px;
     --fr: 12deg;
     --fs: 0;
   }
   .about[data-about] .chapter[data-kind="travel"] .shot {
+    --lag: 0.9;
     --fx: 0px;
     --fy: -90cqh;
     --fr: 16deg;
@@ -995,16 +970,15 @@
       --who: 48px;
       bottom: var(--space-07);
     }
-    .about[data-about] .stack,
-    .about[data-about] .chapter[data-kind="travel"] .stack {
+    .about[data-about] .stack {
       top: 20%;
       right: var(--gutter);
       bottom: 20%;
       left: var(--gutter);
     }
-    .about[data-about] .flight {
-      top: 10%;
-      bottom: 46%;
+    .about[data-about] .leg[data-leg="hop"] .who {
+      width: 32px;
+      height: 32px;
     }
   }
 }
