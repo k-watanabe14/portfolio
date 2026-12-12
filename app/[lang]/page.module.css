@@ -8,7 +8,6 @@
 :lang(ja) .title,
 :lang(ja) .cardName,
 :lang(ja) .historyTitle,
-:lang(ja) .areaName,
 :lang(ja) .closingTitle,
 :lang(ja) .cardBody,
 :lang(ja) .statLabel,
@@ -533,114 +532,6 @@
   opacity: var(--real, 0);
 }
 
-.areas {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-08);
-  max-width: var(--content);
-  margin-inline: auto;
-  padding: var(--space-12) var(--gutter);
-}
-.areaGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: clamp(var(--space-06), 5vw, var(--space-11));
-}
-.areaTrack {
-  position: relative;
-}
-.areaList {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.areaItem {
-  border-top: 1px solid var(--color-border-subtle);
-}
-.areaItem:last-child {
-  border-bottom: 1px solid var(--color-border-subtle);
-}
-.areaLink {
-  display: grid;
-  grid-template-columns: 3.2em minmax(0, 1fr) auto;
-  align-items: center;
-  min-height: clamp(6rem, 17vh, 10rem);
-  color: var(--color-border-strong);
-  text-decoration: none;
-  transition: color 0.5s;
-}
-.areaIndex {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-}
-.areaName {
-  font-size: clamp(1.875rem, 4.2vw, 4rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  transition: transform 0.8s var(--ease);
-}
-.areaName:lang(en) {
-  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
-}
-.areaArrow {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  box-sizing: border-box;
-  border: 1.5px solid currentColor;
-  border-radius: var(--radius-full);
-  opacity: 0;
-  transform: translateX(-12px) rotate(-45deg);
-  transition:
-    opacity 0.5s,
-    transform 0.7s var(--ease);
-}
-.areaItem[data-on] .areaLink {
-  color: var(--ink);
-}
-.areaItem[data-on] .areaIndex {
-  color: var(--accent);
-}
-.areaItem[data-on] .areaName {
-  transform: translateX(10px);
-}
-.areaItem[data-on] .areaArrow {
-  opacity: 1;
-  transform: none;
-  color: var(--accent);
-}
-.areaPhotos {
-  position: sticky;
-  top: calc(var(--head) + 10vh);
-  align-self: start;
-  height: 68vh;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: var(--color-accent-soft);
-}
-.areaPhotos .areaPhoto {
-  object-fit: cover;
-  clip-path: inset(100% 0 0 0);
-  transform: scale(1.14);
-  transition:
-    clip-path 1s var(--ease),
-    transform 1.4s var(--ease);
-}
-.areaPhotos .areaPhoto[data-on] {
-  z-index: 1;
-  clip-path: inset(0);
-  transform: none;
-}
-.areaPhotos .areaPhoto[data-was] {
-  clip-path: inset(0);
-  transform: none;
-}
-
 .closing {
   max-width: var(--content);
   margin-inline: auto;
@@ -863,20 +754,6 @@
   height: min(calc(100svh - var(--head) - 6rem), 45rem);
   will-change: transform, filter;
 }
-.top[data-motion] .areaTrack {
-  height: calc(100svh + 300vh);
-}
-.top[data-motion] .areaGrid {
-  position: sticky;
-  top: calc(var(--head) + 6vh);
-}
-.top[data-motion] .areaLink {
-  min-height: 12vh;
-}
-.top[data-motion] .areaPhotos {
-  position: relative;
-  top: 0;
-}
 .top[data-motion] .closing {
   max-width: none;
   padding-inline: 0;
@@ -1010,31 +887,6 @@
     width: min(40vw, calc((100svh - 18rem) * 418 / 941));
     transform: translate(-50%, -50%) perspective(1600px) rotateY(calc(var(--turn, 0) * -14deg));
   }
-  .areaGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-05);
-  }
-  .areaPhotos {
-    z-index: 2;
-    top: var(--space-04);
-    order: -1;
-    height: 30svh;
-    border-radius: var(--radius-md);
-  }
-  .areaLink {
-    grid-template-columns: 2.4em minmax(0, 1fr) auto;
-    min-height: 13vh;
-  }
-  .areaName {
-    font-size: var(--text-2xl);
-  }
-  .areaName:lang(en) {
-    font-size: var(--text-lg);
-  }
-  .areaArrow {
-    width: 40px;
-    height: 40px;
-  }
   .closing {
     padding-block: var(--space-10);
   }
@@ -1049,16 +901,6 @@
     width: 80px;
     height: 80px;
   }
-  .top[data-motion] .areaGrid {
-    top: var(--space-04);
-  }
-  .top[data-motion] .areaLink {
-    min-height: 9svh;
-  }
-  .top[data-motion] .areaPhotos {
-    position: relative;
-    top: 0;
-  }
   .top[data-motion] .card {
     top: calc(var(--space-04) + var(--n) * 16px);
     height: auto;
@@ -1066,11 +908,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .casePhoto,
-  .caseArrow,
-  .areaLink,
-  .areaName,
-  .areaArrow,
-  .areaPhotos .areaPhoto {
+  .caseArrow {
     transition: none;
   }
 }

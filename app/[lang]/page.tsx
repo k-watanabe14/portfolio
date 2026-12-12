@@ -3,18 +3,16 @@ import Image, { type StaticImageData } from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { areas, career, careerSteps, caseStudy, content, type Area, type Slug } from "@/lib/content";
+import { career, careerSteps, caseStudy, content } from "@/lib/content";
 import { isLanguage } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
-import { photoFor } from "./_components/case-photo";
 import { History } from "./_components/history";
 import { ArrowIcon } from "./_components/icons";
 import { Phrases, phrases } from "./_components/phrases";
 import { More, Page, href } from "./_components/site";
 import { TopMotion } from "./_components/top-motion";
 import portrait from "@/public/images/portrait.jpg";
-import appMap from "@/public/images/hontabi/map-phone.jpg";
 import library from "@/public/images/hontabi/library.jpg";
 import styles from "./page.module.css";
 
@@ -119,13 +117,15 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
               </p>
             </div>
             <ul className={styles.cardCases}>
-              {(["document-reading", "data-platform"] as const).map((slug) => (
+              {(["data-platform", "document-reading"] as const).map((slug) => (
                 <li key={slug}>
                   <Link className={styles.caseLink} href={href(lang, `/cases/${slug}`)}>
                     <Image
                       className={styles.casePhoto}
-                      src={photoFor(slug)}
+                      src={`/images/cases/demo/${slug}-${lang}.jpg`}
                       alt=""
+                      width={1600}
+                      height={900}
                       sizes="(max-width: 671px) 100vw, 640px"
                       data-drift
                     />
@@ -151,8 +151,10 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                   <Link className={styles.caseLink} href={href(lang, `/cases/${slug}`)}>
                     <Image
                       className={styles.casePhoto}
-                      src={photoFor(slug)}
+                      src={`/images/cases/demo/${slug}-${lang}.jpg`}
                       alt=""
+                      width={1600}
+                      height={900}
                       sizes="(max-width: 671px) 100vw, 640px"
                       data-drift
                     />
@@ -190,45 +192,6 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
             <Phone src={library} sizes="(max-width: 671px) 60vw, 320px" />
           </div>
         </History>
-
-        <section className={styles.areas} aria-labelledby="areas">
-          <h2 id="areas" className={styles.title} data-reveal>
-            <span>
-              <Phrases>{w.areas}</Phrases>
-            </span>
-          </h2>
-          <div className={styles.areaTrack} data-area-track>
-            <div className={styles.areaGrid} data-area-grid>
-              <ol className={styles.areaList}>
-                {areas.map((area, i) => (
-                  <li key={area} className={styles.areaItem} data-area={i} data-on={i === 0 ? "" : undefined}>
-                    <Link className={styles.areaLink} href={`${href(lang, "/cases")}?area=${area}`}>
-                      <span className={styles.areaIndex}>{String(i + 1).padStart(2, "0")}</span>
-                      <span className={styles.areaName}>{w.areaNames[area]}</span>
-                      <span className={styles.areaArrow} aria-hidden="true">
-                        <ArrowIcon size={20} />
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-              <div className={styles.areaPhotos} aria-hidden="true">
-                {areas.map((area, i) => (
-                  <Image
-                    key={area}
-                    className={styles.areaPhoto}
-                    src={areaPhoto(area)}
-                    alt=""
-                    sizes="(max-width: 671px) 100vw, 480px"
-                    fill
-                    data-area-photo={i}
-                    data-on={i === 0 ? "" : undefined}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
 
         <section className={styles.closing} aria-labelledby="closing">
           <div className={styles.closingBand} data-band>
@@ -330,17 +293,4 @@ function Phone({ src, sizes }: { src: StaticImageData; sizes: string }) {
       </span>
     </span>
   );
-}
-
-const areaPhotos: Record<Area, Slug> = {
-  forecasting: "order-recommendation",
-  language: "document-analysis",
-  vision: "occupancy",
-  optimization: "seating",
-  "generative-ai": "generative-ai",
-  "ai-development": "hontabi",
-};
-
-function areaPhoto(area: Area) {
-  return area === "ai-development" ? appMap : photoFor(areaPhotos[area]);
 }

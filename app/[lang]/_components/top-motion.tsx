@@ -22,31 +22,6 @@ export function TopMotion() {
       cleanup.push(() => target.removeEventListener(type, fn));
     };
 
-    const items = all("[data-area]");
-    const photos = all("[data-area-photo]");
-    let area = 0;
-    let hovered = -1;
-    const show = (n: number) => {
-      if (n === area) return;
-      photos.forEach((photo, i) => {
-        photo.toggleAttribute("data-was", i === area);
-        photo.toggleAttribute("data-on", i === n);
-      });
-      items.forEach((item, i) => item.toggleAttribute("data-on", i === n));
-      area = n;
-    };
-    items.forEach((item, i) => {
-      listen(item, "pointerenter", () => {
-        hovered = i;
-        show(i);
-      });
-      listen(item, "pointerleave", () => {
-        hovered = -1;
-        request();
-      });
-      listen(item, "focusin", () => show(i));
-    });
-
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduce) top.dataset.motion = "";
 
@@ -140,31 +115,6 @@ export function TopMotion() {
       });
     }
 
-    const track = one("[data-area-track]");
-    const grid = one("[data-area-grid]");
-    function frameAreas() {
-      if (hovered >= 0 || !items.length) return;
-      if (!reduce && track && grid) {
-        const r = track.getBoundingClientRect();
-        const pinned = parseFloat(getComputedStyle(grid).top) || 0;
-        const p = clamp((pinned - r.top) / Math.max(1, r.height - grid.offsetHeight));
-        show(Math.min(items.length - 1, Math.floor(p * items.length)));
-        return;
-      }
-      const middle = innerHeight * (innerWidth < breakpoints.md ? 0.62 : 0.5);
-      let best = 0;
-      let distance = Infinity;
-      items.forEach((item, i) => {
-        const r = item.getBoundingClientRect();
-        const d = Math.abs(r.top + r.height / 2 - middle);
-        if (d < distance) {
-          distance = d;
-          best = i;
-        }
-      });
-      show(best);
-    }
-
     function frameBand() {
       if (!band) return;
       const r = band.getBoundingClientRect();
@@ -180,7 +130,6 @@ export function TopMotion() {
     let frame = 0;
     function draw() {
       frame = 0;
-      frameAreas();
       if (reduce) return;
       frameIntro();
       frameCards();
