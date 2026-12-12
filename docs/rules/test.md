@@ -32,11 +32,14 @@
 
 | | 流すもの |
 |---|---|
-| エージェントのコミットの前（Claude Code の hook。`.claude/settings.json`） | `npm run check` |
+| エージェントのコミットの前（`.githooks/pre-commit`。Claude Code が渡す `CLAUDECODE` で見分ける） | `npm run check` |
 | `git push` の前（`.githooks/pre-push`） | 同じもの |
 | GitHub Actions（PR と、`main` への push） | 同じもの |
 
 **中身は1つにする。** 手元と CI で別の決まりを持たない。
+
+手元では、コミットする中身だけを取り出して流す（`scripts/check-snapshot.sh`）。作業ツリーで流すと、
+ほかのセッションの書きかけの変更が混ざる。一度通った中身は、push の前にもう一度は流さない。
 
 **マージの門は CI。** `main` は CI が緑でないとマージできない
 （[0008](../decisions/0008-agents-commit-and-the-owner-pushes.md)）。
