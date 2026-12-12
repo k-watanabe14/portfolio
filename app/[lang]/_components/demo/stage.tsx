@@ -31,6 +31,15 @@ const onMotionChange = (fn: () => void) => {
   return () => m.removeEventListener("change", fn);
 };
 
+/** 「動きを減らす」設定か */
+export function useStill() {
+  return useSyncExternalStore(
+    onMotionChange,
+    () => matchMedia(motionQuery).matches,
+    () => false,
+  );
+}
+
 export type Script = {
   wait: (ms: number) => Promise<void>;
   tap: (target: string) => Promise<void>;
@@ -145,11 +154,7 @@ export function Stage({
   const [taken, setTaken] = useState(false);
   // 「動きを減らす」設定では、台本を一瞬で流し、終わりの画面から見せる
   const [skipping, setSkipping] = useState(false);
-  const still = useSyncExternalStore(
-    onMotionChange,
-    () => matchMedia(motionQuery).matches,
-    () => false,
-  );
+  const still = useStill();
   const manual = taken || still;
   const [spot, setSpot] = useState<Spot & { ms: number }>({ x: 0, y: 0, ms: 0 });
   const here = useRef<Spot>({ x: 0, y: 0 });
