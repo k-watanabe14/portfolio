@@ -5,6 +5,7 @@ import { caseStudies, content } from "@/lib/content";
 import { isLanguage } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
+import { ViewTransition } from "react";
 import { Page, PageTitle } from "../_components/site";
 import { Phrases } from "../_components/phrases";
 import { CaseIndex } from "./case-index";
@@ -42,12 +43,18 @@ export default async function Cases({ params }: PageProps<"/[lang]/cases">) {
 
   return (
     <Page lang={lang} path="/cases">
-      <main className={`${ui.wrap} ${ui.page}`}>
-        <PageTitle>{w.cases}</PageTitle>
-        <div className={styles.caseStage}>
-          <CaseIndex lang={lang} items={items} />
-        </div>
-      </main>
+      <ViewTransition
+        enter={{ "case-back": "page-in", default: "none" }}
+        exit={{ "case-open": "page-out", default: "none" }}
+        default="none"
+      >
+        <main className={`${ui.wrap} ${ui.page}`}>
+          <PageTitle>{w.cases}</PageTitle>
+          <div className={styles.caseStage}>
+            <CaseIndex lang={lang} items={items} />
+          </div>
+        </main>
+      </ViewTransition>
     </Page>
   );
 }

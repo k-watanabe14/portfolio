@@ -48,7 +48,7 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
 
   return (
     <Page lang={lang} path={`/cases/${slug}`}>
-      <Shell>
+      <Shell slug={slug}>
         <Crumb lang={lang} c={c} />
         <Head lang={lang} c={c} />
         <Result lang={lang} c={c} />

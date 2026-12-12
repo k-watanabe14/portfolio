@@ -1,6 +1,6 @@
 import type { Route } from "next";
 import Link from "next/link";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, ViewTransition, type ReactNode } from "react";
 import { ask, type Slug } from "@/lib/content";
 import { languages, type Language } from "@/lib/languages";
 import { words } from "@/lib/words";
@@ -116,29 +116,31 @@ export function Header({ lang, path }: { lang: Language; path: Path }) {
     { to: "/about", label: w.about },
   ];
   return (
-    <header className={styles.siteHeader}>
-      <div className={styles.siteHeaderInner}>
-        <Link className={styles.logo} href={href(lang, "")} lang="en" aria-current={path === "" ? "page" : undefined}>
-          Kazuma Watanabe
-        </Link>
-        <nav className={styles.siteNav} aria-label={w.menu}>
-          {nav.map((n) => (
-            <Link key={n.to} href={href(lang, n.to)} aria-current={current(path, n.to) ? "page" : undefined}>
-              {n.label}
-            </Link>
-          ))}
-          <Link
-            className={styles.navCta}
-            href={href(lang, "/contact")}
-            data-track="contact-click"
-            data-track-place="header"
-            aria-current={current(path, "/contact") ? "page" : undefined}
-          >
-            {w.contact}
+    <ViewTransition name="site-header">
+      <header className={styles.siteHeader}>
+        <div className={styles.siteHeaderInner}>
+          <Link className={styles.logo} href={href(lang, "")} lang="en" aria-current={path === "" ? "page" : undefined}>
+            Kazuma Watanabe
           </Link>
-        </nav>
-      </div>
-    </header>
+          <nav className={styles.siteNav} aria-label={w.menu}>
+            {nav.map((n) => (
+              <Link key={n.to} href={href(lang, n.to)} aria-current={current(path, n.to) ? "page" : undefined}>
+                {n.label}
+              </Link>
+            ))}
+            <Link
+              className={styles.navCta}
+              href={href(lang, "/contact")}
+              data-track="contact-click"
+              data-track-place="header"
+              aria-current={current(path, "/contact") ? "page" : undefined}
+            >
+              {w.contact}
+            </Link>
+          </nav>
+        </div>
+      </header>
+    </ViewTransition>
   );
 }
 

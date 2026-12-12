@@ -15,9 +15,11 @@ import s from "./page.module.css";
 
 const still = (slug: string, lang: Language) => `/images/cases/demo/${slug}-${lang}.jpg`;
 
-export function Shell({ children }: { children: ReactNode }) {
+export function Shell({ slug, children }: { slug: string; children: ReactNode }) {
   return (
     <ViewTransition
+      name={`case-card-${slug}`}
+      share="grow"
       enter={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }}
       exit={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }}
       default="none"
@@ -38,7 +40,9 @@ export function Crumb({ lang, c }: { lang: Language; c: CaseStudy }) {
           <Link href={href(lang, "")}>{w.home}</Link>
         </li>
         <li>
-          <Link href={href(lang, "/cases")}>{w.cases}</Link>
+          <Link href={href(lang, "/cases")} transitionTypes={["case-back"]}>
+            {w.cases}
+          </Link>
         </li>
         <li aria-current="page">{c.title}</li>
       </ol>
@@ -136,9 +140,7 @@ export function Demo({ lang, c }: { lang: Language; c: CaseStudy }) {
       <h2 id="mechanism" className={s.kicker}>
         {words[lang].mechanism}
       </h2>
-      <ViewTransition name={`case-still-${c.slug}`} share="morph" default="none">
-        <CaseFigure slug={c.slug} lang={lang} />
-      </ViewTransition>
+      <CaseFigure slug={c.slug} lang={lang} />
     </section>
   );
 }

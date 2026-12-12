@@ -58,30 +58,34 @@ function View({ lang, items, area }: Props & { area: Area | null }) {
       </p>
       <ol className={styles.caseCards}>
         {shown.map((c) => (
-          <li key={c.slug} className={styles.caseCard}>
-            <ViewTransition name={`case-still-${c.slug}`} share="morph" default="none">
+          <ViewTransition key={c.slug} name={`case-card-${c.slug}`} share="grow" default="none">
+            <li className={styles.caseCard}>
               <div className={styles.caseCardThumb} aria-hidden="true" inert>
                 {c.thumb}
               </div>
-            </ViewTransition>
-            <div className={styles.caseCardBody}>
-              <p className={styles.caseCardArea}>
-                <span className={styles.caseCardNumber}>{c.number}</span>
-                <AreaIcon area={c.area} size={14} />
-                {w.areaNames[c.area]}
-              </p>
-              <h2 className={styles.caseCardTitle}>
-                <Link className={styles.caseCardLink} href={`/${lang}/cases/${c.slug}`}>
-                  {c.title}
-                </Link>
-              </h2>
-              <p className={styles.caseCardSummary}>{c.summary}</p>
-              <p className={styles.caseCardMeta}>
-                <span>{c.period}</span>
-                <span>{c.role}</span>
-              </p>
-            </div>
-          </li>
+              <div className={styles.caseCardBody}>
+                <p className={styles.caseCardArea}>
+                  <span className={styles.caseCardNumber}>{c.number}</span>
+                  <AreaIcon area={c.area} size={14} />
+                  {w.areaNames[c.area]}
+                </p>
+                <h2 className={styles.caseCardTitle}>
+                  <Link
+                    className={styles.caseCardLink}
+                    href={`/${lang}/cases/${c.slug}`}
+                    transitionTypes={["case-open"]}
+                  >
+                    {c.title}
+                  </Link>
+                </h2>
+                <p className={styles.caseCardSummary}>{c.summary}</p>
+                <p className={styles.caseCardMeta}>
+                  <span>{c.period}</span>
+                  <span>{c.role}</span>
+                </p>
+              </div>
+            </li>
+          </ViewTransition>
         ))}
       </ol>
     </>
