@@ -1,7 +1,5 @@
 import type { Content } from ".";
 
-const history = "7月から10月の4か月で、PR は339件、コードは約17万行（テストを含む）になりました。";
-
 export const ja: Content = {
   home: {
     kicker: "AI コンサルティング・開発",
@@ -562,13 +560,14 @@ export const ja: Content = {
           { role: "社内文書", icon: "files" },
           { role: "索引を作るバッチ", icon: "database", tech: ["Python"] },
           { role: "検索と回答の生成", icon: "spark", tech: ["Azure"] },
-          { role: "チャットの画面", icon: "screen", tech: ["Next.js", "TypeScript"] },
+          { role: "チャットの画面", icon: "screen", tech: ["Next.js", "TypeScript"], aside: "ベータ版は Streamlit" },
         ],
         base: [
           {
             label: "利用状況のダッシュボード",
             icon: "chart",
-            tech: ["Streamlit"],
+            tech: ["Next.js"],
+            aside: "ベータ版は Streamlit",
             rel: { col: 2, to: { base: 1 }, back: true, label: "記録を集計" },
           },
           {
@@ -623,7 +622,7 @@ export const ja: Content = {
           { role: "集めて整形", icon: "merge", tech: ["Python", "SQL"] },
           { role: "データ基盤", icon: "database", tech: ["BigQuery"] },
           { role: "会議の数字", icon: "chart", tech: ["Power BI"] },
-          { role: "社内データに聞く（これから）", icon: "spark", tech: ["Gemini"] },
+          { role: "社内データに聞く", icon: "spark", tech: ["Gemini"] },
         ],
       },
     },
@@ -645,16 +644,6 @@ export const ja: Content = {
       ],
       result:
         "参加の申込みや紹介の記録などを、アプリで管理できるようにした。受付はすぐに反映され、運営の作業はボタンの操作で済む。",
-      notes: [
-        {
-          heading: "使われ方",
-          body: `2026年11月の時点で、登録者は332人、月に使う人は229人、1日あたり約70人（土日は90〜100人）です。${history}`,
-        },
-        {
-          heading: "本と旅人",
-          body: "2023年7月に始めた都内の読書会です。休日の朝に週1〜2回開き、1回に約30人が集まります。2026年11月までに163回、のべ4,093人が参加しました。",
-        },
-      ],
       linkLabel: "本と旅人のサイト",
       highlight: { value: 332, unit: "人", label: "登録者（2026年11月の時点）" },
       reasons: [

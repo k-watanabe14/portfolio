@@ -37,9 +37,11 @@ describe("トップページ", () => {
     for (const accent of accents) expect(message).toContain(accent);
   });
 
-  test.each(languages)("%s では、本と旅人の数字がどれも、事例の本文と同じ", (lang) => {
-    const text = JSON.stringify(caseStudy(lang, "hontabi"));
-    for (const { value } of content(lang).home.people) expect(text).toContain(value.toLocaleString("en-US"));
+  // 読書会の数字（のべ参加・開催）はトップにだけ置く。アプリの登録者の数は事例にもあるので、食い違わないかを見る
+  test.each(languages)("%s では、事例のアプリの登録者の数が、トップの数字にもある", (lang) => {
+    const highlight = caseStudy(lang, "hontabi").highlight;
+    expect(highlight).toBeDefined();
+    expect(content(lang).home.people.map((p) => p.value)).toContain(highlight?.value);
   });
 });
 

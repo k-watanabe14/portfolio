@@ -1,8 +1,5 @@
 import type { Content } from ".";
 
-const history =
-  "In the four months from July to October, there were 339 PRs and about 170,000 lines of code, including tests.";
-
 export const en: Content = {
   home: {
     kicker: "AI consulting and development",
@@ -602,13 +599,14 @@ export const en: Content = {
           { role: "Internal documents", icon: "files" },
           { role: "Indexing batch job", icon: "database", tech: ["Python"] },
           { role: "Search and answer generation", icon: "spark", tech: ["Azure"] },
-          { role: "Chat screen", icon: "screen", tech: ["Next.js", "TypeScript"] },
+          { role: "Chat screen", icon: "screen", tech: ["Next.js", "TypeScript"], aside: "Beta: Streamlit" },
         ],
         base: [
           {
             label: "Usage dashboard",
             icon: "chart",
-            tech: ["Streamlit"],
+            tech: ["Next.js"],
+            aside: "Beta: Streamlit",
             rel: { col: 2, to: { base: 1 }, back: true, label: "Aggregates logs" },
           },
           {
@@ -663,7 +661,7 @@ export const en: Content = {
           { role: "Collecting and cleaning", icon: "merge", tech: ["Python", "SQL"] },
           { role: "Data platform", icon: "database", tech: ["BigQuery"] },
           { role: "Meeting numbers", icon: "chart", tech: ["Power BI"] },
-          { role: "Asking company data (next)", icon: "spark", tech: ["Gemini"] },
+          { role: "Asking company data", icon: "spark", tech: ["Gemini"] },
         ],
       },
     },
@@ -686,16 +684,6 @@ export const en: Content = {
       ],
       result:
         "Sign-ups, referral records and more are now managed in the app. Check-in is reflected instantly, and organizers' tasks take a press of a button.",
-      notes: [
-        {
-          heading: "Usage",
-          body: `As of November 2026: 332 registered users, 229 monthly users and about 70 users a day (90–100 on weekends). ${history}`,
-        },
-        {
-          heading: "Hon to Tabibito",
-          body: "A book club in Tokyo, started in July 2023. It meets on weekend and holiday mornings once or twice a week, with about 30 people each time. By November 2026 it had held 163 sessions with 4,093 participants in total.",
-        },
-      ],
       linkLabel: "Hon to Tabibito website",
       highlight: { value: 332, unit: "", label: "registered users (as of November 2026)" },
       reasons: [

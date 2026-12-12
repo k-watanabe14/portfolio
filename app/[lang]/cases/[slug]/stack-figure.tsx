@@ -22,6 +22,7 @@ function Node({ lang, n, note }: { lang: Language; n: StackNode; note?: string }
       </span>
       <span className={s.nodeRole}>{n.role}</span>
       {n.tech ? <span className={s.nodeTech}>{words[lang].list(n.tech)}</span> : null}
+      {n.aside ? <span className={f.aside}>{n.aside}</span> : null}
       {note ? <span className={f.note}>{note}</span> : null}
     </div>
   );
@@ -198,7 +199,7 @@ export function StackFigure({ lang, stack }: { lang: Language; stack: Stack }) {
                 <li key={b.label} data-tool={i} style={{ "--col": (r && "col" in r ? r.col : 0) + 1 }}>
                   <Node
                     lang={lang}
-                    n={{ role: b.label, tech: b.tech, icon: b.icon }}
+                    n={{ role: b.label, tech: b.tech, icon: b.icon, aside: b.aside }}
                     note={r && "label" in r ? r.label : undefined}
                   />
                 </li>

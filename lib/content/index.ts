@@ -142,7 +142,6 @@ export type CaseText = {
   challenge: string;
   actions: string[];
   result: string;
-  notes?: { heading: string; body: string }[];
   linkLabel?: string;
   highlight?: { value: number; unit: string; label: string };
   reasons?: string[];
@@ -151,7 +150,7 @@ export type CaseText = {
   changesNote?: string;
   stack?: {
     flow: (StackNode | StackNode[])[];
-    base?: { label: string; tech: string[]; icon: StackIconName; rel?: StackRel }[];
+    base?: { label: string; tech: string[]; icon: StackIconName; aside?: string; rel?: StackRel }[];
   };
 };
 
@@ -177,7 +176,8 @@ export type StackIconName = (typeof stackIcons)[number];
 export type StackRel =
   | { hosts: [number, number] }
   | { col: number; to: { node: number[] } | { host: true } | { base: number }; label?: string; back?: boolean };
-export type StackNode = { role: string; tech?: string[]; icon: StackIconName };
+// aside: 箱に小さく添える一言（「ベータ版は Streamlit」など）
+export type StackNode = { role: string; tech?: string[]; icon: StackIconName; aside?: string };
 
 export type CaseStudy = CaseFacts & CaseText & { slug: Slug };
 

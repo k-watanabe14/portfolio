@@ -253,16 +253,6 @@ export function Hard({ lang, c }: { lang: Language; c: CaseStudy }) {
   );
 }
 
-export function Notes({ c }: { c: CaseStudy }) {
-  return (c.notes ?? []).map((n) => (
-    <Row key={n.heading} label={n.heading}>
-      <p className={s.prose}>
-        <Text>{n.body}</Text>
-      </p>
-    </Row>
-  ));
-}
-
 function PhaseBand({ lang, covered }: { lang: Language; covered: Phase[] }) {
   const w = words[lang];
   return (

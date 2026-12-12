@@ -128,3 +128,15 @@
     font-size: var(--text-sm);
   }
 }
+
+/* 箱に小さく添える一言（「ベータ版は Streamlit」など） */
+.aside {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+@media (max-width: 1055px) {
+  .aside {
+    grid-column: 2;
+  }
+}

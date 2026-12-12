@@ -15,7 +15,6 @@ import {
   Hard,
   Head,
   Neighbors,
-  Notes,
   Result,
   Role,
   Row,
@@ -62,7 +61,6 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
         </Row>
         <Actions lang={lang} c={c} />
         <Hard lang={lang} c={c} />
-        <Notes c={c} />
         <Role lang={lang} c={c} />
         <Tech lang={lang} c={c} />
         <Contact lang={lang} body={text.contact.description} />
