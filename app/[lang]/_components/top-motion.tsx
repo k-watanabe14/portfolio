@@ -47,6 +47,7 @@ export function TopMotion() {
     const nodes = all("[data-node]");
     const sources = all("[data-step]");
     const cards = all("[data-card]");
+    const pin = one("[data-pin]");
     const band = one("[data-band]");
     let flight: { dx: number; dy: number; scale: number }[] = [];
 
@@ -96,6 +97,18 @@ export function TopMotion() {
       flow.style.setProperty("--line", String(easeInOut(span(p, 0.56, 0.72))));
     }
 
+    function framePin() {
+      if (!pin?.parentElement) return;
+      const stuck = parseFloat(getComputedStyle(pin).top) || 0;
+      const natural =
+        pin.parentElement.getBoundingClientRect().top + parseFloat(getComputedStyle(pin.parentElement).paddingTop);
+      const small = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.25;
+      const t = easeOut(span(stuck - natural, 0, 100));
+      const last = cards.at(-1);
+      const lift = last ? Math.min(0, last.getBoundingClientRect().top - parseFloat(getComputedStyle(last).top)) : 0;
+      pin.style.transform = `translateY(${lift}px) scale(${lerp(1, small / parseFloat(getComputedStyle(pin).fontSize), t)})`;
+    }
+
     function frameCards() {
       const vh = innerHeight;
       cards.forEach((card, i) => {
@@ -132,6 +145,7 @@ export function TopMotion() {
       frame = 0;
       if (reduce) return;
       frameIntro();
+      framePin();
       frameCards();
       frameBand();
     }

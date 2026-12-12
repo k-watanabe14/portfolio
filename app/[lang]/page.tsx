@@ -101,7 +101,7 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
         </section>
 
         <section className={styles.services} aria-labelledby="service">
-          <h2 id="service" className={styles.title} data-reveal>
+          <h2 id="service" className={styles.title} data-reveal data-pin>
             <span>
               <Phrases>{w.service}</Phrases>
             </span>
