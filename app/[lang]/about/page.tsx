@@ -152,23 +152,25 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
       <main className={styles.about} data-about>
         <AboutMotion />
 
-        {/* 右の縦長の写真が、スクロールで画面いっぱいに広がり、空いた側に紹介の続きが入る */}
+        {/* 左に名前と紹介、右に人前で話している写真。動くときは、スクロールに合わせて写真が画面いっぱいに広がる */}
         <section className={styles.hero} data-p="pin">
           <div className={styles.stage}>
-            <div className={styles.lead}>
-              <h1 className={styles.title}>{w.name}</h1>
+            <div className={styles.copy}>
+              <div className={styles.lead}>
+                <h1 className={styles.title}>{w.name}</h1>
+              </div>
+              <div className={styles.story}>
+                <p>
+                  <Phrases>{t.story}</Phrases>
+                </p>
+                <More href={site.note} lang={lang}>
+                  {t.note}
+                </More>
+              </div>
             </div>
             <figure className={styles.frame}>
               <Image src={portraitWide} alt={home.portraitAlt} sizes="100vw" loading="eager" fetchPriority="high" />
             </figure>
-            <div className={styles.story}>
-              <p>
-                <Phrases>{t.story}</Phrases>
-              </p>
-              <More href={site.note} lang={lang}>
-                {t.note}
-              </More>
-            </div>
           </div>
         </section>
 

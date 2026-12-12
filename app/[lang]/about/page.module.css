@@ -6,25 +6,31 @@
   overflow-x: clip;
 }
 
-/* 1. 左に一言、右に写真。動くときは、写真が画面いっぱいに広がる */
+/* 1. 左に名前と紹介、右に写真。写真は撮ったままに近い横長（3:2）。
+   動くときは、場面を止めたまま、スクロールに合わせて写真が画面いっぱいに広がり、名前と紹介は上へ抜ける */
 .hero {
   padding-block: var(--space-10) var(--space-12);
 }
 .stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-areas:
-    "lead frame"
-    "story frame";
-  gap: var(--space-08) var(--space-10);
-  align-items: start;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  grid-template-areas: "copy frame";
+  gap: var(--space-10);
+  align-items: center;
   max-width: var(--content);
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
+.copy {
+  grid-area: copy;
+  display: grid;
+  grid-template-areas:
+    "lead"
+    "story";
+  gap: var(--space-08);
+}
 .lead {
   grid-area: lead;
-  align-self: end;
 }
 .title {
   margin: 0;
@@ -37,7 +43,7 @@
 .frame {
   grid-area: frame;
   margin: 0;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: var(--radius-lg);
 }
@@ -46,7 +52,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 35% 36%;
+  object-position: 50% 40%;
 }
 .story {
   grid-area: story;
@@ -411,13 +417,18 @@
     height: 124%;
     transform: translateY(calc((var(--p) - 0.5) * -14%));
   }
+  /* 一番上の写真。場面を止め、写真の枠を、右の位置から画面いっぱいまで広げる（--e が 0 から 1）。
+     名前と紹介は、広がり始めると上へ抜けて消える。枠の大きさは、止めた場面（.stage）の幅と高さ（cqw、cqh）で決める */
   @media (min-width: 1056px) {
     .about[data-about] .hero {
-      height: 300vh;
+      height: 240vh;
       padding: 0;
     }
     .about[data-about] .stage {
-      --side: max(var(--gutter), calc((100% - var(--content)) / 2 + var(--gutter)));
+      --side: max(var(--gutter), calc((100cqw - var(--content)) / 2 + var(--gutter)));
+      --cw: calc(100cqw - 2 * var(--side));
+      --fw: calc(var(--cw) * 0.55);
+      --ft: max(var(--space-08), calc((100cqh - var(--fw) / 1.5) / 2));
       display: block;
       position: sticky;
       top: var(--head);
@@ -425,44 +436,28 @@
       max-width: none;
       padding: 0;
       overflow: hidden;
+      container-type: size;
     }
-    .about[data-about] .lead {
+    .about[data-about] .copy {
       position: absolute;
-      top: 0;
-      bottom: 0;
+      top: 50%;
       left: var(--side);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-self: stretch;
-      width: min(calc(54% - var(--side) - var(--space-08)), 40rem);
-      opacity: calc(1 - var(--p, 0) * 3.2);
-      transform: translateY(calc(var(--p, 0) * -90px));
+      width: calc(var(--cw) * 0.45 - var(--space-10));
+      opacity: calc(1 - var(--p, 0) * 3);
+      transform: translateY(calc(-50% - var(--p, 0) * 120px));
+    }
+    .about[data-about] .copy:focus-within {
+      opacity: 1;
     }
     .about[data-about] .frame {
-      --e: min(1, calc(var(--p, 0) * 1.55));
+      --e: min(1, calc(var(--p, 0) * 1.6));
       --k: calc(1 - var(--e));
       position: absolute;
-      inset: calc(6vh * var(--k)) calc(var(--side) * var(--k)) calc(6vh * var(--k)) calc(54% * var(--k));
+      inset: calc(var(--ft) * var(--k)) calc(var(--side) * var(--k)) calc(var(--ft) * var(--k))
+        calc((100cqw - var(--side) - var(--fw)) * var(--k));
       aspect-ratio: auto;
       border-radius: 0;
       clip-path: inset(0 round calc(var(--radius-lg) * var(--k)));
-    }
-    .about[data-about] .frame img {
-      transform: scale(calc(1.16 - 0.16 * var(--e)));
-      transform-origin: 35% 40%;
-    }
-    .about[data-about] .story {
-      --q: clamp(0, calc((var(--p, 0) - 0.6) * 4), 1);
-      position: absolute;
-      top: 50%;
-      right: var(--side);
-      width: min(26rem, 32%);
-      opacity: var(--q);
-      transform: translateY(calc(-50% + (1 - var(--q)) * 40px));
-    }
-    .about[data-about] .story:focus-within {
-      --q: 1;
     }
   }
 }
@@ -474,9 +469,10 @@
       "lead"
       "frame"
       "story";
+    gap: var(--space-08);
   }
-  .frame {
-    aspect-ratio: 4 / 3;
+  .copy {
+    display: contents;
   }
   .rows > li {
     grid-template-columns: 6rem minmax(0, 1fr);
