@@ -71,7 +71,7 @@ export const en: Content = {
     bookclub: {
       alt: "Members of the Hon to Tabibito book club talking about books around a table",
       lead: "Head of the book club Hon to Tabibito",
-      body: "I have headed the club since July 2023. It meets every week. In October 2026, NHK's Ohayo Nippon aired a segment on the club.",
+      body: "I head a book club I founded in July 2023. It meets every week. In October 2026, NHK's Ohayo Nippon aired a segment on the club.",
       link: "Hon to Tabibito website",
       ring: "book club · since July 2023 · every week · ",
     },
