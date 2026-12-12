@@ -68,10 +68,10 @@ const track = trackData as Track;
 
 function boxesAt(time: number): Live[] {
   const n = track.frames.length;
-  const f = Math.max(0, time) * track.fps;
-  const i = Math.floor(f) % n;
-  const k = f - Math.floor(f);
-  const next = new Map(track.frames[(i + 1) % n].map((b) => [b[0], b]));
+  const f = Math.min(Math.max(0, time) * track.fps, n - 1);
+  const i = Math.floor(f);
+  const k = f - i;
+  const next = new Map(track.frames[Math.min(i + 1, n - 1)].map((b) => [b[0], b]));
   return track.frames[i].map(([id, x, y, w, h, c]) => {
     const b = next.get(id);
     const mix = (a: number, z: number) => (b ? a + (z - a) * k : a);
@@ -81,15 +81,18 @@ function boxesAt(time: number): Live[] {
   });
 }
 const countOf = (boxes: Live[]) => boxes.filter((b) => b.c >= threshold).length;
-const peak = Math.max(...track.frames.map((f) => f.filter((b) => b[5] >= threshold).length));
+const span = (track.frames.length - 1) / track.fps;
 
 type RoomId = "a" | "b" | "m1" | "m2" | "m3";
 const roomIds: RoomId[] = ["a", "m1", "m2", "b", "m3"];
 
 const past = 31;
 const ticks = 14;
+const step = 330;
 const total = past + ticks;
 const startMinute = 10;
+const minuteCounts = Array.from({ length: ticks + 1 }, (_, k) => countOf(boxesAt((span * k) / ticks)));
+const peak = Math.max(...minuteCounts);
 
 const series = ((): Record<RoomId, number[]> => {
   const r = random(23);
@@ -117,10 +120,9 @@ const series = ((): Record<RoomId, number[]> => {
   };
 })();
 
-const valueAt = (id: RoomId, i: number, sampled: number[]) => {
+const valueAt = (id: RoomId, i: number, landed: boolean) => {
   if (id !== "a" || i < past - 1) return series[id][i];
-  if (!sampled.length) return series.a[past - 2];
-  return sampled[Math.min(i - (past - 1), sampled.length - 1)];
+  return landed ? minuteCounts[i - (past - 1)] : series.a[past - 2];
 };
 
 type Seat = [number, number];
@@ -266,17 +268,17 @@ const icons = {
 function Trend({
   id,
   now,
-  sampled,
+  landed,
   label,
   t,
 }: {
   id: RoomId;
   now: number;
-  sampled: number[];
+  landed: boolean;
   label: string;
   t: (typeof text)["ja"];
 }) {
-  const values = Array.from({ length: now + 1 }, (_, i) => valueAt(id, i, sampled));
+  const values = Array.from({ length: now + 1 }, (_, i) => valueAt(id, i, landed));
   const top = Math.max(...series[id], id === "a" ? peak : 0, 5) + 1;
   const y = (v: number) => 10 - (v / top) * 10;
   let line = `M0 ${y(values[0])}`;
@@ -324,56 +326,65 @@ function Camera({
   clock,
   phase,
   run,
+  count,
+  moveFrom,
   onDetect,
-  onCount,
   numberRef,
 }: {
   t: (typeof text)["ja"];
   clock: Clock;
   phase: Phase;
   run: number;
+  count: number | null;
+  moveFrom: number | null;
   onDetect: () => void;
-  onCount: (n: number) => void;
   numberRef: RefObject<HTMLElement | null>;
 }) {
   const video = useRef<HTMLVideoElement>(null);
+  const moveRef = useRef(moveFrom);
   const [live, setLive] = useState(() => boxesAt(0));
   const busy = phase === "scan" || phase === "boxes";
   const tracking = phase === "boxes" || phase === "done";
 
   useEffect(() => {
+    moveRef.current = moveFrom;
+  }, [moveFrom]);
+
+  useEffect(() => {
     const el = video.current;
     if (!el) return;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const rate = span / ((ticks * step) / 1000);
     let frame = 0;
     let last = -1;
     let moved = -Infinity;
     let shown = -1;
-    let count = -1;
     const tick = (ms: number) => {
       if (clock.now !== last) {
         last = clock.now;
         moved = ms;
       }
-      const running = !still && ms - moved < 150;
-      if (running && el.paused) el.play().catch(() => {});
-      else if (!running && !el.paused) el.pause();
-      const time = still ? 0 : el.currentTime;
-      if (time !== shown) {
-        shown = time;
-        const boxes = boxesAt(time);
-        setLive(boxes);
-        const n = countOf(boxes);
-        if (n !== count) {
-          count = n;
-          onCount(n);
+      const from = moveRef.current;
+      const p = from === null ? 0 : Math.min(Math.max((clock.now - from) / (ticks * step), 0), 1);
+      const target = p * span;
+      if (ms - moved < 150 && p > 0 && p < 1) {
+        if (Math.abs(el.currentTime - target) > 0.25 && !el.seeking) el.currentTime = target;
+        if (el.paused) {
+          el.playbackRate = rate;
+          el.play().catch(() => {});
         }
+      } else {
+        if (!el.paused) el.pause();
+        if (Math.abs(el.currentTime - target) > 0.02 && !el.seeking) el.currentTime = target;
+      }
+      if (el.currentTime !== shown) {
+        shown = el.currentTime;
+        setLive(boxesAt(shown));
       }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [clock, onCount]);
+  }, [clock]);
 
   return (
     <>
@@ -384,7 +395,6 @@ function Camera({
           poster="/videos/cases/occupancy.jpg"
           className={styles.video}
           muted
-          loop
           playsInline
           preload="auto"
           aria-label={t.alt}
@@ -433,8 +443,8 @@ function Camera({
         <span className={styles.stat}>
           <small>{t.detected}</small>
           <span className={styles.big} ref={numberRef}>
-            <b key={tracking ? "on" : "none"} className={styles.pop}>
-              {tracking ? countOf(live) : "—"}
+            <b key={count ?? "none"} className={styles.pop}>
+              {count ?? "—"}
             </b>
             {t.unit}
           </span>
@@ -448,7 +458,8 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
   const t = text[lang];
   const [phase, setPhase] = useState<Phase>("idle");
   const [run, setRun] = useState(0);
-  const [sampled, setSampled] = useState<number[]>([]);
+  const [landed, setLanded] = useState(false);
+  const [moveFrom, setMoveFrom] = useState<number | null>(null);
   const [pulse, setPulse] = useState(0);
   const [fly, setFly] = useState<Fly | null>(null);
   const [minute, setMinute] = useState(0);
@@ -457,21 +468,17 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
   const app = useRef<HTMLDivElement>(null);
   const numberRef = useRef<HTMLElement>(null);
   const roomA = useRef<HTMLButtonElement>(null);
-  const countRef = useRef(countOf(boxesAt(0)));
+  const minuteRef = useRef(0);
   const clockOn = useRef(false);
   const timer = useClock();
   const { later, clear } = timer;
-
-  const onCount = useCallback((n: number) => {
-    countRef.current = n;
-  }, []);
 
   const send = useCallback(() => {
     const box = app.current?.getBoundingClientRect();
     const from = numberRef.current?.getBoundingClientRect();
     const to = roomA.current?.getBoundingClientRect();
     if (!box || !from || !to) return;
-    const n = countRef.current;
+    const n = minuteCounts[minuteRef.current];
     setFly({
       x0: from.left - box.left + from.width / 2,
       y0: from.top - box.top + from.height / 2,
@@ -482,7 +489,7 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
     });
     later(820, () => {
       setFly(null);
-      setSampled((s) => [...s.slice(0, Math.max(0, s.length - 1)), n]);
+      setLanded(true);
       setPulse((p) => p + 1);
     });
   }, [later]);
@@ -493,23 +500,29 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
     const scan = 1300;
     later(scan, () => setPhase("boxes"));
     const doneAt = scan + 900;
-    later(doneAt, () => setPhase("done"));
-    later(doneAt + 260, send);
+    later(doneAt, () => {
+      setPhase("done");
+      send();
+    });
     if (!clockOn.current) {
       clockOn.current = true;
+      const first = doneAt + 3300;
+      setMoveFrom(timer.now + first - step);
       for (let k = 1; k <= ticks; k++)
-        later(doneAt + 3300 + (k - 1) * 330, () => {
+        later(first + (k - 1) * step, () => {
+          minuteRef.current = k;
           setMinute(k);
-          setSampled((s) => [...s, countRef.current]);
         });
     }
-  }, [later, send]);
+  }, [later, send, timer]);
 
   const reset = useCallback(() => {
     clear();
     clockOn.current = false;
+    minuteRef.current = 0;
     setPhase("idle");
-    setSampled([]);
+    setLanded(false);
+    setMoveFrom(null);
     setFly(null);
     setMinute(0);
     setSel("a");
@@ -528,7 +541,7 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
 
   const now = past - 1 + minute;
   const busy = phase === "scan" || phase === "boxes";
-  const value = (id: RoomId) => valueAt(id, now, sampled);
+  const value = (id: RoomId) => valueAt(id, now, landed);
   const freeCount = roomIds.filter((id) => value(id) === 0).length;
   const time = `${startMinute}:${String(40 + minute).padStart(2, "0")}`;
   const selLevel = levelOf(sel, value(sel));
@@ -558,8 +571,9 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
                 clock={timer}
                 phase={phase}
                 run={run}
+                count={phase === "done" ? minuteCounts[minute] : null}
+                moveFrom={moveFrom}
                 onDetect={detect}
-                onCount={onCount}
                 numberRef={numberRef}
               />
             </section>
@@ -669,7 +683,7 @@ export function OccupancyDemo({ lang }: { lang: Language }) {
                     {t.ac} {t.levels[selLevel]}
                   </span>
                 </span>
-                <Trend key={sel} id={sel} now={now} sampled={sampled} label={t.trend(t.rooms[sel])} t={t} />
+                <Trend key={sel} id={sel} now={now} landed={landed} label={t.trend(t.rooms[sel])} t={t} />
               </div>
             </section>
           </div>
