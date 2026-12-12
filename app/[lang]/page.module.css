@@ -678,7 +678,6 @@
     /* 重なったカードの、上端のずれ。動きの JS（top-motion）も読む */
     --stack: 28px;
     --pin-room: calc(var(--space-04) + var(--text-lg) * 1.2 + var(--space-04));
-    padding-bottom: 30vh;
   }
   .top[data-top] .services .title {
     position: sticky;
