@@ -39,7 +39,7 @@ export const en: Content = {
       },
       accenture: {
         name: "Accenture",
-        role: "Demand forecasting AI development; manager from 2022",
+        role: "Demand forecasting AI development; promoted to manager in 2022",
       },
       independent: {
         name: "Freelance",

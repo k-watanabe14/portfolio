@@ -39,7 +39,7 @@ export const ja: Content = {
       },
       accenture: {
         name: "アクセンチュア",
-        role: "需要予測の AI の開発。2022年にマネージャー",
+        role: "需要予測の AI の開発。2022年にマネージャー昇進",
       },
       independent: {
         name: "フリーランス",

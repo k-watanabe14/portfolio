@@ -258,14 +258,21 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                     <Phrases>{p.role}</Phrases>
                   </p>
                   {p.current ? (
-                    <ul className={styles.clients}>
-                      {clientKeys.map((key) => (
-                        <li key={key}>
-                          {t.clients[key].name}
-                          <span className={styles.clientYears}>{`${clients[key].from}–${clients[key].to ?? ""}`}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className={styles.clients}>
+                      <p id="clients" className={styles.clientsLabel}>
+                        {w.clients}
+                      </p>
+                      <ul aria-labelledby="clients">
+                        {clientKeys.map((key) => (
+                          <li key={key}>
+                            {t.clients[key].name}
+                            <span
+                              className={styles.clientYears}
+                            >{`${clients[key].from}–${clients[key].to ?? ""}`}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   ) : null}
                 </li>
               ))}

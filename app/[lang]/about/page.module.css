@@ -175,14 +175,22 @@
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+/* フリーランスの行の下に、主なご支援先の見出しと一覧を置く */
 .clients {
   grid-area: clients;
+  margin-top: var(--space-05);
+  font-size: var(--text-sm);
+}
+.clientsLabel {
+  margin: 0 0 var(--space-03);
+  color: var(--color-secondary);
+}
+.clients ul {
   display: grid;
   gap: var(--space-02);
-  margin: var(--space-05) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
-  font-size: var(--text-sm);
 }
 .clientYears {
   margin-left: var(--space-03);
