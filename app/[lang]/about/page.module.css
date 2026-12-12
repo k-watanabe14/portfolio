@@ -96,7 +96,7 @@
 .rows > li {
   position: relative;
   display: grid;
-  grid-template-columns: 8rem minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: 8rem minmax(0, 1fr) minmax(0, 1.2fr);
   grid-template-areas:
     "years name role"
     ". . clients";
@@ -220,7 +220,7 @@
   flex: 1;
   display: grid;
   /* 経歴の行（社名の列と役割の列）と同じ割合と間隔にして、2列目の頭を役割の列にそろえる */
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   gap: var(--space-03) var(--space-08);
   margin: 0;
   padding: 0;
