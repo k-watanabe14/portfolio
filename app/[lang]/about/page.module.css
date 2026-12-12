@@ -805,24 +805,43 @@
 }
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  /* 段は 0〜10。--t1 はトライアスロンから先、--t2 は旅から先で 1 になる。背景は白、青、黒の順に替わる */
+  /* 読書会は、下の端が画面に入ったところで止まり、趣味の場面がその上に下から重なってくる（束の .overlap の終わりまで） */
+  .about[data-about] .club {
+    position: sticky;
+    top: min(var(--head), calc(100svh - var(--h, 100svh)));
+  }
+  .about[data-about] .overlap {
+    position: relative;
+  }
+  /* 趣味が止まったら、読書会は見えなくてよい（ヘッダーが隠れる幅で、上の隙間からのぞかないように） */
+  .about[data-about] .overlap:has(.hobbies[data-on], .hobbies[data-past]) .club {
+    visibility: hidden;
+  }
+  /* 段は 0〜7。--t1 はトライアスロンから先で 1 になる。--t2 は、トライアスロンの最後から旅の最初へ、スクロールに合わせて 0 から 1 になる。
+     背景は白、青、黒の順に替わる */
   .about[data-about] .hobbies {
     --s: 0;
     --f: 0;
     --t1: clamp(0, var(--s), 1);
-    --t2: clamp(0, calc(var(--s) - 3), 1);
-    height: calc(100svh - var(--head) + 7 * 70vh);
+    --t2: clamp(0, calc((var(--f) - 3.8) / 0.35), 1);
+    position: relative;
+    z-index: 1;
+    height: calc(100svh - var(--head) + 8 * 70vh);
     padding: 0;
   }
-  /* 止まっている間（data-on）だけ中身を出し、背景の色を付ける。入るときも抜けるときも、白い面のまま動き、止まってから切り替わる */
+  /* 重なってくる面は、上の端に影と角の丸みを付けて、読書会の上に載っていると分かるようにする。止まったら角を落とす */
+  .about[data-about] .hobbies:not([data-on]) .hobStage {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    box-shadow: 0 -24px 64px color-mix(in srgb, var(--color-shadow) 14%, transparent);
+  }
+  /* 抜けたあと（data-past）は中身を消し、白い面のまま上へ流す */
   .about[data-about] .hobStage > * {
-    opacity: 0;
     transition: opacity 0.5s;
   }
-  .about[data-about] .hobbies[data-on] .hobStage > * {
-    opacity: 1;
+  .about[data-about] .hobbies[data-past] .hobStage > * {
+    opacity: 0;
   }
-  .about[data-about] .hobbies:not([data-on]) .hobStage {
+  .about[data-about] .hobbies[data-past] .hobStage {
     background: var(--bg);
     color: var(--ink);
   }
@@ -841,7 +860,8 @@
     color: color-mix(in srgb, var(--bg) calc(var(--t1) * 100%), var(--ink));
     transition:
       background-color 0.9s cubic-bezier(0.65, 0, 0.35, 1),
-      color 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+      color 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+      border-radius 0.4s;
   }
   /* 段 0: 「趣味」を大きく出す。トライアスロンに入ると上へ抜ける */
   .about[data-about] .hobTitle {
@@ -872,6 +892,8 @@
     padding: 0;
     font-size: var(--text-sm);
     list-style: none;
+    opacity: var(--t1);
+    transition: opacity 0.6s;
   }
   .about[data-about] .hobIndex li {
     --act: calc(1 - clamp(0, calc(var(--from) - var(--s)), 1) - clamp(0, calc(var(--s) - var(--to)), 1));
@@ -892,14 +914,19 @@
     scale: clamp(0, calc((var(--s) - var(--from) + 1) / 3), 1) 1;
     transition: scale 0.6s cubic-bezier(0.65, 0, 0.35, 1);
   }
-  /* 組。--before は始まる前、--after は終わった後に 1 */
+  /* 組。--before は始まる前、--after は終わった後に 1。
+     終わるときは、最後の段の 8 割からスクロールに合わせて引く。旅は、トライアスロンが引くのに続いて、
+     スクロールに合わせて入り、地図が日本から丸く広がる */
   .about[data-about] .chapter {
     --before: clamp(0, calc(var(--from) - var(--s)), 1);
-    --after: clamp(0, calc(var(--s) - var(--to)), 1);
+    --after: clamp(0, calc((var(--f) - var(--to) - 0.8) / 0.3), 1);
     --act: calc(1 - var(--before) - var(--after));
     position: absolute;
     inset: 0;
     margin: 0;
+  }
+  .about[data-about] .chapter[data-kind="travel"] {
+    --before: clamp(0, calc((var(--from) + 0.25 - var(--f)) / 0.25), 1);
   }
   /* 組の見出しは、右上の目次で分かるので、画面には出さず読み上げにだけ残す */
   .about[data-about] .chTitle {
@@ -918,7 +945,8 @@
     left: var(--gutter);
     margin: 0;
     opacity: var(--act);
-    transition: opacity 0.5s;
+    scale: calc(1 - var(--after) * 0.04);
+    transition: opacity 0.3s;
   }
   .about[data-about] .leg {
     --l: clamp(0, calc((var(--f) - var(--from) - var(--k)) / 0.9), 1);
@@ -931,7 +959,7 @@
     opacity: clamp(0, calc(var(--l) * 12), 1);
   }
   /* 航路: 区間の進み具合は JS が決める（点線の見える長さ、着いた街、飛行機の位置と向き）。
-     地図は舞台の幅いっぱいに置き、写真は地図の下の海の上に重ねる。街の印は、着くまで薄くしておく */
+     地図は舞台の幅いっぱいに置き、写真は大きく真ん中に重ねる（航路は地図の上の側を通るので、真ん中にはかからない）。街の印は、着くまで薄くしておく */
   .about[data-about] .route {
     --paper: var(--ink);
     position: absolute;
@@ -939,8 +967,9 @@
     right: var(--gutter);
     left: var(--gutter);
     margin: 0;
-    opacity: var(--act);
-    transition: opacity 0.5s;
+    clip-path: circle(calc(var(--act) * 100%) at 44.4% 29.5%);
+    opacity: clamp(0, calc(var(--act) * 2), 1);
+    scale: calc(1.06 - var(--act) * 0.06);
   }
   .about[data-about] .trace {
     stroke-dashoffset: 1;
@@ -955,12 +984,12 @@
     opacity: 0;
   }
   .about[data-about] .chapter[data-kind="travel"] .stack {
-    top: 44%;
-    right: 27%;
-    bottom: 5%;
-    left: 27%;
+    top: 28%;
+    right: 25%;
+    bottom: 4%;
+    left: 19%;
   }
-  /* 写真: 自分の区間（--at）の、トライアスロンは入ってすぐ、旅は着いたとき（--lag）に重なる。組が終わると、まとめて少し縮んで消える */
+  /* 写真: 自分の区間（--at）の、トライアスロンは入ってすぐ、旅は飛んでいる途中（--lag）に重なる。組が終わると、まとめて少し縮んで消える */
   .about[data-about] .stack {
     position: absolute;
     top: 15%;
@@ -992,7 +1021,7 @@
     --fs: 0;
   }
   .about[data-about] .chapter[data-kind="travel"] .shot {
-    --lag: 0.9;
+    --lag: 0.45;
     --fx: 0px;
     --fy: -90cqh;
     --fr: 16deg;

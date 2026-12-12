@@ -99,13 +99,14 @@ export function AboutMotion() {
         el.style.setProperty("--p", clamp(p).toFixed(4));
         // data-steps があれば、止まっている区間をその数に分け、いまの段（0から）を --s に、
         // 段の途中まで含めた位置を --f に入れる。--s で場面を切り替え、--f でスクロールに合わせて動かす。
-        // 止まっている間だけ data-on を付け、入るときと抜けるときは、流れてこずに切り替わって見せる
+        // 止まっている間は data-on を付ける。抜けたあとは data-past を付け、流れずに切り替わって消える
         const steps = Number(el.dataset.steps);
         if (steps) {
           const f = clamp(p) * steps;
           el.style.setProperty("--s", String(Math.min(steps - 1, Math.floor(f))));
           el.style.setProperty("--f", f.toFixed(3));
           el.toggleAttribute("data-on", p >= 0 && p < 1);
+          el.toggleAttribute("data-past", p >= 1);
           el.querySelectorAll<HTMLElement>("[data-route]").forEach((route) => flyRoute(route, f));
         }
       }
@@ -124,6 +125,15 @@ export function AboutMotion() {
         el.style.removeProperty("--f");
       });
     });
+
+    // 止めておく場面（data-stick）の高さを --h に入れる。画面より高いときは、下の端まで見せてから止める
+    const sizes = new ResizeObserver((entries) =>
+      entries.forEach((entry) => {
+        (entry.target as HTMLElement).style.setProperty("--h", `${(entry.target as HTMLElement).offsetHeight}px`);
+      }),
+    );
+    root.querySelectorAll("[data-stick]").forEach((el) => sizes.observe(el));
+    cleanup.push(() => sizes.disconnect());
 
     // 丸いボタンが、カーソルに少し寄る
     root.querySelectorAll<HTMLElement>("[data-magnet]").forEach((el) => {
