@@ -237,12 +237,12 @@ export type Content = {
       link: string;
       ring: string;
     };
-    triathlon: { alt: string; label: string; lead: string; body: string };
-    travel: { alt: string; label: string; lead: string; body: string };
-    triathlonSwim: { alt: string; label: string };
-    triathlonRun: { alt: string; label: string };
-    travelSea: { alt: string; label: string };
-    travelRiver: { alt: string; label: string };
+    triathlon: { alt: string; lead: string };
+    travel: { alt: string; lead: string };
+    triathlonSwim: { alt: string };
+    triathlonRun: { alt: string };
+    travelSea: { alt: string };
+    travelRiver: { alt: string };
   };
   contact: { description: string; terms: { icon: TermIcon; term: string; value: string; detail?: string }[] };
   casesLead: string;

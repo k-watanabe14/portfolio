@@ -300,63 +300,6 @@
   color: var(--bg);
 }
 
-/* 4. 趣味。組（トライアスロン、旅）ごとに、見出しと説明の横へ、焼いた写真3枚を机に置いたように見せる。
-   動きがあるときは、組ごとに場面を止めて写真が飛んでくる */
-.hobbies {
-  padding-block: var(--space-11) var(--space-13);
-}
-.scene {
-  --p: 1;
-}
-.scene + .scene {
-  margin-top: var(--space-12);
-}
-.table {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr));
-  gap: var(--space-07) 3vw;
-  align-items: start;
-}
-.groupText h3 {
-  margin: 0;
-  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
-  font-weight: 500;
-  line-height: 1.35;
-}
-.groupText p {
-  max-width: 18em;
-  margin: var(--space-05) 0 0;
-}
-.print {
-  margin: 0;
-  padding: 12px 12px 14px;
-  background: var(--bg);
-  box-shadow:
-    0 2px 4px color-mix(in srgb, var(--ink) 10%, transparent),
-    0 18px 40px color-mix(in srgb, var(--ink) 18%, transparent);
-}
-.print[data-i="0"] {
-  rotate: -4deg;
-}
-.print[data-i="1"] {
-  margin-top: 6vh;
-  rotate: 3deg;
-}
-.print[data-i="2"] {
-  rotate: -2deg;
-}
-.print img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.print figcaption {
-  margin-top: 10px;
-  font-size: var(--text-sm);
-  line-height: 1;
-  text-align: center;
-}
-
 /* 5. 相談の入口 */
 .cta {
   --p: 1;
@@ -486,76 +429,6 @@
     height: 124%;
     transform: translateY(calc((var(--p) - 0.5) * -14%));
   }
-  /* 趣味: 組ごとに場面を止め、写真3枚が回りながら飛んできて机に落ちる。止める長さは、組ごとに画面1枚半ぶん */
-  .about[data-about] .hobbies {
-    padding: 0;
-  }
-  .about[data-about] .scene {
-    --p: 0;
-    height: 250vh;
-  }
-  .about[data-about] .scene + .scene {
-    margin-top: 0;
-  }
-  .about[data-about] .desk {
-    position: sticky;
-    top: var(--head);
-    height: calc(100vh - var(--head));
-    overflow: hidden;
-  }
-  .about[data-about] .table {
-    display: block;
-    position: absolute;
-    inset: 0;
-  }
-  .about[data-about] .groupText {
-    position: absolute;
-    top: 50%;
-    left: var(--gutter);
-    width: calc(33% - var(--gutter));
-    transform: translateY(-50%);
-  }
-  /* 写真ごとに、飛び始める時点（--a）、飛んでくる元（--fx・--fy）、落ちたときの傾き（--r）、回る量（--spin）を決める。
-     .table を挟んで、動かないときの段差（margin-top）より強くする */
-  .about[data-about] .table > .print {
-    --k: clamp(0, calc((var(--p) - var(--a)) / 0.3), 1);
-    --e: calc(var(--k) * (2 - var(--k)));
-    position: absolute;
-    margin: 0;
-    rotate: none;
-    transform: translate(calc((1 - var(--e)) * var(--fx)), calc((1 - var(--e)) * var(--fy)))
-      rotate(calc(var(--r) + (1 - var(--e)) * var(--spin)));
-  }
-  .about[data-about] .print[data-i="0"] {
-    --a: 0;
-    --fx: -30vw;
-    --fy: 80vh;
-    --r: -5deg;
-    --spin: -28deg;
-    left: 34%;
-    top: 8%;
-    width: min(24vw, 330px, 38vh);
-  }
-  .about[data-about] .print[data-i="1"] {
-    --a: 0.2;
-    --fx: 30vw;
-    --fy: 90vh;
-    --r: 4deg;
-    --spin: 26deg;
-    left: 66%;
-    top: 5%;
-    width: min(24vw, 330px, 38vh);
-  }
-  .about[data-about] .print[data-i="2"] {
-    --a: 0.4;
-    --fx: 0vw;
-    --fy: 95vh;
-    --r: -2deg;
-    --spin: -22deg;
-    left: 48%;
-    top: 47%;
-    width: min(26vw, 360px, 40vh);
-  }
   @media (min-width: 1056px) {
     .about[data-about] .hero {
       height: 300vh;
@@ -613,12 +486,6 @@
 }
 
 @media (max-width: 1055px) {
-  .table {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .groupText {
-    grid-column: 1 / -1;
-  }
   .stage {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
@@ -650,42 +517,6 @@
 }
 
 @media (max-width: 671px) {
-  .table {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-07) var(--space-05);
-  }
-  .print {
-    padding: 8px 8px 10px;
-  }
-  .print[data-i="2"] {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: 64%;
-  }
-  /* スマホでは、見出しと説明を上に置き、写真はその下に落とす */
-  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-    .about[data-about] .groupText {
-      top: 3%;
-      width: calc(100% - var(--gutter) * 2);
-      transform: none;
-    }
-    .about[data-about] .print[data-i="0"] {
-      left: 2%;
-      top: 26%;
-      width: 56vw;
-    }
-    .about[data-about] .print[data-i="1"] {
-      left: auto;
-      right: 2%;
-      top: 38%;
-      width: 56vw;
-    }
-    .about[data-about] .print[data-i="2"] {
-      left: 12%;
-      top: 60%;
-      width: 60vw;
-    }
-  }
   .fact {
     flex-direction: column;
     gap: var(--space-04);
@@ -719,5 +550,478 @@
   }
   .ring {
     top: -96px;
+  }
+}
+
+/* 4. 趣味。「趣味」の見出しから、トライアスロン、旅の順に場面が切り替わる。
+   動くときは、場面を止めたままスクロールの段（--s）で切り替え、段が変わった後の動きは決まった速さで流す。
+   トライアスロンは、スイム・バイク・ランの人がコースを進んでから、写真が右から1枚ずつ重なる。
+   旅は、飛行機が左から右へ飛んでから、写真が上から1枚ずつ落ちて重なる。
+   動かないときは、組ごとに見出し、コースか飛んだ跡、重なった写真3枚を縦に並べる */
+.hobbies {
+  padding-block: var(--space-13);
+}
+.hobStage {
+  max-width: var(--content);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.hobTitle {
+  margin: 0 0 var(--space-10);
+  font-size: clamp(1.75rem, 3.4vw, 2.875rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.hobTitle > span {
+  display: block;
+}
+.hobIndex {
+  display: none;
+}
+.chapter {
+  position: relative;
+}
+.chapter + .chapter {
+  margin-top: var(--space-13);
+}
+.chTitle {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.chTitle > span {
+  display: block;
+}
+
+/* コース。スイムは波、バイクは線、ランは点線の上を、人が左から右へ進む */
+.course {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-05);
+  margin-top: var(--space-09);
+  --who: 48px;
+}
+.leg {
+  position: relative;
+  height: calc(var(--who) + 16px);
+}
+.line {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+}
+.leg[data-leg="swim"] .line path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.leg[data-leg="bike"] .line {
+  bottom: 5px;
+  border-top: 2px solid;
+}
+.leg[data-leg="run"] .line {
+  bottom: 5px;
+  border-top: 2px dashed;
+}
+.who {
+  position: absolute;
+  bottom: 14px;
+  left: calc(100% - var(--who));
+  width: var(--who);
+  height: var(--who);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.leg[data-leg="swim"] .who {
+  bottom: 0;
+}
+.who .head {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* 飛んだ跡。右肩上がりの弧の点線と、その先の飛行機 */
+.flight {
+  position: relative;
+  height: clamp(96px, 14vw, 160px);
+  margin-top: var(--space-09);
+}
+.trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.trail path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-dasharray: 2 9;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.planeX {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 0;
+}
+.planeY {
+  position: absolute;
+  top: 15%;
+  left: 0;
+}
+.plane {
+  display: block;
+  width: 48px;
+  height: 48px;
+  translate: -50% -50%;
+  rotate: -8deg;
+  fill: currentColor;
+}
+
+/* 写真の重なり。大きさと位置は、重ねる枠（.stack）の幅（cqw）と高さ（cqh）で決める */
+.stack {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin-top: var(--space-09);
+  container-type: size;
+}
+.shot {
+  position: absolute;
+  width: var(--w);
+  margin: 0;
+  border: 6px solid var(--bg);
+  background: var(--bg);
+  box-shadow:
+    0 2px 4px color-mix(in srgb, var(--color-shadow) 12%, transparent),
+    0 24px 48px color-mix(in srgb, var(--color-shadow) 26%, transparent);
+  rotate: var(--r);
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* トライアスロンは、左上から右下へ順に重ねる */
+.chapter[data-kind="triathlon"] .shot {
+  --w: min(56cqw, 90cqh);
+  aspect-ratio: 3 / 2;
+}
+.chapter[data-kind="triathlon"] .shot[data-i="0"] {
+  --r: -3deg;
+  top: 0;
+  left: 0;
+}
+.chapter[data-kind="triathlon"] .shot[data-i="1"] {
+  --r: 2deg;
+  top: calc((100cqh - var(--w) / 1.5) / 2);
+  left: calc((100cqw - var(--w)) / 2);
+}
+.chapter[data-kind="triathlon"] .shot[data-i="2"] {
+  --r: -1.5deg;
+  top: calc(100cqh - var(--w) / 1.5);
+  left: calc(100cqw - var(--w));
+}
+/* 旅は、真ん中に1枚ずつ落として、下の写真の端が見えるように重ねる */
+.chapter[data-kind="travel"] .shot {
+  --w: min(52cqw, 80cqh);
+  top: calc(50% + var(--dy));
+  left: calc(50% + var(--dx));
+  aspect-ratio: 4 / 3;
+  translate: -50% -50%;
+}
+.chapter[data-kind="travel"] .shot[data-i="0"] {
+  --dx: -20cqw;
+  --dy: -6cqh;
+  --r: -7deg;
+}
+.chapter[data-kind="travel"] .shot[data-i="1"] {
+  --dx: 20cqw;
+  --dy: -10cqh;
+  --r: 5deg;
+  aspect-ratio: 3 / 2;
+}
+.chapter[data-kind="travel"] .shot[data-i="2"] {
+  --dx: 0cqw;
+  --dy: 8cqh;
+  --r: -2deg;
+}
+
+@media (max-width: 671px) {
+  .course {
+    --who: 36px;
+  }
+  .stack {
+    aspect-ratio: 4 / 5;
+  }
+  .chapter[data-kind="triathlon"] .shot {
+    --w: min(70cqw, 90cqh);
+  }
+  .chapter[data-kind="travel"] .shot {
+    --w: min(68cqw, 60cqh);
+  }
+  .chapter[data-kind="travel"] .shot[data-i="0"] {
+    --dx: -12cqw;
+    --dy: -24cqh;
+  }
+  .chapter[data-kind="travel"] .shot[data-i="1"] {
+    --dx: 12cqw;
+    --dy: -2cqh;
+  }
+  .chapter[data-kind="travel"] .shot[data-i="2"] {
+    --dx: -2cqw;
+    --dy: 22cqh;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* 段は 0〜8。--t1 はトライアスロンから先、--t2 は旅から先で 1 になる。背景は白、青、黒の順に替わる */
+  .about[data-about] .hobbies {
+    --s: 0;
+    --t1: clamp(0, var(--s), 1);
+    --t2: clamp(0, calc(var(--s) - 4), 1);
+    height: calc(100svh - var(--head) + 9 * 55vh);
+    padding: 0;
+  }
+  .about[data-about] .hobStage {
+    position: sticky;
+    top: var(--head);
+    max-width: none;
+    height: calc(100svh - var(--head));
+    padding: 0;
+    overflow: hidden;
+    background: color-mix(
+      in srgb,
+      var(--ink) calc(var(--t2) * 100%),
+      color-mix(in srgb, var(--accent) calc(var(--t1) * 100%), var(--bg))
+    );
+    color: color-mix(in srgb, var(--bg) calc(var(--t1) * 100%), var(--ink));
+    transition:
+      background-color 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+      color 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  /* 段 0: 「趣味」を大きく出す。トライアスロンに入ると上へ抜ける */
+  .about[data-about] .hobTitle {
+    position: absolute;
+    top: 50%;
+    right: var(--gutter);
+    left: var(--gutter);
+    margin: 0;
+    overflow: hidden;
+    font-size: clamp(5rem, 17vw, 16rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    text-align: center;
+    translate: 0 -50%;
+  }
+  .about[data-about] .hobTitle > span {
+    translate: 0 calc(var(--t1) * -110%);
+    transition: translate 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  /* 目次。いまの組を濃くし、下の線で写真の進み具合を見せる */
+  .about[data-about] .hobIndex {
+    position: absolute;
+    top: var(--space-08);
+    right: var(--gutter);
+    display: flex;
+    gap: var(--space-07);
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-sm);
+    list-style: none;
+  }
+  .about[data-about] .hobIndex li {
+    --act: calc(1 - clamp(0, calc(var(--from) - var(--s)), 1) - clamp(0, calc(var(--s) - var(--to)), 1));
+    opacity: calc(0.5 + 0.5 * max(var(--act), 1 - var(--t1)));
+    transition: opacity 0.6s;
+  }
+  .about[data-about] .hobIndex li > span {
+    margin-right: var(--space-03);
+    font-variant-numeric: tabular-nums;
+  }
+  .about[data-about] .hobIndex li::after {
+    content: "";
+    display: block;
+    height: 2px;
+    margin-top: var(--space-03);
+    background: currentColor;
+    transform-origin: left;
+    scale: clamp(0, calc((var(--s) - var(--from) + 1) / 4), 1) 1;
+    transition: scale 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  /* 組。--before は始まる前、--after は終わった後、--go は始まってから 1 */
+  .about[data-about] .chapter {
+    --before: clamp(0, calc(var(--from) - var(--s)), 1);
+    --after: clamp(0, calc(var(--s) - var(--to)), 1);
+    --act: calc(1 - var(--before) - var(--after));
+    --go: clamp(0, calc(var(--s) - var(--from) + 1), 1);
+    --ph: clamp(0, calc(var(--s) - var(--from)), 1);
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+  .about[data-about] .chTitle {
+    position: absolute;
+    top: var(--space-08);
+    left: var(--gutter);
+    padding-bottom: 0.08em;
+    overflow: hidden;
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+  }
+  .about[data-about] .chTitle > span {
+    translate: 0 calc((var(--before) - var(--after)) * 110%);
+    transition: translate 0.9s cubic-bezier(0.7, 0, 0.2, 1) calc(var(--act) * 0.3s);
+  }
+  /* コース: 入ってから、スイム、バイク、ランの順に、線を引きながら人が進む */
+  .about[data-about] .course {
+    position: absolute;
+    right: var(--gutter);
+    bottom: var(--space-08);
+    left: var(--gutter);
+    margin: 0;
+    opacity: calc(1 - var(--after));
+    /* 人が進む間は画面の真ん中に大きく置き、写真が来たら下へ退く */
+    --who: 64px;
+    translate: 0 calc((1 - var(--ph)) * (var(--head) / 2 - 50svh + var(--space-08) + var(--who) / 2 + 8px));
+    transition:
+      opacity 0.5s,
+      translate 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .about[data-about] .leg[data-leg="swim"] {
+    --k: 0;
+  }
+  .about[data-about] .leg[data-leg="bike"] {
+    --k: 1;
+  }
+  .about[data-about] .leg[data-leg="run"] {
+    --k: 2;
+  }
+  .about[data-about] .leg {
+    --run: calc(var(--go) * 0.9s);
+    --wait: calc(var(--go) * (0.4s + var(--k) * 0.9s));
+  }
+  .about[data-about] .line {
+    clip-path: inset(0 calc((1 - var(--go)) * 100%) 0 0);
+    transition: clip-path var(--run) cubic-bezier(0.45, 0, 0.55, 1) var(--wait);
+  }
+  .about[data-about] .who {
+    left: calc(var(--go) * (100% - var(--who)));
+    opacity: var(--go);
+    transition:
+      left var(--run) cubic-bezier(0.45, 0, 0.55, 1) var(--wait),
+      opacity calc(var(--go) * 0.2s) linear var(--wait);
+  }
+  /* 飛行機: 入ってから、左の外から右上の外へ、点線を残しながら飛ぶ。
+     弧は横が一定の速さ、縦が 85% - 70% × t²（ease-in の二次）なので、跡の線と同じ形をたどる */
+  .about[data-about] .flight {
+    --fly: calc(var(--go) * 2.2s);
+    --wait: calc(var(--go) * 0.4s);
+    position: absolute;
+    top: 16%;
+    right: -14%;
+    bottom: 18%;
+    left: -4%;
+    height: auto;
+    margin: 0;
+    opacity: calc(1 - var(--after));
+    transition: opacity 0.5s;
+  }
+  .about[data-about] .trail {
+    clip-path: inset(0 calc((1 - var(--go)) * 100%) 0 0);
+    transition: clip-path var(--fly) linear var(--wait);
+  }
+  .about[data-about] .planeX {
+    left: calc(var(--go) * 100%);
+    transition: left var(--fly) linear var(--wait);
+  }
+  .about[data-about] .planeY {
+    top: calc(85% - var(--go) * 70%);
+    transition: top var(--fly) cubic-bezier(0.11, 0, 0.5, 0) var(--wait);
+  }
+  .about[data-about] .plane {
+    width: 56px;
+    height: 56px;
+    opacity: var(--go);
+    rotate: calc(var(--go) * -24deg);
+    transition:
+      rotate var(--fly) cubic-bezier(0.11, 0, 0.5, 0) var(--wait),
+      opacity calc(var(--go) * 0.2s) linear var(--wait);
+  }
+  /* 写真: 自分の段（--at）に来たら重なる。組が終わると、まとめて少し縮んで消える */
+  .about[data-about] .stack {
+    position: absolute;
+    top: 15%;
+    right: var(--gutter);
+    bottom: 24%;
+    left: 36%;
+    margin: 0;
+    aspect-ratio: auto;
+    opacity: calc(1 - var(--after));
+    scale: calc(1 - var(--after) * 0.06);
+    transition:
+      opacity 0.6s,
+      scale 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .about[data-about] .chapter[data-kind="travel"] .stack {
+    top: 18%;
+    bottom: 10%;
+  }
+  .about[data-about] .shot {
+    --on: clamp(0, calc(var(--s) - var(--at) + 1), 1);
+    opacity: var(--on);
+    transform: translate(calc((1 - var(--on)) * var(--fx)), calc((1 - var(--on)) * var(--fy)))
+      rotate(calc((1 - var(--on)) * var(--fr))) scale(calc(1 + (1 - var(--on)) * var(--fs)));
+    transition:
+      transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.35s;
+  }
+  .about[data-about] .chapter[data-kind="triathlon"] .shot {
+    --fx: 70cqw;
+    --fy: 0px;
+    --fr: 12deg;
+    --fs: 0;
+  }
+  .about[data-about] .chapter[data-kind="travel"] .shot {
+    --fx: 0px;
+    --fy: -90cqh;
+    --fr: 16deg;
+    --fs: 0.15;
+  }
+
+  @media (max-width: 671px) {
+    .about[data-about] .hobIndex {
+      display: none;
+    }
+    .about[data-about] .chTitle {
+      top: var(--space-07);
+      font-size: clamp(2.25rem, 11vw, 3rem);
+    }
+    .about[data-about] .course {
+      --who: 48px;
+      bottom: var(--space-07);
+    }
+    .about[data-about] .stack,
+    .about[data-about] .chapter[data-kind="travel"] .stack {
+      top: 20%;
+      right: var(--gutter);
+      bottom: 20%;
+      left: var(--gutter);
+    }
+    .about[data-about] .flight {
+      top: 10%;
+      bottom: 46%;
+    }
   }
 }

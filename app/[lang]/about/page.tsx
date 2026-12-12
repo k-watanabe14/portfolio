@@ -49,6 +49,70 @@ function jsonLd(lang: Language) {
 // 輪の文字を沿わせる円（中心 50,50、半径 41）
 const ring = "M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0";
 
+// 趣味の場面の段。0 は「趣味」の見出し。組ごとに、最初の段で動き（コースを進む人、飛ぶ飛行機）を流し、続く3段で写真を1枚ずつ重ねる
+const hobbyGroups = [
+  {
+    key: "triathlon",
+    from: 1,
+    to: 4,
+    photos: [
+      { key: "triathlonSwim", image: triathlonSwim },
+      { key: "triathlon", image: triathlon },
+      { key: "triathlonRun", image: triathlonRun },
+    ],
+  },
+  {
+    key: "travel",
+    from: 5,
+    to: 8,
+    photos: [
+      { key: "travel", image: travel },
+      { key: "travelSea", image: travelSea },
+      { key: "travelRiver", image: travelRiver },
+    ],
+  },
+] as const;
+const hobbySteps = 9;
+const stepVars = (v: { from?: number; to?: number; at?: number }) =>
+  Object.fromEntries(Object.entries(v).flatMap(([k, n]) => (typeof n === "number" ? [[`--${k}`, n]] : [])));
+
+// コースを進む3人（右向き）。頭は塗り、手足は線で描く。泳ぐ人は、体が波の高さに来るよう下に寄せて描く
+const legs = [
+  {
+    key: "swim",
+    figure: (
+      <>
+        <circle className={styles.head} cx="35" cy="37" r="3.6" />
+        <path d="M6 40 L29 38 M6 40 L2 37 M26 37.5 Q33 18 45 36" />
+      </>
+    ),
+  },
+  {
+    key: "bike",
+    figure: (
+      <>
+        <circle cx="11" cy="35" r="7.5" />
+        <circle cx="37" cy="35" r="7.5" />
+        <circle className={styles.head} cx="31" cy="7" r="3.4" />
+        <path d="M11 35 L18 24 L31 24 L37 35 M18 24 L23 35 L11 35 M31 24 L30 20 L33 20 M18 21 L27 12 L31 20 M18 21 L27 27 L23 34" />
+      </>
+    ),
+  },
+  {
+    key: "run",
+    figure: (
+      <>
+        <circle className={styles.head} cx="30" cy="8" r="3.6" />
+        <path d="M27.5 14 L22 26 M27 16 L33 21 L37 17 M27 16 L20 19 L17 14 M22 26 L30 31 L28 40 M22 26 L18 34 L11 35" />
+      </>
+    ),
+  },
+];
+
+// 上から見た飛行機（右向き）
+const plane =
+  "M45 24c0-1.5-1.7-2.6-3.7-2.6H30.5L20 5h-4.4l5.3 16.4H10.6L7.2 16H3.4l2.2 8-2.2 8h3.8l3.4-5.4h10.3L15.6 43H20l10.5-16.4h10.8c2 0 3.7-1.1 3.7-2.6z";
+
 export default async function About({ params }: PageProps<"/[lang]/about">) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
@@ -200,52 +264,77 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
         </section>
 
         {/* 趣味。組（トライアスロン、旅）ごとに場面を止め、見出しと説明の横へ、焼いた写真3枚が回りながら飛んできて机に落ちる */}
-        <section className={styles.hobbies} aria-labelledby="hobbies">
-          <h2 id="hobbies" className="visually-hidden">
-            {w.hobbies}
-          </h2>
-          {[
-            {
-              key: "triathlon",
-              text: t.triathlon,
-              photos: [
-                { key: "swim", image: triathlonSwim, ...t.triathlonSwim },
-                { key: "bike", image: triathlon, ...t.triathlon },
-                { key: "run", image: triathlonRun, ...t.triathlonRun },
-              ],
-            },
-            {
-              key: "travel",
-              text: t.travel,
-              photos: [
-                { key: "valley", image: travel, ...t.travel },
-                { key: "sea", image: travelSea, ...t.travelSea },
-                { key: "river", image: travelRiver, ...t.travelRiver },
-              ],
-            },
-          ].map((group) => (
-            <div key={group.key} className={styles.scene} data-p="pin">
-              <div className={styles.desk}>
-                <div className={`${ui.wrap} ${styles.table}`}>
-                  <div className={styles.groupText}>
-                    <h3>{group.text.lead}</h3>
-                    <p>
-                      <Phrases>{group.text.body}</Phrases>
-                    </p>
+        <section className={styles.hobbies} aria-labelledby="hobbies" data-p="pin" data-steps={hobbySteps}>
+          <div className={styles.hobStage}>
+            <h2 id="hobbies" className={styles.hobTitle}>
+              <span>{w.hobbies}</span>
+            </h2>
+            <ol className={styles.hobIndex} aria-hidden="true">
+              {hobbyGroups.map((group, i) => (
+                <li key={group.key} style={stepVars(group)}>
+                  <span>{`0${i + 1}`}</span>
+                  {t[group.key].lead}
+                </li>
+              ))}
+            </ol>
+            {hobbyGroups.map((group) => (
+              <article key={group.key} className={styles.chapter} data-kind={group.key} style={stepVars(group)}>
+                <h3 className={styles.chTitle}>
+                  <span>{t[group.key].lead}</span>
+                </h3>
+                {group.key === "triathlon" ? (
+                  <div className={styles.course} aria-hidden="true">
+                    {legs.map((leg) => (
+                      <div key={leg.key} className={styles.leg} data-leg={leg.key}>
+                        {leg.key === "swim" ? (
+                          <svg className={styles.line} width="100%" height="12">
+                            <defs>
+                              <pattern id="hobby-wave" width="16" height="12" patternUnits="userSpaceOnUse">
+                                <path d="M0 6 Q4 0 8 6 T16 6" />
+                              </pattern>
+                            </defs>
+                            <rect width="100%" height="12" fill="url(#hobby-wave)" />
+                          </svg>
+                        ) : (
+                          <span className={styles.line} />
+                        )}
+                        <svg className={styles.who} viewBox="0 0 48 48">
+                          {leg.figure}
+                        </svg>
+                      </div>
+                    ))}
                   </div>
-                  {group.photos.map((photo, i) => (
-                    <figure key={photo.key} className={styles.print} data-i={i}>
-                      <Image src={photo.image} alt={photo.alt} sizes="(max-width: 671px) 60vw, 360px" />
-                      <figcaption>{photo.label}</figcaption>
+                ) : (
+                  <div className={styles.flight} aria-hidden="true">
+                    <svg className={styles.trail} viewBox="0 0 100 100" preserveAspectRatio="none">
+                      <path d="M0 85 Q50 85 100 15" />
+                    </svg>
+                    <span className={styles.planeX}>
+                      <span className={styles.planeY}>
+                        <svg className={styles.plane} viewBox="0 0 48 48">
+                          <path d={plane} />
+                        </svg>
+                      </span>
+                    </span>
+                  </div>
+                )}
+                <div className={styles.stack}>
+                  {group.photos.map((photo, j) => (
+                    <figure
+                      key={photo.key}
+                      className={styles.shot}
+                      data-i={j}
+                      style={stepVars({ at: group.from + 1 + j })}
+                    >
+                      <Image src={photo.image} alt={t[photo.key].alt} sizes="(max-width: 671px) 70vw, 560px" />
                     </figure>
                   ))}
                 </div>
-              </div>
-            </div>
-          ))}
+              </article>
+            ))}
+          </div>
         </section>
 
-        {/* 黒い面の上の丸みが、近づくと平らになる */}
         <section className={styles.cta} data-p="pass" aria-labelledby="about-contact">
           <div className={ui.wrap}>
             <div className={styles.ctaHead} data-reveal>

@@ -48,6 +48,10 @@ export function AboutMotion() {
           p = (vh - r.top) / (vh + r.height);
         }
         el.style.setProperty("--p", clamp(p).toFixed(4));
+        // data-steps があれば、止まっている区間をその数に分け、いまの段（0から）を --s に入れる。
+        // 段が変わったときの動きは CSS が決まった速さで流す（スクロールの量には合わせない）
+        const steps = Number(el.dataset.steps);
+        if (steps) el.style.setProperty("--s", String(Math.min(steps - 1, Math.floor(clamp(p) * steps))));
       }
     }
     function request() {
@@ -58,7 +62,10 @@ export function AboutMotion() {
     request();
     cleanup.push(() => {
       cancelAnimationFrame(frame);
-      tracked.forEach((el) => el.style.removeProperty("--p"));
+      tracked.forEach((el) => {
+        el.style.removeProperty("--p");
+        el.style.removeProperty("--s");
+      });
     });
 
     // 丸いボタンが、カーソルに少し寄る
