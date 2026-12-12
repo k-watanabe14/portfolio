@@ -88,7 +88,7 @@ export const en: Content = {
     travelSea: {
       alt: "Kazuma Watanabe looking toward the sea, with white houses and blue domes behind him",
     },
-    travelRiver: { alt: "Kazuma Watanabe by a river, looking at the buildings on the far bank" },
+    travelCopenhagen: { alt: "Kazuma Watanabe standing by a canal lined with colorful buildings and sailboats" },
   },
   casesLead: "From demand forecasting to generative AI. From proposal to operation.",
   contact: {

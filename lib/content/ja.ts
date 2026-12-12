@@ -86,7 +86,7 @@ export const ja: Content = {
       lead: "旅",
     },
     travelSea: { alt: "白い家並みと青い丸屋根を背に、海の方を眺める渡部和馬" },
-    travelRiver: { alt: "川沿いで、対岸の街並みを眺める渡部和馬" },
+    travelCopenhagen: { alt: "色とりどりの建物と帆船が並ぶ運河の前に立つ渡部和馬" },
   },
   casesLead: "需要予測から生成 AI まで。提案から運用まで。",
   contact: {

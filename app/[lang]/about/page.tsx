@@ -14,7 +14,7 @@ import portraitWide from "@/public/images/portrait-wide.jpg";
 import triathlonRun from "@/public/images/triathlon-run.jpg";
 import triathlonSwim from "@/public/images/triathlon-swim.jpg";
 import triathlon from "@/public/images/triathlon.jpg";
-import travelRiver from "@/public/images/travel-river.jpg";
+import travelCopenhagen from "@/public/images/travel-copenhagen.jpg";
 import travelSea from "@/public/images/travel-sea.jpg";
 import travel from "@/public/images/travel.jpg";
 import bookclub from "@/public/images/bookclub.jpg";
@@ -69,7 +69,7 @@ const hobbyGroups = [
     photos: [
       { key: "travel", image: travel },
       { key: "travelSea", image: travelSea },
-      { key: "travelRiver", image: travelRiver },
+      { key: "travelCopenhagen", image: travelCopenhagen },
     ],
   },
 ] as const;
@@ -110,33 +110,24 @@ const legs = [
   },
 ];
 
-// 旅の島と航路（viewBox 500×600）。島は旅先の数だけ置き、地図の島のように海岸線をでこぼこにし、形をひとつずつ変える。
-// 航路は、左下の外から1つ目の島へ、左に回り込んで上の2つ目の島へ、下へ降りてから右上の3つ目の島へ飛ぶ
-const islands = [
-  {
-    x: 150,
-    y: 420,
-    d: "M36.1 -11.2 32.3 -7.8 29.8 -5.2 30.1 -3.2 27.8 -1.1 27.2 0.9 28.4 3.1 26.7 5.1 26.4 7.4 24.6 9.5 23.5 11.9 21.2 13.9 19.9 16.8 17.6 19.3 14.0 20.6 10.5 21.7 6.7 21.7 3.0 20.2 0.0 20.5 -2.7 19.7 -5.3 19.4 -8.1 19.6 -11.9 21.8 -14.9 21.7 -18.3 21.9 -21.0 21.1 -22.4 19.1 -23.9 17.5 -24.0 15.1 -26.7 14.4 -28.8 13.2 -33.7 12.8 -37.7 11.7 -39.6 9.5 -42.0 7.3 -42.9 4.6 -43.6 1.7 -40.2 -1.3 -37.5 -4.1 -33.2 -6.3 -29.9 -8.4 -25.7 -9.9 -21.6 -11.0 -18.0 -11.8 -14.4 -12.1 -11.6 -12.8 -8.9 -13.0 -7.0 -14.5 -5.0 -16.1 -2.8 -18.5 -0.0 -20.2 2.9 -21.1 6.4 -23.2 9.7 -23.5 12.7 -23.1 15.3 -22.2 18.7 -22.3 21.7 -21.9 27.1 -23.2 31.2 -22.9 34.7 -21.8 36.9 -19.9 39.5 -18.0 39.0 -14.9Z",
-  },
-  {
-    x: 360,
-    y: 170,
-    d: "M26.1 17.8 26.9 21.0 28.0 24.8 25.8 26.1 24.4 28.2 21.2 28.2 17.7 27.5 14.0 26.2 10.3 23.9 7.6 23.4 4.5 21.0 2.1 20.4 -0.4 19.3 -2.9 18.5 -5.2 17.1 -7.4 15.5 -8.5 12.4 -9.2 9.8 -10.2 8.0 -12.3 7.1 -13.1 5.4 -16.7 4.6 -20.0 3.2 -24.5 1.4 -27.7 -1.0 -31.4 -3.8 -33.2 -6.7 -34.6 -9.7 -35.3 -12.6 -34.1 -14.8 -31.8 -16.4 -29.6 -17.6 -28.4 -19.4 -24.5 -19.1 -21.0 -18.6 -19.3 -19.4 -16.4 -19.0 -14.8 -19.7 -13.4 -20.9 -11.3 -21.1 -9.5 -22.1 -7.5 -23.3 -4.7 -21.6 -2.2 -21.4 0.4 -18.9 2.8 -18.3 5.2 -17.2 8.0 -16.8 11.0 -16.1 14.0 -14.9 17.0 -13.3 19.7 -11.4 22.0 -9.1 22.9 -6.3 22.1 -3.5 22.9 -1.3 21.5 0.8 21.5 2.6 20.7 4.2 21.3 6.0 21.7 7.8 23.4 10.2 24.4 12.5 25.7 15.3Z",
-    islet:
-      "M39.4 -19.7 39.5 -18.4 38.7 -17.5 37.0 -17.4 35.4 -17.8 33.9 -18.4 32.6 -18.8 31.4 -19.4 29.8 -19.9 28.4 -20.9 27.7 -22.2 27.7 -23.4 28.6 -24.3 29.7 -24.8 30.5 -25.4 31.5 -25.7 32.6 -26.3 34.1 -26.8 35.8 -26.2 37.2 -25.2 38.0 -24.0 38.4 -22.8 38.9 -21.8 39.1 -20.9ZM47.6 -10.0 47.5 -9.1 47.0 -8.2 45.8 -7.7 44.6 -7.5 43.5 -7.8 42.4 -8.0 41.5 -8.5 40.8 -9.2 40.2 -10.0 40.3 -11.0 41.1 -11.7 42.2 -12.2 43.4 -12.5 44.5 -12.2 45.5 -11.9 46.5 -11.5 47.3 -10.9Z",
-  },
-  {
-    x: 440,
-    y: 350,
-    d: "M35.3 5.3 32.1 6.1 28.3 6.5 26.6 7.2 26.0 8.2 27.4 9.9 30.9 12.9 33.5 16.1 32.8 18.3 32.0 20.9 27.1 21.1 21.8 20.8 15.9 19.5 11.2 19.1 6.0 17.2 1.7 15.6 -2.1 13.6 -4.9 11.3 -7.4 10.0 -9.7 8.9 -11.8 7.8 -16.1 8.0 -19.1 7.2 -22.8 6.5 -27.9 5.9 -29.1 4.4 -32.8 3.1 -33.0 1.6 -35.2 0.1 -37.6 -1.4 -42.0 -3.2 -45.4 -5.2 -48.3 -7.3 -52.1 -9.9 -49.8 -11.4 -48.9 -13.2 -43.8 -13.8 -41.5 -15.0 -36.7 -15.3 -31.5 -15.1 -26.3 -14.7 -20.8 -13.6 -16.3 -12.7 -11.8 -11.2 -9.3 -11.3 -7.1 -12.1 -4.3 -12.3 -1.5 -14.0 2.2 -14.4 5.9 -13.7 9.6 -13.0 13.2 -12.1 16.6 -11.0 21.4 -10.6 24.9 -9.4 29.0 -8.3 33.6 -7.1 38.6 -5.8 41.6 -4.0 41.3 -2.0 41.3 -0.2 40.7 1.5 40.0 3.0 36.5 4.1Z",
-    islet:
-      "M-44.7 -12.9 -45.6 -12.2 -46.4 -11.6 -47.5 -11.3 -48.3 -10.8 -49.4 -10.4 -50.8 -10.2 -52.3 -10.4 -53.4 -11.3 -54.0 -12.3 -54.1 -13.2 -54.3 -14.1 -54.4 -14.9 -54.5 -15.8 -54.2 -16.8 -53.5 -17.6 -52.0 -17.7 -50.6 -17.6 -49.4 -17.1 -48.4 -16.5 -47.2 -16.3 -46.2 -15.7 -44.8 -15.0 -44.2 -13.9Z",
-  },
-];
-const hops = [
-  "M-40 590C120 600 240 540 150 420",
-  "M150 420C70 340 80 150 210 120S360 120 360 170",
-  "M360 170C330 260 230 400 300 450S400 380 440 350",
+// 旅の地図。日本で見慣れた、太平洋が真ん中の世界地図（経度 -20〜340 度、緯度 75〜-58 度の正距円筒図法）。
+// 座標は [経度, -緯度]。点の地図（world-dots.svg）と航路の viewBox を同じ範囲にそろえ、印と飛行機は % で重ねる。
+// 航路は日本、クスコ、サントリーニ、コペンハーゲンの順。どれも北へふくらむ弧にし、クスコから先は地図の右の端を出て左の端から入る
+const mapBox = { x: -20, y: -75, w: 360, h: 133 };
+const onMap = ([x, y]: readonly [number, number]) => ({
+  left: `${((x - mapBox.x) / mapBox.w) * 100}%`,
+  top: `${((y - mapBox.y) / mapBox.h) * 100}%`,
+});
+const japan = [139.7, -35.7] as const;
+const stops = [
+  [288, 13.5],
+  [25.4, -36.4],
+  [12.6, -55.7],
+] as const;
+const flights = [
+  ["M139.7 -35.7Q213.8 -70.1 288.0 13.5"],
+  ["M288.0 13.5Q314.0 -26.0 340.0 -37.5", "M-20.0 -37.5Q2.7 -47.6 25.4 -36.4"],
+  ["M25.4 -36.4Q19.0 -69.6 12.6 -55.7"],
 ];
 
 // 上から見た飛行機（右向き）
@@ -328,49 +319,52 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                     ))}
                   </div>
                 ) : (
-                  <svg
-                    className={styles.route}
-                    viewBox="0 0 500 600"
-                    aria-hidden="true"
-                    data-route
-                    data-from={group.from}
-                  >
-                    <defs>
-                      {hops.map((d, k) => (
-                        <mask
-                          key={k}
-                          id={`hobby-hop-${k}`}
-                          maskUnits="userSpaceOnUse"
-                          x="-200"
-                          y="-200"
-                          width="900"
-                          height="1000"
-                        >
-                          <path className={styles.trace} d={d} pathLength={1} data-trace />
-                        </mask>
-                      ))}
-                    </defs>
-                    {islands.map((island, k) => (
-                      <g
-                        key={k}
-                        className={styles.island}
-                        transform={`translate(${island.x} ${island.y})`}
-                        data-island={k}
-                      >
-                        <path className={styles.shallow} d={island.d} transform="scale(1.5)" />
-                        <path className={styles.shore} d={island.d} transform="scale(1.22)" />
-                        <path className={styles.land} d={island.d} />
-                        {island.islet ? <path className={styles.land} d={island.islet} /> : null}
-                        <path className={styles.contour} d={island.d} transform="scale(0.55)" />
-                      </g>
+                  <div className={styles.route} aria-hidden="true" data-route data-from={group.from}>
+                    <span className={styles.map} />
+                    <svg
+                      className={styles.routeLines}
+                      viewBox={`${mapBox.x} ${mapBox.y} ${mapBox.w} ${mapBox.h}`}
+                      preserveAspectRatio="none"
+                    >
+                      <defs>
+                        {flights.flatMap((parts, k) =>
+                          parts.map((d, i) => (
+                            <mask
+                              key={`${k}-${i}`}
+                              id={`hobby-flight-${k}-${i}`}
+                              maskUnits="userSpaceOnUse"
+                              x="-60"
+                              y="-120"
+                              width="440"
+                              height="220"
+                            >
+                              <path className={styles.trace} d={d} pathLength={1} data-trace />
+                            </mask>
+                          )),
+                        )}
+                      </defs>
+                      {flights.flatMap((parts, k) =>
+                        parts.map((d, i) => (
+                          <path
+                            key={`${k}-${i}`}
+                            className={styles.hop}
+                            d={d}
+                            mask={`url(#hobby-flight-${k}-${i})`}
+                            data-hop={k}
+                          />
+                        )),
+                      )}
+                    </svg>
+                    <span className={styles.home} style={onMap(japan)} />
+                    {stops.map((stop, k) => (
+                      <span key={k} className={styles.pin} style={onMap(stop)} data-stop={k} />
                     ))}
-                    {hops.map((d, k) => (
-                      <path key={k} className={styles.hop} d={d} mask={`url(#hobby-hop-${k})`} data-hop />
-                    ))}
-                    <g className={styles.plane} transform="translate(440 350) rotate(-37)" data-plane>
-                      <path d={plane} transform="translate(-18 -18) scale(0.75)" />
-                    </g>
-                  </svg>
+                    <span className={styles.plane} style={onMap(stops[2])} data-plane>
+                      <svg viewBox="0 0 48 48">
+                        <path d={plane} />
+                      </svg>
+                    </span>
+                  </div>
                 )}
                 <div className={styles.stack}>
                   {group.photos.map((photo, j) => (

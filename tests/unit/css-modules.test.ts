@@ -11,7 +11,10 @@ const modules = readdirSync("app", { recursive: true, encoding: "utf8" })
   .map((f) => join("app", f));
 
 function classesOf(file: string) {
-  const css = readFileSync(file, "utf8").replace(/:global\([^)]*\)/g, "");
+  // url() の中のファイル名（world-dots.svg など）は、クラスと読まない
+  const css = readFileSync(file, "utf8")
+    .replace(/:global\([^)]*\)/g, "")
+    .replace(/url\([^)]*\)/g, "");
   return new Set([...css.matchAll(/\.([a-zA-Z_][\w-]*)/g)].map((m) => m[1]));
 }
 

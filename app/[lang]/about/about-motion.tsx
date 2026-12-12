@@ -4,37 +4,52 @@ import { useEffect } from "react";
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
-// 旅の航路。区間ごとの進み具合（f は段の位置、from は旅の最初の段）を、点線の見える長さ、着いた島、
+// 旅の航路。区間ごとの進み具合（f は段の位置、from は旅の最初の段）を、点線の見える長さ、着いた街、
 // 飛行機の位置と向き（航路の接線）にする。区間は段の 9 割で着く
-function flyRoute(route: SVGSVGElement, f: number) {
+function flyRoute(route: HTMLElement, f: number) {
   const from = Number(route.dataset.from);
-  const hops = [...route.querySelectorAll<SVGPathElement>("[data-hop]")];
+  const svg = route.querySelector("svg");
+  const parts = [...route.querySelectorAll<SVGPathElement>("[data-hop]")];
   const traces = route.querySelectorAll<SVGPathElement>("[data-trace]");
-  const plane = route.querySelector<SVGGElement>("[data-plane]");
-  let at = -1;
-  let done = 0;
-  hops.forEach((hop, k) => {
+  const plane = route.querySelector<HTMLElement>("[data-plane]");
+  if (!svg) return;
+  const box = svg.viewBox.baseVal;
+  // 1つの区間が地図の端をまたぐときは、線が2本に分かれる。区間の進み具合を、線の長さの割合で配る
+  const hops = new Map<number, number[]>();
+  parts.forEach((part, i) => {
+    const k = Number(part.dataset.hop);
+    hops.set(k, [...(hops.get(k) ?? []), i]);
+  });
+  let flying: { part: SVGPathElement; s: number } | undefined;
+  hops.forEach((list, k) => {
     const l = clamp((f - from - k) / 0.9);
-    traces[k]?.style.setProperty("stroke-dashoffset", String(1 - l));
-    route.querySelector(`[data-island="${k}"]`)?.toggleAttribute("data-landed", l >= 1);
-    if (l > 0) {
-      at = k;
-      done = l;
-    }
+    const lengths = list.map((i) => parts[i].getTotalLength());
+    let left = l * lengths.reduce((a, b) => a + b, 0);
+    list.forEach((i, n) => {
+      const s = Math.min(left, lengths[n]);
+      left -= s;
+      traces[i]?.style.setProperty("stroke-dashoffset", String(1 - s / lengths[n]));
+      if (l > 0 && (s < lengths[n] || n === list.length - 1) && (s > 0 || n === 0)) flying = { part: parts[i], s };
+    });
+    route.querySelector(`[data-stop="${k}"]`)?.toggleAttribute("data-landed", l >= 1);
   });
   if (!plane) return;
-  if (at < 0) {
+  if (!flying) {
     plane.style.opacity = "0";
     return;
   }
-  const hop = hops[at];
-  const length = hop.getTotalLength();
-  const s = done * length;
-  const p = hop.getPointAtLength(s);
-  const a = hop.getPointAtLength(Math.max(0, s - 2));
-  const b = hop.getPointAtLength(Math.min(length, s + 2));
-  const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
-  plane.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
+  // 地図は縦と横で縮み方が違うことがあるので、向きは画面の上の大きさで測る
+  const sx = route.clientWidth / box.width;
+  const sy = route.clientHeight / box.height;
+  const { part, s } = flying;
+  const length = part.getTotalLength();
+  const p = part.getPointAtLength(s);
+  const a = part.getPointAtLength(Math.max(0, s - 1));
+  const b = part.getPointAtLength(Math.min(length, s + 1));
+  const angle = (Math.atan2((b.y - a.y) * sy, (b.x - a.x) * sx) * 180) / Math.PI;
+  plane.style.left = `${((p.x - box.x) / box.width) * 100}%`;
+  plane.style.top = `${((p.y - box.y) / box.height) * 100}%`;
+  plane.style.rotate = `${angle.toFixed(1)}deg`;
   plane.style.opacity = "1";
 }
 
@@ -91,7 +106,7 @@ export function AboutMotion() {
           el.style.setProperty("--s", String(Math.min(steps - 1, Math.floor(f))));
           el.style.setProperty("--f", f.toFixed(3));
           el.toggleAttribute("data-on", p >= 0 && p < 1);
-          el.querySelectorAll<SVGSVGElement>("[data-route]").forEach((route) => flyRoute(route, f));
+          el.querySelectorAll<HTMLElement>("[data-route]").forEach((route) => flyRoute(route, f));
         }
       }
     }

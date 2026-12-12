@@ -242,7 +242,7 @@ export type Content = {
     triathlonSwim: { alt: string };
     triathlonRun: { alt: string };
     travelSea: { alt: string };
-    travelRiver: { alt: string };
+    travelCopenhagen: { alt: string };
   };
   contact: { description: string; terms: { icon: TermIcon; term: string; value: string; detail?: string }[] };
   casesLead: string;

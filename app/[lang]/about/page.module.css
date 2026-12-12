@@ -630,21 +630,33 @@
   stroke: none;
 }
 
-/* 旅の航路。島から島へ、点線の上を飛行機が飛ぶ。島は、浅瀬、波打ち際の点線、陸、陸の中の等高線で描く。
-   動かないときは、航路を全部引き、3つ目の島に飛行機を置く */
+/* 旅の地図。点で描いた世界地図の上に、日本から3つの街への航路を点線で引き、飛行機を飛ばす。
+   地図と航路と印は、同じ縦横比の箱に重ねる。動かないときは、航路を全部引き、最後の街に飛行機を置く */
 .route {
   --paper: var(--bg);
-  display: block;
-  width: 100%;
-  height: clamp(320px, 40vw, 440px);
+  position: relative;
+  aspect-ratio: 360 / 133;
   margin-top: var(--space-09);
+}
+.map {
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  opacity: 0.3;
+  mask: url("/images/world-dots.svg") center / 100% 100% no-repeat;
+}
+.routeLines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
 }
 .hop {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
-  stroke-dasharray: 2 7;
+  stroke-dasharray: 2 6;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
@@ -652,43 +664,46 @@
 .trace {
   fill: none;
   stroke: var(--bg);
-  stroke-width: 24;
+  stroke-width: 8;
   stroke-dasharray: 1 1;
   stroke-dashoffset: 0;
 }
-.island path {
-  vector-effect: non-scaling-stroke;
-  transition:
-    fill-opacity 0.6s,
-    stroke-opacity 0.6s;
+/* 出発の日本は輪、降りる街は点と輪 */
+.home,
+.pin {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-full);
+  translate: -50% -50%;
 }
-.shallow {
-  fill: currentColor;
-  fill-opacity: 0.07;
+.pin {
+  width: 22px;
+  height: 22px;
+  transition: opacity 0.4s;
 }
-.shore {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1;
-  stroke-opacity: 0.4;
-  stroke-dasharray: 1 4;
-  stroke-linecap: round;
+.pin::after {
+  position: absolute;
+  inset: 5px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+  content: "";
 }
-.land {
-  fill: currentColor;
-  fill-opacity: 0.92;
-}
-.contour {
-  fill: none;
-  stroke: var(--paper);
-  stroke-width: 1;
-  stroke-opacity: 0.6;
-}
-/* 飛行機は、塗った島の上でも見えるよう、背景の色で縁を取る */
+/* 飛行機は、点線の上でも見えるよう、背景の色で縁を取る。向きは右が前 */
 .plane {
+  position: absolute;
+  width: clamp(28px, 2.6vw, 40px);
+  translate: -50% -50%;
+  rotate: 115deg;
+  transition: opacity 0.3s;
+}
+.plane svg {
+  display: block;
+  width: 100%;
   fill: currentColor;
   stroke: var(--paper);
-  stroke-width: 2;
+  stroke-width: 2.5;
   stroke-linejoin: round;
   paint-order: stroke;
 }
@@ -915,15 +930,14 @@
     left: calc(var(--l) * (100% - var(--who)));
     opacity: clamp(0, calc(var(--l) * 12), 1);
   }
-  /* 航路: 区間の進み具合は JS が決める（点線の見える長さ、着いた島、飛行機の位置と向き）。
-     島は、着くまでは薄く、着いたら塗る */
+  /* 航路: 区間の進み具合は JS が決める（点線の見える長さ、着いた街、飛行機の位置と向き）。
+     地図は舞台の幅いっぱいに置き、写真は地図の下の海の上に重ねる。街の印は、着くまで薄くしておく */
   .about[data-about] .route {
     --paper: var(--ink);
     position: absolute;
-    top: 14%;
+    top: 11%;
+    right: var(--gutter);
     left: var(--gutter);
-    width: 40%;
-    height: 78%;
     margin: 0;
     opacity: var(--act);
     transition: opacity 0.5s;
@@ -931,24 +945,20 @@
   .about[data-about] .trace {
     stroke-dashoffset: 1;
   }
-  .about[data-about] .land {
-    fill-opacity: 0.22;
+  .about[data-about] .pin {
+    opacity: 0.35;
   }
-  .about[data-about] .contour {
-    stroke-opacity: 0;
-  }
-  .about[data-about] .island[data-landed] .land {
-    fill-opacity: 0.92;
-  }
-  .about[data-about] .island[data-landed] .contour {
-    stroke-opacity: 0.6;
+  .about[data-about] .pin[data-landed] {
+    opacity: 1;
   }
   .about[data-about] .plane {
     opacity: 0;
   }
   .about[data-about] .chapter[data-kind="travel"] .stack {
-    bottom: 10%;
-    left: 46%;
+    top: 44%;
+    right: 27%;
+    bottom: 5%;
+    left: 27%;
   }
   /* 写真: 自分の区間（--at）の、トライアスロンは入ってすぐ、旅は着いたとき（--lag）に重なる。組が終わると、まとめて少し縮んで消える */
   .about[data-about] .stack {
@@ -1005,13 +1015,13 @@
       left: var(--gutter);
     }
     .about[data-about] .route {
-      top: 7%;
-      right: var(--gutter);
-      width: auto;
-      height: 40%;
+      top: 16%;
+      right: 0;
+      left: 0;
     }
     .about[data-about] .chapter[data-kind="travel"] .stack {
-      top: 50%;
+      top: 40%;
+      right: var(--gutter);
       bottom: 4%;
       left: var(--gutter);
     }
