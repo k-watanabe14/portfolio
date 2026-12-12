@@ -26,24 +26,13 @@
   grid-area: lead;
   align-self: end;
 }
-.kicker {
-  margin: 0 0 var(--space-06);
-  font-size: var(--text-sm);
-  font-weight: 400;
-  color: var(--color-secondary);
-}
 .title {
   margin: 0;
-  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
   font-weight: 500;
-  line-height: 1.35;
-  text-wrap: balance;
-}
-/* 日本語では、文節の区切りが「〜と／して」にも入る。行をそろえると、そこで折れるので、そろえない */
-:lang(ja) .title {
-  word-break: keep-all;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
-  text-wrap: wrap;
 }
 .frame {
   grid-area: frame;
@@ -101,49 +90,39 @@
   font-style: normal;
   color: var(--color-border-strong);
 }
-.steps {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-10) var(--space-08);
+.rows {
   margin: var(--space-11) 0 0;
   padding: 0;
   list-style: none;
+  border-bottom: 1px solid var(--rule);
 }
-.steps::before,
-.steps::after {
+.rows > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas:
+    "years name role"
+    ". . clients";
+  column-gap: var(--space-08);
+  align-items: baseline;
+  padding-block: var(--space-08);
+  border-top: 1px solid var(--rule);
+}
+/* 行の上の線を、スクロールに合わせて左から引く。動きが無いときは --p が 1 で、引き終えた線を出す */
+.rows > li::before {
   content: "";
   position: absolute;
-  top: 0;
+  top: -1px;
   left: 0;
   width: 100%;
   height: 1px;
-  background: var(--rule);
-}
-.steps::after {
-  width: calc(clamp(0, calc(var(--p) * 2.1 - 0.35), 1) * 100%);
   background: var(--ink);
-}
-.steps > li {
-  position: relative;
-  padding-top: var(--space-07);
-}
-.steps > li::before {
-  content: "";
-  position: absolute;
-  top: -5px;
-  left: 0;
-  width: 11px;
-  height: 11px;
-  border-radius: var(--radius-full);
-  background: var(--ink);
-  transform: scale(clamp(0, calc((var(--p) * 2.1 - 0.35 - var(--i) * 0.25) * 12), 1));
-}
-.steps > .now::before {
-  background: var(--accent);
+  transform: scaleX(clamp(0, calc(var(--p) * 2.4 - 0.3 - var(--i) * 0.18), 1));
+  transform-origin: left;
 }
 .years {
-  margin: 0 0 var(--space-04);
+  grid-area: years;
+  margin: 0;
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
   color: var(--color-secondary);
@@ -151,40 +130,81 @@
 .now .years {
   color: var(--accent);
 }
-.name {
-  margin: 0 0 var(--space-05);
-  font-size: clamp(1.375rem, 2vw, 1.875rem);
-  font-weight: 500;
-  line-height: 1.35;
+.now .years::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--space-03);
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  vertical-align: 0.1em;
 }
-.points,
+.name {
+  grid-area: name;
+  margin: 0;
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.role {
+  grid-area: role;
+  margin: 0;
+  color: var(--color-secondary);
+}
+:lang(ja) .role {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
 .clients {
+  grid-area: clients;
   display: grid;
+  gap: var(--space-02);
+  margin: var(--space-05) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+.clientYears {
+  margin-left: var(--space-03);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-secondary);
+}
+/* 資格は、経歴の下に1行で並べる */
+.exams {
+  display: flex;
+  gap: var(--space-08);
+  align-items: baseline;
+  margin-top: var(--space-08);
+}
+.examsLabel {
+  flex: none;
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-secondary);
+}
+.examList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-03) var(--space-07);
   margin: 0;
   padding: 0;
   list-style: none;
-}
-.points {
-  gap: var(--space-03);
-}
-.clients {
-  gap: var(--space-04);
-  margin-top: var(--space-06);
-}
-.clients li {
-  display: grid;
-  padding-top: var(--space-04);
-  border-top: 1px solid var(--rule);
-}
-.clientName {
-  font-weight: 500;
-}
-.clientMeta {
   font-size: var(--text-sm);
+}
+/* 文字を大きくしたとき、長い試験の名前が画面の外へ出ないよう、語の途中でも折る */
+.examList li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.examYear {
+  margin-right: var(--space-03);
   color: var(--color-secondary);
+  font-variant-numeric: tabular-nums;
 }
 .linkedin {
-  margin-top: var(--space-10);
+  margin-top: var(--space-09);
 }
 
 /* 3. 読書会 */
@@ -225,7 +245,7 @@
   box-shadow: 0 14px 40px color-mix(in srgb, var(--color-shadow) 14%, transparent);
   color: var(--color-secondary);
 }
-.ring svg {
+.ringText {
   position: absolute;
   inset: 0;
   transform: rotate(calc(var(--p) * 300deg));
@@ -233,17 +253,10 @@
 .ring text {
   fill: currentColor;
 }
-.badge {
-  display: grid;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  line-height: 1.35;
-  text-align: center;
+.book {
+  width: 44px;
+  height: 44px;
   color: var(--ink);
-}
-.badge span:last-child {
-  font-weight: 400;
-  color: var(--color-secondary);
 }
 .club .h2 {
   font-size: clamp(1.5rem, 2.2vw, 2rem);
@@ -470,9 +483,6 @@
     opacity: calc(1 - var(--p, 0) * 3.2);
     transform: translateY(calc(var(--p, 0) * -90px));
   }
-  .about[data-motion] .title {
-    font-size: clamp(1.625rem, 3vw, 2.375rem);
-  }
   .about[data-motion] .frame {
     --e: min(1, calc(var(--p, 0) * 1.55));
     --k: calc(1 - var(--e));
@@ -511,16 +521,13 @@
   .frame {
     aspect-ratio: 4 / 3;
   }
-  .steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .steps::before,
-  .steps::after,
-  .steps > li::before {
-    display: none;
-  }
-  .steps > li {
-    border-top: 1px solid var(--rule);
+  .rows > li {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    grid-template-areas:
+      "years name"
+      ". role"
+      ". clients";
+    row-gap: var(--space-03);
   }
   .clubGrid,
   .life {
@@ -536,11 +543,21 @@
 }
 
 @media (max-width: 671px) {
+  .exams {
+    flex-direction: column;
+    gap: var(--space-04);
+  }
   .hero {
     padding-top: var(--space-08);
   }
-  .steps {
+  .rows > li {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "years"
+      "name"
+      "role"
+      "clients";
+    padding-block: var(--space-07);
   }
   .round {
     top: -70px;

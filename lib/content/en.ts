@@ -33,26 +33,19 @@ export const en: Content = {
     career: {
       "japan-post": {
         name: "Japan Post",
-        points: ["Project leader for internal systems such as file sharing (about 150 people, including vendors)"],
+        role: "Project leader for internal systems",
       },
       ibm: {
         name: "IBM Japan (secondment)",
-        points: [
-          "Development and presales of a machine learning product for searching and analyzing large volumes of documents",
-        ],
+        role: "Development and presales of a machine learning product",
       },
       accenture: {
         name: "Accenture",
-        points: [
-          "Consultant, then manager in 2022",
-          "Development and accuracy improvement of demand forecasting AI in retail",
-          "Test team lead for a full-scale rollout",
-          "Chatbot development",
-        ],
+        role: "Demand forecasting AI development; manager from 2022",
       },
       independent: {
         name: "Freelance",
-        points: ["PM, consultant and developer on AI projects"],
+        role: "PM, consultant and developer on AI projects",
       },
     },
     clients: {
@@ -84,7 +77,6 @@ export const en: Content = {
       body: "I have headed the club since July 2023. It meets once or twice a week. In October 2026, NHK's Ohayo Nippon aired a segment on the club.",
       link: "Hon to Tabibito website",
       ring: "Hon to Tabibito · book club · since July 2023 · ",
-      badge: ["NHK", "Ohayo Nippon", "October 2026"],
     },
     triathlon: {
       alt: "Kazuma Watanabe cycling in a triathlon race",

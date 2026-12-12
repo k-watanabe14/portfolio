@@ -66,10 +66,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
         <section className={styles.hero} data-p="pin">
           <div className={styles.stage}>
             <div className={styles.lead}>
-              <h1 className={styles.kicker}>{w.name}</h1>
-              <p className={styles.title}>
-                <Phrases>{t.role}</Phrases>
-              </p>
+              <h1 className={styles.title}>{w.name}</h1>
             </div>
             <figure className={styles.frame}>
               <Image src={portraitWide} alt={home.portraitAlt} sizes="100vw" loading="eager" fetchPriority="high" />
@@ -79,14 +76,19 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                 <Phrases>{t.story}</Phrases>
               </p>
               <p className={styles.hometown}>{t.hometown}</p>
-              <More href={site.note} lang={lang}>
-                {t.note}
-              </More>
+              {/* 読み終えてもこのページに戻れるよう、note は別タブで開く（本人の指示、2026-12-12） */}
+              <a className={`${ui.more} ${ui.moreExternal}`} href={site.note} target="_blank" rel="noopener noreferrer">
+                <span>{t.note}</span>
+                <span className="visually-hidden">{w.external}</span>
+                <span className={ui.arrow} aria-hidden="true">
+                  <ExternalArrow />
+                </span>
+              </a>
             </div>
           </div>
         </section>
 
-        {/* 4つの列を1本の線がつなぎ、スクロールに合わせて伸びる */}
+        {/* 1社を1行にする。行の線は、スクロールに合わせて左から引かれる */}
         <section className={styles.career} data-p="pass" aria-labelledby="timeline">
           <div className={ui.wrap}>
             <h2 id="timeline" className={styles.h2} data-reveal>
@@ -99,7 +101,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                 ))}
               </span>
             </h2>
-            <ol className={styles.steps}>
+            <ol className={styles.rows}>
               {periods.map((p, i) => (
                 <li key={p.key} className={p.current ? styles.now : undefined} style={order(i)} data-reveal>
                   <p className={styles.years}>{p.years}</p>
@@ -110,21 +112,15 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                       </span>
                     </span>
                   </h3>
-                  <ul className={styles.points}>
-                    {p.points.map((point) => (
-                      <li key={point}>
-                        <Text>{point}</Text>
-                      </li>
-                    ))}
-                  </ul>
+                  <p className={styles.role}>
+                    <Phrases>{p.role}</Phrases>
+                  </p>
                   {p.current ? (
                     <ul className={styles.clients}>
                       {clientKeys.map((key) => (
                         <li key={key}>
-                          <span className={styles.clientName}>{t.clients[key].name}</span>
-                          <span className={styles.clientMeta}>
-                            {`${clients[key].from}–${clients[key].to ?? ""}`} · {t.clients[key].role}
-                          </span>
+                          {t.clients[key].name}
+                          <span className={styles.clientYears}>{`${clients[key].from}–${clients[key].to ?? ""}`}</span>
                         </li>
                       ))}
                     </ul>
@@ -132,6 +128,19 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                 </li>
               ))}
             </ol>
+            <div className={styles.exams} data-reveal>
+              <h3 className={styles.examsLabel}>
+                <Phrases>{w.exams}</Phrases>
+              </h3>
+              <ul className={styles.examList}>
+                {t.exams.map((item) => (
+                  <li key={item.name}>
+                    <span className={styles.examYear}>{item.year}</span>
+                    <Phrases>{item.name}</Phrases>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div className={styles.linkedin} data-reveal>
               <More href={site.linkedin} lang={lang}>
                 LinkedIn
@@ -148,7 +157,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                 <Image src={bookclub} alt={t.bookclub.alt} sizes="(max-width: 1055px) 100vw, 600px" />
               </div>
               <div className={styles.ring} aria-hidden="true">
-                <svg viewBox="0 0 100 100">
+                <svg className={styles.ringText} viewBox="0 0 100 100">
                   <defs>
                     <path id="ring" d={ring} />
                   </defs>
@@ -158,11 +167,18 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                     </textPath>
                   </text>
                 </svg>
-                <span className={styles.badge}>
-                  {t.bookclub.badge.map((line) => (
-                    <span key={line}>{line}</span>
-                  ))}
-                </span>
+                <svg
+                  className={styles.book}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.25"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M12 6.5C10.5 5.2 8.2 4.5 3 4.5v14c5.2 0 7.5.7 9 2 1.5-1.3 3.8-2 9-2v-14c-5.2 0-7.5.7-9 2z" />
+                  <path d="M12 6.5v14" />
+                </svg>
               </div>
             </div>
             <div>
@@ -225,9 +241,6 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
               </Link>
             </div>
             <div className={styles.pills}>
-              <a className={styles.pill} href={`mailto:${site.email}`}>
-                {site.email}
-              </a>
               <a className={styles.pill} href={site.linkedin}>
                 LinkedIn
                 <span className="visually-hidden">{w.external}</span>

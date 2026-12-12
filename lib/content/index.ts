@@ -220,7 +220,7 @@ export type Content = {
     role: string;
     story: string;
     note: string;
-    career: Record<CareerStep, { name: string; points: string[] }>;
+    career: Record<CareerStep, { name: string; role: string }>;
     clients: Record<ClientKey, { name: string; role: string }>;
     skillsLead: string;
     school: { year: number; name: string; note?: string }[];
@@ -232,7 +232,6 @@ export type Content = {
       body: string;
       link: string;
       ring: string;
-      badge: [string, string, string];
     };
     triathlon: { alt: string; lead: string; body: string };
     travel: { alt: string; lead: string; body: string };
