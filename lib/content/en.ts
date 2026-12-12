@@ -684,7 +684,6 @@ export const en: Content = {
       ],
       result:
         "Sign-ups, referral records and more are now managed in the app. Check-in is reflected instantly, and organizers' tasks take a press of a button.",
-      linkLabel: "Hon to Tabibito website",
       highlight: { value: 332, unit: "", label: "registered users (as of November 2026)" },
       reasons: [
         "With three separate tools, the same person's details had to be fixed in three places, and changes showed up late. Now one database serves every member and organizer.",

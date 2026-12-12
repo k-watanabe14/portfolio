@@ -39,7 +39,6 @@ type CaseFacts = {
   from: YearMonth;
   to?: YearMonth;
   technologies: string[];
-  link?: string;
 };
 
 export const site = {
@@ -127,7 +126,6 @@ const caseFacts = {
     phases: ["concept", "proposal", "requirements", "design", "development", "testing", "operation"],
     from: "2026-07",
     technologies: ["TypeScript", "Next.js", "React", "Prisma", "Supabase", "Vercel", "GitHub", "Claude Code"],
-    link: site.hontotabibito,
   },
 } satisfies Record<Slug, CaseFacts>;
 
@@ -142,7 +140,6 @@ export type CaseText = {
   challenge: string;
   actions: string[];
   result: string;
-  linkLabel?: string;
   highlight?: { value: number; unit: string; label: string };
   reasons?: string[];
   hard?: { problem: string; fix: string; after: string }[];

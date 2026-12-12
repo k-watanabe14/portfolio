@@ -289,14 +289,6 @@ export function Role({ lang, c }: { lang: Language; c: CaseStudy }) {
       </p>
       <h3 className={s.subLabel}>{w.phases}</h3>
       <PhaseBand lang={lang} covered={c.phases} />
-      {c.link && c.linkLabel ? (
-        <p className={s.siteLink}>
-          <a href={c.link} target="_blank" rel="noopener noreferrer">
-            {c.linkLabel}
-            <span className="visually-hidden">{words[lang].external}</span>
-          </a>
-        </p>
-      ) : null}
     </Row>
   );
 }

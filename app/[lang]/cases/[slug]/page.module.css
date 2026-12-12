@@ -430,15 +430,6 @@
   background: var(--bg);
   font-size: var(--text-sm);
 }
-.siteLink {
-  margin: var(--space-07) 0 0;
-}
-.siteLink a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-
 /* 担当した工程の帯 */
 .band {
   --dot: 44px;
