@@ -217,26 +217,33 @@ export function History({
       draw();
     }
 
-    function draw() {
+    // 数と点の積み上がりは、段が画面に入ったら時間で進める（約3秒）。点が電話の画面に集まるところからは、スクロールで進める
+    let started = 0;
+    function draw(now = performance.now()) {
       frame = 0;
       if (!section || !gl || !ready) return;
       const box = section.getBoundingClientRect();
       const p = clamp(-box.top / (box.height - innerHeight));
-      const shown = span(p, 0.06, 0.46);
-      const real = span(p, 0.82, 0.9);
+      // 数字は段の下のほうにあるので、段が画面に貼りつき、数字まで見えてから始める
+      if (!started && box.top <= 1) started = now;
+      const played = started ? easeOut(clamp((now - started) / 3200)) : 0;
+      // 待たずに先へスクロールしたら、点が集まり始める前に積み上げきる
+      const shown = Math.max(played, span(p, 0.14, 0.27));
+      const real = span(p, 0.73, 0.85);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(u.uFill, shown * 1.05);
-      gl.uniform1f(u.uMorph, span(p, 0.52, 0.8));
+      gl.uniform1f(u.uMorph, span(p, 0.29, 0.7));
       gl.uniform1f(u.uFade, real * 0.999);
       gl.drawArrays(gl.POINTS, 0, count);
       for (const counter of counters) {
-        const text = format.format(Math.round(counter.value * easeOut(shown)));
+        const text = format.format(Math.round(counter.value * shown));
         if (text !== counter.shown) counter.el.textContent = counter.shown = text;
       }
-      section.style.setProperty("--phone", String(span(p, 0.76, 0.84)));
+      section.style.setProperty("--phone", String(span(p, 0.64, 0.76)));
       section.style.setProperty("--real", String(real));
-      section.style.setProperty("--turn", String(1 - span(p, 0.82, 1)));
+      section.style.setProperty("--turn", String(1 - span(p, 0.73, 1)));
+      if (started && played < 1) request();
     }
 
     const request = () => {

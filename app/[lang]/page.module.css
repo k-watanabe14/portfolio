@@ -474,7 +474,8 @@
   font-size: clamp(var(--text-sm), 1.2vw, var(--text-md));
 }
 .history[data-live] {
-  height: 360vh;
+  /* 積み上がりは時間で進むので、スクロールの量は、点が電話の画面に集まる分だけ */
+  height: 275vh;
 }
 .history[data-live] > div {
   display: block;
