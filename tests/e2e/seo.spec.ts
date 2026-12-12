@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { caseStudy, content, slugs } from "@/lib/content";
 import { fallback, languages } from "@/lib/languages";
+import { indexed } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { pages } from "./pages";
 
@@ -48,8 +49,26 @@ test("サイトマップに、全言語の全ページが載っている", async
   }
 });
 
-test("robots.txt が、サイトマップの場所を示す", async ({ request }) => {
-  expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap: https://kazumawatanabe.com/sitemap.xml");
+test("サイトマップは、各ページのほかの言語の版も示す", async ({ request }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  expect(xml).toContain('hreflang="x-default" href="https://kazumawatanabe.com/"');
+  expect(xml).toContain(`hreflang="x-default" href="https://kazumawatanabe.com/${fallback}/about"`);
+});
+
+test(`検索エンジンに${indexed ? "載せる" : "まだ載せない"}（lib/metadata.ts の indexed）`, async ({
+  page,
+  request,
+}) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  const sitemap = "Sitemap: https://kazumawatanabe.com/sitemap.xml";
+  await page.goto("/ja");
+  if (indexed) {
+    expect(robots).toContain(sitemap);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  } else {
+    expect(robots).not.toContain(sitemap);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+  }
 });
 
 test("自己紹介のページは、本人を構造化データで示す", async ({ page }) => {

@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { isLanguage, languages, origin, original } from "@/lib/languages";
-import { siteMetadata } from "@/lib/metadata";
+import { indexed, siteMetadata } from "@/lib/metadata";
 import { fonts } from "./_components/fonts";
 import { Track } from "./_components/track";
 import "../globals.css";
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     ...siteMetadata(isLanguage(lang) ? lang : original),
     metadataBase: new URL(origin),
     twitter: { card: "summary_large_image" },
-    robots: { index: false },
+    ...(indexed ? {} : { robots: { index: false } }),
   };
 }
 

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { slugs } from "@/lib/content";
-import { languages, origin } from "@/lib/languages";
+import { alternates, languages, origin } from "@/lib/languages";
 
 const paths = ["", "/cases", ...slugs.map((slug) => `/cases/${slug}`), "/about", "/contact"];
 
@@ -8,7 +8,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return languages.flatMap((lang) =>
     paths.map((path) => ({
       url: `${origin}/${lang}${path}`,
-      alternates: { languages: Object.fromEntries(languages.map((l) => [l, `${origin}/${l}${path}`])) },
+      alternates: {
+        languages: Object.fromEntries(
+          Object.entries(alternates(lang, path).languages).map(([l, href]) => [l, `${origin}${href}`]),
+        ),
+      },
     })),
   );
 }
