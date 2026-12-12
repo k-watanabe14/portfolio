@@ -4,11 +4,22 @@
 // 見るのは EXIF の GPS の欄と、XMP に書かれた GPS の項目。
 // **中を読めない形式は落とす。** 位置情報が無いことを確かめられないため（迷ったら載せない）
 //
-//   node scripts/check-images.mjs [フォルダ]   既定は public
+//   node scripts/check-images.mjs [フォルダ]   既定は repo 全体。repo に入る画像は、サイトに出なくても公開される
 import { readdirSync, readFileSync } from "node:fs";
 import { extname, join, relative } from "node:path";
 
-const root = process.argv[2] ?? "public";
+const root = process.argv[2] ?? ".";
+// repo に入らないフォルダ（.gitignore にあるもの）は見ない
+const skipped = new Set([
+  "node_modules",
+  ".next",
+  ".git",
+  ".screens",
+  "test-results",
+  "playwright-report",
+  "coverage",
+  ".vercel",
+]);
 
 // EXIF を読める形式と、その中から TIFF（EXIF の本体）を取り出す方法
 const readers = {
@@ -55,8 +66,9 @@ if (failures.length > 0) {
 function* walk(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
-    if (entry.isDirectory()) yield* walk(path);
-    else if (entry.isFile()) yield path;
+    if (entry.isDirectory()) {
+      if (!skipped.has(entry.name)) yield* walk(path);
+    } else if (entry.isFile()) yield path;
   }
 }
 

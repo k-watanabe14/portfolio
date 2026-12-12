@@ -9,7 +9,7 @@
 // **言語の一覧は lib/languages.ts だけが持つ**。足せば、撮る言語も増える。
 // 開けなかったページ（400 以上）と、ブラウザの中で起きたエラーがあれば、撮ったうえで落とす
 import { mkdirSync, rmSync } from "node:fs";
-import { chromium } from "playwright";
+import { chromium } from "@playwright/test";
 import { languages } from "../lib/languages.ts";
 
 const [base, ...paths] = process.argv.slice(2);

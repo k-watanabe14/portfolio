@@ -1,5 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { axeViolations } from "./axe";
 
 const valid = {
   company: "株式会社テスト",
@@ -22,10 +22,7 @@ test("空のまま送ると、送らずに、必須の欄に誤りを出し、�
   }
   await expect(page.getByLabel("会社名")).not.toHaveAttribute("aria-invalid");
 
-  const { violations } = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
-    .analyze();
-  expect(violations.map((v) => v.id)).toEqual([]);
+  expect(await axeViolations(page)).toEqual([]);
 });
 
 test("お名前に誤りが出ても、横に並ぶ会社名の欄は位置も高さも変わらない", async ({ page }) => {

@@ -8,29 +8,16 @@ const files = readdirSync("app", { recursive: true, encoding: "utf8" })
   .filter((f) => f.endsWith(".css"))
   .map((f) => join("app", f));
 
-const radius = /^var\(--radius-(sm|md|lg|full)\)$|^0$/;
 const outsideDemos = files.filter((f) => !f.includes(join("_components", "demo")));
 
+// 色・角の丸み・文字の単位・画面の幅の段階・!important は stylelint（stylelint.config.mjs）が見る。
+// ここに残すのは、値の大小を比べるものと、JS と CSS で同じ値を持つもの
 describe("CSS", () => {
-  test.each(files)("%s は、文字の大きさを px で決めない", (file) => {
-    const lines = readFileSync(file, "utf8")
-      .split("\n")
-      .filter((line) => /^\s*(font-size|--text-[\w-]+)\s*:[^;]*\d(\.\d+)?px/.test(line));
-    expect(lines).toEqual([]);
-  });
-
   test.each(outsideDemos)("%s は、文字を 0.875rem（14px）より小さくしない", (file) => {
     const small = [...readFileSync(file, "utf8").matchAll(/font-size\s*:\s*([^;]+);/g)]
       .map((m) => m[1].trim())
       .filter((v) => [...v.matchAll(/(\d*\.?\d+)rem/g)].some((n) => Number(n[1]) < 0.875));
     expect(small).toEqual([]);
-  });
-
-  test.each(outsideDemos)("%s は、角の丸みを --radius-sm・md・lg・full からだけ選ぶ", (file) => {
-    const values = [...readFileSync(file, "utf8").matchAll(/border(?:-[a-z]+)*-radius\s*:\s*([^;]+);/g)]
-      .flatMap((m) => m[1].trim().split(/\s+(?![^(]*\))/))
-      .filter((v) => !radius.test(v));
-    expect(values).toEqual([]);
   });
 });
 
@@ -53,32 +40,5 @@ describe("CSS の値を、JS からも同じ値で使う", () => {
       Object.fromEntries(Object.entries(breakpoints).map(([k, v]) => [k, `${v}px`])),
     );
     expect(token("--content")).toBe(`${content}px`);
-  });
-});
-
-const widths: readonly number[] = Object.values(breakpoints);
-
-describe("CSS の決まり", () => {
-  test.each(outsideDemos)("%s は、色を globals.css の変数で書く", (file) => {
-    if (file === join("app", "globals.css")) return;
-    const lines = readFileSync(file, "utf8")
-      .split("\n")
-      .filter((line) => !/^\s*(-webkit-)?mask(-image)?\s*:/.test(line))
-      .filter((line) => /#[0-9a-fA-F]{3,8}\b|\b(rgba?|hsla?|oklch)\(/.test(line));
-    expect(lines).toEqual([]);
-  });
-
-  test.each(files)("%s は、画面の幅の段階を --breakpoint-sm・md・lg からだけ選ぶ", (file) => {
-    const wrong = [...readFileSync(file, "utf8").matchAll(/@media[^{]*\((max|min)-width:\s*(\d+)px\)/g)]
-      .filter(([, kind, px]) => !widths.includes(Number(px) + (kind === "max" ? 1 : 0)))
-      .map(([m]) => m);
-    expect(wrong).toEqual([]);
-  });
-
-  test.each(outsideDemos)("%s は、!important と .page を前に付けた上書きを使わない", (file) => {
-    const lines = readFileSync(file, "utf8")
-      .split("\n")
-      .filter((line) => /!important|^\s*\.page\s+[.:#\w]/.test(line));
-    expect(lines).toEqual([]);
   });
 });

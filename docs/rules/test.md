@@ -18,7 +18,8 @@
 | ページの中のリンクの行き先が無い | **型で落ちる**（`typedRoutes`）。言語の段は型が見ないので、リンクの言語は `Language` 型の値から組み、手で書かない |
 | 本文（MDX）の中のリンクの行き先が無い | 型は本文を読まない。**ビルドのときに行き先を確かめる** |
 | 型・lint・書式・ビルドが通らない | `npm run check`。書式は Prettier で、`npm run format` で直す |
-| 公開する画像に位置情報が残っている（[content.md](./content.md) 2章） | `npm run check`（`scripts/check-images.mjs`）。**中を確かめられない形式**（HEIC・AVIF など）も落とす |
+| 公開する画像に位置情報が残っている（[content.md](./content.md) 2章） | `npm run check`（`scripts/check-images.mjs`）。**中を確かめられない形式**（HEIC・AVIF など）も落とす。repo に入る画像はすべて見る |
+| CSS の値を、色・角の丸み・文字の大きさ・画面の幅の段階の決まりの外から選んだ | `npm run lint` の stylelint（`stylelint.config.mjs`）。値の大小を比べるもの（文字を 0.875rem より小さくしない）は `tests/unit/css.test.ts` |
 | 伏せる語（[content.md](./content.md) 3章）が、コミットか、エージェントが `gh` で出す本文に入っている | 一覧と照合する。**一覧は repo の外**に置き、本人が書く。書くのは、公開してはいけない語だけ |
 | 組み合わせで相手が分かる書き方 | **照合では見えない。** repo を公開する前に、それまでに書いたもの（Issue・PR・コメント・コミット・ファイル）をまとめて読み直す（[0022](../decisions/0022-review-everything-once-before-the-repository-opens.md)）。非公開のあいだは、書き込むたびには止めない |
 | 仮の値の印「［本人に聞く：…］」が残ったまま公開される（[content.md](./content.md) 5章） | `main` への PR と push の CI だけで落とす（`tests/unit/content.test.ts`）。`develop` では、本人に見せるために残してよい |
