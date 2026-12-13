@@ -200,7 +200,7 @@ export function Hard({ lang, c }: { lang: Language; c: CaseStudy }) {
               </div>
               <div className={s.hardBack}>
                 <p className={s.hardRecap} aria-hidden="true">
-                  {h.problem}
+                  <Text phrases>{h.problem}</Text>
                 </p>
                 <dl className={s.hardSteps}>
                   <div>

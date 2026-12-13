@@ -127,26 +127,26 @@ export const en: Content = {
       summary:
         "Moved a retailer's demand forecast from R code written for analysis into a production system that runs every day.",
       challenge:
-        "The demand forecast ran on R code written for analysis, and the next step was to run it every day as a production system. Forecast accuracy for new products and event days was also an issue.",
+        "The demand forecast ran on code written for analysis, and the next step was to run it every day as a production system. Forecast accuracy for new products and event days was also an issue.",
       actions: [
         "Moved the R analysis code to a production system in Python",
-        "Built the forecasting API on AWS Lambda and connected it to store ordering",
-        "Analyzed forecast errors by new products, event days and stockouts, and improved the logic",
+        "Built an API on AWS Lambda that fetches forecast results and sends them to the ordering screen",
+        "Analyzed forecast errors by new products, event days, stockouts and more, and improved the logic",
         "Supported turning other AI into systems as well, such as product display and shift optimization",
       ],
       result:
         "Demand forecasts by store × product × day now come out of production every day. Improvements were made for each source of error.",
       reasons: [
-        "The R code was meant to be run by an analyst on their own machine, with no daily scheduling or monitoring. I moved it to Python, which the operations team could maintain, and switched over only after checking store by store and product by product that the old and new code gave the same forecasts.",
-        "Forecasts are requested mostly during the morning ordering hours and hardly at all otherwise. Lambda runs only when called, so it cost less and needed less upkeep than a server running all day.",
-        "The average error says little about what to fix. Split by cause, it became clear that stockout days were days with nothing to sell, not days nobody bought, and should be left out of training.",
-        "They could reuse the same store data and the same setup for running models in production every day. I applied the migration steps from the forecast to the other models.",
+        "The R code was meant to be run by an analyst on their own machine, with no daily scheduling or monitoring. I refactored it into Python for the production system, and switched over only after checking store by store and product by product that the old and new code gave the same forecasts.",
+        "Forecast results are requested mostly during the morning ordering hours and hardly at all otherwise. Lambda runs only when called, so it cost less and needed less upkeep than a server running all day.",
+        "The average error says little about what to fix. I analyzed the forecasts that missed badly, formed hypotheses for improvements, and tested them repeatedly to raise forecast accuracy.",
+        "The other AI used the same store data and also ran in production every day, just like the demand forecast. The production setup and the steps for moving to Python built for the forecast were reused as they were.",
       ],
       hard: [
         {
-          problem: "Forecasts from R and Python, which should have matched, came out slightly different",
-          fix: "Went through differences in missing-value handling and rounding one by one, and built a check that compares old and new forecasts for each store and product",
-          after: "Production was switched only after the gap was confirmed to be within an acceptable range",
+          problem: "The API that returns forecast results responded slowly",
+          fix: "Read forecast results from Parquet files instead of the database, reworked the pandas processing, and made columns categorical",
+          after: "The API responded faster",
         },
         {
           problem: "New products had no sales history, so their forecasts missed badly",
@@ -158,7 +158,7 @@ export const en: Content = {
         flow: [
           { role: "Sales and stock", icon: "database", tech: ["PostgreSQL"] },
           { role: "Forecasting model", icon: "model", tech: ["Python"] },
-          { role: "Forecast API", icon: "api", tech: ["AWS Lambda"] },
+          { role: "Forecast results API", icon: "api", tech: ["AWS Lambda"] },
           { role: "Ordering screen", icon: "screen", tech: ["Vue.js"] },
         ],
         base: [

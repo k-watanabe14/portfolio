@@ -37,7 +37,7 @@
   background: currentColor;
 }
 :lang(ja) .lede,
-:lang(ja) .resultText {
+:lang(ja) :is(.resultText, .hardRecap) {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }

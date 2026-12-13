@@ -77,7 +77,7 @@ for (const width of [320, 1280]) {
         ...(await wrongBreaks(
           page
             .locator("main section")
-            .filter({ has: page.getByRole("heading", { name: "結果" }) })
+            .filter({ has: page.getByRole("heading", { name: "結果", exact: true }) })
             .locator("p"),
         )),
       );
