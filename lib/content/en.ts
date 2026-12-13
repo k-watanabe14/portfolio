@@ -300,7 +300,7 @@ export const en: Content = {
       summary:
         "Counted people in a construction company's office from existing cameras, and showed that the counts looked usable to show free rooms and control air conditioning.",
       challenge:
-        "In a construction company's office, nobody could tell how much the meeting rooms and work areas were used, and finding a free room took effort. Air conditioning was sometimes left on in empty rooms.",
+        "In a construction company's office, nobody could tell how much the meeting rooms and work areas were used, and finding a free room took effort. There was also a wish to adjust air conditioning automatically to the number of people in the room.",
       actions: [
         "Worked out with the client what to detect, at what granularity and for what use, with the cameras already installed",
         "Checked conditions that make detection hard, such as overlapping people and lighting, with recorded data",
