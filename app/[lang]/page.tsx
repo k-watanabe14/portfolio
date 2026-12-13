@@ -5,12 +5,11 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { caseCutout } from "@/lib/case-stills";
 import { career, careerSteps, caseStudy, content, type Slug } from "@/lib/content";
-import { cx } from "@/lib/cx";
 import { isLanguage, type Language } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { History } from "./_components/history";
-import { CaseFoot } from "./_components/case-foot";
+import { ArrowIcon } from "./_components/icons";
 import { ClosingBand } from "./_components/closing-band";
 import { Phrases, phrases } from "./_components/phrases";
 import { More, Page, href } from "./_components/site";
@@ -107,13 +106,13 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
         </section>
 
         <section className={styles.services} aria-labelledby="service">
-          <h2 id="service" className={styles.title} data-reveal data-pin>
+          <h2 id="service" className={styles.title} data-reveal>
             <span>
               <Phrases>{w.service}</Phrases>
             </span>
           </h2>
-          <ServiceCard lang={lang} n={0} name={t.consulting.name} body={t.consulting.body} cases={services[0]} />
-          <ServiceCard lang={lang} n={1} name={t.development.name} body={t.development.body} cases={services[1]} />
+          <Service lang={lang} n={0} name={t.consulting.name} body={t.consulting.body} {...services[0]} />
+          <Service lang={lang} n={1} name={t.development.name} body={t.development.body} {...services[1]} />
         </section>
 
         <History className={styles.history} count={t.people[0].value} lang={lang}>
@@ -162,55 +161,68 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
   );
 }
 
-// 頼めることのカードと、その下に並べる事例。上から重なっていく
+// 頼めることと、その下に並べる事例。絵は、ブラウザでない端末の絵を持つ事例から1枚（本人の選択、2026-12-13）
 const services = [
-  ["data-platform", "document-reading"],
-  ["demand-forecasting", "generative-ai"],
-] as const satisfies readonly (readonly Slug[])[];
+  { cases: ["data-platform", "seating"], shot: "seating" },
+  { cases: ["hontabi", "generative-ai"], shot: "hontabi" },
+] as const satisfies readonly { cases: readonly Slug[]; shot: Slug }[];
 
-function ServiceCard({
+function Service({
   lang,
   n,
   name,
   body,
   cases,
+  shot,
 }: {
   lang: Language;
   n: number;
   name: string;
   body: string;
   cases: readonly Slug[];
+  shot: Slug;
 }) {
+  const w = words[lang];
   return (
-    <article className={cx(styles.card, n === 0 && styles.cardMain)} data-card style={{ "--n": n }}>
-      <div className={styles.cardText}>
-        <span className={styles.cardNo}>{String(n + 1).padStart(2, "0")}</span>
-        <h3 className={styles.cardName}>
+    <article className={styles.service}>
+      <div className={styles.serviceText}>
+        <span className={styles.serviceNo}>{String(n + 1).padStart(2, "0")}</span>
+        <h3 className={styles.serviceName}>
           <Phrases>{name}</Phrases>
         </h3>
-        <p className={styles.cardBody}>
+        <p className={styles.serviceBody}>
           <Phrases>{body}</Phrases>
         </p>
+        <ul className={styles.serviceCases}>
+          {cases.map((slug) => {
+            const c = caseStudy(lang, slug);
+            return (
+              <li key={slug}>
+                <Link className={styles.caseLink} href={href(lang, `/cases/${slug}`)}>
+                  <span className={styles.caseText}>
+                    <span className={styles.caseTitle}>
+                      <Phrases>{c.title}</Phrases>
+                    </span>
+                    <span className={styles.caseFacts}>
+                      {c.industry ? <span>{c.industry}</span> : null}
+                      <span>{w.dates(c.from, c.to)}</span>
+                    </span>
+                  </span>
+                  <span className={styles.caseArrow} aria-hidden="true">
+                    <ArrowIcon size={16} />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
-      <ul className={styles.cardCases}>
-        {cases.map((slug) => (
-          <li key={slug}>
-            <Link className={styles.caseLink} href={href(lang, `/cases/${slug}`)}>
-              <span className={styles.caseShot}>
-                <Image
-                  className={styles.casePhoto}
-                  src={caseCutout(slug, lang).image}
-                  alt=""
-                  sizes="(max-width: 671px) 100vw, 640px"
-                />
-              </span>
-              <CaseFoot>
-                <Phrases>{caseStudy(lang, slug).title}</Phrases>
-              </CaseFoot>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <Image
+        className={styles.serviceShot}
+        src={caseCutout(shot, lang).image}
+        alt=""
+        sizes="(max-width: 671px) 100vw, 680px"
+      />
     </article>
   );
 }
