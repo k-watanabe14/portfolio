@@ -589,7 +589,7 @@ export const en: Content = {
       actions: [
         "Understood each department's data and workflow through interviews",
         "Organized the As-Is and To-Be, and designed which data to collect and how it flows",
-        "Building a data platform that collects, cleans and integrates data from across the company (in progress)",
+        "Building a data platform that collects, cleans and integrates data from across the company",
         "Next, analyze and visualize the collected data, and connect it to the use of generative AI",
       ],
       result:
