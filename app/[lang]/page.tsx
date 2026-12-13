@@ -10,7 +10,7 @@ import { isLanguage, type Language } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { History } from "./_components/history";
-import { CaseFoot } from "./_components/case-foot";
+import { ArrowIcon } from "./_components/icons";
 import { ClosingBand } from "./_components/closing-band";
 import { Phrases, phrases } from "./_components/phrases";
 import { More, Page, href } from "./_components/site";
@@ -181,8 +181,9 @@ function ServiceCard({
   body: string;
   cases: readonly Slug[];
 }) {
+  const w = words[lang];
   return (
-    <article className={cx(styles.card, n === 0 && styles.cardMain)} data-card style={{ "--n": n }}>
+    <article className={styles.card} data-card style={{ "--n": n }}>
       <div className={styles.cardText}>
         <span className={styles.cardNo}>{String(n + 1).padStart(2, "0")}</span>
         <h3 className={styles.cardName}>
@@ -191,26 +192,39 @@ function ServiceCard({
         <p className={styles.cardBody}>
           <Phrases>{body}</Phrases>
         </p>
+        <ul className={styles.cardCases}>
+          {cases.map((slug) => {
+            const c = caseStudy(lang, slug);
+            return (
+              <li key={slug}>
+                <Link className={styles.caseLink} href={href(lang, `/cases/${slug}`)}>
+                  <span className={styles.caseText}>
+                    <span className={styles.caseTitle}>
+                      <Phrases>{c.title}</Phrases>
+                    </span>
+                    <span className={styles.caseFacts}>
+                      {c.industry ? <span>{c.industry}</span> : null}
+                      <span>{w.dates(c.from, c.to)}</span>
+                    </span>
+                  </span>
+                  <span className={styles.caseArrow} aria-hidden="true">
+                    <ArrowIcon size={16} />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
-      <ul className={styles.cardCases}>
-        {cases.map((slug) => (
-          <li key={slug}>
-            <Link className={styles.caseLink} href={href(lang, `/cases/${slug}`)}>
-              <span className={styles.caseShot}>
-                <Image
-                  className={styles.casePhoto}
-                  src={caseCutout(slug, lang).image}
-                  alt=""
-                  sizes="(max-width: 671px) 100vw, 640px"
-                />
-              </span>
-              <CaseFoot>
-                <Phrases>{caseStudy(lang, slug).title}</Phrases>
-              </CaseFoot>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {/* 1つ目の事例の画面を大きく1枚。白い画面が溶けないよう、薄い青の地に影付きで置く（本人の選択、2026-12-13） */}
+      <div className={styles.cardStage}>
+        <Image
+          className={styles.stagePhoto}
+          src={caseCutout(cases[0], lang).image}
+          alt=""
+          sizes="(max-width: 671px) 100vw, 700px"
+        />
+      </div>
     </article>
   );
 }
