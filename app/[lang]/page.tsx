@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Fragment } from "react";
 import { caseCutout } from "@/lib/case-stills";
-import { career, careerName, careerSteps, caseStudy, content, type Slug } from "@/lib/content";
+import { career, careerSteps, caseStudy, content, type Slug } from "@/lib/content";
 import { cx } from "@/lib/cx";
 import { isLanguage, type Language } from "@/lib/languages";
 import { pageMetadata } from "@/lib/metadata";
@@ -74,7 +74,12 @@ export default async function Top({ params }: PageProps<"/[lang]">) {
                 {careerSteps.map((step, i) => (
                   <li key={step} className={career[step].to ? undefined : styles.careerNow} style={{ "--i": i }}>
                     <span className={styles.careerYear}>{career[step].from}</span>
-                    <span className={styles.careerName}>{careerName(lang, about.career[step])}</span>
+                    <span className={styles.careerName}>
+                      {about.career[step].name}
+                      {about.career[step].note ? (
+                        <span className={styles.careerNote}> {about.career[step].note}</span>
+                      ) : null}
+                    </span>
                     <i className={styles.careerLine} aria-hidden="true" />
                     {career[step].to ? null : <span className={styles.careerNowTag}>{w.now}</span>}
                   </li>

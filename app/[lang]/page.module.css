@@ -176,6 +176,13 @@
   font-weight: 700;
   word-break: keep-all;
 }
+/* 社名の添え書き（「出向」など）。括弧で囲まず、小さく細い文字で添える */
+.careerNote {
+  margin-left: 0.15em;
+  font-size: 0.75em;
+  font-weight: 400;
+  color: var(--muted);
+}
 
 .lead {
   box-sizing: border-box;

@@ -246,12 +246,6 @@ export type Content = {
 
 const contents: Record<Language, Content> = { ja, en };
 
-// 社名に添え書き（「出向」など）を括弧で付けた、1行で出すときの名前
-export function careerName(lang: Language, { name, note }: { name: string; note?: string }) {
-  if (!note) return name;
-  return lang === "ja" ? `${name}（${note}）` : `${name} (${note})`;
-}
-
 export function content(lang: Language): Content {
   return contents[lang];
 }
