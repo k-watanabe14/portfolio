@@ -188,11 +188,11 @@ export const career: Record<CareerStep, { from: number; to?: number }> = {
   independent: { from: 2023 },
 };
 
-export const clientKeys = ["coopy", "jp-digital", "signate"] as const;
+export const clientKeys = ["corpy", "jp-digital", "signate"] as const;
 export type ClientKey = (typeof clientKeys)[number];
 
 export const clients: Record<ClientKey, { from: number; to?: number }> = {
-  coopy: { from: 2023, to: 2025 },
+  corpy: { from: 2023, to: 2025 },
   signate: { from: 2024 },
   "jp-digital": { from: 2024, to: 2026 },
 };

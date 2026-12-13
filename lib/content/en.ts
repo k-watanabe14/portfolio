@@ -47,7 +47,7 @@ export const en: Content = {
       },
     },
     clients: {
-      coopy: { name: "Coopy Inc.", role: "PM and consultant" },
+      corpy: { name: "Corpy Inc.", role: "PM and consultant" },
       signate: { name: "SIGNATE", role: "PM and consultant" },
       "jp-digital": { name: "JP Digital", role: "Developer" },
     },
@@ -318,7 +318,7 @@ export const en: Content = {
       roleDetail:
         "I handled requirements definition, data analysis, model validation and coordination with the client.",
       summary:
-        "Counted people in a construction company's office from existing cameras, and found the counts usable to show free rooms and control air conditioning.",
+        "Counted people in a construction company's office from existing cameras, and showed that the counts looked usable to show free rooms and control air conditioning.",
       challenge:
         "In a construction company's office, nobody could tell how much the meeting rooms and work areas were used, and finding a free room took effort. Air conditioning was sometimes left on in empty rooms.",
       actions: [
@@ -328,7 +328,7 @@ export const en: Content = {
         "Considered ways to use only the head count, without keeping video, to show vacant rooms and control air conditioning",
       ],
       result:
-        "Established that head counts per room from video can be used to show room availability and to control air conditioning.",
+        "Showed that head counts per room from video looked usable to show room availability and to control air conditioning.",
       reasons: [
         "Behind “count people” were two uses, showing free rooms and controlling air conditioning, and they needed different detail. We settled first whether a count per room was enough or a count per seat was needed.",
         "Camera positions and angles could not be changed. I first listed the hard conditions from real footage, such as people overlapping at the back of a meeting room or backlight in the evening.",
@@ -572,7 +572,7 @@ export const en: Content = {
         "Found documents related to a question and generated an answer with sources",
         "Built a batch job that ingests internal documents and creates the search index",
         "Tracked how it is used through a usage dashboard",
-        "Passed the internal security review and rolled it out to group companies",
+        "Worked through the internal security review and rolled it out to group companies",
       ],
       result:
         "Built an internal chatbot, used by several thousand employees, that answers from internal documents. Also put in place what operations and reviews require.",

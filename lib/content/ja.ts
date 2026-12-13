@@ -47,7 +47,7 @@ export const ja: Content = {
       },
     },
     clients: {
-      coopy: { name: "コーピー", role: "PM・コンサルタント" },
+      corpy: { name: "コーピー", role: "PM・コンサルタント" },
       signate: { name: "SIGNATE", role: "PM・コンサルタント" },
       "jp-digital": { name: "JPデジタル", role: "開発者" },
     },
