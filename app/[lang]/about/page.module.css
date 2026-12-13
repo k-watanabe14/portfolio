@@ -622,7 +622,8 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-05);
   margin-top: var(--space-09);
-  --who: 48px;
+  --who: clamp(48px, 4.2vw, 64px);
+  --halo: var(--bg);
 }
 .leg {
   position: relative;
@@ -648,9 +649,10 @@
   bottom: 5px;
   border-top: 2px dashed;
 }
+/* 人の箱は 48 の目盛り。ランとバイクは、つま先とタイヤの縁（46.9）をコースの線の上の端（下から 7px）にそろえる */
 .who {
   position: absolute;
-  bottom: 14px;
+  bottom: calc(7px - var(--who) * 1.1 / 48);
   left: calc(100% - var(--who));
   width: var(--who);
   height: var(--who);
@@ -661,8 +663,9 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/* スイムは、水面（39）を波の山（下から 9px）にそろえる */
 .leg[data-leg="swim"] .who {
-  bottom: 0;
+  bottom: calc(9px - var(--who) * 9 / 48);
 }
 .who .head {
   fill: currentColor;
@@ -670,6 +673,15 @@
 }
 .who .far {
   stroke-opacity: 0.45;
+}
+/* 手前の手足のまわりを背景の色で縁取り、重なった奥の線と分ける */
+.who .halo {
+  stroke: var(--halo);
+  stroke-width: 4.8;
+}
+/* 自転車の車体とクランクは、体より細く */
+.who .gear {
+  stroke-width: 1.8;
 }
 /* 手足のコマは、動かないときは1コマ目だけを見せる */
 .pose + .pose {
@@ -978,15 +990,28 @@
   .about[data-about] .line {
     clip-path: inset(0 calc((1 - var(--l)) * 100%) 0 0);
   }
+  .about[data-about] .course {
+    --halo: var(--accent);
+  }
   .about[data-about] .who {
     left: calc(var(--l) * (100% - var(--who)));
     opacity: clamp(0, calc(var(--l) * 12), 1);
   }
   /* 手足: 区間の進み具合（--l）を、繰り返す回数（--c）とコマの数（--n）で割って、いまのコマ（--frame）を決める。
-     スクロールを止めれば、手足も止まる。mod() と round() が使えないときは、1コマ目のまま進む */
+     人の位置も同じ刻み（--step）で進め、コマと位置をそろえる。スクロールを止めれば、手足も止まる。
+     ランの繰り返す回数は、区間の幅を1周で進む長さ（--stride、人の箱の幅に対する比）で割って決め、着いた足を地面の上で止める。
+     mod() と round() が使えないときは、1コマ目のまま進む */
   @supports (opacity: mod(3, 2)) {
+    .about[data-about] .leg[data-leg="run"] {
+      container-type: inline-size;
+    }
+    .about[data-about] .leg[data-leg="run"] .who {
+      --c: tan(atan2(100cqw - var(--who), var(--who) * var(--stride)));
+    }
     .about[data-about] .who {
-      --frame: mod(round(down, var(--l) * var(--c) * var(--n)), var(--n));
+      --step: round(down, var(--l) * var(--c) * var(--n));
+      --frame: mod(var(--step), var(--n));
+      left: calc(var(--step) / (var(--c) * var(--n)) * (100% - var(--who)));
     }
     .about[data-about] .pose + .pose {
       display: inline;
