@@ -7,7 +7,7 @@
 }
 
 /* 1. 名前と紹介と、顔のまわりを丸く切り抜いた写真。写真の左から 48.7%、上から 40% を丸の真ん中に置く（髪からマイクを持つ手までが入る位置）。
-   スクロールしても動かさない。幅の狭い画面では、名前・写真・紹介を縦に並べる */
+   動くときは、幅の広い画面で丸が少し広がる（下の「動きがあるとき」）。幅の狭い画面では、名前・写真・紹介を縦に並べる */
 .hero {
   padding-block: var(--space-10) var(--space-12);
 }
@@ -478,6 +478,34 @@
   .about[data-about] .photo img {
     height: 124%;
     transform: translateY(calc((var(--p) - 0.5) * -14%));
+  }
+  /* 一番上の場面。場面を止め、スクロールに合わせて丸を 1.4 倍まで広げながら、画面の真ん中へ寄せる（--e が 0 から 1）。画面いっぱいにはしない。
+     丸は、写真の上端が見えない大きさ（場面の高さの 40%）までに抑える。名前と紹介は、広がり始めると上へ抜けて消える */
+  @media (min-width: 1056px) {
+    .about[data-about] .hero {
+      height: 180vh;
+    }
+    .about[data-about] .stage {
+      position: sticky;
+      top: var(--head);
+    }
+    .about[data-about] .copy {
+      opacity: calc(1 - var(--p, 0) * 3);
+      translate: 0 calc(-50% - var(--p, 0) * 120px);
+    }
+    .about[data-about] .copy:focus-within {
+      opacity: 1;
+    }
+    .about[data-about] .frame {
+      --e: min(1, calc(var(--p, 0) * 1.6));
+      --shift: calc((50cqw - var(--cx)) * var(--e));
+      clip-path: circle(
+        calc(var(--r) + (min(var(--r) * 1.4, 40cqh) - var(--r)) * var(--e)) at calc(var(--cx) + var(--shift)) 50%
+      );
+    }
+    .about[data-about] .frame img {
+      translate: calc(var(--dx) + var(--shift)) var(--dy);
+    }
   }
 }
 
