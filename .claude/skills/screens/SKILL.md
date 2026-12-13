@@ -23,6 +23,10 @@ lsof -ti:3200 -sTCP:LISTEN || npx next dev -p 3200
 until curl -sf -o /dev/null http://localhost:3200/ja; do sleep 1; done
 ```
 
+変えたものが画面に出ないとき（CSS が古いまま返る、など）は、本人に聞かずに止めて立て直す（本人の指示、2026-12-11）。
+立て直しても古いままなら、開発用のキャッシュ（`.next/dev`）を消してから立てる。
+Turbopack はキャッシュを `.next/dev` に残し、立て直しただけでは古い CSS を返し続けることがある（2026-12-11 に実測）。
+
 ## 2. 撮る
 
 ```

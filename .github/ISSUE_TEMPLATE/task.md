@@ -12,7 +12,6 @@ labels: enhancement
 本文・画像・見た目で、本人の判断が要るものなら content に替える。
 
 Issue にしないもの（docs/rules/docs.md 6章）:
-- いまはやらないと決めたこと → docs/decisions/ に ADR を1つ
 - 困る人も決まりも書けないもの → どこにも置かない
 -->
 
@@ -20,7 +19,7 @@ Issue にしないもの（docs/rules/docs.md 6章）:
 
 ## 決まっていること
 
-<!-- 決定（ADR）や rules へのリンク。ここに中身を写さない -->
+<!-- rules へのリンク。ここに中身を写さない -->
 
 ## 作っていないもの
 

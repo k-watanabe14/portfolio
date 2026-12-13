@@ -45,10 +45,13 @@ if (words.length === 0) {
 
 // 見る文と、見つかったときにどこと伝えるか
 const targets =
-  mode === "--staged" ? staged() :
-  mode === "--message" ? [{ where: "コミットのメッセージ", text: message(arg) }] :
-  mode === "--claude-hook" ? claudeHook() :
-  fail(`使い方: --staged | --message <file> | --claude-hook（受け取ったもの: ${mode}）`);
+  mode === "--staged"
+    ? staged()
+    : mode === "--message"
+      ? [{ where: "コミットのメッセージ", text: message(arg) }]
+      : mode === "--claude-hook"
+        ? claudeHook()
+        : fail(`使い方: --staged | --message <file> | --claude-hook（受け取ったもの: ${mode}）`);
 
 const hits = [];
 for (const { where, text } of targets) {
@@ -69,7 +72,7 @@ function fail(text) {
 // コミットに入る差分のうち、足す行とファイルの名前。
 // `git commit -- <path>` のときは git が仮の index を渡すので、入るものだけが見える。
 // **npm が書き出す package-lock.json は見ない。** ハッシュ値（integrity）がランダムな英数字なので、
-// 短い語が偶然入る（2026-10-29、3文字の語が2か所で当たった）。人が文章を書く場所ではない
+// 短い語が偶然入る。人が文章を書く場所ではない
 function staged() {
   const git = (...args) => execFileSync("git", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   const targets = [{ where: "ファイルの名前", text: git("diff", "--cached", "--name-only") }];

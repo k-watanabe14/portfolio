@@ -3,23 +3,36 @@ import Link from "next/link";
 import { languages, original } from "@/lib/languages";
 import { words } from "@/lib/words";
 import "./globals.css";
+import { fonts } from "./[lang]/_components/fonts";
+import { Phrases } from "./[lang]/_components/phrases";
+import ui from "./[lang]/_components/site.module.css";
+import styles from "./not-found.module.css";
 
-// 404。一覧に無い言語（/fr、/xyz）も、どのルートにも当たらない URL（/ja/xyz）もここに来る。
-// 根の layout が [lang] の下にあり、どの言語の人か分からないので、全言語を並べる。
-// layout を通らないので、`html` と `body` もここで出す
 export const metadata: Metadata = {
   title: "404",
 };
 
 export default function GlobalNotFound() {
   return (
-    <html lang={original}>
+    <html lang={original} className={fonts}>
       <body>
-        <main>
+        <main className={`${ui.wrap} ${styles.notFound}`}>
+          <p className={styles.notFoundCode} aria-hidden="true">
+            404
+          </p>
           {languages.map((lang) => (
-            <section key={lang} lang={lang}>
-              <h1>{words[lang].notFound}</h1>
-              <Link href={`/${lang}`}>{words[lang].name}</Link>
+            <section key={lang} lang={lang} className={styles.notFoundSection}>
+              <h1>
+                <Phrases>{words[lang].notFound}</Phrases>
+              </h1>
+              <p className={ui.mores}>
+                <Link className={ui.more} href={`/${lang}`}>
+                  {words[lang].home}
+                </Link>
+                <Link className={ui.more} href={`/${lang}/cases`}>
+                  {words[lang].cases}
+                </Link>
+              </p>
             </section>
           ))}
         </main>

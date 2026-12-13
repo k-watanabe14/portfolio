@@ -1,0 +1,1140 @@
+/* プロフィールのページ。
+   動きは、JS が動き、「動きを減らす」設定でないときだけ（事例・トップのページと同じ）。HTML の時点で決まるので、読み込んだあとに組み直さない。
+   それ以外のときは、動かない並びで全部を見せる。--p はスクロールした量（0〜1）で、動かないときの値をここで決めておく */
+.about {
+  --head: 64px;
+  overflow-x: clip;
+}
+
+/* 1. 左に名前と紹介、右に写真。写真は撮ったままに近い横長（3:2）。
+   動くときは、場面を止めたまま、スクロールに合わせて写真が画面いっぱいに広がり、名前と紹介は上へ抜ける */
+.hero {
+  padding-block: var(--space-10) var(--space-12);
+}
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  grid-template-areas: "copy frame";
+  gap: var(--space-10);
+  align-items: center;
+  max-width: var(--content);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.copy {
+  grid-area: copy;
+  display: grid;
+  grid-template-areas:
+    "lead"
+    "story";
+  gap: var(--space-08);
+}
+.lead {
+  grid-area: lead;
+}
+.title {
+  margin: 0;
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.frame {
+  grid-area: frame;
+  margin: 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+.story {
+  grid-area: story;
+  max-width: 30em;
+}
+.story p {
+  margin: 0 0 var(--space-04);
+  font-size: var(--text-md);
+  line-height: 2;
+}
+
+/* 見出しの見出し語が、下から現れる */
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.mask > span {
+  display: block;
+}
+
+/* 2. 経歴 */
+.career {
+  --p: 1;
+  --tint: clamp(0%, calc(var(--p) * 500% - 60%), 100%);
+  padding-block: var(--space-13);
+  background: color-mix(in srgb, var(--color-layer) var(--tint), var(--bg));
+}
+.h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.4vw, 2.875rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.rows {
+  margin: var(--space-11) 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--rule);
+}
+.rows > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-areas:
+    "years name role"
+    ". . clients";
+  column-gap: var(--space-08);
+  align-items: baseline;
+  padding-block: var(--space-08);
+  border-top: 1px solid var(--rule);
+  --brand: var(--ink);
+}
+/* 会社ごとの色。ロゴは使わず、色だけを線と点に使う */
+.rows > li[data-step="japan-post"] {
+  --brand: var(--color-japan-post);
+}
+.rows > li[data-step="ibm"] {
+  --brand: var(--color-ibm);
+}
+.rows > li[data-step="accenture"] {
+  --brand: var(--color-accenture);
+}
+.rows > li[data-step="independent"] {
+  --brand: var(--accent);
+}
+/* 行の上の線を、スクロールに合わせて左から引く。動きが無いときは --p が 1 で、引き終えた線を出す */
+.rows > li::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--brand);
+  transform: scaleX(clamp(0, calc(var(--p) * 2.4 - 0.3 - var(--i) * 0.18), 1));
+  transform-origin: left;
+}
+.years {
+  grid-area: years;
+  margin: 0;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-secondary);
+}
+.now .years {
+  color: var(--accent);
+}
+.years::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--space-03);
+  border-radius: var(--radius-full);
+  background: var(--brand);
+  vertical-align: 0.1em;
+}
+.name {
+  grid-area: name;
+  margin: 0;
+  font-size: clamp(1.375rem, 2.2vw, 2rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+/* 社名の添え書き（出向）は、社名の横に小さく出す */
+.note {
+  margin-left: var(--space-02);
+  font-size: var(--text-base);
+  font-weight: 400;
+  color: var(--color-secondary);
+  vertical-align: 0.1em;
+}
+.role {
+  grid-area: role;
+  margin: 0;
+  color: var(--color-secondary);
+}
+:lang(ja) .role {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+/* フリーランスの行の下に、主なご支援先の見出しと一覧を置く */
+.clients {
+  grid-area: clients;
+  margin-top: var(--space-05);
+  font-size: var(--text-sm);
+}
+.clientsLabel {
+  margin: 0 0 var(--space-03);
+  color: var(--color-secondary);
+}
+.clients ul {
+  display: grid;
+  gap: var(--space-02);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.clientYears {
+  margin-left: var(--space-03);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-secondary);
+}
+/* 学歴と資格。見出しの幅を経歴の年の列とそろえ、中身を社名の列の頭から始める */
+.facts {
+  display: grid;
+  gap: var(--space-05);
+  margin-top: var(--space-08);
+}
+.fact {
+  display: flex;
+  gap: var(--space-08);
+  align-items: baseline;
+}
+.factLabel {
+  flex: none;
+  width: 8rem;
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-secondary);
+}
+.factList {
+  flex: 1;
+  display: grid;
+  /* 経歴の行（社名の列と役割の列）と同じ割合と間隔にして、2列目の頭を役割の列にそろえる */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--space-03) var(--space-08);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+/* 文字を大きくしたとき、長い名前が画面の外へ出ないよう、語の途中でも折る */
+.factList li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-03);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.factYear {
+  color: var(--color-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. 読書会 */
+.club {
+  --p: 0.5;
+  padding-block: var(--space-13) var(--space-12);
+}
+.clubGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: center;
+}
+.pic {
+  position: relative;
+}
+.photo {
+  aspect-ratio: 4 / 3.3;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ring {
+  position: absolute;
+  top: -72px;
+  left: -60px;
+  display: grid;
+  place-items: center;
+  width: 168px;
+  height: 168px;
+  border-radius: var(--radius-full);
+  background: var(--bg);
+  box-shadow: 0 14px 40px color-mix(in srgb, var(--color-shadow) 14%, transparent);
+  color: var(--color-secondary);
+}
+.ringText {
+  position: absolute;
+  inset: 0;
+  transform: rotate(calc(var(--p) * 300deg));
+}
+.ring text {
+  fill: currentColor;
+}
+/* 本と旅人のロゴ（アプリのサイトと同じ画像） */
+.logo {
+  position: relative;
+  width: 104px;
+  height: auto;
+}
+.club .h2 {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+}
+.body {
+  margin: var(--space-07) 0 0;
+  max-width: 30em;
+}
+/* 本と旅人のサイトへ。外へのリンクは、ページの下の LinkedIn と同じ丸い枠の形にそろえる */
+.club .clubLink {
+  margin-top: var(--space-08);
+  border-color: var(--color-border);
+}
+.club .clubLink:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* 5. 相談の入口 */
+.cta {
+  --p: 1;
+  position: relative;
+  margin-top: var(--space-12);
+  padding-block: var(--space-13) var(--space-12);
+  background: var(--ink);
+  color: var(--on-fill);
+}
+.cta::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: calc(9rem * (1 - min(1, var(--p) * 1.6)));
+  background: var(--bg);
+  clip-path: ellipse(65% 100% at 50% 0);
+}
+.ctaHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-06);
+}
+.avatar {
+  flex: none;
+  width: 76px;
+  height: 76px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+.ctaTitle {
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 4.25rem);
+  overflow-wrap: anywhere;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.rule {
+  position: relative;
+  height: 1px;
+  margin-top: var(--space-13);
+  background: var(--color-secondary);
+}
+.round {
+  position: absolute;
+  top: -95px;
+  right: 12%;
+  display: grid;
+  place-items: center;
+  width: 190px;
+  height: 190px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--on-fill);
+  font-size: var(--text-md);
+  text-decoration: none;
+  transition:
+    background-color 0.3s,
+    translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.round:hover {
+  background: var(--color-accent-hover);
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-04);
+  margin-top: var(--space-13);
+}
+.pill {
+  display: inline-flex;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  align-items: center;
+  gap: var(--space-03);
+  min-height: 56px;
+  padding: 0 var(--space-07);
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+.pill:hover {
+  border-color: var(--on-fill);
+  background: var(--on-fill);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* 動きがあるとき */
+  /* 出てくる動きは位置だけにし、薄くしない（途中の文字の対比を落とさない。事例のページと同じ） */
+  .about[data-about] [data-reveal] {
+    transition: translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 0.12s);
+  }
+  .about[data-about] [data-reveal]:not([data-in]) {
+    translate: 0 40px;
+  }
+  .about[data-about] .mask > span {
+    transform: translateY(110%);
+    transition: transform 1.1s cubic-bezier(0.2, 0.75, 0.15, 1);
+    transition-delay: calc(var(--i, 0) * 0.12s + 0.1s);
+  }
+  .about[data-about] [data-in] .mask > span {
+    transform: none;
+  }
+  .about[data-about] .photo img {
+    height: 124%;
+    transform: translateY(calc((var(--p) - 0.5) * -14%));
+  }
+  /* 一番上の写真。場面を止め、最初は顔のまわりだけを丸く切り抜いて右に見せ、スクロールに合わせて丸を画面いっぱいまで広げる（--e が 0 から 1）。
+     最初の丸に髪からマイクを持つ手までが入るよう、写真を縮めて（--zoom）顔が丸の真ん中に来る位置（--dx、--dy）までずらしておき、広がるにつれて元の大きさと位置へ戻す。
+     名前と紹介は、広がり始めると上へ抜けて消える。大きさと位置は、止めた場面（.stage）の幅と高さ（cqw、cqh）で決める */
+  @media (min-width: 1056px) {
+    .about[data-about] .hero {
+      height: 240vh;
+      padding: 0;
+    }
+    .about[data-about] .stage {
+      --side: max(var(--gutter), calc((100cqw - var(--content)) / 2 + var(--gutter)));
+      --cw: calc(100cqw - 2 * var(--side));
+      /* 丸の真ん中（右の列の真ん中）と、最初の半径 */
+      --cx: calc(100cqw - var(--side) - var(--cw) * 0.225);
+      --r: min(var(--cw) * 0.16, 28cqh);
+      /* 写真（1500×885）を場面いっぱいに敷いた大きさと位置。最初の丸の真ん中に来るのは、写真の左から 48.7%、上から 40%（髪からマイクを持つ手までが入る位置） */
+      --iw: max(100cqw, calc(100cqh * 1500 / 885));
+      --ih: calc(var(--iw) * 885 / 1500);
+      --ix: calc((100cqw - var(--iw)) / 2);
+      --iy: calc((100cqh - var(--ih)) * 0.4);
+      --dx: calc(var(--cx) - var(--ix) - var(--iw) * 0.487);
+      --dy: calc(50cqh - var(--iy) - var(--ih) * 0.4);
+      /* 写真を敷いた大きさで、髪からマイクを持つ手までが入るのは、写真の幅の 15% を半径にした丸。それが最初の丸に収まる倍率 */
+      --zoom: min(1, tan(atan2(var(--r), var(--iw) * 0.15)));
+      display: block;
+      position: sticky;
+      top: var(--head);
+      height: calc(100svh - var(--head));
+      max-width: none;
+      padding: 0;
+      overflow: hidden;
+      container-type: size;
+    }
+    .about[data-about] .copy {
+      position: absolute;
+      top: 50%;
+      left: var(--side);
+      width: calc(var(--cw) * 0.55 - var(--space-10));
+      opacity: calc(1 - var(--p, 0) * 3);
+      transform: translateY(calc(-50% - var(--p, 0) * 120px));
+    }
+    .about[data-about] .copy:focus-within {
+      opacity: 1;
+    }
+    /* 丸は、広がりきると場面の一番遠い角まで届く */
+    .about[data-about] .frame {
+      --e: min(1, calc(var(--p, 0) * 1.6));
+      --k: calc(1 - var(--e));
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+      border-radius: 0;
+      clip-path: circle(calc(var(--r) + (hypot(var(--cx), 50cqh) - var(--r)) * var(--e)) at var(--cx) 50%);
+    }
+    .about[data-about] .frame img {
+      position: absolute;
+      top: var(--iy);
+      left: var(--ix);
+      width: var(--iw);
+      max-width: none;
+      height: var(--ih);
+      transform-origin: 48.7% 40%;
+      translate: calc(var(--dx) * var(--k)) calc(var(--dy) * var(--k));
+      scale: calc(var(--zoom) + (1 - var(--zoom)) * min(1, var(--e) * 3));
+    }
+  }
+}
+
+@media (max-width: 1055px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "lead"
+      "frame"
+      "story";
+    gap: var(--space-08);
+  }
+  .copy {
+    display: contents;
+  }
+  /* 幅の狭い画面では動かさず、顔のまわりを丸く切り抜いて見せる（幅の広い画面の最初の丸と同じ範囲）。
+     写真の左から 48.7%、上から 40% を丸の真ん中に置く */
+  .frame {
+    position: relative;
+    width: min(100%, 15rem);
+    aspect-ratio: 1;
+    border-radius: var(--radius-full);
+  }
+  .frame img {
+    position: absolute;
+    top: -18.4%;
+    left: -91.2%;
+    width: 290%;
+    max-width: none;
+    height: auto;
+  }
+  .rows > li {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    grid-template-areas:
+      "years name"
+      ". role"
+      ". clients";
+    row-gap: var(--space-03);
+  }
+  .factLabel {
+    width: 6rem;
+  }
+  .clubGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ring {
+    left: auto;
+    right: var(--space-04);
+  }
+}
+
+@media (max-width: 671px) {
+  .fact {
+    flex-direction: column;
+    gap: var(--space-04);
+  }
+  .factList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .factLabel {
+    width: auto;
+  }
+  .facts {
+    gap: var(--space-07);
+  }
+  .hero {
+    padding-top: var(--space-08);
+  }
+  .rows > li {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "years"
+      "name"
+      "role"
+      "clients";
+    padding-block: var(--space-07);
+  }
+  .round {
+    top: -70px;
+    right: 4%;
+    width: 140px;
+    height: 140px;
+  }
+  .ring {
+    top: -96px;
+  }
+}
+
+/* 4. 趣味。「趣味」の見出しから、トライアスロン、旅の順に場面が切り替わる。
+   動くときは、場面を止めたままスクロールの段（--s）で切り替える。コースを進む人と飛行機は、スクロールの量（--f）に合わせて動く。
+   トライアスロンは、スイム・バイク・ランの人がコースを進んでから、写真が右から1枚ずつ重なる。
+   旅は、飛行機が左から右へ飛んでから、写真が上から1枚ずつ落ちて重なる。
+   動かないときは、組ごとに見出し、コースか飛んだ跡、重なった写真3枚を縦に並べる */
+.hobbies {
+  padding-block: var(--space-13);
+}
+.hobStage {
+  max-width: var(--content);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.hobTitle {
+  margin: 0 0 var(--space-10);
+  font-size: clamp(1.75rem, 3.4vw, 2.875rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.hobTitle > span {
+  display: block;
+}
+.hobIndex {
+  display: none;
+}
+.chapter {
+  position: relative;
+}
+.chapter + .chapter {
+  margin-top: var(--space-13);
+}
+.chTitle {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.chTitle > span {
+  display: block;
+}
+
+/* コース。スイムは波、バイクは線、ランは点線の上を、人が左から右へ進む */
+.course {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-05);
+  margin-top: var(--space-09);
+  --who: clamp(48px, 4.2vw, 64px);
+  --halo: var(--bg);
+}
+.leg {
+  position: relative;
+  height: calc(var(--who) + 16px);
+}
+.line {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+}
+.leg[data-leg="swim"] .line path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.leg[data-leg="bike"] .line {
+  bottom: 5px;
+  border-top: 2px solid;
+}
+.leg[data-leg="run"] .line {
+  bottom: 5px;
+  border-top: 2px dashed;
+}
+/* 人の箱は 48 の目盛り。ランとバイクは、つま先とタイヤの縁（46.9）をコースの線の上の端（下から 7px）にそろえる */
+.who {
+  position: absolute;
+  bottom: calc(7px - var(--who) * 1.1 / 48);
+  left: calc(100% - var(--who));
+  width: var(--who);
+  height: var(--who);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* スイムは、水面（39）を波の山（下から 9px）にそろえる */
+.leg[data-leg="swim"] .who {
+  bottom: calc(9px - var(--who) * 9 / 48);
+}
+.who .head {
+  fill: currentColor;
+  stroke: none;
+}
+.who .far {
+  stroke-opacity: 0.45;
+}
+/* 手前の手足のまわりを背景の色で縁取り、重なった奥の線と分ける */
+.who .halo {
+  stroke: var(--halo);
+  stroke-width: 4.8;
+}
+/* 自転車の車体とクランクは、体より細く */
+.who .gear {
+  stroke-width: 1.8;
+}
+/* 手足のコマは、動かないときは1コマ目だけを見せる */
+.pose + .pose {
+  display: none;
+}
+
+/* 旅の地図。点で描いた世界地図の上に、日本から3つの街への航路を点線で引き、飛行機を飛ばす。
+   地図の点は文字の色で薄く、航路と飛行機と降りる街の印はサイトの青（--line）で描く。
+   地図と航路と印は、同じ縦横比の箱に重ねる。動かないときは、航路を全部引き、最後の街に飛行機を置く */
+.route {
+  --paper: var(--bg);
+  --line: var(--accent);
+  position: relative;
+  aspect-ratio: 360 / 133;
+  margin-top: var(--space-09);
+}
+.map {
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  opacity: 0.3;
+  mask: url("/images/world-dots.svg") center / 100% 100% no-repeat;
+}
+.routeLines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hop {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+/* 点線を見せる範囲（マスク）。pathLength を 1 にして、見せる長さを stroke-dashoffset で決める */
+.trace {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 8;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+}
+/* 出発の日本は輪、降りる街は点と輪 */
+.home,
+.pin {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-full);
+  translate: -50% -50%;
+}
+.pin {
+  width: 22px;
+  height: 22px;
+  border-color: var(--line);
+  transition: opacity 0.4s;
+}
+.pin::after {
+  position: absolute;
+  inset: 5px;
+  border-radius: var(--radius-full);
+  background: var(--line);
+  content: "";
+}
+/* 飛行機は、点線の上でも見えるよう、背景の色で縁を取る。向きは右が前 */
+.plane {
+  position: absolute;
+  width: clamp(28px, 2.6vw, 40px);
+  translate: -50% -50%;
+  rotate: 115deg;
+  transition: opacity 0.3s;
+}
+.plane svg {
+  display: block;
+  width: 100%;
+  fill: var(--line);
+  stroke: var(--paper);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* 写真の重なり。大きさと位置は、重ねる枠（.stack）の幅（cqw）と高さ（cqh）で決める */
+.stack {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin-top: var(--space-09);
+  container-type: size;
+}
+.shot {
+  position: absolute;
+  width: var(--w);
+  margin: 0;
+  border: 6px solid var(--bg);
+  background: var(--bg);
+  box-shadow:
+    0 2px 4px color-mix(in srgb, var(--color-shadow) 12%, transparent),
+    0 24px 48px color-mix(in srgb, var(--color-shadow) 26%, transparent);
+  rotate: var(--r);
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* トライアスロンは、左上から右下へ順に重ねる。隣の写真とは、幅の 4 分の 1 だけ重ねる
+   （3枚で写真 2.5 枚分の幅になり、枠の真ん中にそろえる） */
+.chapter[data-kind="triathlon"] .shot {
+  --w: min(40cqw, 90cqh);
+  aspect-ratio: 3 / 2;
+}
+.chapter[data-kind="triathlon"] .shot[data-i="0"] {
+  --r: -3deg;
+  top: 0;
+  left: calc(50cqw - var(--w) * 1.25);
+}
+.chapter[data-kind="triathlon"] .shot[data-i="1"] {
+  --r: 2deg;
+  top: calc((100cqh - var(--w) / 1.5) / 2);
+  left: calc(50cqw - var(--w) * 0.5);
+}
+.chapter[data-kind="triathlon"] .shot[data-i="2"] {
+  --r: -1.5deg;
+  top: calc(100cqh - var(--w) / 1.5);
+  left: calc(50cqw + var(--w) * 0.25);
+}
+/* 旅は、3枚を左上から右下へ段をつけて並べ、隣とは端だけ少し重ねる。
+   左にサントリーニ（いちばん上）、真ん中にコペンハーゲン、右にクスコ（いちばん下）。
+   --dy は、写真の高さ（3:2 なら幅の 3 分の 2）から、上の端か下の端が枠に合う位置を出す */
+.chapter[data-kind="travel"] .stack {
+  aspect-ratio: 16 / 7;
+}
+.chapter[data-kind="travel"] .shot {
+  --w: 36cqw;
+  top: calc(50% + var(--dy));
+  left: calc(50% + var(--dx));
+  aspect-ratio: 3 / 2;
+  translate: -50% -50%;
+}
+.chapter[data-kind="travel"] .shot[data-i="0"] {
+  --dx: 32cqw;
+  --dy: calc(50cqh - var(--w) / 3);
+  --r: 2.5deg;
+}
+.chapter[data-kind="travel"] .shot[data-i="1"] {
+  --dx: -32cqw;
+  --dy: calc(var(--w) / 3 - 50cqh);
+  --r: -3deg;
+}
+.chapter[data-kind="travel"] .shot[data-i="2"] {
+  --dx: 0cqw;
+  --dy: 0cqh;
+  --r: -1.5deg;
+  aspect-ratio: 4 / 3;
+}
+
+@media (max-width: 671px) {
+  .course {
+    --who: 36px;
+  }
+  .stack {
+    aspect-ratio: 4 / 5;
+  }
+  /* 幅の狭い画面では、縦にずらすぶん上下の重なりが小さいので、左の端、真ん中、右の端に置く */
+  .chapter[data-kind="triathlon"] .shot {
+    --w: min(70cqw, 90cqh);
+  }
+  .chapter[data-kind="triathlon"] .shot[data-i="0"] {
+    left: 0;
+  }
+  .chapter[data-kind="triathlon"] .shot[data-i="1"] {
+    left: calc((100cqw - var(--w)) / 2);
+  }
+  .chapter[data-kind="triathlon"] .shot[data-i="2"] {
+    left: calc(100cqw - var(--w));
+  }
+  /* 幅の狭い画面では、左、右、左と、縦にずらして並べる。上下の写真とは端だけ少し重ねる */
+  .chapter[data-kind="travel"] .stack {
+    aspect-ratio: 3 / 4;
+  }
+  .chapter[data-kind="travel"] .shot {
+    --w: min(66cqw, 50cqh);
+  }
+  .chapter[data-kind="travel"] .shot[data-i="0"] {
+    --dx: -15cqw;
+    --dy: -31cqh;
+  }
+  .chapter[data-kind="travel"] .shot[data-i="1"] {
+    --dx: 15cqw;
+    --dy: 0cqh;
+  }
+  .chapter[data-kind="travel"] .shot[data-i="2"] {
+    --dx: -15cqw;
+    --dy: 31cqh;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* 段は 0〜6。--t2 は、トライアスロンの最後から旅の最初へ、スクロールに合わせて 0 から 1 になる。
+     背景は青から薄い灰へ、文字は白から濃い色へ替わる（下のお問い合わせの黒と続かないように） */
+  .about[data-about] .hobbies {
+    --s: 0;
+    --f: 0;
+    --t2: clamp(0, calc((var(--f) - 2.8) / 0.35), 1);
+    height: calc(100svh - var(--head) + 7 * 70vh);
+    padding: 0;
+  }
+  /* 見出しと目次は、ほかの節の本文と同じ幅（--side）の内側に置く。写真やコースや地図は画面の幅で使う */
+  .about[data-about] .hobStage {
+    --side: max(var(--gutter), calc((100% - var(--content)) / 2 + var(--gutter)));
+    position: sticky;
+    top: var(--head);
+    container-type: size;
+    max-width: none;
+    height: calc(100svh - var(--head));
+    padding: 0;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--panel) calc(var(--t2) * 100%), var(--accent));
+    /* 文字の色は、混ぜると途中で背景と近い灰になって読めないので、背景が半分替わったところで一度に替える */
+    color: color-mix(in srgb, var(--ink) calc(clamp(0, (var(--t2) - 0.5) * 1000, 1) * 100%), var(--bg));
+    transition:
+      background-color 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+      color 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  /* 「趣味」の見出しは、経歴の見出しと同じ大きさで左上に置き、組が替わっても残す */
+  .about[data-about] .hobTitle {
+    position: absolute;
+    top: var(--space-07);
+    left: var(--side);
+    margin: 0;
+  }
+  /* 目次。いまの組を濃くし、下の線で写真の進み具合を見せる */
+  .about[data-about] .hobIndex {
+    position: absolute;
+    top: var(--space-08);
+    right: var(--side);
+    display: flex;
+    gap: var(--space-07);
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-sm);
+    list-style: none;
+  }
+  .about[data-about] .hobIndex li {
+    --act: calc(1 - clamp(0, calc(var(--from) - var(--s)), 1) - clamp(0, calc(var(--s) - var(--to)), 1));
+    opacity: calc(0.5 + 0.5 * var(--act));
+    transition: opacity 0.6s;
+  }
+  .about[data-about] .hobIndex li > span {
+    margin-right: var(--space-03);
+    font-variant-numeric: tabular-nums;
+  }
+  .about[data-about] .hobIndex li::after {
+    content: "";
+    display: block;
+    height: 2px;
+    margin-top: var(--space-03);
+    background: currentColor;
+    transform-origin: left;
+    scale: clamp(0, calc((var(--s) - var(--from) + 1) / 3), 1) 1;
+    transition: scale 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  /* 組。--before は始まる前、--after は終わった後に 1。
+     終わるときは、最後の段の 8 割からスクロールに合わせて引く。旅は、トライアスロンが引くのに続いて、
+     スクロールに合わせて入り、地図が日本から丸く広がる */
+  .about[data-about] .chapter {
+    --before: clamp(0, calc(var(--from) - var(--s)), 1);
+    --after: clamp(0, calc((var(--f) - var(--to) - 0.8) / 0.3), 1);
+    --act: calc(1 - var(--before) - var(--after));
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+  .about[data-about] .chapter[data-kind="travel"] {
+    --before: clamp(0, calc((var(--from) + 0.25 - var(--f)) / 0.25), 1);
+  }
+  /* 組の見出しは、右上の目次で分かるので、画面には出さず読み上げにだけ残す */
+  .about[data-about] .chTitle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* コースと道のり: 区間（--k）ごとに1段。スクロールに合わせて、線を引きながら人や飛行機が進み、段の 9 割で着く */
+  .about[data-about] .course {
+    position: absolute;
+    right: var(--gutter);
+    bottom: var(--space-08);
+    left: var(--gutter);
+    margin: 0;
+    opacity: var(--act);
+    scale: calc(1 - var(--after) * 0.04);
+    transition: opacity 0.3s;
+  }
+  .about[data-about] .leg {
+    --l: clamp(0, calc((var(--f) - var(--from) - var(--k)) / 0.9), 1);
+  }
+  .about[data-about] .line {
+    clip-path: inset(0 calc((1 - var(--l)) * 100%) 0 0);
+  }
+  .about[data-about] .course {
+    --halo: var(--accent);
+  }
+  .about[data-about] .who {
+    left: calc(var(--l) * (100% - var(--who)));
+    opacity: clamp(0, calc(var(--l) * 12), 1);
+  }
+  /* 手足: 区間の進み具合（--l）を、繰り返す回数（--c）とコマの数（--n）で割って、いまのコマ（--frame）を決める。
+     人の位置も同じ刻み（--step）で進め、コマと位置をそろえる。スクロールを止めれば、手足も止まる。
+     ランの繰り返す回数は、区間の幅を1周で進む長さ（--stride、人の箱の幅に対する比）で割って決め、着いた足を地面の上で止める。
+     mod() と round() が使えないときは、1コマ目のまま進む */
+  @supports (opacity: mod(3, 2)) {
+    .about[data-about] .leg[data-leg="run"] {
+      container-type: inline-size;
+    }
+    .about[data-about] .leg[data-leg="run"] .who {
+      --c: tan(atan2(100cqw - var(--who), var(--who) * var(--stride)));
+    }
+    .about[data-about] .who {
+      --step: round(down, var(--l) * var(--c) * var(--n));
+      --frame: mod(var(--step), var(--n));
+      left: calc(var(--step) / (var(--c) * var(--n)) * (100% - var(--who)));
+    }
+    .about[data-about] .pose + .pose {
+      display: inline;
+    }
+    .about[data-about] .pose {
+      opacity: clamp(0, calc(1 - (var(--frame) - var(--i)) * (var(--frame) - var(--i))), 1);
+    }
+  }
+  /* 航路: 区間の進み具合は JS が決める（点線の見える長さ、着いた街、飛行機の位置と向き）。
+     地図は舞台の幅いっぱいに置き、写真は地図の下の側に重ねる（航路は地図の上の側を通るので、かからない）。街の印は、着くまで薄くしておく */
+  .about[data-about] .route {
+    --paper: var(--panel);
+    position: absolute;
+    top: 15%;
+    right: var(--gutter);
+    left: var(--gutter);
+    margin: 0;
+    clip-path: circle(calc(var(--act) * 100%) at 44.4% 29.5%);
+    opacity: clamp(0, calc(var(--act) * 2), 1);
+    scale: calc(1.06 - var(--act) * 0.06);
+  }
+  .about[data-about] .trace {
+    stroke-dashoffset: 1;
+  }
+  .about[data-about] .pin {
+    opacity: 0.35;
+  }
+  .about[data-about] .pin[data-landed] {
+    opacity: 1;
+  }
+  .about[data-about] .plane {
+    opacity: 0;
+  }
+  /* 旅の写真の枠は、上の端をいちばん下の街（クスコ、地図の高さの 66.5%）より下にする。
+     右のクスコは枠の高さいっぱいに置き、真ん中は枠の高さの 4 分の 1、左は半分だけ上へはみ出させる
+     （地図の下の側に重なるが、航路は地図の上の側を通るので、かからない） */
+  .about[data-about] .chapter[data-kind="travel"] .stack {
+    top: calc(15cqh + (100cqw - 2 * var(--gutter)) / 2.7 * 0.665 + var(--space-07));
+    right: var(--gutter);
+    bottom: var(--space-07);
+    left: var(--gutter);
+  }
+  @media (min-width: 672px) {
+    .about[data-about] .chapter[data-kind="travel"] .shot {
+      --w: min(36cqw, 150cqh);
+    }
+    .about[data-about] .chapter[data-kind="travel"] .shot[data-i="0"] {
+      --dy: calc(var(--w) / 3 - 50cqh);
+    }
+    .about[data-about] .chapter[data-kind="travel"] .shot[data-i="1"] {
+      --dy: calc(var(--w) / 3 - 100cqh);
+    }
+    .about[data-about] .chapter[data-kind="travel"] .shot[data-i="2"] {
+      --dy: calc(var(--w) * 3 / 8 - 75cqh);
+    }
+  }
+  /* 写真: 自分の区間（--at）の、トライアスロンは入ってすぐ、旅は飛んでいる途中（--lag）に重なる。組が終わると、まとめて少し縮んで消える */
+  .about[data-about] .stack {
+    position: absolute;
+    top: 19%;
+    right: var(--gutter);
+    bottom: 24%;
+    left: var(--gutter);
+    margin: 0;
+    aspect-ratio: auto;
+    opacity: calc(1 - var(--after));
+    scale: calc(1 - var(--after) * 0.06);
+    transition:
+      opacity 0.6s,
+      scale 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .about[data-about] .shot {
+    --on: clamp(0, calc((var(--f) - var(--at) - var(--lag)) * 1000), 1);
+    opacity: var(--on);
+    transform: translate(calc((1 - var(--on)) * var(--fx)), calc((1 - var(--on)) * var(--fy)))
+      rotate(calc((1 - var(--on)) * var(--fr))) scale(calc(1 + (1 - var(--on)) * var(--fs)));
+    transition:
+      transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.35s;
+  }
+  .about[data-about] .chapter[data-kind="triathlon"] .shot {
+    --lag: 0.05;
+    --fx: 70cqw;
+    --fy: 0px;
+    --fr: 12deg;
+    --fs: 0;
+  }
+  .about[data-about] .chapter[data-kind="travel"] .shot {
+    --lag: 0.45;
+    --fx: 0px;
+    --fy: -90cqh;
+    --fr: 16deg;
+    --fs: 0.15;
+  }
+
+  @media (max-width: 671px) {
+    .about[data-about] .hobIndex {
+      top: var(--space-06);
+      gap: var(--space-06);
+    }
+    .about[data-about] .course {
+      --who: 48px;
+      bottom: var(--space-07);
+    }
+    .about[data-about] .stack {
+      top: 20%;
+      right: var(--gutter);
+      bottom: 20%;
+      left: var(--gutter);
+    }
+    .about[data-about] .route {
+      top: 16%;
+      right: 0;
+      left: 0;
+    }
+    .about[data-about] .chapter[data-kind="travel"] .stack {
+      top: 36%;
+      right: var(--gutter);
+      bottom: 4%;
+      left: var(--gutter);
+    }
+  }
+}

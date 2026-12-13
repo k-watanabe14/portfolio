@@ -1,20 +1,23 @@
-// **言語の一覧はここだけが持つ**（docs/decisions/0003）。足せば /[lang] の全ページに広がる
+export const origin = "https://kazumawatanabe.com";
+
 export const languages = ["ja", "en"] as const;
 
 export type Language = (typeof languages)[number];
 
-// 原本の言語。ほかの言語はここから書き直す（docs/rules/languages.md）
 export const original: Language = "ja";
 
-// `/` で、ブラウザの言語設定がどの言語にも当たらない人の行き先（docs/decisions/0005）
 export const fallback: Language = "en";
+
+/** 言語ごとの決まり。言語を足すときは、ここにも足す */
+export const languageInfo: Record<Language, { name: string; ogLocale: string; sentenceGap: string }> = {
+  ja: { name: "日本語", ogLocale: "ja_JP", sentenceGap: "" },
+  en: { name: "English", ogLocale: "en_US", sentenceGap: " " },
+};
 
 export function isLanguage(value: string): value is Language {
   return (languages as readonly string[]).includes(value);
 }
 
-// Accept-Language から、出せる言語のうちいちばん好まれているものを選ぶ。
-// 地域（ja-JP の JP）は見ない。q の大きい順に見て、最初に当たったもの
 export function pickLanguage(acceptLanguage: string | null): Language {
   const wanted = (acceptLanguage ?? "")
     .split(",")
@@ -32,9 +35,6 @@ export function pickLanguage(acceptLanguage: string | null): Language {
   return wanted.map((item) => item.base).find(isLanguage) ?? fallback;
 }
 
-// そのページの全言語の版と x-default（docs/rules/screen.md 1章）。
-// path は言語より後ろの部分で、トップは ""。
-// x-default は、トップなら振り分ける入口の `/`、ほかは fallback の言語の版
 export function alternates(lang: Language, path: string) {
   return {
     canonical: `/${lang}${path}`,
@@ -43,4 +43,8 @@ export function alternates(lang: Language, path: string) {
       "x-default": path === "" ? "/" : `/${fallback}${path}`,
     },
   };
+}
+
+export function byLanguage<T>(ja: T, others: Record<Exclude<Language, "ja">, NoInfer<T>>): Record<Language, T> {
+  return { ja, ...others };
 }

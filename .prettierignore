@@ -1,0 +1,8 @@
+# Markdown は表の列を空白でそろえ、手で書く文書が読みにくくなるので整形しない
+*.md
+package-lock.json
+.claude/
+.screens/
+test-results/
+playwright-report/
+next-env.d.ts

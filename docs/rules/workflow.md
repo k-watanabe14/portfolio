@@ -29,15 +29,11 @@
 **調べるのは着手ではない。** 読む・測る・件数を出すのは、答えを事実にするために要る
 （1章）。**書き換えが着手である。**
 
-**会話は Claude Code の既定どおり auto mode で始める。Plan mode で着手を止めない**
-（[0029](../decisions/0029-start-sessions-in-the-default-auto-mode.md)）。
+**会話は Claude Code の既定どおり auto mode で始める。Plan mode で着手を止めない**。
 この節は指針で、問いか指示かはエージェントが文から判断する。
 
 **問いの中に不満が混じっていても、着手の合図にしない。** 「〜はおかしくない？」は
 直してほしいに見えるが、**どう直すかはまだ決まっていない。**
-
-実例（2026-10-29、Dashboard）。問いに答える前に32ファイルを書き換え、
-**「質問しているのだから返事して。なぜ実装している？」**と言われた。
 
 **計画の段階で実装に入らない。** 「どちらがいい？」「おすすめは？」と聞かれている
 あいだは、選択肢と推しを出して止まる。**目標と制約だけが書かれた文は、提案の求めで
@@ -58,26 +54,17 @@
 | | |
 |---|---|
 | コミット先 | **`develop` にコミットする。** 作業ごとの枝は作らない |
-| push | **しない。** 本人がまとめて push する。push のたびに Vercel のビルドが走るため。エージェントの `git push` は deny ルールが止める |
-| プレビュー | `develop` の最新は https://portfolio-git-develop-kazuma-watanabes-projects.vercel.app に出る。Vercel にログインした人だけが見られる |
+| push | **しない。** 本人がまとめて push する |
 | 公開 | `develop` → `main` の PR を立てる。**マージは本人。エージェントはマージしない** |
-| `main` の守り | GitHub の ruleset「main」が持つ。エージェントは本人の権限で動いているので、ruleset はエージェントのマージを止めない。**エージェントの `gh pr merge` は deny ルールが止める** |
 | Issue を閉じる | コミットに `Fixes #N` と書く。**`main` に入った時点で閉じる**ので、公開されて初めて閉じる |
 
-**deny ルールは `.claude/settings.json` が持つ。** push・マージ・まとめての `git add`（`-A`・`--all`・`.`）・
-`git commit -a` を止める。どの権限モードでも効く。
-**止まるのは、Claude Code がふつうに打つ形だけ。** `git -C . push` や `gh api` でのマージのように、
-書き方を変えたものは止まらない（Claude Code の文書「What a Bash rule doesn't match」）。
+**push とマージは、仕組み（`.claude/settings.json` の deny ルール）に頼らずに守る。** 書き方を変えた打ち方は止まらない。
 
 **実装したら、その分だけコミットする。push はしない。**
-**コミットの前に `npm run check` が流れる。** `git commit` を打つと Claude Code の hook
-（`.claude/hooks/check-before-commit.mjs`）が流し、落ちたらコミットを止める。
-push の前のフックは本人の push のときにしか流れないので、通っていないものを積むと、本人の push で落ちる。
-触ったファイルを名指しで `git add` する（並行作業の変更が混ざる）。
+**検査（`npm run check`）が通らないものをコミットしない。** 通っていないものを積むと、本人の push で落ちる。
 
-**`git add` したら、同じ手で commit まで通す。**
-index は並行して動いているセッションと**共有**なので、置いたまま待つと
-**相手の `git commit` が丸ごと拾う**。Dashboard で 2026-10-23 に2回起きた。
+**並行して動くセッションと、index と `develop` を共有している。** 自分の変更だけを、ほかの変更を巻き込まずに積む。
+`git add` したら、同じ手で commit まで通す。置いたまま待つと、相手の `git commit` が拾う。
 
 | | |
 |---|---|

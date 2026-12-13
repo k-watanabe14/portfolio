@@ -1,0 +1,72 @@
+:lang(ja) .title,
+:lang(ja) .body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.band {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(var(--space-06), 4vw, var(--space-10));
+  overflow: hidden;
+  padding: var(--space-11) var(--space-10);
+  border-radius: var(--radius-lg);
+  background: var(--accent);
+  color: var(--on-fill);
+}
+.band::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(
+    40% 50% at var(--glow, 30%) 40%,
+    color-mix(in srgb, var(--color-accent-bright) 55%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+.band > * {
+  position: relative;
+}
+.photo {
+  width: 112px;
+  height: 112px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--on-fill) 12%, transparent);
+}
+.title {
+  margin: 0;
+  font-size: clamp(2.125rem, 4.6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.body {
+  max-width: 30em;
+  margin: var(--space-04) 0 0;
+  line-height: 1.8;
+  color: color-mix(in srgb, var(--on-fill) 86%, transparent);
+}
+.band a {
+  background: var(--on-fill);
+  color: var(--accent);
+}
+.band a:hover {
+  background: color-mix(in srgb, var(--on-fill) 88%, transparent);
+}
+
+@media (max-width: 671px) {
+  .band {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--space-05);
+    padding: var(--space-10) var(--space-06);
+  }
+  .photo {
+    width: 80px;
+    height: 80px;
+  }
+}

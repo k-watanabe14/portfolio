@@ -9,7 +9,9 @@
       "Bash(git add . *)",
       "Bash(git commit -a *)",
       "Bash(git commit -am *)",
-      "Bash(git commit --all *)"
+      "Bash(git commit --all *)",
+      "Bash(git commit --no-verify *)",
+      "Bash(git commit -n *)"
     ]
   },
   "hooks": {
@@ -17,12 +19,6 @@
       {
         "matcher": "Bash",
         "hooks": [
-          {
-            "type": "command",
-            "if": "Bash(git commit *)",
-            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check-before-commit.mjs\"",
-            "timeout": 360
-          },
           {
             "type": "command",
             "if": "Bash(gh *)",

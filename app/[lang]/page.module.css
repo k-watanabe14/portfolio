@@ -1,0 +1,891 @@
+.top {
+  --head: 64px;
+  --edge: max(var(--gutter), calc((100% - var(--content)) / 2 + var(--gutter)));
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-x: clip;
+}
+:lang(ja) .message,
+:lang(ja) .title,
+:lang(ja) .serviceName,
+:lang(ja) .historyTitle,
+:lang(ja) .serviceBody,
+:lang(ja) .statLabel {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.intro {
+  position: relative;
+}
+.stage {
+  position: relative;
+}
+.hero {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: calc(100svh - var(--head));
+  max-width: var(--content);
+  margin-inline: auto;
+  padding: var(--space-10) var(--gutter) var(--space-08);
+  container-type: inline-size;
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-05);
+}
+.whoPhoto {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+.kicker {
+  margin: 0 0 var(--space-01);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-04);
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+}
+.nameEn {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.message {
+  margin: var(--space-10) 0 0;
+  /* 塊は途中で折らないので、いちばん長い「システム開発まで。」（約8.7字分）が幅に収まる大きさまでにする */
+  font-size: clamp(2.25rem, min(7.4vw, 11cqi), 7rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  transform-origin: 0 0;
+}
+.message:lang(ja) {
+  letter-spacing: -0.02em;
+}
+.word {
+  display: inline-block;
+}
+.accent {
+  font-style: normal;
+  color: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--color-accent-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-05) var(--space-08);
+  margin-top: var(--space-08);
+}
+.career {
+  --gap: var(--space-05);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: auto 0 0;
+  padding: var(--space-10) 0 0;
+  list-style: none;
+}
+/* 丸から次の丸までの線。最後の線は、終わりの端まで */
+.careerLine {
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: calc(100% + var(--gap));
+  height: 2px;
+  background: var(--color-border-subtle);
+  transform-origin: 0 50%;
+}
+/* いまの仕事の線は、終わりの端まで濃く引き、矢印と「現在」で、いまも続いていることを示す */
+.careerNow .careerLine {
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 30%, transparent));
+}
+.careerNow .careerLine::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -1px;
+  border-block: 5px solid transparent;
+  border-left: 8px solid var(--accent);
+}
+.careerNowTag {
+  position: absolute;
+  top: -26px;
+  right: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.career li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-01);
+  padding-top: var(--space-07);
+}
+.career li::before,
+.careerNow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-full);
+  background: var(--bg);
+  z-index: 1;
+}
+.career .careerNow::before,
+.careerNow::after {
+  background: var(--accent);
+}
+.careerNow::after {
+  opacity: 0;
+}
+.careerYear {
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.careerName {
+  font-size: clamp(var(--text-sm), 1.3vw, var(--text-md));
+  font-weight: 700;
+  word-break: keep-all;
+}
+/* 社名の添え書き（「出向」など）。括弧で囲まず、小さく細い文字で添える */
+.careerNote {
+  margin-left: 0.15em;
+  font-size: 0.75em;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.lead {
+  box-sizing: border-box;
+  width: min(22em, 100% - 2 * var(--gutter));
+  margin: 0 0 0 var(--edge);
+  padding-block: var(--space-12) var(--space-08);
+  font-size: clamp(1.5rem, 3.4vw, 3.125rem);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+.lead:lang(ja) {
+  word-break: normal;
+  line-break: strict;
+}
+.leadKeep {
+  white-space: nowrap;
+}
+.leadStep {
+  display: inline-block;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+.flow {
+  --dot-size: 3.75rem;
+  box-sizing: border-box;
+  width: min(var(--content), 100%);
+  margin-inline: auto;
+  padding: var(--space-10) var(--gutter) var(--space-12);
+}
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.steps::before,
+.steps::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--dot-size) / 2 - 3px);
+  height: 6px;
+  border-radius: var(--radius-full);
+}
+.steps::before {
+  left: 10%;
+  width: 80%;
+  background: linear-gradient(90deg, var(--accent), var(--color-accent-bright));
+  transform: scaleX(var(--line, 1));
+  transform-origin: 0 50%;
+}
+.steps::after {
+  left: 10%;
+  width: 14%;
+  background: radial-gradient(closest-side, var(--on-fill), transparent);
+  opacity: 0;
+  translate: -50% 0;
+}
+.steps li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-05);
+  line-height: 1.2;
+}
+.stepNo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--accent) 25%, transparent),
+    0 12px 30px -10px color-mix(in srgb, var(--accent) 45%, transparent);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  transform: scale(var(--dot, 1));
+}
+.stepName {
+  display: inline-block;
+  font-size: clamp(1rem, 1.6vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-align: center;
+  transform-origin: 0 0;
+}
+.stepName:lang(en) {
+  font-size: clamp(0.875rem, 1.3vw, 1.125rem);
+}
+
+.title {
+  margin: 0;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  font-size: clamp(2.25rem, 5.2vw, 5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.title span,
+.historyTitle span {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.services {
+  max-width: var(--content);
+  margin-inline: auto;
+  padding: var(--space-12) var(--gutter);
+}
+/* 枠を使わず、白い地に文字と端末の絵を直接置く。下の「AI 駆動開発」と同じ調子（本人の選択、2026-12-13） */
+.service {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: var(--space-10);
+  padding-top: var(--space-12);
+}
+.serviceText {
+  container-type: inline-size;
+}
+.serviceNo {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.serviceName {
+  margin: var(--space-03) 0 0;
+  font-size: min(clamp(1.75rem, 3.6vw, 3.5rem), 11cqi);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.serviceBody {
+  max-width: 26em;
+  margin: var(--space-05) 0 0;
+  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  line-height: 1.9;
+  color: var(--color-secondary);
+}
+.serviceCases {
+  margin: var(--space-08) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+  list-style: none;
+}
+.caseLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-05);
+  padding-block: var(--space-05);
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--ink);
+  text-decoration: none;
+}
+.caseText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-02);
+}
+.caseTitle {
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.caseFacts {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.caseFacts > span + span::before {
+  content: " · ";
+  white-space: pre;
+}
+.caseFacts:lang(ja) > span + span::before {
+  content: "・";
+}
+.caseArrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--panel);
+  transition: transform 0.5s var(--ease);
+}
+@media (hover: hover) {
+  .caseLink:hover .caseTitle {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .caseLink:hover .caseArrow {
+    transform: translateX(4px);
+  }
+}
+.serviceShot {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--color-shadow) 14%, transparent))
+    drop-shadow(0 36px 44px color-mix(in srgb, var(--color-shadow) 24%, transparent));
+}
+.phone {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 418 / 941;
+  padding: 3.2%;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--ink), var(--bg) 12%),
+    var(--ink) 40%,
+    color-mix(in srgb, var(--ink), var(--bg) 5%)
+  );
+  clip-path: inset(0 round 13% / 6%);
+}
+.phone::after {
+  content: "";
+  position: absolute;
+  top: 2.4%;
+  left: 36%;
+  width: 28%;
+  height: 3.4%;
+  border-radius: var(--radius-full);
+  background: var(--ink);
+}
+.phoneScreen {
+  display: block;
+  box-sizing: border-box;
+  height: 100%;
+  padding-top: 11%;
+  overflow: hidden;
+  background: var(--bg);
+  clip-path: inset(0 round 10.5% / 4.8%);
+}
+.phoneImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.history {
+  position: relative;
+}
+.history > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-08) var(--space-10);
+  max-width: var(--content);
+  margin-inline: auto;
+  padding: var(--space-12) var(--gutter);
+}
+.historyCopy {
+  grid-column: 1;
+  align-self: end;
+}
+.historyTitle {
+  margin: 0;
+  overflow: clip;
+  padding-bottom: 0.06em;
+  font-size: clamp(1.75rem, 3.6vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.historyPhone {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: min(18rem, 60vw);
+  filter: drop-shadow(0 50px 50px color-mix(in srgb, var(--color-shadow) 35%, transparent));
+}
+.historyStats {
+  grid-column: 1;
+  align-self: start;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  align-items: end;
+  gap: var(--space-05) var(--space-08);
+}
+.stat {
+  display: grid;
+  gap: var(--space-02);
+  margin: 0;
+}
+.statMain {
+  grid-column: 1 / -1;
+}
+.statValue {
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.statMain .statValue {
+  padding-bottom: 0.04em;
+  font-size: clamp(4rem, 9vw, 9.375rem);
+  color: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--color-accent-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.statUnit {
+  margin-left: 0.08em;
+  font-size: max(0.45em, var(--text-sm));
+  letter-spacing: 0;
+}
+.statLabel {
+  max-width: 24em;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--color-secondary);
+}
+.statMain .statLabel {
+  font-size: clamp(var(--text-sm), 1.2vw, var(--text-md));
+}
+.history[data-live] {
+  /* 積み上がりは時間で進むので、スクロールの量は、点が電話の画面に集まる分だけ */
+  height: 275vh;
+}
+.history[data-live] > div {
+  display: block;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.history[data-live] .historyCopy {
+  position: absolute;
+  z-index: 2;
+  top: 14vh;
+  left: var(--edge);
+  max-width: min(36rem, 42vw);
+}
+.history[data-live] .historyStats {
+  position: absolute;
+  z-index: 2;
+  bottom: 10vh;
+  left: var(--edge);
+  max-width: 46vw;
+}
+.history[data-live] .historyPhone {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: var(--edge);
+  width: min(19rem, calc((100svh - 10rem) * 418 / 941));
+  opacity: var(--phone, 0);
+  transform: translateY(-50%) perspective(1600px) rotateY(calc(var(--turn, 0) * -14deg));
+}
+.history[data-live] .phoneImage {
+  opacity: var(--real, 0);
+}
+
+.closing {
+  max-width: var(--content);
+  margin-inline: auto;
+  padding: var(--space-12) var(--gutter);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .steps::after {
+    animation: run 2.5s linear infinite;
+  }
+  .stepNo {
+    animation: lit 2.5s calc(var(--i) * 0.5s) linear infinite;
+  }
+  .word,
+  .actions,
+  .career li > span {
+    animation: enter 1.1s var(--ease) both;
+  }
+  .word {
+    animation-delay: calc(0.15s + var(--i) * 70ms);
+  }
+  .actions {
+    animation-delay: 0.9s;
+  }
+  /* 丸が現れ、線が次の丸まで伸び、着いたところで次の丸が現れる */
+  .career li {
+    --at: calc(1.3s + var(--i) * 0.5s);
+  }
+  .career li > span {
+    animation-duration: 0.8s;
+    animation-delay: calc(var(--at) + 0.1s);
+  }
+  .careerLine {
+    animation: draw 0.35s cubic-bezier(0.45, 0, 0.55, 1) calc(var(--at) + 0.15s) both;
+  }
+  .career li::before {
+    animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--at) both;
+  }
+  .careerNow::after {
+    animation: ping 2s cubic-bezier(0, 0, 0.2, 1) 3s 2;
+  }
+  /* 「現在」は、線が終わりの端に着いてから */
+  .career .careerNowTag {
+    animation-delay: calc(var(--at) + 0.45s);
+  }
+}
+@keyframes run {
+  0% {
+    left: 10%;
+    opacity: clamp(0, (var(--line, 1) - 0.9) * 10, 1);
+  }
+  80% {
+    left: 90%;
+    opacity: clamp(0, (var(--line, 1) - 0.9) * 10, 1);
+  }
+  81%,
+  100% {
+    left: 90%;
+    opacity: 0;
+  }
+}
+@keyframes runDown {
+  0% {
+    top: 10%;
+    opacity: clamp(0, (var(--line, 1) - 0.9) * 10, 1);
+  }
+  80% {
+    top: 90%;
+    opacity: clamp(0, (var(--line, 1) - 0.9) * 10, 1);
+  }
+  81%,
+  100% {
+    top: 90%;
+    opacity: 0;
+  }
+}
+@keyframes lit {
+  0%,
+  18%,
+  100% {
+    box-shadow:
+      0 0 0 1.5px color-mix(in srgb, var(--accent) 25%, transparent),
+      0 12px 30px -10px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  4% {
+    box-shadow:
+      0 0 0 6px color-mix(in srgb, var(--color-accent-bright) 25%, transparent),
+      0 0 32px color-mix(in srgb, var(--color-accent-bright) 70%, transparent);
+  }
+}
+@keyframes enter {
+  from {
+    clip-path: inset(0 0 100% 0);
+    filter: blur(12px);
+    transform: translateY(0.4em) rotate(3deg);
+  }
+  to {
+    clip-path: inset(-50%);
+    filter: none;
+    transform: none;
+  }
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes ping {
+  from {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* 動きは、JS が動き、「動きを減らす」設定でないときだけ。HTML の時点で決まるので、読み込んだあとに組み直さない */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .top[data-top] .intro {
+    height: 430vh;
+  }
+  .top[data-top] .stage {
+    position: sticky;
+    top: var(--head);
+    height: calc(100svh - var(--head));
+    overflow: hidden;
+  }
+  .top[data-top] .lead {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    padding: 0;
+    opacity: 0;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+  .top[data-top] .leadStep {
+    visibility: hidden;
+  }
+  .top[data-top] .flow {
+    --line: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding-block: 0;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+  .top[data-top] .stepName {
+    opacity: 0;
+  }
+  .top[data-top] .steps li {
+    --dot: 0;
+  }
+  .top[data-top] .title span,
+  .top[data-top] .historyTitle span {
+    transform: translateY(110%);
+    transition: transform 1.2s var(--ease);
+  }
+  .top[data-top] [data-in] span {
+    transform: none;
+  }
+  .top[data-top] .closing {
+    max-width: none;
+    padding-inline: 0;
+  }
+  .top[data-top] .closingBand {
+    padding-inline: max(var(--space-10), var(--edge));
+    border-radius: 0;
+    clip-path: inset(0 calc(var(--inset, 24px) * (1 - var(--p, 0))) round calc(24px * (1 - var(--p, 0))));
+  }
+  .top[data-top] .closingBand > * {
+    transform: translateY(calc(28px * (1 - var(--p, 0))));
+  }
+}
+
+@media (max-width: 1055px) {
+  .top {
+    --head: 0px;
+  }
+}
+@media (max-width: 671px) {
+  .hero {
+    padding-top: var(--space-08);
+  }
+  .message {
+    margin-top: var(--space-08);
+  }
+  /*
+   * 余りを列のあいだでなく前の3段に配り、線を次の丸までの幅にする。
+   * 最後の段は auto と同じ大きさで、余りだけ受けない。並びは両端そろえと同じ
+   */
+  .career {
+    --gap: var(--space-03);
+    grid-template-columns: repeat(3, auto) minmax(auto, max-content);
+  }
+  .careerYear,
+  .careerName {
+    font-size: var(--text-sm);
+  }
+  .careerName {
+    letter-spacing: 0;
+  }
+  .lead {
+    font-size: var(--text-xl);
+  }
+  .flow {
+    --dot-size: 3.25rem;
+  }
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(5, 5.25rem);
+    padding-left: var(--space-06);
+  }
+  .steps::before,
+  .steps::after {
+    top: 10%;
+    left: calc(var(--space-06) + var(--dot-size) / 2 - 3px);
+    width: 6px;
+  }
+  .steps::before {
+    height: 80%;
+    background: linear-gradient(var(--accent), var(--color-accent-bright));
+    transform: scaleY(var(--line, 1));
+    transform-origin: 50% 0;
+  }
+  .steps::after {
+    height: 14%;
+    translate: 0 -50%;
+    animation-name: runDown;
+  }
+  .steps li {
+    grid-template-columns: var(--dot-size) minmax(0, 1fr);
+    justify-items: start;
+    align-items: center;
+    gap: var(--space-05);
+  }
+  .stepName {
+    font-size: var(--text-lg);
+    text-align: start;
+  }
+  .stepName:lang(en) {
+    font-size: var(--text-md);
+  }
+  .service {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-08);
+    padding-top: var(--space-10);
+  }
+  .serviceName {
+    font-size: min(var(--text-2xl), 11cqi);
+  }
+  .serviceBody {
+    font-size: var(--text-sm);
+    line-height: 1.8;
+  }
+  .history > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .historyPhone {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: center;
+    width: 58vw;
+  }
+  .statValue {
+    font-size: var(--text-2xl);
+  }
+  .statMain .statValue {
+    font-size: 3.5rem;
+  }
+  .history[data-live] .historyCopy {
+    top: 7vh;
+    right: var(--gutter);
+    max-width: none;
+  }
+  .history[data-live] .historyStats {
+    right: var(--gutter);
+    bottom: 4vh;
+    max-width: none;
+    padding: var(--space-05);
+    border-radius: var(--radius-md);
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+  }
+  .history[data-live] .historyPhone {
+    top: 43%;
+    right: auto;
+    left: 50%;
+    width: min(40vw, calc((100svh - 18rem) * 418 / 941));
+    transform: translate(-50%, -50%) perspective(1600px) rotateY(calc(var(--turn, 0) * -14deg));
+  }
+  .closing {
+    padding-block: var(--space-10);
+  }
+  .top[data-top] .closingBand {
+    padding: var(--space-10) var(--space-06);
+  }
+}
+@media (max-width: 389px) {
+  .career {
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    gap: var(--space-06) var(--space-09);
+  }
+  .careerLine {
+    display: none;
+  }
+  /* 線を出さない幅では、「現在」を年の横に置く */
+  .career .careerNow {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: var(--space-03);
+  }
+  .careerNow .careerYear {
+    grid-area: 1 / 1;
+  }
+  .careerNowTag {
+    position: static;
+    grid-area: 1 / 2;
+    align-self: center;
+    justify-self: start;
+  }
+  .careerNow .careerName {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caseArrow {
+    transition: none;
+  }
+}

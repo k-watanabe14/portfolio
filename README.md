@@ -15,7 +15,7 @@ npm run dev     http://localhost:3000/ja
 
 | | |
 |---|---|
-| 何のためのサイトか | [docs/decisions/0001](docs/decisions/0001-the-site-exists-to-bring-in-contract-work.md) |
+| 何のためのサイトか | [design.md](docs/rules/design.md) の「目的」 |
 | 手を動かす前に読む決まり | [CLAUDE.md](CLAUDE.md) |
 | 文書の地図 | [docs/README.md](docs/README.md) |
 | タスク | GitHub の Issues |

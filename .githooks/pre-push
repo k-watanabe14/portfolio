@@ -1,9 +1,13 @@
 #!/bin/sh
-# push の前に `npm run check` を流す。落ちたら push しない（docs/rules/test.md 3章）。
+# push の前に、push するコミットの中身で `npm run check` を流す。落ちたら push しない（docs/rules/test.md 3章）。
 # 急ぐときは `git push --no-verify` で飛ばせる。飛ばしても、PR で CI が流れる
-echo "検査中… 飛ばすなら git push --no-verify"
-if ! sh scripts/check-one-at-a-time.sh; then
-  printf '\033[31m\nnpm run check で落ちました。直すか、--no-verify で飛ばしてください。\033[0m\n'
-  exit 1
-fi
+zero=0000000000000000000000000000000000000000
+while read -r _ local_sha _ _; do
+  [ "$local_sha" = "$zero" ] && continue
+  echo "検査中（$(git rev-parse --short "${local_sha}")）… 飛ばすなら git push --no-verify"
+  if ! sh scripts/check-snapshot.sh "$local_sha"; then
+    printf '\033[31m\nnpm run check で落ちました。直すか、--no-verify で飛ばしてください。\033[0m\n'
+    exit 1
+  fi
+done
 printf '\033[32m検査を通りました\033[0m\n'

@@ -1,4 +1,15 @@
 #!/bin/sh
 # コミットに入る差分に、伏せる語が入っていないかを見る（scripts/check-hidden-words.mjs）。
 # 急ぐときは `git commit --no-verify` で飛ばせる。飛ばしたら、何を入れたかを自分で読み直す
-exec node scripts/check-hidden-words.mjs --staged
+node scripts/check-hidden-words.mjs --staged || exit 1
+
+# **エージェントのコミットだけ、`npm run check` を流す**（docs/rules/test.md 3章）。
+# Claude Code は、自分が動かすコマンドに CLAUDECODE=1 を渡す。本人のコミットは止めない（push の前に流れる）。
+# ここで流すのは、ステージが済んだあとの中身を調べるため。
+# Claude Code の hook はコマンドの前に動くので、`git add … && git commit` の add の前の中身を見てしまう
+if [ -n "${CLAUDECODE:-}" ]; then
+  if ! sh scripts/check-snapshot.sh; then
+    echo "npm run check で落ちたので、コミットを止めました。直してからコミットしてください。" >&2
+    exit 1
+  fi
+fi
