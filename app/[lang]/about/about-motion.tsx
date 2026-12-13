@@ -53,7 +53,7 @@ function flyRoute(route: HTMLElement, f: number) {
   plane.style.opacity = "1";
 }
 
-// 自己紹介のページの動き。スクロールの速さや向きは変えず、スクロールした量を CSS の --p（0〜1）に渡すだけにする。
+// プロフィールのページの動き。スクロールの速さや向きは変えず、スクロールした量を CSS の --p（0〜1）に渡すだけにする。
 // 動く並びにするかは、CSS が「動きを減らす」設定と JS の有無で決める（読み込んだあとに組み直さないため）。
 // 「動きを減らす」設定の人には何もしない
 export function AboutMotion() {

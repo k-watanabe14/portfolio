@@ -15,7 +15,7 @@ const ja = {
   breadcrumb: "パンくずリスト",
   menu: "メニュー",
   cases: "事例",
-  about: "自己紹介",
+  about: "プロフィール",
   contact: "お問い合わせ",
   contactLead: "お仕事のご相談は、こちらからどうぞ。",
   external: "（外部サイト・新しいタブで開きます）",

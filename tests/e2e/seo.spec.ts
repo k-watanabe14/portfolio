@@ -71,7 +71,7 @@ test(`検索エンジンに${indexed ? "載せる" : "まだ載せない"}（lib
   }
 });
 
-test("自己紹介のページは、本人を構造化データで示す", async ({ page }) => {
+test("プロフィールのページは、本人を構造化データで示す", async ({ page }) => {
   await page.goto("/ja/about");
   const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
   expect(data["@type"]).toBe("ProfilePage");
