@@ -154,14 +154,6 @@ export const en: Content = {
           after: "Large misses right after launch went down",
         },
       ],
-      changes: [
-        { label: "Who runs the forecast", before: "An analyst, by hand", after: "Production, every day" },
-        {
-          label: "How errors are read",
-          before: "One overall average",
-          after: "By cause: new products, events, stockouts",
-        },
-      ],
       stack: {
         flow: [
           { role: "Sales and stock", icon: "database", tech: ["PostgreSQL"] },
@@ -221,18 +213,6 @@ export const en: Content = {
           problem: "Calculations for every store and product did not finish overnight",
           fix: "Ran the calculation in parallel by store with Spark, and split model training (weekly) from forecasting (daily)",
           after: "The overnight run finished within its window",
-        },
-      ],
-      changes: [
-        {
-          label: "How quantities are decided",
-          before: "Staff experience",
-          after: "Check the recommendation, then order",
-        },
-        {
-          label: "Differences between stores",
-          before: "Uneven stockouts and waste",
-          after: "Adjusted on one shared calculation",
         },
       ],
       stack: {
@@ -404,14 +384,6 @@ export const en: Content = {
           after: "New stores can be added with settings alone",
         },
       ],
-      changes: [
-        { label: "How tables are assigned", before: "Staff experience", after: "Automatically, from predictions" },
-        {
-          label: "Matching how busy it is",
-          before: "The same guidance every time",
-          after: "Switches with the share of free seats",
-        },
-      ],
       stack: {
         flow: [
           { role: "Reception terminal", icon: "phone" },
@@ -465,10 +437,6 @@ export const en: Content = {
           fix: "Limited the rework to the shifts around the absence first, widening the range only when that had no solution",
           after: "Plans come out in a time staff can wait for, even on the morning of the day",
         },
-      ],
-      changes: [
-        { label: "How shifts are reworked", before: "By hand", after: "Generated automatically, chosen by staff" },
-        { label: "Conditions to meet", before: "Unwritten rules", after: "Written down as constraints" },
       ],
       stack: {
         flow: [
@@ -524,17 +492,6 @@ export const en: Content = {
           after: "Fewer questions came back on the specification, and review round trips got shorter",
         },
       ],
-      changes: [
-        {
-          label: "How data is entered",
-          before: "Every field typed in by eye",
-          after: "Fix only “needs checking” fields",
-        },
-        { label: "Time per form", before: "About 5 min", after: "About 1 min" },
-        { label: "Reading accuracy", before: "—", after: "F-score 0.9+" },
-      ],
-      changesNote:
-        "At the test operation stage (2025), measured on invoices and delivery notes from about 20 business partners",
       stack: {
         flow: [
           { role: "Form image", icon: "document" },
@@ -593,10 +550,6 @@ export const en: Content = {
           fix: "When no supporting document is found, it says so and returns only links to the closest documents",
           after: "Answers without a source went down",
         },
-      ],
-      changes: [
-        { label: "Finding a rule", before: "Open documents and search", after: "Ask and get an answer with sources" },
-        { label: "Who uses it", before: "—", after: "Several thousand employees" },
       ],
       stack: {
         flow: [
@@ -706,11 +659,6 @@ export const en: Content = {
           fix: "Reworked how the most-opened pages fetch data, and had the check-in page read only the fields it needs",
           after: "No more queue in front of check-in",
         },
-      ],
-      changes: [
-        { label: "Sign-ups and check-in", before: "Split across three tools", after: "One app" },
-        { label: "Check-in updates", before: "Showed up late", after: "Instant" },
-        { label: "Organizers' tasks", before: "By hand", after: "A press of a button" },
       ],
       stack: {
         flow: [

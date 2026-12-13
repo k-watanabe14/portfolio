@@ -101,34 +101,6 @@ export function Result({ lang, c }: { lang: Language; c: CaseStudy }) {
   );
 }
 
-export function Changes({ lang, c }: { lang: Language; c: CaseStudy }) {
-  if (!c.changes) return null;
-  const w = words[lang];
-  return (
-    <section className={s.changes} aria-labelledby="changes" data-reveal>
-      <h2 id="changes" className={s.changesHead}>
-        {w.changes}
-      </h2>
-      <dl className={s.changesGrid}>
-        {c.changes.map((x, i) => (
-          <div key={x.label} className={s.change} style={{ "--i": i }}>
-            <dt>{x.label}</dt>
-            <dd className={s.changeBefore}>
-              <span className="visually-hidden">{w.before}</span>
-              {x.before}
-            </dd>
-            <dd className={s.changeAfter}>
-              <span className="visually-hidden">{w.after}</span>
-              {x.after}
-            </dd>
-          </div>
-        ))}
-      </dl>
-      {c.changesNote ? <p className={s.changesNote}>{c.changesNote}</p> : null}
-    </section>
-  );
-}
-
 export function Demo({ lang, c }: { lang: Language; c: CaseStudy }) {
   return (
     <section className={s.demo} aria-labelledby="mechanism">

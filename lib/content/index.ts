@@ -141,8 +141,6 @@ export type CaseText = {
   highlight?: { value: number; unit: string; label: string };
   reasons?: string[];
   hard?: { problem: string; fix: string; after: string }[];
-  changes?: { label: string; before: string; after: string }[];
-  changesNote?: string;
   stack?: {
     flow: (StackNode | StackNode[])[];
     base?: { label: string; tech: string[]; icon: StackIconName; aside?: string; rel?: StackRel }[];

@@ -6,21 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { words } from "@/lib/words";
 import { Page, Text } from "../../_components/site";
 import { CaseMotion } from "./case-motion";
-import {
-  Actions,
-  Changes,
-  Contact,
-  Crumb,
-  Demo,
-  Hard,
-  Head,
-  Neighbors,
-  Result,
-  Role,
-  Row,
-  Shell,
-  Tech,
-} from "./sections";
+import { Actions, Contact, Crumb, Demo, Hard, Head, Neighbors, Result, Role, Row, Shell, Tech } from "./sections";
 import s from "./page.module.css";
 
 export async function generateStaticParams() {
@@ -52,7 +38,6 @@ export default async function CaseDetail({ params }: PageProps<"/[lang]/cases/[s
         <Crumb lang={lang} c={c} />
         <Head lang={lang} c={c} />
         <Result lang={lang} c={c} />
-        <Changes lang={lang} c={c} />
         <Demo lang={lang} c={c} />
         <Row label={w.challenge}>
           <p className={s.lede}>

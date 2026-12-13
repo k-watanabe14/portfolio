@@ -149,10 +149,6 @@ export const ja: Content = {
           after: "発売直後の大きな外れが減った",
         },
       ],
-      changes: [
-        { label: "予測を出す人", before: "分析者が手元で実行", after: "毎日、自動で本番から" },
-        { label: "誤差の見方", before: "全体の平均", after: "新商品・イベント・欠品の要因ごと" },
-      ],
       stack: {
         flow: [
           { role: "売上と在庫", icon: "database", tech: ["PostgreSQL"] },
@@ -210,10 +206,6 @@ export const ja: Content = {
           fix: "Spark で店舗ごとに並べて計算し、モデルの学習は週1回、予測は毎日に分けた",
           after: "夜間の処理が時間内に収まった",
         },
-      ],
-      changes: [
-        { label: "発注量の決め方", before: "担当者の経験", after: "推奨を確かめて発注" },
-        { label: "店舗ごとの差", before: "欠品と廃棄にばらつき", after: "同じ計算の上で調整" },
       ],
       stack: {
         flow: [
@@ -378,10 +370,6 @@ export const ja: Content = {
           after: "新しい店にも、設定だけで広げられるようになった",
         },
       ],
-      changes: [
-        { label: "配席の決め方", before: "店員の経験", after: "予測をもとに自動で" },
-        { label: "混み具合への合わせ方", before: "いつも同じ案内", after: "空席の割合で切り替え" },
-      ],
       stack: {
         flow: [
           { role: "受付の端末", icon: "phone" },
@@ -433,10 +421,6 @@ export const ja: Content = {
           fix: "欠員の出た勤務の前後だけを組み直す範囲にし、そこで解けないときだけ範囲を広げた",
           after: "当日の朝でも、待てる時間で案が出るようになった",
         },
-      ],
-      changes: [
-        { label: "組み直しのしかた", before: "担当者が手作業で", after: "案を自動で作り、担当者が選ぶ" },
-        { label: "守るべき条件", before: "暗黙のルール", after: "制約として文書に" },
       ],
       stack: {
         flow: [
@@ -490,12 +474,6 @@ export const ja: Content = {
           after: "仕様の聞き返しが減り、レビューの往復が短くなった",
         },
       ],
-      changes: [
-        { label: "入力のしかた", before: "全項目を目で見て手入力", after: "「要確認」の項目だけ直す" },
-        { label: "1枚にかかる時間", before: "約5分", after: "約1分" },
-        { label: "読み取りの精度", before: "—", after: "F 値 0.9 以上" },
-      ],
-      changesNote: "テスト運用の時点（2025年）。取引先20社ほどの請求書と納品書で測った",
       stack: {
         flow: [
           { role: "帳票の画像", icon: "document" },
@@ -552,10 +530,6 @@ export const ja: Content = {
           fix: "根拠の文書が見つからないときは「見つからない」と答え、近い文書へのリンクだけを返すようにした",
           after: "根拠の無い回答が減った",
         },
-      ],
-      changes: [
-        { label: "規程の探し方", before: "文書を開いて探す", after: "質問すると出典つきで答えが返る" },
-        { label: "使う人", before: "—", after: "数千人規模の社員" },
       ],
       stack: {
         flow: [
@@ -664,11 +638,6 @@ export const ja: Content = {
           fix: "よく開かれる画面のデータの取り方を見直し、受付の画面は要る項目だけを読むようにした",
           after: "受付の前に行列ができなくなった",
         },
-      ],
-      changes: [
-        { label: "申込みと受付", before: "3つの仕組みに分散", after: "1つのアプリ" },
-        { label: "受付の反映", before: "時間差があった", after: "すぐ反映" },
-        { label: "運営の作業", before: "手作業", after: "ボタンの操作" },
       ],
       stack: {
         flow: [

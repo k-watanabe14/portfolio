@@ -50,8 +50,6 @@ describe("事例", () => {
     actions: c.actions.length,
     reasons: c.reasons?.length,
     hard: c.hard?.length,
-    changes: c.changes?.length,
-    changesNote: c.changesNote !== undefined,
     flow: c.stack?.flow.map((step) => [step].flat().map((n) => [n.icon, n.tech])),
     base: c.stack?.base?.map((b) => b.tech),
   });
