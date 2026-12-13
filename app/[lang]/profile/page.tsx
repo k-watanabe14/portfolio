@@ -182,7 +182,7 @@ export default async function About({ params }: PageProps<"/[lang]/profile">) {
       <main className={styles.about} data-about>
         <AboutMotion />
 
-        {/* 左に名前と紹介、右に人前で話している写真。動くときは、スクロールに合わせて丸が少し広がる */}
+        {/* 左に名前と紹介、右に人前で話している写真。動くときは、スクロールに合わせて写真が画面いっぱいに広がる */}
         <section className={styles.hero} data-p="pin">
           <div className={styles.stage}>
             <div className={styles.copy}>
