@@ -249,7 +249,7 @@ export const en: Content = {
       roleDetail: "I handled development of the classification feature and demos for clients.",
       summary: "Developed a product that groups similar documents, even for clients who cannot prepare labeled data.",
       challenge:
-        "Finding what you need in large volumes of text, such as internal documents and inquiries, takes time. Many clients also could not prepare labeled data.",
+        "Finding what you need in large volumes of text, such as internal documents and inquiries, takes time. So I developed a product that can classify documents even without labeled data.",
       actions: [
         "Developed a product that ingests large volumes of text for search and analysis",
         "Added an unsupervised classification feature that groups documents without labeled data",
@@ -264,7 +264,7 @@ export const en: Content = {
         "A classification model needs thousands of labeled examples. Many clients could not prepare them, so I chose a method that groups similar documents without labels.",
         "Checking every release by hand kept improvements slow. Docker and Kubernetes gave the same environment everywhere, and releases went out only after the automated tests passed.",
         "Unsupervised classification only shows its value when people see the results. I built demos on material close to each client's documents and decided with them how to slice the groups.",
-        "The core of the product was owned by the US team. I ran design discussions and reviews in English, and turned Japanese clients' requests into changes the product could take.",
+        "IBM decided to merge the US product and the Japanese product into one. Development therefore went ahead together with the US team.",
       ],
       hard: [
         {
@@ -273,9 +273,9 @@ export const en: Content = {
           after: "Clients could tune the groups to fit their own work",
         },
         {
-          problem: "Word boundaries were wrong in Japanese documents, which broke the groups",
-          fix: "Added an industry glossary to the tokenizer, and put a group-quality metric into the automated tests",
-          after: "Groups stayed stable even in documents full of technical terms",
+          problem: "Every release was checked by hand, so improvements took a long time to ship",
+          fix: "Built the same environment everywhere with Docker and Kubernetes, and shipped only after the automated tests passed",
+          after: "Less manual checking, and improvements kept shipping",
         },
       ],
       stack: {
@@ -283,7 +283,7 @@ export const en: Content = {
           { role: "Document ingestion", icon: "document", tech: ["Java"] },
           { role: "Index and storage", icon: "database", tech: ["PostgreSQL"] },
           { role: "Large-scale analysis", icon: "files", tech: ["Spark"] },
-          { role: "Unsupervised classification", icon: "model", tech: ["Python"] },
+          { role: "Unsupervised classification", icon: "model", tech: ["Python", "TensorFlow"] },
           { role: "Search and analysis screens", icon: "screen" },
         ],
         base: [{ label: "Runs on", icon: "cloud", tech: ["Docker", "Kubernetes"], rel: { hosts: [0, 3] } }],

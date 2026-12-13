@@ -69,7 +69,7 @@ const caseFacts = {
     phases: ["proposal", "development", "testing", "operation"],
     from: 2018,
     to: 2020,
-    technologies: ["Python", "Java", "Docker", "Kubernetes", "Spark", "PostgreSQL"],
+    technologies: ["Python", "TensorFlow", "Java", "Docker", "Kubernetes", "Spark", "PostgreSQL"],
   },
   occupancy: {
     group: "work",
