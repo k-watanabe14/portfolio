@@ -193,14 +193,14 @@ export const en: Content = {
         "Calculated order quantities from daily demand forecasts, taking stock and safety stock into account",
         "Designed and developed six subsystems, including demand forecasting and order recommendation",
         "Set the test plan, test specifications and development guidelines, and verified with consistent quality",
-        "Rolled out to production while sharing progress with the client",
+        "Recorded models with MLflow, and set up operations that keep weekly training separate from daily forecasting",
       ],
       result: "Store ordering staff can now check the recommended order quantity and place their orders.",
       reasons: [
         "Ordering exactly what was forecast leads to a stockout on any day the forecast is off. Safety stock is set from the forecast's range, and store stock and delivery lead time are subtracted to get the quantity to order.",
-        "Splitting ingestion, features, forecasting, order calculation, hand-off to the screens and monitoring meant a fix in one part did not ripple into the others. With a team of about 100, each team could own its own part.",
-        "With many teams, each checked “correct” in its own way. I wrote down the test granularity, how to prepare data and what reviews look at, so everyone worked to the same standard.",
-        "If ordering staff do not trust the recommendations, they will not use them. We started with a limited set of stores and reviewed the gap between recommended and actual orders with the client every week.",
+        "Ingestion, forecasting, order calculation and monitoring were split by role. Even with a team of about 100, each team could own its own part, and a fix in one place did not affect the others.",
+        "With many teams, development practices and test viewpoints varied. I wrote down the test granularity, how to prepare data and what reviews look at, so everyone worked to the same standard.",
+        "With training also run every day, the calculation for every store and product did not finish overnight. Training moved to once a week, forecasting stayed daily, and each trained model was recorded in MLflow.",
       ],
       hard: [
         {
