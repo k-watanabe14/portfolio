@@ -5,7 +5,7 @@ const parser = loadDefaultJapaneseParser();
 const japanese = /[\p{scx=Hiragana}\p{scx=Katakana}\p{scx=Han}]/u;
 const space = /(?<=\S) (?=\S)/g;
 const hyphen = /(?<=\S)-(?=\S)/g;
-// 「コンサルティング・PM」のように・でつないだ語は1つの塊になるので、・の後ろでも折れるようにする
+// 「PM・コンサルタント」のように・でつないだ語は1つの塊になるので、・の後ろでも折れるようにする
 const dot = /(?<=・)(?=\S)/;
 
 export function Phrases({ children }: { children: string }) {
