@@ -95,8 +95,8 @@ export const ja: Content = {
       {
         icon: "rate",
         term: "料金",
-        value: "1人月200万円から",
-        detail: "1時間あたり12,500円から（いずれも税別）",
+        value: "1人月200万円",
+        detail: "1時間あたり12,500円（いずれも税別）",
       },
       {
         icon: "hours",

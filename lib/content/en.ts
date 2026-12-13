@@ -97,8 +97,8 @@ export const en: Content = {
       {
         icon: "rate",
         term: "Rate",
-        value: "From 2 million yen per person-month",
-        detail: "From 12,500 yen per hour (both excluding tax)",
+        value: "2 million yen per person-month",
+        detail: "12,500 yen per hour (both excluding tax)",
       },
       {
         icon: "hours",
