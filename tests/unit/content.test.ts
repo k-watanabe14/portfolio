@@ -36,13 +36,6 @@ describe("トップページ", () => {
     const { message, accents } = content(lang).home;
     for (const accent of accents) expect(message).toContain(accent);
   });
-
-  // 読書会の数字（のべ参加・開催）はトップにだけ置く。アプリの登録者の数は事例にもあるので、食い違わないかを見る
-  test.each(languages)("%s では、事例のアプリの登録者の数が、トップの数字にもある", (lang) => {
-    const highlight = caseStudy(lang, "hontabi").highlight;
-    expect(highlight).toBeDefined();
-    expect(content(lang).home.people.map((p) => p.value)).toContain(highlight?.value);
-  });
 });
 
 describe("事例", () => {

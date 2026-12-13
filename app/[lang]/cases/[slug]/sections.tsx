@@ -88,15 +88,6 @@ export function Result({ lang, c }: { lang: Language; c: CaseStudy }) {
       <p className={s.resultText} data-rise>
         <Text phrases>{c.result}</Text>
       </p>
-      {c.highlight ? (
-        <div className={s.big}>
-          <span className={s.bigNum}>
-            {c.highlight.value.toLocaleString(lang)}
-            <small>{c.highlight.unit}</small>
-          </span>
-          <span className={s.bigLabel}>{c.highlight.label}</span>
-        </div>
-      ) : null}
     </section>
   );
 }

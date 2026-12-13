@@ -641,7 +641,6 @@ export const en: Content = {
       ],
       result:
         "Sign-ups, referral records and more are now managed in the app. Check-in is reflected instantly, and organizers' tasks take a press of a button.",
-      highlight: { value: 332, unit: "", label: "registered users (as of November 2026)" },
       reasons: [
         "With three separate tools, the same person's details had to be fixed in three places, and changes showed up late. Now one database serves every member and organizer.",
         "The club is run by one person with limited time. I chose a stack with no servers to manage, left the hands-on work to AI agents, and spent my own time on specifications and checks.",
@@ -655,9 +654,9 @@ export const en: Content = {
           after: "The same correction no longer has to be repeated",
         },
         {
-          problem: "Members all opened the app at once at check-in, and pages slowed down",
-          fix: "Reworked how the most-opened pages fetch data, and had the check-in page read only the fields it needs",
-          after: "No more queue in front of check-in",
+          problem: "CI hit its usage limit, and the checks stopped",
+          fix: "Reviewed when the checks run and where their setup was duplicated",
+          after: "Estimated monthly usage dropped from about 7,500 minutes to about 2,170",
         },
       ],
       stack: {

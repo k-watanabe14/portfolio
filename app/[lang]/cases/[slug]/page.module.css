@@ -105,30 +105,6 @@
   font-weight: 700;
   line-height: 1.6;
 }
-.big {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-02) var(--space-05);
-  margin-top: var(--space-03);
-}
-.bigNum {
-  font-size: clamp(3.5rem, 9vw, 6rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-.bigNum small {
-  margin-left: 0.08em;
-  font-size: 0.4em;
-  letter-spacing: 0;
-}
-.bigLabel {
-  font-size: var(--text-sm);
-  color: var(--muted);
-}
 /* 仕組み */
 .demo {
   margin-top: var(--space-11);

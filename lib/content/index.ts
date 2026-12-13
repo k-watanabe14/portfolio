@@ -138,7 +138,6 @@ export type CaseText = {
   challenge: string;
   actions: string[];
   result: string;
-  highlight?: { value: number; unit: string; label: string };
   reasons?: string[];
   hard?: { problem: string; fix: string; after: string }[];
   stack?: {
