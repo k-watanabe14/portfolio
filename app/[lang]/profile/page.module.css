@@ -6,14 +6,14 @@
   overflow-x: clip;
 }
 
-/* 1. 左に名前と紹介、右に写真。写真は撮ったままに近い横長（3:2）。
-   動くときは、場面を止めたまま、スクロールに合わせて写真が画面いっぱいに広がり、名前と紹介は上へ抜ける */
+/* 1. 名前と紹介と、顔のまわりを丸く切り抜いた写真。写真の左から 48.7%、上から 40% を丸の真ん中に置く（髪からマイクを持つ手までが入る位置）。
+   スクロールしても動かさない。幅の狭い画面では、名前・写真・紹介を縦に並べる */
 .hero {
   padding-block: var(--space-10) var(--space-12);
 }
 .stage {
   display: grid;
-  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
   grid-template-areas: "copy frame";
   gap: var(--space-10);
   align-items: center;
@@ -42,17 +42,71 @@
 }
 .frame {
   grid-area: frame;
+  position: relative;
+  width: min(100%, 22rem);
   margin: 0;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 1;
   overflow: hidden;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-full);
 }
 .frame img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 40%;
+  position: absolute;
+  top: -18.4%;
+  left: -91.2%;
+  width: 290%;
+  max-width: none;
+  height: auto;
+}
+/* 幅の広い画面では、画面の高さいっぱいの場面に、左に名前と紹介、右の列の真ん中に丸を置く。
+   写真（1500×885）は場面いっぱいに敷いたときの大きさで、顔が丸の真ん中に来る位置（--dx、--dy）までずらす。
+   大きさと位置は、場面（.stage）の幅と高さ（cqw、cqh）で決める */
+@media (min-width: 1056px) {
+  .hero {
+    padding: 0;
+  }
+  .stage {
+    --side: max(var(--gutter), calc((100cqw - var(--content)) / 2 + var(--gutter)));
+    --cw: calc(100cqw - 2 * var(--side));
+    /* 丸の真ん中（右の列の真ん中）と半径。広い画面では写真も大きく敷かれるので、丸も写真の幅に合わせて大きくする（右の列からははみ出さない） */
+    --cx: calc(100cqw - var(--side) - var(--cw) * 0.275);
+    --r: min(max(var(--cw) * 0.21, var(--iw) * 0.15), var(--cw) * 0.3, 40cqh);
+    --iw: max(100cqw, calc(100cqh * 1500 / 885));
+    --ih: calc(var(--iw) * 885 / 1500);
+    --ix: calc((100cqw - var(--iw)) / 2);
+    --iy: calc((100cqh - var(--ih)) * 0.4);
+    --dx: calc(var(--cx) - var(--ix) - var(--iw) * 0.487);
+    --dy: calc(50cqh - var(--iy) - var(--ih) * 0.4);
+    display: block;
+    position: relative;
+    height: max(calc(100svh - var(--head)), 34rem);
+    max-width: none;
+    padding: 0;
+    overflow: hidden;
+    container-type: size;
+  }
+  .copy {
+    position: absolute;
+    top: 50%;
+    left: var(--side);
+    width: calc(var(--cw) * 0.45 - var(--space-10));
+    translate: 0 -50%;
+  }
+  .frame {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    aspect-ratio: auto;
+    border-radius: 0;
+    clip-path: circle(var(--r) at var(--cx) 50%);
+  }
+  .frame img {
+    top: var(--iy);
+    left: var(--ix);
+    width: var(--iw);
+    height: var(--ih);
+    translate: var(--dx) var(--dy);
+  }
 }
 .story {
   grid-area: story;
@@ -425,71 +479,6 @@
     height: 124%;
     transform: translateY(calc((var(--p) - 0.5) * -14%));
   }
-  /* 一番上の写真。場面を止め、最初は顔のまわりだけを丸く切り抜いて右に見せ、スクロールに合わせて丸を画面いっぱいまで広げる（--e が 0 から 1）。
-     最初の丸に髪からマイクを持つ手までが入るよう、写真を縮めて（--zoom）顔が丸の真ん中に来る位置（--dx、--dy）までずらしておき、広がるにつれて元の大きさと位置へ戻す。
-     名前と紹介は、広がり始めると上へ抜けて消える。大きさと位置は、止めた場面（.stage）の幅と高さ（cqw、cqh）で決める */
-  @media (min-width: 1056px) {
-    .about[data-about] .hero {
-      height: 240vh;
-      padding: 0;
-    }
-    .about[data-about] .stage {
-      --side: max(var(--gutter), calc((100cqw - var(--content)) / 2 + var(--gutter)));
-      --cw: calc(100cqw - 2 * var(--side));
-      /* 丸の真ん中（右の列の真ん中）と、最初の半径 */
-      --cx: calc(100cqw - var(--side) - var(--cw) * 0.225);
-      --r: min(var(--cw) * 0.16, 28cqh);
-      /* 写真（1500×885）を場面いっぱいに敷いた大きさと位置。最初の丸の真ん中に来るのは、写真の左から 48.7%、上から 40%（髪からマイクを持つ手までが入る位置） */
-      --iw: max(100cqw, calc(100cqh * 1500 / 885));
-      --ih: calc(var(--iw) * 885 / 1500);
-      --ix: calc((100cqw - var(--iw)) / 2);
-      --iy: calc((100cqh - var(--ih)) * 0.4);
-      --dx: calc(var(--cx) - var(--ix) - var(--iw) * 0.487);
-      --dy: calc(50cqh - var(--iy) - var(--ih) * 0.4);
-      /* 写真を敷いた大きさで、髪からマイクを持つ手までが入るのは、写真の幅の 15% を半径にした丸。それが最初の丸に収まる倍率 */
-      --zoom: min(1, tan(atan2(var(--r), var(--iw) * 0.15)));
-      display: block;
-      position: sticky;
-      top: var(--head);
-      height: calc(100svh - var(--head));
-      max-width: none;
-      padding: 0;
-      overflow: hidden;
-      container-type: size;
-    }
-    .about[data-about] .copy {
-      position: absolute;
-      top: 50%;
-      left: var(--side);
-      width: calc(var(--cw) * 0.55 - var(--space-10));
-      opacity: calc(1 - var(--p, 0) * 3);
-      transform: translateY(calc(-50% - var(--p, 0) * 120px));
-    }
-    .about[data-about] .copy:focus-within {
-      opacity: 1;
-    }
-    /* 丸は、広がりきると場面の一番遠い角まで届く */
-    .about[data-about] .frame {
-      --e: min(1, calc(var(--p, 0) * 1.6));
-      --k: calc(1 - var(--e));
-      position: absolute;
-      inset: 0;
-      aspect-ratio: auto;
-      border-radius: 0;
-      clip-path: circle(calc(var(--r) + (hypot(var(--cx), 50cqh) - var(--r)) * var(--e)) at var(--cx) 50%);
-    }
-    .about[data-about] .frame img {
-      position: absolute;
-      top: var(--iy);
-      left: var(--ix);
-      width: var(--iw);
-      max-width: none;
-      height: var(--ih);
-      transform-origin: 48.7% 40%;
-      translate: calc(var(--dx) * var(--k)) calc(var(--dy) * var(--k));
-      scale: calc(var(--zoom) + (1 - var(--zoom)) * min(1, var(--e) * 3));
-    }
-  }
 }
 
 @media (max-width: 1055px) {
@@ -503,22 +492,6 @@
   }
   .copy {
     display: contents;
-  }
-  /* 幅の狭い画面では動かさず、顔のまわりを丸く切り抜いて見せる（幅の広い画面の最初の丸と同じ範囲）。
-     写真の左から 48.7%、上から 40% を丸の真ん中に置く */
-  .frame {
-    position: relative;
-    width: min(100%, 15rem);
-    aspect-ratio: 1;
-    border-radius: var(--radius-full);
-  }
-  .frame img {
-    position: absolute;
-    top: -18.4%;
-    left: -91.2%;
-    width: 290%;
-    max-width: none;
-    height: auto;
   }
   .rows > li {
     grid-template-columns: 6rem minmax(0, 1fr);
