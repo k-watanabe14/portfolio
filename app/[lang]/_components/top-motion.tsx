@@ -51,7 +51,7 @@ export function TopMotion() {
     const written = [message, lead, flow, band, pin, ...fades, ...rests, ...nodes, ...cards].filter(
       (el): el is HTMLElement => el !== null,
     );
-    const props = ["transform", "opacity", "visibility", "--line", "--inset", "--p", "--glow"];
+    const props = ["transform", "opacity", "visibility", "filter", "--line", "--inset", "--p", "--glow"];
     function clear() {
       for (const el of written) for (const prop of props) el.style.removeProperty(prop);
       nodes.forEach((node) => node.parentElement?.style.removeProperty("--dot"));
@@ -143,6 +143,7 @@ export function TopMotion() {
         const below = r.cardTops[i + 1];
         const k = below === undefined ? 0 : clamp((r.vh - below) / Math.max(1, r.vh - r.cardTops[i] - stack));
         card.style.transform = `scale(${1 - k * 0.06})`;
+        card.style.filter = k > 0 ? `brightness(${1 - k * 0.25})` : "";
       });
 
       if (band) {
