@@ -1,10 +1,5 @@
-import type { Area, Phase, YearMonth } from "./content";
+import type { Area, Phase } from "./content";
 import type { Language } from "./languages";
-
-function month(locale: string, value: YearMonth, options: Intl.DateTimeFormatOptions) {
-  const [year, m] = value.split("-").map(Number);
-  return new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" }).format(Date.UTC(year, m - 1, 1));
-}
 
 const ja = {
   name: "渡部和馬",
@@ -80,10 +75,7 @@ const ja = {
     testing: "テスト",
     operation: "運用",
   } satisfies Record<Phase, string> as Record<Phase, string>,
-  dates: (from: YearMonth, to?: YearMonth) => {
-    const f = (v: YearMonth) => month("ja-JP", v, { year: "numeric", month: "long" });
-    return `${f(from)}〜${to ? f(to) : ""}`;
-  },
+  dates: (from: number, to?: number) => (from === to ? `${from}年` : `${from}年〜${to ? `${to}年` : ""}`),
   list: (items: string[]) => items.join("・"),
 };
 
@@ -164,10 +156,7 @@ export const words: Record<Language, typeof ja> = {
       testing: "Testing",
       operation: "Operation",
     },
-    dates: (from: YearMonth, to?: YearMonth) => {
-      const f = (v: YearMonth) => month("en-US", v, { year: "numeric", month: "short" });
-      return `${f(from)} – ${to ? f(to) : "present"}`;
-    },
+    dates: (from: number, to?: number) => (from === to ? `${from}` : `${from} – ${to ?? "present"}`),
     list: (items: string[]) => items.join(", "),
   },
 };

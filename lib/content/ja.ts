@@ -495,7 +495,7 @@ export const ja: Content = {
         { label: "1枚にかかる時間", before: "約5分", after: "約1分" },
         { label: "読み取りの精度", before: "—", after: "F 値 0.9 以上" },
       ],
-      changesNote: "テスト運用の時点（2025年12月）。取引先20社ほどの請求書と納品書で測った",
+      changesNote: "テスト運用の時点（2025年）。取引先20社ほどの請求書と納品書で測った",
       stack: {
         flow: [
           { role: "帳票の画像", icon: "document" },

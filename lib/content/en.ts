@@ -534,7 +534,7 @@ export const en: Content = {
         { label: "Reading accuracy", before: "—", after: "F-score 0.9+" },
       ],
       changesNote:
-        "At the test operation stage (December 2025), measured on invoices and delivery notes from about 20 business partners",
+        "At the test operation stage (2025), measured on invoices and delivery notes from about 20 business partners",
       stack: {
         flow: [
           { role: "Form image", icon: "document" },

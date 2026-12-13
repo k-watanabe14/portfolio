@@ -10,9 +10,6 @@ export type Phase = (typeof phases)[number];
 export const areas = ["forecasting", "language", "vision", "optimization", "generative-ai", "ai-development"] as const;
 export type Area = (typeof areas)[number];
 
-type Month = "01" | "02" | "03" | "04" | "05" | "06" | "07" | "08" | "09" | "10" | "11" | "12";
-export type YearMonth = `${number}-${Month}`;
-
 export const slugs = [
   "demand-forecasting",
   "order-recommendation",
@@ -36,8 +33,9 @@ type CaseFacts = {
   group: "work" | "development";
   area: Area;
   phases: Phase[];
-  from: YearMonth;
-  to?: YearMonth;
+  /** 年だけを持つ。月は出さない（本人の判断、2026-12-13） */
+  from: number;
+  to?: number;
   technologies: string[];
 };
 
@@ -53,78 +51,78 @@ const caseFacts = {
     group: "work",
     area: "forecasting",
     phases: ["proposal", "requirements", "design", "development", "testing"],
-    from: "2021-04",
-    to: "2022-09",
+    from: 2021,
+    to: 2022,
     technologies: ["Python", "R", "AWS", "PostgreSQL", "Vue.js", "GitHub"],
   },
   "order-recommendation": {
     group: "work",
     area: "forecasting",
     phases: ["design", "development", "testing", "operation"],
-    from: "2022-10",
-    to: "2023-05",
+    from: 2022,
+    to: 2023,
     technologies: ["Python", "SQL", "Spark", "LightGBM", "MLflow", "AWS", "GitLab"],
   },
   "document-analysis": {
     group: "work",
     area: "language",
     phases: ["proposal", "development", "testing", "operation"],
-    from: "2018-07",
-    to: "2020-06",
+    from: 2018,
+    to: 2020,
     technologies: ["Python", "Java", "Docker", "Kubernetes", "Spark", "PostgreSQL"],
   },
   occupancy: {
     group: "work",
     area: "vision",
     phases: ["proposal", "requirements", "design", "development", "testing"],
-    from: "2024-03",
-    to: "2025-04",
+    from: 2024,
+    to: 2025,
     technologies: ["Python", "AWS", "GitLab"],
   },
   seating: {
     group: "work",
     area: "optimization",
     phases: ["requirements", "design", "development", "testing", "operation"],
-    from: "2023-05",
-    to: "2024-12",
+    from: 2023,
+    to: 2024,
     technologies: ["Python", "AWS", "GitLab"],
   },
   "shift-optimization": {
     group: "work",
     area: "optimization",
     phases: ["proposal", "requirements", "design", "development", "testing"],
-    from: "2025-12",
-    to: "2026-07",
+    from: 2025,
+    to: 2026,
     technologies: ["Python"],
   },
   "document-reading": {
     group: "work",
     area: "generative-ai",
     phases: ["proposal", "requirements", "design", "development", "testing"],
-    from: "2025-08",
-    to: "2025-12",
+    from: 2025,
+    to: 2025,
     technologies: ["Python", "AWS", "GitLab", "PaddleOCR", "Claude", "Next.js"],
   },
   "generative-ai": {
     group: "work",
     area: "generative-ai",
     phases: ["requirements", "design", "development", "testing", "operation"],
-    from: "2024-06",
-    to: "2026-03",
+    from: 2024,
+    to: 2026,
     technologies: ["Python", "TypeScript", "Next.js", "Streamlit", "Django", "MySQL", "Azure"],
   },
   "data-platform": {
     group: "work",
     area: "generative-ai",
     phases: ["concept", "proposal", "requirements", "design", "development"],
-    from: "2025-02",
+    from: 2025,
     technologies: ["Python", "SQL", "BigQuery", "Gemini", "Power BI"],
   },
   hontabi: {
     group: "development",
     area: "ai-development",
     phases: ["concept", "proposal", "requirements", "design", "development", "testing", "operation"],
-    from: "2026-07",
+    from: 2026,
     technologies: ["TypeScript", "Next.js", "React", "Prisma", "Supabase", "Vercel", "GitHub", "Claude Code"],
   },
 } satisfies Record<Slug, CaseFacts>;
