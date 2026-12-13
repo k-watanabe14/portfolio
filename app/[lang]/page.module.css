@@ -28,6 +28,7 @@
   max-width: var(--content);
   margin-inline: auto;
   padding: var(--space-10) var(--gutter) var(--space-08);
+  container-type: inline-size;
 }
 .who {
   display: flex;
@@ -66,7 +67,8 @@
 }
 .message {
   margin: var(--space-10) 0 0;
-  font-size: clamp(2.25rem, 7.4vw, 7rem);
+  /* 塊は途中で折らないので、いちばん長い「システム開発まで。」（約8.7字分）が幅に収まる大きさまでにする */
+  font-size: clamp(2.25rem, min(7.4vw, 11cqi), 7rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.035em;
