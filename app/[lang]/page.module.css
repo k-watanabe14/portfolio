@@ -310,13 +310,14 @@
   min-height: min(calc(100svh - var(--head) - 6rem), 45rem);
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background: var(--color-accent-soft);
+  /* 2枚目は、薄い青の画面の地と溶けないよう、濃い青みのグレーにする（本人の選択、2026-12-13） */
+  background: var(--step);
+  color: var(--on-fill);
   box-shadow: 0 40px 80px -50px color-mix(in srgb, var(--color-shadow) 50%, transparent);
   transform-origin: 50% 0;
 }
 .cardMain {
   background: var(--accent);
-  color: var(--on-fill);
 }
 .cardText {
   container-type: inline-size;
@@ -344,9 +345,6 @@
   margin: var(--space-05) 0 0;
   font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
   line-height: 1.9;
-  color: var(--color-secondary);
-}
-.cardMain .cardBody {
   color: color-mix(in srgb, var(--on-fill) 86%, transparent);
 }
 .cardCases {
