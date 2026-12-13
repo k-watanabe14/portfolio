@@ -3,7 +3,7 @@ import Image, { type StaticImageData } from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Fragment } from "react";
-import { caseStill } from "@/lib/case-stills";
+import { caseCutout } from "@/lib/case-stills";
 import { career, careerName, careerSteps, caseStudy, content, type Slug } from "@/lib/content";
 import { cx } from "@/lib/cx";
 import { isLanguage, type Language } from "@/lib/languages";
@@ -191,12 +191,14 @@ function ServiceCard({
         {cases.map((slug) => (
           <li key={slug}>
             <Link className={styles.caseLink} href={href(lang, `/cases/${slug}`)}>
-              <Image
-                className={styles.casePhoto}
-                src={caseStill(slug, lang)}
-                alt=""
-                sizes="(max-width: 671px) 100vw, 640px"
-              />
+              <span className={styles.caseShot}>
+                <Image
+                  className={styles.casePhoto}
+                  src={caseCutout(slug, lang).image}
+                  alt=""
+                  sizes="(max-width: 671px) 100vw, 640px"
+                />
+              </span>
               <CaseFoot>
                 <Phrases>{caseStudy(lang, slug).title}</Phrases>
               </CaseFoot>

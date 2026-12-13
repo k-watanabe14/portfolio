@@ -370,13 +370,22 @@
     box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--color-shadow) 45%, transparent);
   }
 }
-.casePhoto {
+/* 白いデモの画面が白いカードに溶けないよう、透明な背景の画面を黒の地に影付きで置く（本人の選択、2026-12-13） */
+.caseShot {
+  display: flex;
   flex: 1 1 0;
   min-height: 0;
+  overflow: hidden;
+  background: var(--color-ink);
+}
+.casePhoto {
+  box-sizing: border-box;
   width: 100%;
-  height: auto;
-  object-fit: cover;
-  object-position: top center;
+  height: 100%;
+  padding: 6% 7% 0;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--color-shadow) 30%, transparent))
+    drop-shadow(0 16px 24px color-mix(in srgb, var(--color-shadow) 45%, transparent));
 }
 .phone {
   position: relative;
@@ -821,7 +830,7 @@
   .cardCases {
     grid-template-rows: none;
   }
-  .casePhoto {
+  .caseShot {
     flex: none;
     aspect-ratio: 16 / 9;
   }
