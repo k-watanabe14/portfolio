@@ -137,7 +137,7 @@ export const en: Content = {
       result:
         "Demand forecasts by store × product × day now come out of production every day. Improvements were made for each source of error.",
       reasons: [
-        "The R code was meant to be run by an analyst on their own machine, with no daily scheduling or monitoring. I refactored it into Python for the production system, and switched over only after checking store by store and product by product that the old and new code gave the same forecasts.",
+        "The R code was meant to be run by an analyst on their own machine, with no daily scheduling or monitoring. I refactored it into Python for the production system, and switched over only after checking store by store and product by product that the old and new code gave the same forecasts. I split the daily batch by store and similar units and ran it in parallel on multiple CPUs.",
         "Forecast results are requested mostly during the morning ordering hours and hardly at all otherwise. Lambda runs only when called, so it cost less and needed less upkeep than a server running all day.",
         "The average error says little about what to fix. I analyzed the forecasts that missed badly, formed hypotheses for improvements, and tested them repeatedly to raise forecast accuracy.",
         "The other AI used the same store data and also ran in production every day, just like the demand forecast. The production setup and the steps for moving to Python built for the forecast were reused as they were.",
