@@ -7,7 +7,7 @@ import { words } from "@/lib/words";
 import { Phrases } from "./phrases";
 import styles from "./site.module.css";
 
-export type Path = "" | "/cases" | `/cases/${Slug}` | "/about" | "/contact";
+export type Path = "" | "/cases" | `/cases/${Slug}` | "/profile" | "/contact";
 
 export function href<P extends Path>(lang: Language, path: P) {
   return `/${lang}${path}` as const;
@@ -113,7 +113,7 @@ export function Header({ lang, path }: { lang: Language; path: Path }) {
   const w = words[lang];
   const nav: { to: Path; label: string }[] = [
     { to: "/cases", label: w.cases },
-    { to: "/about", label: w.about },
+    { to: "/profile", label: w.about },
   ];
   return (
     <ViewTransition name="site-header">

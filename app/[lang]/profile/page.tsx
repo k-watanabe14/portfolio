@@ -24,18 +24,18 @@ import logo from "@/public/images/hontabi/logo.png";
 import ui from "../_components/site.module.css";
 import styles from "./page.module.css";
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/profile">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
   const { role, story } = content(lang).about;
-  return pageMetadata(lang, "/about", [words[lang].about], `${role}${languageInfo[lang].sentenceGap}${story}`);
+  return pageMetadata(lang, "/profile", [words[lang].about], `${role}${languageInfo[lang].sentenceGap}${story}`);
 }
 
 function jsonLd(lang: Language) {
   const data = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    url: `${origin}/${lang}/about`,
+    url: `${origin}/${lang}/profile`,
     mainEntity: {
       "@type": "Person",
       name: words[lang].name,
@@ -165,7 +165,7 @@ const flights = [
 const plane =
   "M45 24c0-1.5-1.7-2.6-3.7-2.6H30.5L20 5h-4.4l5.3 16.4H10.6L7.2 16H3.4l2.2 8-2.2 8h3.8l3.4-5.4h10.3L15.6 43H20l10.5-16.4h10.8c2 0 3.7-1.1 3.7-2.6z";
 
-export default async function About({ params }: PageProps<"/[lang]/about">) {
+export default async function About({ params }: PageProps<"/[lang]/profile">) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
   const w = words[lang];
@@ -177,7 +177,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
   const order = (i: number) => ({ "--i": i });
 
   return (
-    <Page lang={lang} path="/about">
+    <Page lang={lang} path="/profile">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(lang) }} />
       <main className={styles.about} data-about>
         <AboutMotion />
@@ -431,11 +431,11 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           </div>
         </section>
 
-        <section className={styles.cta} data-p="pass" aria-labelledby="about-contact">
+        <section className={styles.cta} data-p="pass" aria-labelledby="profile-contact">
           <div className={ui.wrap}>
             <div className={styles.ctaHead} data-reveal>
               <Image className={styles.avatar} src={portrait} alt="" sizes="76px" />
-              <h2 id="about-contact" className={styles.ctaTitle}>
+              <h2 id="profile-contact" className={styles.ctaTitle}>
                 <Phrases>{w.contactLead}</Phrases>
               </h2>
             </div>
@@ -445,7 +445,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
                 href={href(lang, "/contact")}
                 data-magnet
                 data-track="contact-click"
-                data-track-place="about"
+                data-track-place="profile"
               >
                 {w.contact}
               </Link>

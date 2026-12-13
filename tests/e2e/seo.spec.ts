@@ -28,7 +28,7 @@ for (const lang of languages) {
   const w = words[lang];
   const titles = [
     ["", `${w.name} | ${content(lang).home.kicker}`],
-    ["/about", `${w.about} | ${w.name}`],
+    ["/profile", `${w.about} | ${w.name}`],
     [`/cases/${slugs[0]}`, `${caseStudy(lang, slugs[0]).title} | ${w.cases} | ${w.name}`],
   ];
   for (const [path, title] of titles) {
@@ -43,7 +43,7 @@ for (const lang of languages) {
 test("サイトマップに、全言語の全ページが載っている", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
   for (const lang of languages) {
-    for (const path of ["", "/cases", "/about", "/contact", ...slugs.map((s) => `/cases/${s}`)]) {
+    for (const path of ["", "/cases", "/profile", "/contact", ...slugs.map((s) => `/cases/${s}`)]) {
       expect(xml).toContain(`<loc>https://kazumawatanabe.com/${lang}${path}</loc>`);
     }
   }
@@ -52,7 +52,7 @@ test("サイトマップに、全言語の全ページが載っている", async
 test("サイトマップは、各ページのほかの言語の版も示す", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
   expect(xml).toContain('hreflang="x-default" href="https://kazumawatanabe.com/"');
-  expect(xml).toContain(`hreflang="x-default" href="https://kazumawatanabe.com/${fallback}/about"`);
+  expect(xml).toContain(`hreflang="x-default" href="https://kazumawatanabe.com/${fallback}/profile"`);
 });
 
 test(`検索エンジンに${indexed ? "載せる" : "まだ載せない"}（lib/metadata.ts の indexed）`, async ({
@@ -72,7 +72,7 @@ test(`検索エンジンに${indexed ? "載せる" : "まだ載せない"}（lib
 });
 
 test("プロフィールのページは、本人を構造化データで示す", async ({ page }) => {
-  await page.goto("/ja/about");
+  await page.goto("/ja/profile");
   const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
   expect(data["@type"]).toBe("ProfilePage");
   expect(data.mainEntity.name).toBe("渡部和馬");

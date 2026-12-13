@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { slugs } from "@/lib/content";
 import { alternates, languages, origin } from "@/lib/languages";
 
-const paths = ["", "/cases", ...slugs.map((slug) => `/cases/${slug}`), "/about", "/contact"];
+const paths = ["", "/cases", ...slugs.map((slug) => `/cases/${slug}`), "/profile", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return languages.flatMap((lang) =>

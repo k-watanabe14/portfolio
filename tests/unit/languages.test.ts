@@ -50,9 +50,9 @@ describe("ほかの言語の版", () => {
   });
 
   it("トップ以外は、x-default を英語の版にする", () => {
-    expect(alternates("ja", "/about")).toEqual({
-      canonical: "/ja/about",
-      languages: { ja: "/ja/about", en: "/en/about", "x-default": "/en/about" },
+    expect(alternates("ja", "/profile")).toEqual({
+      canonical: "/ja/profile",
+      languages: { ja: "/ja/profile", en: "/en/profile", "x-default": "/en/profile" },
     });
   });
 });

@@ -27,7 +27,7 @@ for (const { lang, path, url } of pages) {
     );
     const nav = page.locator("header nav a");
     const hrefs = await nav.evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-    expect(hrefs).toEqual([`/${lang}/cases`, `/${lang}/about`, `/${lang}/contact`]);
+    expect(hrefs).toEqual([`/${lang}/cases`, `/${lang}/profile`, `/${lang}/contact`]);
 
     const section = path === "" ? `/${lang}` : `/${lang}/${path.split("/")[1]}`;
     const current = page.locator('header a[aria-current="page"]');

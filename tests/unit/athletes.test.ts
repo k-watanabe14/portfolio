@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FRAMES, GROUND, RUN_STRIDE, bikeFrames, runFrames, swimFrames } from "@/app/[lang]/about/athletes";
+import { FRAMES, GROUND, RUN_STRIDE, bikeFrames, runFrames, swimFrames } from "@/app/[lang]/profile/athletes";
 
 type P = [number, number];
 const points = (d: string): P[] => {
