@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alternates, byLanguage, isLanguage, pickLanguage } from "@/lib/languages";
+import { alternates, byLanguage, isLanguage, languagePath, pickLanguage } from "@/lib/languages";
 
 describe("ブラウザの言語から、開く版を選ぶ", () => {
   it.each([
@@ -38,6 +38,26 @@ describe("言語の名前か", () => {
     ["", false],
   ])("%j は %s", (value, ok) => {
     expect(isLanguage(value)).toBe(ok);
+  });
+});
+
+describe("言語の付いていない道を、読む人の言語の版へ送る", () => {
+  it.each([
+    ["/", "ja", "/ja"],
+    ["/", "en-US", "/en"],
+    ["/cases", "ja,en;q=0.8", "/ja/cases"],
+    ["/contact", "fr", "/en/contact"],
+    ["/cases/some-case", "ja", "/ja/cases/some-case"],
+  ])("%s を %s なら %s へ", (pathname, header, to) => {
+    expect(languagePath(pathname, header)).toBe(to);
+  });
+
+  it.each(["/ja", "/en", "/ja/cases", "/en/contact"])("%s は言語が付いているので送らない", (pathname) => {
+    expect(languagePath(pathname, "ja")).toBeNull();
+  });
+
+  it("言語の名前で始まるだけの道は、言語が付いていないとみなす", () => {
+    expect(languagePath("/japan", "ja")).toBe("/ja/japan");
   });
 });
 
