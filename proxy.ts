@@ -1,11 +1,16 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { pickLanguage } from "@/lib/languages";
+import { languagePath } from "@/lib/languages";
 
 export function proxy(request: NextRequest) {
-  const lang = pickLanguage(request.headers.get("accept-language"));
-  return NextResponse.redirect(new URL(`/${lang}`, request.url));
+  const path = languagePath(request.nextUrl.pathname, request.headers.get("accept-language"));
+  if (!path) return NextResponse.next();
+
+  const url = request.nextUrl.clone();
+  url.pathname = path;
+  return NextResponse.redirect(url);
 }
 
 export const config = {
-  matcher: "/",
+  // _ で始まる道（_next など）、icon、apple-icon、点を含む道（robots.txt・画像など）は通さない
+  matcher: "/((?!_|icon$|apple-icon$|.*\\.).*)",
 };

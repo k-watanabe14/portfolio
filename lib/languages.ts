@@ -35,6 +35,12 @@ export function pickLanguage(acceptLanguage: string | null): Language {
   return wanted.map((item) => item.base).find(isLanguage) ?? fallback;
 }
 
+/** 言語の付いていない道なら、読む人の言語の版の道を返す。言語が付いていれば null */
+export function languagePath(pathname: string, acceptLanguage: string | null): string | null {
+  if (isLanguage(pathname.split("/")[1] ?? "")) return null;
+  return `/${pickLanguage(acceptLanguage)}${pathname === "/" ? "" : pathname}`;
+}
+
 export function alternates(lang: Language, path: string) {
   return {
     canonical: `/${lang}${path}`,
