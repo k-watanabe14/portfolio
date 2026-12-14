@@ -1,32 +1,43 @@
-<p align="center">
-  <img src=".github/hero.svg" width="100%" alt="端末の絵。npm run check の7つの検査が通り、kazumawatanabe.com の事例（需要予測・発注量推奨・読書会のアプリ）が開き、コミットから公開までの流れが並ぶ">
-</p>
-
 # kazumawatanabe.com
 
-渡部和馬のポートフォリオサイト。AI コンサルティング・開発の事例とプロフィールを、日本語と英語で載せている。日本語が原本。
+[kazumawatanabe.com](https://kazumawatanabe.com/ja) のソースコード。渡部和馬のポートフォリオサイトで、事例とプロフィールを日本語と英語で載せている。日本語が原本。
 
-[サイトを開く](https://kazumawatanabe.com/ja) · [English](https://kazumawatanabe.com/en) · [お問い合わせ](https://kazumawatanabe.com/ja/contact)
+Next.js（App Router）· React · TypeScript · CSS Modules · Vercel
 
-## サイトの中身
+## 中身の地図
 
-| ページ | 中身 |
-|---|---|
-| トップ | 頼めること（コンサルティング・開発）と、事例の入口 |
-| 事例 | 手がけた仕事。分野で絞り込める |
-| プロフィール | 経歴と、仕事の外のこと |
-| お問い合わせ | フォームから相談を送れる |
+```
+app/[lang]/        ページ（トップ・事例・プロフィール・お問い合わせ）
+lib/content/       本文。ja.ts が原本、en.ts が英語の版
+public/images/     事例のデモの静止画・写真
+docs/rules/        決まり。エージェントも本人も、手を動かす前に読む
+docs/decisions/    決めたことと、その理由
+tests/             Vitest、Playwright と axe-core
+scripts/           画像の位置情報の検査、画面の撮影
+.githooks/         コミットと push の前に流す検査
+```
 
-## 作り
+### `app/[lang]/_components/demo/`
 
-| | |
-|---|---|
-| 画面 | Next.js（App Router）・React・TypeScript・CSS Modules |
-| 日本語の改行 | BudouX で、文節の切れ目で折り返す |
-| 公開 | Vercel |
-| 検査 | Vitest・Playwright・axe-core・ESLint・Stylelint・Prettier |
+<a href="https://kazumawatanabe.com/ja/cases/generative-ai"><img src="public/images/cases/demo/generative-ai-ja.jpg" align="right" width="48%" alt="社内用チャットボットのデモ画面。質問への答えと、根拠にした規程の条文が並ぶ"></a>
 
-Claude Code と一緒に作っている。エージェントが読む決まりは [CLAUDE.md](CLAUDE.md) から引ける。
+事例のページで、ブラウザの中で動くデモ。1件に1つのファイルがある（`forecast.tsx`、`chat.tsx` など）。
+
+デモのデータは、コードの中で用意したもの。`case-demo.tsx` が事例ごとにデモを読み分け、ほかの事例の JS は送らない。
+
+一覧のカードには、デモの静止画（`public/images/cases/demo/`）を使う。
+
+<br clear="right">
+
+### `.githooks/` と `scripts/`
+
+`npm run check` が、型・lint・整形・画像・単体テスト・ビルド・E2E を順に流す。エージェントのコミットの前、push の前、PR の CI で、同じものが流れる。
+
+画像の検査（`scripts/check-images.mjs`）は、repo に入る画像に位置情報が残っていたら落とす。
+
+### `docs/rules/`
+
+Claude Code と一緒に作っている。エージェントが読む決まりは [CLAUDE.md](CLAUDE.md) から引ける。決まりの本体は [docs/rules/](docs/rules/) にあり、CLAUDE.md には索引だけを置く。
 
 ## 動かし方
 
@@ -40,7 +51,7 @@ npm run check    # 型・lint・整形・画像・単体テスト・ビルド・
 
 ## 読む先
 
-| | |
+| 知りたいこと | 読む先 |
 |---|---|
 | 何のためのサイトか | [design.md](docs/rules/design.md) の「目的」 |
 | 手を動かす前に読む決まり | [CLAUDE.md](CLAUDE.md) |
