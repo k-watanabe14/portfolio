@@ -1,6 +1,5 @@
 "use client";
 
-import { track } from "@vercel/analytics";
 import { useActionState, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   contactFields,
@@ -17,6 +16,7 @@ import {
 import { site } from "@/lib/content";
 import type { Language } from "@/lib/languages";
 import { words } from "@/lib/words";
+import { measure } from "../_components/measure";
 import { sendContact, type ContactState } from "./actions";
 import ui from "../_components/site.module.css";
 import styles from "./contact.module.css";
@@ -66,7 +66,7 @@ export function ContactForm({ lang, texts }: { lang: Language; texts: ContactTex
   useEffect(() => {
     if (state.status === "sent") {
       done.current?.focus();
-      track("contact-sent");
+      measure("contact-sent");
     }
     if (state.status === "invalid") focusFirst(form.current, state.errors);
   }, [state]);

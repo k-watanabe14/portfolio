@@ -1,8 +1,10 @@
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { isLanguage, languages, origin, original } from "@/lib/languages";
 import { indexed, siteMetadata } from "@/lib/metadata";
 import { fonts } from "./_components/fonts";
+import { gaId } from "./_components/measure";
 import { Track } from "./_components/track";
 import "../globals.css";
 
@@ -31,6 +33,7 @@ export default async function Layout({ children, params }: LayoutProps<"/[lang]"
         {children}
         <Track />
         {process.env.NEXT_PUBLIC_VERCEL_ENV ? <Analytics /> : null}
+        {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       </body>
     </html>
   );
