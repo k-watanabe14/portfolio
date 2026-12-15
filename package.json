@@ -21,6 +21,7 @@
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
+    "@next/third-parties": "^16.4.6",
     "@vercel/analytics": "^2.0.1",
     "@vercel/firewall": "^2.0.0",
     "botid": "^1.5.15",
