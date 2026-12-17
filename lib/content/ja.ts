@@ -101,7 +101,7 @@ export const ja: Content = {
       {
         icon: "hours",
         term: "稼働",
-        value: "月120時間まで",
+        value: "月160時間まで",
         detail: "短い稼働でも可能です。1日の時間も、週の日数も調整できます。",
       },
       {
