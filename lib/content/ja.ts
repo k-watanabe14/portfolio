@@ -99,12 +99,6 @@ export const ja: Content = {
         detail: "1時間あたり12,500円（いずれも税別）",
       },
       {
-        icon: "hours",
-        term: "稼働",
-        value: "月120時間まで",
-        detail: "短い稼働でも可能です。1日の時間も、週の日数も調整できます。",
-      },
-      {
         icon: "contract",
         term: "契約と場所",
         value: "業務委託（準委任）",

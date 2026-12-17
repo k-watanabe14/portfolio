@@ -101,12 +101,6 @@ export const en: Content = {
         detail: "12,500 yen per hour (both excluding tax)",
       },
       {
-        icon: "hours",
-        term: "Hours",
-        value: "Up to 120 hours a month",
-        detail: "Short engagements are possible. Hours per day and days per week can be adjusted.",
-      },
-      {
         icon: "contract",
         term: "Contract and location",
         value: "Contractor (quasi-mandate)",

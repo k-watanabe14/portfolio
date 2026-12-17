@@ -23,7 +23,7 @@ export const slugs = [
   "hontabi",
 ] as const;
 export type Slug = (typeof slugs)[number];
-export type TermIcon = "rate" | "hours" | "contract" | "consultation";
+export type TermIcon = "rate" | "contract" | "consultation";
 
 export function isSlug(value: string): value is Slug {
   return (slugs as readonly string[]).includes(value);
