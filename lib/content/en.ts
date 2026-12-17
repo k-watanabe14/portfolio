@@ -103,8 +103,8 @@ export const en: Content = {
       {
         icon: "hours",
         term: "Hours",
-        value: "Short engagements possible",
-        detail: "Hours per day and days per week can be adjusted.",
+        value: "Up to 120 hours a month",
+        detail: "Short engagements are possible. Hours per day and days per week can be adjusted.",
       },
       {
         icon: "contract",
