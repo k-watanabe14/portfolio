@@ -22,6 +22,12 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/contact">)
 
 const termIcons: Record<TermIcon, ReactNode> = {
   rate: <path d="M7 4l5 7 5-7M12 11v9M8 13h8M8 16.5h8" />,
+  hours: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </>
+  ),
   contract: <path d="M7 3.5h7l4 4v13H7zM14 3.5v4h4M9.5 12h6M9.5 15.5h6" />,
   consultation: <path d="M5 6.5h14v9H10l-4 3.5v-3.5H5z" />,
 };
